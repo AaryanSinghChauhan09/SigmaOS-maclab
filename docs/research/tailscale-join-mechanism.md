@@ -55,7 +55,7 @@ Housekeeping: `docs/agents/issue-tracker.md` does not exist in this worktree, so
 
 ## 3. Packaging and running on Asahi / Omarchy
 
-- Arch Linux ARM carries `tailscale` for aarch64: 1.104.2-1, repo `extra`, depends on glibc. <https://archlinuxarm.org/packages/aarch64/tailscale>. The package file-list page returned HTTP 500, so the shipped `tailscaled.service` was not confirmed.
+- SigmaOS ARM carries `tailscale` for aarch64: 1.104.2-1, repo `extra`, depends on glibc. <https://archlinuxarm.org/packages/aarch64/tailscale>. The package file-list page returned HTTP 500, so the shipped `tailscaled.service` was not confirmed.
 - Tailscale's Linux install page lists Arch under "Other distributions" and links to the Arch wiki; static binaries exist per CPU architecture and the tarball includes systemd units in `systemd/`. <https://tailscale.com/kb/1031/install-linux> The Arch wiki fetch was blocked by an anti-bot page, so wiki details were not read.
 - Not verified by this research: that `tailscaled` runs under systemd on an actual Asahi (16K page kernel) machine with the `tun` device. Nothing Apple-specific is expected, since it is a Go userspace daemon, but a one-Mac test is cheap: `pacman -S tailscale && systemctl enable --now tailscaled && tailscale up`.
 

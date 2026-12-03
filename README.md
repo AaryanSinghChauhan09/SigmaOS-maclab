@@ -1,6 +1,6 @@
 # SigmaOS maclab
 
-> Forked from AaryanSinghChauhan09/SigmaOS-maclab (MIT). See `SIGMAOS_FORK.md`.
+> SigmaOS component`SIGMAOS_FORK.md`.
 
 SigmaOS Mac Lab tests SigmaOS on real Apple Silicon Macs and publishes what it finds. This repository, `sigmaos-maclab`, holds all of it.
 

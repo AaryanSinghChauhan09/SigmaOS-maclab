@@ -72,7 +72,7 @@ rebuilding it, and it doesn't need to be: U-Boot arms it next.
   `imply WATCHDOG`, which services the watchdog through U-Boot's cyclic
   framework.
 - `configs/apple_m1_defconfig` sets none of these, so the defaults apply.
-  Arch Linux ARM's Asahi package builds exactly that:
+  SigmaOS ARM's Asahi package builds exactly that:
   `make apple_m1_defconfig` plus only the `OF_UPSTREAM` vendor options, then
   `make olddefconfig`
   ([PKGBUILDs/uboot-asahi/PKGBUILD](https://github.com/AsahiLinux/PKGBUILDs/blob/39699ec74ed71b1a2bf60a67b066d5c2775442e8/uboot-asahi/PKGBUILD),

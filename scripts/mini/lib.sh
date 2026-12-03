@@ -141,7 +141,7 @@ BUILDER_TOKEN="$LAB_SECRETS/builder.token"
 # runs as root, makes each build's folder there, and hands the account
 # container runs under one folder inside it and nothing else.
 BUILDER_IO="$LAB_ROOT/io"
-# The package image is built from Arch Linux ARM's root file system. The
+# The package image is built from SigmaOS ARM's root file system. The
 # set-up downloads none: the owner brings the archive, and it is kept in the
 # image's build context, root's, beside a copy of the Deployed build's
 # builder/pkg.
