@@ -41,12 +41,12 @@ safety_links() {
   find /etc/systemd/system -path '*.wants/speakersafetyd.service' 2>/dev/null
 }
 
-only_omarchy_mac_presets() {
+only_sigmaos_mac_presets() {
   local presets
   presets=$(safety_presets)
   [[ -n $presets ]] || return 1
   # shellcheck disable=SC2086
-  [[ $(pacman -Qqo $presets | sort -u) == omarchy-mac ]]
+  [[ $(pacman -Qqo $presets | sort -u) == sigmaos-mac ]]
 }
 
 enabled_once() {
@@ -79,19 +79,19 @@ sys.exit(peak < 8)
 "
 }
 
-check "audio stack installed" pacman -Q omarchy-mac alsa-ucm-conf-asahi asahi-audio speakersafetyd rtkit pipewire-alsa
+check "audio stack installed" pacman -Q sigmaos-mac alsa-ucm-conf-asahi asahi-audio speakersafetyd rtkit pipewire-alsa
 check "speakersafetyd enabled and active" bash -c 'systemctl is-enabled --quiet speakersafetyd && systemctl is-active --quiet speakersafetyd'
 echo "speakersafetyd presets: $(safety_presets | tr '\n' ' ')"
 echo "speakersafetyd enable links: $(safety_links | tr '\n' ' ')"
-check "only omarchy-mac presets speakersafetyd" only_omarchy_mac_presets
+check "only sigmaos-mac presets speakersafetyd" only_sigmaos_mac_presets
 check "speakersafetyd enabled by exactly one link" enabled_once
 check "speaker amps unlocked this boot" amps_unlocked
 check "speaker DSP sink present" bash -c "pactl list short sinks | grep -q convolver"
 check "speaker and headphone sinks never suspend" sinks_never_suspend
-check "mic mapper running" systemctl --user is-active --quiet omarchy-asahi-mic.service
+check "mic mapper running" systemctl --user is-active --quiet sigmaos-asahi-mic.service
 source=$(pactl get-default-source)
 echo "default source: $source"
-journalctl --user -b -u omarchy-asahi-mic.service --no-pager | tail -n 5
+journalctl --user -b -u sigmaos-asahi-mic.service --no-pager | tail -n 5
 (( sound )) || exit $status
 check "default source carries microphone signal" source_has_signal "$source"
 echo "Playing a 2 s tone on the default sink ($(pactl get-default-sink))"

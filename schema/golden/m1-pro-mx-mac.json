@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "tool": {
-    "name": "omarchy-m-test",
+    "name": "sigmaos-m-test",
     "version": "0.2.0"
   },
   "consent_version": 6,
@@ -16,16 +16,16 @@
   },
   "system": {
     "stack": "mx-mac",
-    "distro": "omarchy",
+    "distro": "sigmaos",
     "boot_loader": "grub",
     "encryption": "off",
     "packages": [
       {
-        "name": "omarchy-dev",
+        "name": "sigmaos-dev",
         "version": "4.0.2.r6879.gaae2586-1"
       },
       {
-        "name": "omarchy-settings-dev",
+        "name": "sigmaos-settings-dev",
         "version": "4.0.2.r6879.gaae2586-1"
       },
       {
@@ -629,10 +629,10 @@
       "classification": {
         "outcome": "works",
         "feature": "boot-chain",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -646,10 +646,10 @@
       "classification": {
         "outcome": "works",
         "feature": "boot-chain",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -665,10 +665,10 @@
       "classification": {
         "outcome": "works",
         "feature": "boot-chain",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -682,10 +682,10 @@
       "classification": {
         "outcome": "not-tested",
         "feature": "disk-encryption",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -694,15 +694,15 @@
       "kind": "automatic",
       "status": "pass",
       "evidence": [
-        "PASS  repos            core extra alarm asahi-alarm omarchy"
+        "PASS  repos            core extra alarm asahi-alarm sigmaos"
       ],
       "classification": {
         "outcome": "works",
         "feature": "package-repositories",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -716,10 +716,10 @@
       "classification": {
         "outcome": "works",
         "feature": "package-repositories",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -733,10 +733,10 @@
       "classification": {
         "outcome": "works",
         "feature": "first-boot-hardware-setup",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -745,15 +745,15 @@
       "kind": "automatic",
       "status": "skip",
       "evidence": [
-        "omarchy-provision-hardware.service never ran: this install has no deferred first-boot hardware setup"
+        "sigmaos-provision-hardware.service never ran: this install has no deferred first-boot hardware setup"
       ],
       "classification": {
         "outcome": "not-tested",
         "feature": "first-boot-hardware-setup",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -762,15 +762,15 @@
       "kind": "automatic",
       "status": "fail",
       "evidence": [
-        "FAIL  vendor-firmware  omarchy-vendor-firmware.service is not installed"
+        "FAIL  vendor-firmware  sigmaos-vendor-firmware.service is not installed"
       ],
       "classification": {
         "outcome": "fails",
         "feature": "vendor-firmware",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -784,10 +784,10 @@
       "classification": {
         "outcome": "works",
         "feature": "system-services",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -801,10 +801,10 @@
       "classification": {
         "outcome": "works",
         "feature": "snapshots",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -836,10 +836,10 @@
       "classification": {
         "outcome": "not-tested",
         "feature": "firmware-loading",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1053,7 +1053,7 @@
       "kind": "automatic",
       "status": "skip",
       "evidence": [
-        "apple-display-check checks the converged image's omarchy-mac integration; not run on Omarchy, mx-mac"
+        "apple-display-check checks the converged image's sigmaos-mac integration; not run on SigmaOS, mx-mac"
       ],
       "classification": {
         "outcome": "not-tested",
@@ -1070,7 +1070,7 @@
       "kind": "automatic",
       "status": "skip",
       "evidence": [
-        "apple-display-check checks the converged image's omarchy-mac integration; not run on Omarchy, mx-mac"
+        "apple-display-check checks the converged image's sigmaos-mac integration; not run on SigmaOS, mx-mac"
       ],
       "classification": {
         "outcome": "not-tested",
@@ -1087,16 +1087,16 @@
       "kind": "automatic",
       "status": "skip",
       "evidence": [
-        "apple-display-check checks the converged image's omarchy-mac integration; not run on Omarchy, mx-mac"
+        "apple-display-check checks the converged image's sigmaos-mac integration; not run on SigmaOS, mx-mac"
       ],
       "classification": {
         "outcome": "not-tested",
         "feature": "notch-bar",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "upstream",
           "aurora": "asahi",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1111,11 +1111,11 @@
       "classification": {
         "outcome": "not-tested",
         "feature": "notch-bar",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "upstream",
           "aurora": "asahi",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1193,7 +1193,7 @@
       "kind": "automatic",
       "status": "skip",
       "evidence": [
-        "apple-audio-check checks the converged image's omarchy-mac integration; not run on Omarchy, mx-mac"
+        "apple-audio-check checks the converged image's sigmaos-mac integration; not run on SigmaOS, mx-mac"
       ],
       "classification": {
         "outcome": "not-tested",
@@ -1215,11 +1215,11 @@
       "classification": {
         "outcome": "works",
         "feature": "speaker-protection",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "linux-asahi",
           "aurora": "asahi",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1228,16 +1228,16 @@
       "kind": "automatic",
       "status": "skip",
       "evidence": [
-        "apple-audio-check checks the converged image's omarchy-mac integration; not run on Omarchy, mx-mac"
+        "apple-audio-check checks the converged image's sigmaos-mac integration; not run on SigmaOS, mx-mac"
       ],
       "classification": {
         "outcome": "not-tested",
         "feature": "speaker-protection",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "linux-asahi",
           "aurora": "asahi",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1246,16 +1246,16 @@
       "kind": "automatic",
       "status": "skip",
       "evidence": [
-        "apple-audio-check checks the converged image's omarchy-mac integration; not run on Omarchy, mx-mac"
+        "apple-audio-check checks the converged image's sigmaos-mac integration; not run on SigmaOS, mx-mac"
       ],
       "classification": {
         "outcome": "not-tested",
         "feature": "mic-mapping",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "linux-asahi",
           "aurora": "asahi",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1340,11 +1340,11 @@
       "classification": {
         "outcome": "fails",
         "feature": "iwd-wifi-backend",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "upstream",
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1371,7 +1371,7 @@
       "status": "skip",
       "evidence": [
         "Bluetooth controller powered (mac-check)",
-        "asked: Put a Bluetooth device (headphones, a mouse or a keyboard) in pairing mode and pair it: open Bluetooth (Super+Ctrl+B in Omarchy, or bluetui) and pick it (s if you have none to hand). Did it pair and work?",
+        "asked: Put a Bluetooth device (headphones, a mouse or a keyboard) in pairing mode and pair it: open Bluetooth (Super+Ctrl+B in SigmaOS, or bluetui) and pick it (s if you have none to hand). Did it pair and work?",
         "answer: none (counted as skipped)",
         "paired devices: 0 before, 0 after"
       ],
@@ -1395,11 +1395,11 @@
       "classification": {
         "outcome": "not-tested",
         "feature": "wifi-5ghz-first-join",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "upstream",
           "aurora": "asahi",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1430,11 +1430,11 @@
       "classification": {
         "outcome": "not-tested",
         "feature": "clamshell",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "linux-asahi",
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1477,7 +1477,7 @@
       "kind": "automatic",
       "status": "skip",
       "evidence": [
-        "apple-display-check checks the converged image's omarchy-mac integration; not run on Omarchy, mx-mac"
+        "apple-display-check checks the converged image's sigmaos-mac integration; not run on SigmaOS, mx-mac"
       ],
       "classification": {
         "outcome": "not-tested",
@@ -1493,16 +1493,16 @@
       "kind": "automatic",
       "status": "skip",
       "evidence": [
-        "apple-display-check checks the converged image's omarchy-mac integration; not run on Omarchy, mx-mac"
+        "apple-display-check checks the converged image's sigmaos-mac integration; not run on SigmaOS, mx-mac"
       ],
       "classification": {
         "outcome": "not-tested",
         "feature": "auto-keyboard-light",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "upstream",
           "aurora": "asahi",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1516,11 +1516,11 @@
       "classification": {
         "outcome": "not-tested",
         "feature": "auto-keyboard-light",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "upstream",
           "aurora": "asahi",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1848,17 +1848,17 @@
       "status": "fail",
       "evidence": [
         "nothing saved in /etc/udev/macsmc-battery.conf",
-        "omarchy-battery-charge-limit isn't installed (omarchy-mac's `omarchy battery charge limit`)",
-        "nothing of omarchy-mac's restores a saved limit at boot (/usr/lib/udev/rules.d/94-omarchy-mac-battery-charge-limit.rules, /usr/lib/omarchy-mac/battery-charge-limit-restore missing)"
+        "sigmaos-battery-charge-limit isn't installed (sigmaos-mac's `sigmaos battery charge limit`)",
+        "nothing of sigmaos-mac's restores a saved limit at boot (/usr/lib/udev/rules.d/94-sigmaos-mac-battery-charge-limit.rules, /usr/lib/sigmaos-mac/battery-charge-limit-restore missing)"
       ],
       "classification": {
         "outcome": "fails",
         "feature": "battery-charge-limit",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "upstream",
           "aurora": "asahi",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },

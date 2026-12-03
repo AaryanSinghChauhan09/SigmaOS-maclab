@@ -88,7 +88,7 @@ jobs:
 
   lab-wire:
     # Upload, the same report again and Preview's refusals; sign-in through the stand-in for GitHub, status, a Verified upload and sign-out.
-    name: omarchy-m-test against labd
+    name: sigmaos-m-test against labd
     needs: changes
     if: needs.changes.outputs.go == 'true' || needs.changes.outputs.cli == 'true'
     runs-on: ubuntu-latest
@@ -103,7 +103,7 @@ jobs:
           CGO_ENABLED=0 go build -o bin/labd ./cmd/labd
           CGO_ENABLED=0 go build -o bin/fake-github ./tools/fake-github
       - working-directory: cli
-        run: OMARCHY_M_TEST_LABD="$PWD/../bin/labd" OMARCHY_M_TEST_FAKE_GITHUB="$PWD/../bin/fake-github" python3 -m unittest -v tests.test_lab_wire
+        run: SIGMAOS_M_TEST_LABD="$PWD/../bin/labd" SIGMAOS_M_TEST_FAKE_GITHUB="$PWD/../bin/fake-github" python3 -m unittest -v tests.test_lab_wire
 
   go-scripts:
     # The mini's, deploy and cutover scripts against a made-up machine.
@@ -171,7 +171,7 @@ jobs:
       - run: make spec
 
   cli:
-    name: omarchy-m-test
+    name: sigmaos-m-test
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -315,20 +315,20 @@ jobs:
       - name: The import reads the three tables from the Postgres Rails made
         working-directory: .
         env:
-          LAB_TEST_POSTGRES: postgres://postgres:postgres@localhost:5432/omarchy_m_testing_test?sslmode=disable
+          LAB_TEST_POSTGRES: postgres://postgres:postgres@localhost:5432/sigmaos_m_testing_test?sslmode=disable
           LAB_TEST_POSTGRES_SCHEMA: rails
         run: go test -count=1 -run TestTheReaderReadsARealPostgres ./internal/oldsite/pg
       - name: The import reads the three tables the committed SQL makes
         working-directory: .
         env:
-          LAB_TEST_POSTGRES: postgres://postgres:postgres@localhost:5432/omarchy_m_testing_test?sslmode=disable
+          LAB_TEST_POSTGRES: postgres://postgres:postgres@localhost:5432/sigmaos_m_testing_test?sslmode=disable
         run: go test -count=1 -run TestTheReaderReadsARealPostgres ./internal/oldsite/pg
       # The one verdict on the port: green here, and site/ and this job's Rails
       # steps can be deleted. It runs every part again, in one go.
       - name: The parity gate
         working-directory: .
         env:
-          LAB_TEST_POSTGRES: postgres://postgres:postgres@localhost:5432/omarchy_m_testing_test?sslmode=disable
+          LAB_TEST_POSTGRES: postgres://postgres:postgres@localhost:5432/sigmaos_m_testing_test?sslmode=disable
         run: scripts/parity-gate
 
   result:

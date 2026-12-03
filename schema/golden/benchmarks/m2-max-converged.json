@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "tool": {
-    "name": "omarchy-m-test",
+    "name": "sigmaos-m-test",
     "version": "0.2.0"
   },
   "consent_version": 6,
@@ -25,19 +25,19 @@
     },
     "packages": [
       {
-        "name": "omarchy",
+        "name": "sigmaos",
         "version": "4.0.0.alpha.quattro.r1790420202.g1937418f520b-1.362376005140001"
       },
       {
-        "name": "omarchy-settings",
+        "name": "sigmaos-settings",
         "version": "4.0.0.alpha.quattro.r1790420202.g1937418f520b-1.362376005140001"
       },
       {
-        "name": "omarchy-mac",
+        "name": "sigmaos-mac",
         "version": "0.1.0-5.362376005140001"
       },
       {
-        "name": "omarchy-mac-boot",
+        "name": "sigmaos-mac-boot",
         "version": "20260926-1.362376005140001"
       },
       {

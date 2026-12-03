@@ -43,7 +43,7 @@ ssh-keygen -q -t ed25519 -N '' -C "throwaway key for the local smoke test" -f "$
 printf '%s namespaces="%s" %s\n' "$RELEASE_SIGNER" "$RELEASE_NAMESPACE" "$(cut -d' ' -f1,2 "$t/key.pub")" > "$t/allowed_signers"
 key="$(release_key "$t/allowed_signers")"
 LAB_RELEASE="$tag" RELEASE_ALLOWED_SIGNERS="$t/allowed_signers" "$repo/release/build.sh" "$t/release" >/dev/null 2>"$t/build.log" || { cat "$t/build.log" >&2; fail "release/build.sh"; }
-sign "$t/key" "$t/release/omarchy-m-test.tar.gz"
+sign "$t/key" "$t/release/sigmaos-m-test.tar.gz"
 # lab for this machine, as /install/lab takes it; none is built for macOS on x86-64.
 arch="$(uname -m)"
 case "$arch" in aarch64) arch=arm64 ;; x86_64) arch=amd64 ;; esac
@@ -80,7 +80,7 @@ grep -qF "$key'" "$t/install.sh" || fail "/install does not pin the key this lab
 grep -qF "$(release_key "$repo/release/allowed_signers")" "$t/install.sh" && fail "/install pins a second key"
 grep -qF 'releases/latest/download' "$t/install.sh" || fail "an open lab's /install does not take the latest Lab release"
 
-offline env SITE="$site" OMARCHY_M_TEST_RELEASES="file://$t/release" "$repo/release/smoke.sh"
+offline env SITE="$site" SIGMAOS_M_TEST_RELEASES="file://$t/release" "$repo/release/smoke.sh"
 
 curl -fsS -D "$t/install-lab.head" -o "$t/install-lab.sh" "$site/install/lab"
 tr -d '\r' < "$t/install-lab.head" | grep -qix 'cache-control: public, max-age=300' || fail "/install/lab is not public for five minutes"
@@ -89,13 +89,13 @@ grep -qF 'releases/latest/download' "$t/install-lab.sh" || fail "an open lab's /
 if [[ -f $t/release/$lab_file.sig ]]; then
   mkdir "$t/home"
   for round in Installed Reinstalled; do
-    env -i PATH="$PATH" HOME="$t/home" OMARCHY_LAB_RELEASES="file://$t/release" bash "$t/install-lab.sh" > "$t/install-lab.log" 2>&1 || { cat "$t/install-lab.log" >&2; fail "/install/lab"; }
+    env -i PATH="$PATH" HOME="$t/home" SIGMAOS_LAB_RELEASES="file://$t/release" bash "$t/install-lab.sh" > "$t/install-lab.log" 2>&1 || { cat "$t/install-lab.log" >&2; fail "/install/lab"; }
     grep -qxF "$round lab $tag." "$t/install-lab.log" || { cat "$t/install-lab.log" >&2; fail "/install/lab did not say: $round lab $tag."; }
   done
   [[ "$(env -i PATH="$PATH" HOME="$t/home" "$t/home/.local/bin/lab" version | head -1)" == "lab $tag" ]] || fail "the lab installed from /install/lab is not $tag"
   printf '#!/bin/sh\necho "lab: run kernels and tests on real Macs"\nexit 2\n' > "$t/home/.local/bin/lab"
-  if env -i PATH="$PATH" HOME="$t/home" OMARCHY_LAB_RELEASES="file://$t/release" bash "$t/install-lab.sh" > "$t/install-lab.log" 2>&1; then fail "/install/lab replaced a lab that is not ours"; fi
-  grep -qF "is not Omarchy Mac Lab's lab" "$t/install-lab.log" || fail "/install/lab did not say why it stopped"
+  if env -i PATH="$PATH" HOME="$t/home" SIGMAOS_LAB_RELEASES="file://$t/release" bash "$t/install-lab.sh" > "$t/install-lab.log" 2>&1; then fail "/install/lab replaced a lab that is not ours"; fi
+  grep -qF "is not SigmaOS Mac Lab's lab" "$t/install-lab.log" || fail "/install/lab did not say why it stopped"
 fi
 
 echo "== labd, in Preview"
@@ -123,11 +123,11 @@ curl -sS -D - -o /dev/null "$site/healthz" | tr -d '\r' | grep -qi '^x-robots-ta
 # Each page is saved, then read: under pipefail, curl | grep -q fails when
 # grep has its match and exits before curl's last write.
 curl -fsS -o "$t/home-open.html" "$site/"
-grep -qF 'omarchy-m-testing.org is now here' "$t/home-open.html" || fail "an opened lab's home page does not say the old site is now here"
+grep -qF 'sigmaos-m-testing.org is now here' "$t/home-open.html" || fail "an opened lab's home page does not say the old site is now here"
 curl -fsS -o "$t/install-open.sh" "$site/install"
 grep -qF 'releases/latest/download' "$t/install-open.sh" || fail "an opened lab's /install does not take the latest Lab release"
 curl -fsS -o "$t/install-lab-open.sh" "$site/install/lab"
 grep -qF 'releases/latest/download' "$t/install-lab-open.sh" || fail "an opened lab's /install/lab does not take the latest Lab release"
-offline env SITE="$site" OMARCHY_M_TEST_RELEASES="file://$t/release" "$repo/release/smoke.sh"
+offline env SITE="$site" SIGMAOS_M_TEST_RELEASES="file://$t/release" "$repo/release/smoke.sh"
 
 echo "local smoke ok: $tag installed from labd's /install with the key made here; uploaded, seen, refused the second time and deleted; lab installed from /install/lab; in Preview both install lines name $tag; opened from Preview, the same again"

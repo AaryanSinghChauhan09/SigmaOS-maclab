@@ -1,5 +1,5 @@
 {
-  "description": "Asahi's reference kernel build options: asahi-alarm's linux-asahi package config, pinned. omarchy-m-test compares the running kernel's /proc/config.gz with it and reports the differences.",
+  "description": "Asahi's reference kernel build options: asahi-alarm's linux-asahi package config, pinned. sigmaos-m-test compares the running kernel's /proc/config.gz with it and reports the differences.",
   "package": "linux-asahi",
   "version": "7.1.13.asahi3-2",
   "repository": "https://github.com/asahi-alarm/PKGBUILDs",

@@ -25,18 +25,18 @@
 </tr>
 {{end}}</tbody>
 {{end}}</table></div>
-{{template "legend" .Legend}}{{else}}<p class="dim">No report{{if .Any}} matching these filters{{end}} has tested this yet{{if not .Checks}}: no check covers it in this version of omarchy-m-test{{end}}.</p>
+{{template "legend" .Legend}}{{else}}<p class="dim">No report{{if .Any}} matching these filters{{end}} has tested this yet{{if not .Checks}}: no check covers it in this version of sigmaos-m-test{{end}}.</p>
 {{end}}{{if .Checks}}<p class="dim">Tested by {{range $i, $id := .Checks}}{{if $i}}, {{end}}<code>{{$id}}</code>{{end}}.</p>
 {{end}}</section>
 
 <section class="card">
 <h2 class="card-title">expected per chip</h2>
 <div class="scroll"><table class="list stack">
-<thead><tr><th>Chip</th><th>Asahi</th><th>Aurora</th><th>Omarchy</th></tr></thead>
+<thead><tr><th>Chip</th><th>Asahi</th><th>Aurora</th><th>SigmaOS</th></tr></thead>
 <tbody>
 {{range .Chips}}<tr id="chip-{{.Key}}">
 <td>{{.Name}}</td>
-{{range $i, $e := .Expected}}<td data-label="{{if eq $i 0}}Asahi{{else if eq $i 1}}Aurora{{else}}Omarchy{{end}}" class="{{$e.Class}} nowrap">{{$e.Words}}</td>
+{{range $i, $e := .Expected}}<td data-label="{{if eq $i 0}}Asahi{{else if eq $i 1}}Aurora{{else}}SigmaOS{{end}}" class="{{$e.Class}} nowrap">{{$e.Words}}</td>
 {{end}}</tr>
 {{end}}</tbody>
 </table></div>

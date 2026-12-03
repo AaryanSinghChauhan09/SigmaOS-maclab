@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The Cloudflare zone of $DOMAIN (omarchy-mac.org unless DOMAIN is set):
+# The Cloudflare zone of $DOMAIN (sigmaos-mac.org unless DOMAIN is set):
 # made when missing, as a zone whose nameservers are Cloudflare's.
 #
 #   cloudflare-zone.sh            print the API calls; send nothing

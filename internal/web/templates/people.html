@@ -51,7 +51,7 @@
 {{end}}{{template "take" ($.Take (printf "/people/%d/m-team/remove" $row.AccountID) "Remove from M team" .LeavesTeam)}}
 <p class="dim">Removing ends their Leases at once. Earlier runs stay Verified runs; later ones are Community runs. Macs they lend stay enrolled.</p>
 {{else}}<form class="inline" method="post" action="{{href (printf "/people/%d/m-team" $row.AccountID)}}"><input type="hidden" name="csrf_token" value="{{$.Viewer.CSRF}}"><button class="button button-small" type="submit">Mark as M team</button></form>
-<p class="dim">For members of the Omarchy M team Signal group. Nothing syncs with the group.{{if $row.Lend}} Has leave to lend.{{end}}</p>
+<p class="dim">For members of the SigmaOS M team Signal group. Nothing syncs with the group.{{if $row.Lend}} Has leave to lend.{{end}}</p>
 {{end}}</div>
 <div>
 <h3>Their Macs</h3>

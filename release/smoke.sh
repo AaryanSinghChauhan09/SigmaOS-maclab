@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# End-to-end smoke test against Omarchy Mac Lab (or SITE=...):
+# End-to-end smoke test against SigmaOS Mac Lab (or SITE=...):
 #   1. install the latest release with the lab's one-line installer
 #   2. run it with --dry-run (on a machine that isn't an Apple Silicon Mac it
 #      must refuse, run nothing and exit 2; on a Mac it writes the report)
@@ -9,7 +9,7 @@
 # it keeps of a deleted one.
 set -euo pipefail
 
-site="${SITE:-https://lab.omarchy-mac.org}"
+site="${SITE:-https://lab.sigmaos-mac.org}"
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 t="$(mktemp -d)"
 report_url=""
@@ -35,10 +35,10 @@ fail() { echo "FAIL: $*" >&2; exit 1; }
 
 echo "== install from $site/install"
 curl -fsSL "$site/install" | HOME="$t/home" XDG_DATA_HOME= bash
-cli="$t/home/.local/bin/omarchy-m-test"
+cli="$t/home/.local/bin/sigmaos-m-test"
 "$cli" --version
 
-echo "== omarchy-m-test --dry-run"
+echo "== sigmaos-m-test --dry-run"
 set +e
 (cd "$t" && printf '\n' | HOME="$t/home" "$cli" --dry-run) > "$t/run.log" 2>&1
 status=$?
@@ -47,7 +47,7 @@ cat "$t/run.log"
 if grep -q "only runs on Apple Silicon Macs" "$t/run.log"; then
   [[ $status == 2 ]] || fail "refusal exited $status, not 2"
 else
-  [[ $status == 0 && -f "$t/omarchy-m-test-report.json" ]] || fail "dry run exited $status without a report"
+  [[ $status == 0 && -f "$t/sigmaos-m-test-report.json" ]] || fail "dry run exited $status without a report"
 fi
 grep -q "^Uploaded\. Your report" "$t/run.log" && fail "--dry-run uploaded something"
 
@@ -55,11 +55,11 @@ echo "== upload a saved report with --upload"
 # The golden report, signed by this run's own new key: the lab keeps a digest of
 # every report it held, so the same one would be refused the second time.
 golden="${GOLDEN:-$repo/schema/golden/signed/m2-max-image2.json}"
-HOME="$t/home" XDG_STATE_HOME= python3 - "$t/home/.local/share/omarchy-m-test" "$golden" > "$t/saved.json" <<'PY'
+HOME="$t/home" XDG_STATE_HOME= python3 - "$t/home/.local/share/sigmaos-m-test" "$golden" > "$t/saved.json" <<'PY'
 import json, sys
 sys.path.insert(0, sys.argv[1])
-from omarchy_m_test import report, signing
-from omarchy_m_test.host import RealHost
+from sigmaos_m_test import report, signing
+from sigmaos_m_test.host import RealHost
 with open(sys.argv[2], encoding="utf-8") as f:
     unsigned = {name: value for name, value in json.load(f).items() if name != "signature"}
 signed, unsigned_because = signing.sign(RealHost(), unsigned)

@@ -1,6 +1,6 @@
 /*
- * Omarchy Mac Lab: Console. Graphite neutrals with Tokyo Night's accents and
- * Omarchy's green brand. Inter for words; JetBrains Mono for what a machine
+ * SigmaOS Mac Lab: Console. Graphite neutrals with Tokyo Night's accents and
+ * SigmaOS's green brand. Inter for words; JetBrains Mono for what a machine
  * prints (Mac names, commands, versions, ids, logs). One look for the public
  * pages and the lab's.
  */
@@ -427,7 +427,7 @@ a.badge-regression { text-decoration: none; }
 }
 
 .layer-aurora { color: var(--magenta); }
-.layer-omarchy { color: var(--green); }
+.layer-sigmaos { color: var(--green); }
 
 /* the matrix */
 
@@ -538,7 +538,7 @@ a.badge-regression { text-decoration: none; }
 
 .feature-head a:hover { color: var(--white); }
 .feature-head.layer-aurora a { color: var(--magenta); }
-.feature-head.layer-omarchy a { color: var(--green); }
+.feature-head.layer-sigmaos a { color: var(--green); }
 
 .matrix .cell {
   border-radius: 3px;

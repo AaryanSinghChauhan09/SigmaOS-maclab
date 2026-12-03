@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://omarchy-m-testing.org/schema/gpu-benchmark-v1.schema.json",
+  "$id": "https://sigmaos-m-testing.org/schema/gpu-benchmark-v1.schema.json",
   "title": "Offline versioned GPU benchmark document",
   "description": "Privacy-safe separate document, integer-only and machine-signed; never a hardware compatibility or CTS report.",
   "type": "object",
@@ -24,7 +24,7 @@
       ],
       "properties": {
         "name": {
-          "const": "omarchy-m-test"
+          "const": "sigmaos-m-test"
         },
         "version": {
           "type": "string",
@@ -1202,7 +1202,7 @@
       }
     },
     "signature": {
-      "description": "The machine key's signature, which the site requires. The CLI creates an ed25519 key on the Mac's first run and signs every report with it (ssh-keygen -Y sign, namespace omarchy-m-test-report) over the report's canonical form: the report without this member, as JSON with keys sorted, no whitespace and non-ASCII characters as UTF-8. The site verifies it and groups reports by a keyed digest of the public key; neither the key nor the signature is shown or exported.",
+      "description": "The machine key's signature, which the site requires. The CLI creates an ed25519 key on the Mac's first run and signs every report with it (ssh-keygen -Y sign, namespace sigmaos-m-test-report) over the report's canonical form: the report without this member, as JSON with keys sorted, no whitespace and non-ASCII characters as UTF-8. The site verifies it and groups reports by a keyed digest of the public key; neither the key nor the signature is shown or exported.",
       "type": "object",
       "additionalProperties": false,
       "required": [

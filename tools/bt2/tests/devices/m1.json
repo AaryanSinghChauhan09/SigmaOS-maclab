@@ -19,7 +19,7 @@
   ],
   "parkable": [
     "EFI/Linux/siliconforest-normal-205f5e8b20fc.efi",
-    "m1n1/boot.bin.pre-omacom-50fb"
+    "m1n1/boot.bin.pre-AaryanSinghChauhan09-50fb"
   ],
   "baseline_release": "rc7-m1-network-20261026-r5",
   "manifest_source_release": "rc7-m1-network-20261026-r5",

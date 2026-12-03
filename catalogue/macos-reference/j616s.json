@@ -1,5 +1,5 @@
 {
-  "schema": "omarchy-m-test/macos-reference",
+  "schema": "sigmaos-m-test/macos-reference",
   "version": 1,
   "board": "j616s",
   "source": "Imported from aurora-diag's macos_baseline.json (https://github.com/aurora-silicon/aurora-diag, MIT, Copyright (c) 2026 Aurora Silicon): macOS idle and Neural Engine measurements on the J616s. No decode or storage numbers.",

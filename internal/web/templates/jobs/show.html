@@ -41,7 +41,7 @@
 </table></div>
 </section>
 {{end}}{{with .OMT}}<section class="card">
-<h2 class="card-title">omarchy-m-test</h2>
+<h2 class="card-title">sigmaos-m-test</h2>
 <p>{{.Tool}}: {{.Pass}} pass, {{.Fail}} fail, {{.Skip}} skipped. <span class="dim">Compared with {{if .ComparedTo}}{{.ComparedTo}}{{else}}nothing{{end}}.</span></p>
 {{if .Changed}}<ul class="record">
 {{range .Changed}}<li><span class="{{.Class}}">{{.Tag}}</span> <b>{{.ID}}</b>{{if .Evidence}} · {{.Evidence}}{{end}}</li>

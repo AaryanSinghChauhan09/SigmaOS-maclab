@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# omarchy-m-test's on-screen video check: make the test card, play it full
+# sigmaos-m-test's on-screen video check: make the test card, play it full
 # screen on the built-in screen with mpv and screenshot the screen with grim.
 #
 #   video-card.sh DIR CODEC [MPV_ARGS...]

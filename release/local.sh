@@ -13,7 +13,7 @@
 #
 # Whoever installs this build pins that file in place of release/allowed_signers.
 # Running it again signs with a new key. The test tool's tarball has no GPU
-# helper unless OMARCHY_GPU_BINARY_DIR names one built on AArch64 Linux.
+# helper unless SIGMAOS_GPU_BINARY_DIR names one built on AArch64 Linux.
 set -euo pipefail
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

@@ -41,7 +41,7 @@ if [[ $MODE == dry-run ]]; then
   exit 0
 fi
 
-[[ -n $TOKEN_FILE ]] || die "give --token-file FILE: where the token is kept, such as ~/.config/omarchy-mac-lab/cloudflare.token"
+[[ -n $TOKEN_FILE ]] || die "give --token-file FILE: where the token is kept, such as ~/.config/sigmaos-mac-lab/cloudflare.token"
 if [[ $MODE == apply ]]; then
   [[ -t 0 ]] || die "--apply asks for the token at a terminal"
   needs

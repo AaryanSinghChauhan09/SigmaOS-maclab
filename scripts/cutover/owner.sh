@@ -9,15 +9,15 @@ ME="$(basename "$0")"
 CUTOVER="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$CUTOVER/../.." && pwd)"
 
-LAB_HOST="lab.omarchy-mac.org"
+LAB_HOST="lab.sigmaos-mac.org"
 ADDRESS="https://$LAB_HOST"
-OLD_NAME="omarchy-m-testing.org"
+OLD_NAME="sigmaos-m-testing.org"
 OLD="https://$OLD_NAME"
-RELEASES="https://github.com/omacom/omarchy-maclab/releases"
-NEW_REPO="omacom/omarchy-maclab"
-OLD_REPO="maralcbr/omarchy-m-testing"
+RELEASES="https://github.com/AaryanSinghChauhan09/sigmaos-maclab/releases"
+NEW_REPO="AaryanSinghChauhan09/sigmaos-maclab"
+OLD_REPO="maralcbr/sigmaos-m-testing"
 # The existing OAuth app, which the lab takes over on the day. A client id
-# is public: it is in every sign-in link, and in omarchy-m-test.
+# is public: it is in every sign-in link, and in sigmaos-m-test.
 CLIENT_ID="Ov23liyct9clXDWu2d42"
 VERSION="0.2.0"
 M_TEAM=14
@@ -25,7 +25,7 @@ MINI=""
 # Where the Cutover's scripts for the mini are there (OWNER-TODO, "49").
 MINI_SCRIPTS="~/lab-cutover"
 ACCEPTANCE="$REPO/docs/acceptance"
-STATE="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy-mac-lab/the-day"
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/sigmaos-mac-lab/the-day"
 TOKEN_FILE=""
 RUNNER="$CUTOVER/front-door/run"
 SMOKE="$REPO/release/smoke.sh"
@@ -69,13 +69,13 @@ stamp() { TZ=Australia/Brisbane date '+%Y-%m-%d %H:%M'; }
 
 # What is asked from outside. Nothing an answer holds is printed but its
 # status and a header: never a page.
-ask() { curl -sS --max-time 30 -A omarchy-mac-lab-day "$@" 2>/dev/null; }
+ask() { curl -sS --max-time 30 -A sigmaos-mac-lab-day "$@" 2>/dev/null; }
 status_of() { ask -o /dev/null -w '%{http_code}' "$1" || echo 000; }
 header_of() { ask -o /dev/null -D - "$1" | tr -d '\r' | awk -v n="$(printf '%s' "$2" | tr '[:upper:]' '[:lower:]'):" 'tolower($1) == n { sub(/^[^:]*: */, ""); print; exit }'; }
 
 # The same for an address that holds a secret, as a deletion link does: it
 # reaches curl on its standard input, never as an argument.
-quiet() { printf 'url = "%s"\n' "$1" | curl -sS --max-time 30 -A omarchy-mac-lab-day -K - -o /dev/null "${@:2}" 2>/dev/null; }
+quiet() { printf 'url = "%s"\n' "$1" | curl -sS --max-time 30 -A sigmaos-mac-lab-day -K - -o /dev/null "${@:2}" 2>/dev/null; }
 quiet_status() { quiet "$1" -w '%{http_code}' || echo 000; }
 quiet_location() { quiet "$1" -w '%{redirect_url}'; }
 

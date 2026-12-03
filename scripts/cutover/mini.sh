@@ -55,7 +55,7 @@ in_preview() {
 # lock away (the directory CUTOVER_RECLAIM is made by one alone), and only
 # while the lock still names that dead holder, so the lock the other has
 # taken meanwhile is never removed.
-CUTOVER_LOCK="$SYSROOT/var/run/org.omarchy-mac.lab.cutover"
+CUTOVER_LOCK="$SYSROOT/var/run/org.sigmaos-mac.lab.cutover"
 CUTOVER_RECLAIM="$CUTOVER_LOCK.reclaim"
 held_lab=0
 held_reclaim=0

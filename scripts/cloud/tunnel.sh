@@ -24,7 +24,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 parse_mode "$@"
 set -- ${ARGS[@]+"${ARGS[@]}"}
 
-TUNNEL_NAME="omarchy-mac-lab"
+TUNNEL_NAME="sigmaos-mac-lab"
 DEST=""
 while (( $# )); do
   case "$1" in

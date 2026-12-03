@@ -7,11 +7,11 @@ default: &default
 
 development:
   <<: *default
-  database: omarchy_m_testing_development
+  database: sigmaos_m_testing_development
 
 test:
   <<: *default
-  database: omarchy_m_testing_test
+  database: sigmaos_m_testing_test
 
 production:
   <<: *default

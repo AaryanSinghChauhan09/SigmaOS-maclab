@@ -1,5 +1,5 @@
 {{define "main"}}<h1>Aurora feature support</h1>
-<p class="subtitle">What the Aurora kernel (<a href="https://github.com/omacom/linux">omacom/linux</a>) supports on each Apple Silicon chip generation, from Verified runs on it, next to what the feature catalogue expects.</p>
+<p class="subtitle">What the Aurora kernel (<a href="https://github.com/AaryanSinghChauhan09/linux">AaryanSinghChauhan09/linux</a>) supports on each Apple Silicon chip generation, from Verified runs on it, next to what the feature catalogue expects.</p>
 {{with .Data}}{{if .Empty}}<section class="card">
 <h2 class="card-title">no verified runs yet</h2>
 <p class="dim">No Verified run on the Aurora kernel has been uploaded yet. Community runs show on the <a href="{{href "/matrix"}}">matrix</a>; this table counts Verified runs only.</p>
@@ -29,7 +29,7 @@
 {{end}}<section class="card" id="sources">
 <h2 class="card-title">sources</h2>
 <ul class="links">
-<li>On Aurora: Verified runs only (from a Mac signed in as a member of the Omarchy M team) on the <code>{{.Package}}</code> kernel. Each machine counts once, with its latest run that tested the feature; machines that disagree make it partial. Each row links the runs behind it and the Aurora versions they ran.</li>
+<li>On Aurora: Verified runs only (from a Mac signed in as a member of the SigmaOS M team) on the <code>{{.Package}}</code> kernel. Each machine counts once, with its latest run that tested the feature; machines that disagree make it partial. Each row links the runs behind it and the Aurora versions they ran.</li>
 <li>Expected in Aurora: <a href="{{.SourceURL}}">{{.SourceTitle}}</a>, feature catalogue v{{.Version}}. {{.Note}}</li>
 <li>As data: <a href="{{href "/api/v1/aurora.json"}}">aurora.json</a> (CC0).</li>
 </ul>

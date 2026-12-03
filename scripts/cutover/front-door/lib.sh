@@ -20,7 +20,7 @@ FD_HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$FD_HERE/../../.." && pwd)"
 ME="$(basename "$0")"
 
-ADDRESS="${LAB_ADDRESS:-https://lab.omarchy-mac.org}"
+ADDRESS="${LAB_ADDRESS:-https://lab.sigmaos-mac.org}"
 LAB_CMD="${LAB_COMMAND:-lab}"
 MODE=dry
 MAC=m1-pro
@@ -211,7 +211,7 @@ local_mac() {
 logged_in() {
   command -v "$LAB_CMD" >/dev/null 2>&1 || fail "no lab command: install it with curl -fsSL $ADDRESS/install/lab | bash, then lab login $ADDRESS"
   MACLAB_URL="$ADDRESS" "$LAB_CMD" status > "$WORK/status.out" 2> "$WORK/status.err" \
-    || fail "lab is not logged in to Omarchy Mac Lab at $ADDRESS: $(plain "$WORK/status.err")"
+    || fail "lab is not logged in to SigmaOS Mac Lab at $ADDRESS: $(plain "$WORK/status.err")"
 }
 
 # transfer_job: a job on the Mac that leaves the download's file among its

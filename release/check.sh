@@ -5,7 +5,7 @@
 # made here and thrown away, and fails unless:
 #   - the test tool's tarball holds the launcher, every module of the package
 #     (the number stamped into it), the bundled feature catalogue, Asahi's
-#     reference kernel config, every vendored omarchy-mac check script and the
+#     reference kernel config, every vendored sigmaos-mac check script and the
 #     video test card script byte for byte (executable where the source is),
 #     and the unpacked CLI finds its catalogue and scripts from where it was
 #     unpacked;
@@ -57,40 +57,40 @@ done
 
 # The test tool's tarball.
 mkdir "$t/x"
-tar -xzf "$t/dist/omarchy-m-test.tar.gz" -C "$t/x"
-root="$t/x/omarchy-m-test"
-pkg="$root/omarchy_m_test"
+tar -xzf "$t/dist/sigmaos-m-test.tar.gz" -C "$t/x"
+root="$t/x/sigmaos-m-test"
+pkg="$root/sigmaos_m_test"
 
-[[ -x $root/bin/omarchy-m-test ]] || fail "no executable bin/omarchy-m-test"
+[[ -x $root/bin/sigmaos-m-test ]] || fail "no executable bin/sigmaos-m-test"
 [[ "$(<"$root/VERSION")" == "$number" ]] || fail "the tarball's VERSION says $(<"$root/VERSION"), not $number"
 cmp -s "$repo/catalogue/catalogue.json" "$pkg/catalogue.json" || fail "catalogue.json missing or different"
 for f in source.json config; do
   cmp -s "$repo/catalogue/asahi-kernel/$f" "$pkg/asahi-kernel/$f" || fail "asahi-kernel/$f missing or different"
 done
-for f in "$repo"/cli/omarchy_m_test/*.py; do
+for f in "$repo"/cli/sigmaos_m_test/*.py; do
   if [[ $(basename "$f") == __init__.py ]]; then
     sed -E "s/^TOOL_VERSION = \".*\"\$/TOOL_VERSION = \"$number\"/" "$f" | cmp -s - "$pkg/__init__.py" || fail "__init__.py is not the source with $number stamped in"
     continue
   fi
   cmp -s "$f" "$pkg/$(basename "$f")" || fail "module $(basename "$f") missing or different"
 done
-"$root/bin/omarchy-m-test" --version | grep -qxF "omarchy-m-test $number" || fail "the unpacked CLI doesn't say $number"
+"$root/bin/sigmaos-m-test" --version | grep -qxF "sigmaos-m-test $number" || fail "the unpacked CLI doesn't say $number"
 for f in "$repo"/catalogue/macos-reference/*.json; do
   cmp -s "$f" "$pkg/macos-reference/$(basename "$f")" || fail "macos-reference/$(basename "$f") missing or different"
 done
 vendored=0
 while read -r f; do
-  cmp -s "$repo/cli/omarchy_m_test/$f" "$pkg/$f" || fail "$f missing or different"
-  if [[ -x $repo/cli/omarchy_m_test/$f && ! -x $pkg/$f ]]; then fail "$f lost its executable bit"; fi
+  cmp -s "$repo/cli/sigmaos_m_test/$f" "$pkg/$f" || fail "$f missing or different"
+  if [[ -x $repo/cli/sigmaos_m_test/$f && ! -x $pkg/$f ]]; then fail "$f lost its executable bit"; fi
   vendored=$((vendored + 1))
-done < <(cd "$repo/cli/omarchy_m_test" && find vendor testcard gpu_native gl_spec -type f ! -name '*.pyc' ! -path '*/__pycache__/*' ! -path '*/bin/*' | sort)
+done < <(cd "$repo/cli/sigmaos_m_test" && find vendor testcard gpu_native gl_spec -type f ! -name '*.pyc' ! -path '*/__pycache__/*' ! -path '*/bin/*' | sort)
 (( vendored > 0 )) || fail "no vendored files found in the source tree"
 
 # The unpacked CLI resolves its own data, not the repository's.
 python3 - "$root" <<'PY' || fail "the unpacked CLI can't find its bundled files"
 import os, sys
 sys.path.insert(0, sys.argv[1])
-from omarchy_m_test import bundled
+from sigmaos_m_test import bundled
 assert bundled.catalogue_text()
 assert all(bundled.asahi_kernel_config())
 assert bundled.ASAHI_KERNEL_DIRS[0].startswith(sys.argv[1]) and os.path.isdir(bundled.ASAHI_KERNEL_DIRS[0])
@@ -200,7 +200,7 @@ r="$t/runner/lab-macos-runner"
 [[ "$(platform "$r/bin/lab-macos-runner")" == "darwin arm64" ]] || fail "the macOS runner was built for $(platform "$r/bin/lab-macos-runner")"
 [[ "$(<"$r/VERSION")" == "$tag" ]] || fail "the macOS runner's VERSION says $(<"$r/VERSION"), not $tag"
 cmp -s "$repo/release/macos-runner/install.sh" "$r/install.sh" && [[ -x $r/install.sh ]] || fail "the macOS runner's install.sh is missing, different or not executable"
-cmp -s "$repo/release/macos-runner/org.omarchy.maclab.macos-runner.plist" "$r/org.omarchy.maclab.macos-runner.plist" || fail "the macOS runner's LaunchDaemon plist is missing or different"
+cmp -s "$repo/release/macos-runner/org.sigmaos.maclab.macos-runner.plist" "$r/org.sigmaos.maclab.macos-runner.plist" || fail "the macOS runner's LaunchDaemon plist is missing or different"
 
 # The Mac lab controller: oobd and the reset tool the bundle carries, and its install.
 mkdir "$t/ctl"

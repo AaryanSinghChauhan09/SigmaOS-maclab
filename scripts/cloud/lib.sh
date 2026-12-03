@@ -16,7 +16,7 @@
 #   --porkbun-keys FILE  for the scripts that ask Porkbun: its API key on the
 #                      first line and its secret key on the second, in a file
 #                      only you can read (chmod 600). Without it,
-#                      ~/.config/omarchy-mac-lab/porkbun.keys. The keys are
+#                      ~/.config/sigmaos-mac-lab/porkbun.keys. The keys are
 #                      read from nowhere else: not the environment, not the
 #                      Keychain.
 #
@@ -28,12 +28,12 @@ set +x
 
 SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ME="$(basename "$0")"
-LAB_DOMAIN="omarchy-mac.org"
+LAB_DOMAIN="sigmaos-mac.org"
 LAB_HOST="lab.$LAB_DOMAIN"
 # The old site's name: from the lab's opening a redirect and nothing else.
-OLD_DOMAIN="omarchy-m-testing.org"
+OLD_DOMAIN="sigmaos-m-testing.org"
 DOMAIN="${DOMAIN:-$LAB_DOMAIN}"
-USER_AGENT="omarchy-mac-lab-scripts"
+USER_AGENT="sigmaos-mac-lab-scripts"
 PORKBUN_API="https://api.porkbun.com/api/json/v3"
 CLOUDFLARE_API="https://api.cloudflare.com/client/v4"
 
@@ -63,7 +63,7 @@ fi
 
 MODE=dry-run
 TOKEN_FILE=""
-PORKBUN_KEYS="${HOME:-}/.config/omarchy-mac-lab/porkbun.keys"
+PORKBUN_KEYS="${HOME:-}/.config/sigmaos-mac-lab/porkbun.keys"
 ARGS=()
 
 # parse_mode "$@": takes the options every script has and leaves the rest in
@@ -300,7 +300,7 @@ alias_hostname() {
 }
 
 # Porkbun, the registrar. Its two keys come from --porkbun-keys FILE (or
-# ~/.config/omarchy-mac-lab/porkbun.keys), a file only its owner reads, and
+# ~/.config/sigmaos-mac-lab/porkbun.keys), a file only its owner reads, and
 # reach curl as headers on stdin, never on a command line.
 pb() {
   local key="" sec=""

@@ -1,7 +1,7 @@
 name: Release
 
 # A Lab release. The owner pushes a tag on main: vX.Y.Z, or vX.Y.Z-rc.N for a
-# Release candidate. The tag is the one number, stamped into omarchy-m-test,
+# Release candidate. The tag is the one number, stamped into sigmaos-m-test,
 # lab and labd.
 #
 # "reset-tool" builds the mini's reset tool on macOS, from the source
@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
-      - name: Build omacom/macvdmtool at its pinned commit and checksum
+      - name: Build AaryanSinghChauhan09/macvdmtool at its pinned commit and checksum
         run: release/reset-tool.sh "$RUNNER_TEMP/reset-tool"
       - uses: actions/upload-artifact@v4
         with:
@@ -67,7 +67,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends build-essential pkg-config libvulkan-dev glslang-tools spirv-tools
           cli/scripts/build_gpu_benchmark.sh "$RUNNER_TEMP/gpu-benchmark"
-          echo "OMARCHY_GPU_BINARY_DIR=$RUNNER_TEMP/gpu-benchmark" >> "$GITHUB_ENV"
+          echo "SIGMAOS_GPU_BINARY_DIR=$RUNNER_TEMP/gpu-benchmark" >> "$GITHUB_ENV"
       - name: Check every file of a Lab release
         run: release/check.sh
       - uses: actions/download-artifact@v4
@@ -83,7 +83,7 @@ jobs:
       - name: The macOS runner carries its install script and LaunchDaemon
         run: |
           tar -tzf dist/lab-macos-runner-darwin-arm64.tar.gz > "$RUNNER_TEMP/runner-files"
-          for f in bin/lab-macos-runner install.sh org.omarchy.maclab.macos-runner.plist; do
+          for f in bin/lab-macos-runner install.sh org.sigmaos.maclab.macos-runner.plist; do
             grep -qx "lab-macos-runner/$f" "$RUNNER_TEMP/runner-files"
           done
       - name: One file, so the modes survive
@@ -124,7 +124,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          title="Omarchy Mac Lab ${GITHUB_REF_NAME#v}"
+          title="SigmaOS Mac Lab ${GITHUB_REF_NAME#v}"
           if [[ "$GITHUB_REF_NAME" == *-rc.* ]]; then
             gh release create "$GITHUB_REF_NAME" --verify-tag --title "$title" --notes "" \
               --prerelease --latest=false dist/*

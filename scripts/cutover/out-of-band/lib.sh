@@ -36,7 +36,7 @@ OOB_HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$OOB_HERE/../../.." && pwd)"
 ME="$(basename "$0")"
 
-ADDRESS="${LAB_ADDRESS:-https://lab.omarchy-mac.org}"
+ADDRESS="${LAB_ADDRESS:-https://lab.sigmaos-mac.org}"
 LAB_CMD="${LAB_COMMAND:-lab}"
 MODE=dry
 M1=m1-pro
@@ -53,7 +53,7 @@ MINI_SCRIPTS=/usr/local/lab/current/scripts/mini
 MINI_TOOL=/usr/local/lab/current/bin/macvdmtool
 OOBD_LABEL=com.maclab.oobd
 OOBD_PLIST=/Library/LaunchDaemons/com.maclab.oobd.plist
-LABD_LABEL=org.omarchy-mac.lab.labd
+LABD_LABEL=org.sigmaos-mac.lab.labd
 OOBD_LOG=/var/log/oobd.log
 RESULTS_NAME=out-of-band.results
 
@@ -261,7 +261,7 @@ confirm() {
 logged_in() {
   command -v "$LAB_CMD" >/dev/null 2>&1 || fail "no lab command: install it with curl -fsSL $ADDRESS/install/lab | bash, then lab login $ADDRESS"
   MACLAB_URL="$ADDRESS" "$LAB_CMD" status > "$WORK/status.out" 2> "$WORK/status.err" \
-    || fail "lab is not logged in to Omarchy Mac Lab at $ADDRESS: $(plain "$WORK/status.err")"
+    || fail "lab is not logged in to SigmaOS Mac Lab at $ADDRESS: $(plain "$WORK/status.err")"
 }
 
 # boot_of MAC: the boot id the lab has for it.

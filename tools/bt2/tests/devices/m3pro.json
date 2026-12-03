@@ -19,7 +19,7 @@
     "snapper-cleanup.timer"
   ],
   "parkable": [
-    "m1n1/boot.bin.pre-omacom-50fb",
+    "m1n1/boot.bin.pre-AaryanSinghChauhan09-50fb",
     "EFI/Linux/siliconforest-mixtape-77648eb77168.efi"
   ],
   "baseline_release": "rc7-m3pro-trifecta-20261026",

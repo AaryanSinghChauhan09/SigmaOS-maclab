@@ -15,7 +15,7 @@ STAND_IN_ADDRESS="198.51.100.7"
 FORGED_ADDRESS="203.0.113.77"
 # The edge cuts an answer that is silent for 125 s; the stand-in does too.
 EDGE_SILENCE="125s"
-TUNNEL_LABEL="org.omarchy-mac.lab.cloudflared"
+TUNNEL_LABEL="org.sigmaos-mac.lab.cloudflared"
 # For the tests of these tests: a way the stand-in misbehaves (tools/front-door-probe tunnel).
 FAULT="${FRONT_DOOR_FAULT:-}"
 

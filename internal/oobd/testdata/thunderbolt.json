@@ -31,8 +31,8 @@
     {
       "_items" : [
         {
-          "_name" : "omarchy-m1-pro",
-          "device_name_key" : "omarchy-m1-pro",
+          "_name" : "sigmaos-m1-pro",
+          "device_name_key" : "sigmaos-m1-pro",
           "domain_uuid_key" : "00000000-0000-4000-8000-0000000000aa",
           "route_string_key" : "1",
           "vendor_name_key" : "Linux"

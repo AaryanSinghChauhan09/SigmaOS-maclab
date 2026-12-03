@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://omarchy-m-testing.org/schema/report-v1.schema.json",
-  "title": "omarchy-m-test report, schema version 1",
-  "description": "The report the omarchy-m-test CLI produces and the site's /api/v1 upload accepts. Shared by cli/ and site/; golden reports in schema/golden/ must validate against it. Only allowlisted, privacy-safe fields are permitted, so every object rejects unknown properties.",
+  "$id": "https://sigmaos-m-testing.org/schema/report-v1.schema.json",
+  "title": "sigmaos-m-test report, schema version 1",
+  "description": "The report the sigmaos-m-test CLI produces and the site's /api/v1 upload accepts. Shared by cli/ and site/; golden reports in schema/golden/ must validate against it. Only allowlisted, privacy-safe fields are permitted, so every object rejects unknown properties.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "tool", "consent_version", "catalogue_version", "machine", "system", "checks"],
@@ -16,7 +16,7 @@
       "additionalProperties": false,
       "required": ["name", "version"],
       "properties": {
-        "name": { "const": "omarchy-m-test" },
+        "name": { "const": "sigmaos-m-test" },
         "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([.+-][0-9A-Za-z.+-]+)?$" }
       }
     },
@@ -51,20 +51,20 @@
       "additionalProperties": false,
       "required": ["stack", "distro", "boot_loader", "encryption", "packages"],
       "properties": {
-        "stack": { "description": "converged (the omarchy-mac or omarchy package), mx-mac (the fork's omarchy-dev without omarchy-mac), legacy-omarchy-mac (no Omarchy package, but omarchy-mac-keyring or a checkout), or reference for another distro.", "enum": ["converged", "mx-mac", "legacy-omarchy-mac", "reference"] },
-        "distro": { "description": "os-release ID, e.g. \"omarchy\" or \"fedora\"; \"unknown\" without one.", "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,39}$" },
+        "stack": { "description": "converged (the sigmaos-mac or sigmaos package), mx-mac (the fork's sigmaos-dev without sigmaos-mac), legacy-sigmaos-mac (no SigmaOS package, but sigmaos-mac-keyring or a checkout), or reference for another distro.", "enum": ["converged", "mx-mac", "legacy-sigmaos-mac", "reference"] },
+        "distro": { "description": "os-release ID, e.g. \"sigmaos\" or \"fedora\"; \"unknown\" without one.", "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,39}$" },
         "boot_loader": { "enum": ["limine", "grub", "unknown"] },
         "encryption": { "description": "Whether the root filesystem is on an encrypted volume.", "enum": ["on", "off", "unknown"] },
         "candidate_set": { "description": "The candidate set a candidate image was built from: the candidate_set of the image's target record (image/target or, after first boot, image/target.booted), else of the factory seal. Absent without a target record.", "type": "string", "pattern": "^[A-Za-z0-9._-]{1,128}$" },
         "image": {
-          "description": "The image's own build record: these keys of its target record (/var/lib/omarchy/image/target, or image/target.booted after the first boot), as the image builder writes them. Absent without a target record; older images have only format and platform.",
+          "description": "The image's own build record: these keys of its target record (/var/lib/sigmaos/image/target, or image/target.booted after the first boot), as the image builder writes them. Absent without a target record; older images have only format and platform.",
           "type": "object",
           "additionalProperties": false,
           "properties": {
             "format": { "description": "The record's format version.", "type": "string", "pattern": "^[0-9]{1,4}$" },
             "platform": { "description": "The platform the image was built for, e.g. apple-silicon.", "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$" },
             "candidate_set": { "description": "The candidate set the image was built from.", "type": "string", "pattern": "^[A-Za-z0-9._-]{1,128}$" },
-            "candidate_source_commit": { "description": "The omarchy-mac commit the candidate set was built from.", "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+            "candidate_source_commit": { "description": "The sigmaos-mac commit the candidate set was built from.", "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
             "builder_commit": { "description": "The image builder's commit.", "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
             "builder_tree_clean": { "description": "Whether the builder's tree was clean.", "type": "string", "pattern": "^(true|false|yes|no)$" },
             "image_profile": { "description": "lab, test or release.", "type": "string", "pattern": "^[a-z]{1,20}$" },
@@ -73,7 +73,7 @@
           }
         },
         "packages": {
-          "description": "Installed versions of the stack, boot and hardware packages omarchy-m-test asks pacman about.",
+          "description": "Installed versions of the stack, boot and hardware packages sigmaos-m-test asks pacman about.",
           "type": "array",
           "maxItems": 40,
           "items": {
@@ -89,7 +89,7 @@
       }
     },
     "unattended": {
-      "description": "Present (true) when nobody was at the Mac for the run (omarchy-m-test --unattended): only the automatic checks ran, every human check is skipped with that reason, and no disruptive section ran. The on-screen video check may have shown its test card full screen on an active, unlocked local session. Absent when someone was there to be asked.",
+      "description": "Present (true) when nobody was at the Mac for the run (sigmaos-m-test --unattended): only the automatic checks ran, every human check is skipped with that reason, and no disruptive section ran. The on-screen video check may have shown its test card full screen on an active, unlocked local session. Absent when someone was there to be asked.",
       "const": true
     },
     "inventory": {
@@ -124,9 +124,9 @@
             "properties": {
               "compatible": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9,._+-]{0,79}$" },
               "count": { "type": "integer", "minimum": 1 },
-              "outcome": { "enum": ["fails", "not-in-aurora", "not-in-asahi", "not-in-omarchy", "not-applicable", "unknown-hardware"] },
+              "outcome": { "enum": ["fails", "not-in-aurora", "not-in-asahi", "not-in-sigmaos", "not-applicable", "unknown-hardware"] },
               "feature": { "description": "Catalogue feature id, when the catalogue knows the hardware.", "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 80 },
-              "layer": { "enum": ["asahi", "aurora", "omarchy"] },
+              "layer": { "enum": ["asahi", "aurora", "sigmaos"] },
               "deferred": { "description": "Why the kernel says the device is still waiting for its driver (debugfs devices_deferred; needs root), with node paths cut to the node's name.", "type": "string", "maxLength": 160 }
             }
           }
@@ -180,7 +180,7 @@
             "const": true
           },
           "score": {
-            "description": "A benchmark's measurement (benchmark.* checks that passed): the value in its unit (points for glmark2 and vkmark, frames per second for decode, megabytes per second for storage, runs per second for the Neural Engine), the tool and version that measured it, and the benchmark suite: the version of omarchy-m-test's fixed scenes, clip and settings. Only scores of the same check, suite and unit are compared. Absent on every other check.",
+            "description": "A benchmark's measurement (benchmark.* checks that passed): the value in its unit (points for glmark2 and vkmark, frames per second for decode, megabytes per second for storage, runs per second for the Neural Engine), the tool and version that measured it, and the benchmark suite: the version of sigmaos-m-test's fixed scenes, clip and settings. Only scores of the same check, suite and unit are compared. Absent on every other check.",
             "type": "object",
             "additionalProperties": false,
             "required": ["value", "unit", "tool", "suite"],
@@ -197,9 +197,9 @@
             "additionalProperties": false,
             "required": ["outcome", "feature", "layer", "expected"],
             "properties": {
-              "outcome": { "enum": ["works", "fails", "not-in-aurora", "not-in-asahi", "not-in-omarchy", "not-applicable", "unknown-hardware", "not-tested"] },
+              "outcome": { "enum": ["works", "fails", "not-in-aurora", "not-in-asahi", "not-in-sigmaos", "not-applicable", "unknown-hardware", "not-tested"] },
               "feature": { "description": "Catalogue feature id.", "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 80 },
-              "layer": { "enum": ["asahi", "aurora", "omarchy"] },
+              "layer": { "enum": ["asahi", "aurora", "sigmaos"] },
               "expected": {
                 "description": "Each layer's expected state for this Mac, from the catalogue. Empty when the catalogue doesn't cover the chip.",
                 "type": "object",
@@ -207,7 +207,7 @@
                 "properties": {
                   "asahi": { "enum": ["upstream", "linux-asahi", "yes", "wip", "tba", "no", "out-of-tree", "see-notes", "absent"] },
                   "aurora": { "enum": ["supported", "asahi", "unsupported", "unknown", "absent"] },
-                  "omarchy": { "enum": ["supported", "unsupported", "absent"] }
+                  "sigmaos": { "enum": ["supported", "unsupported", "absent"] }
                 }
               }
             }
@@ -216,7 +216,7 @@
       }
     },
     "signature": {
-      "description": "The machine key's signature, which the site requires. The CLI creates an ed25519 key on the Mac's first run and signs every report with it (ssh-keygen -Y sign, namespace omarchy-m-test-report) over the report's canonical form: the report without this member, as JSON with keys sorted, no whitespace and non-ASCII characters as UTF-8. The site verifies it and groups reports by a keyed digest of the public key; neither the key nor the signature is shown or exported.",
+      "description": "The machine key's signature, which the site requires. The CLI creates an ed25519 key on the Mac's first run and signs every report with it (ssh-keygen -Y sign, namespace sigmaos-m-test-report) over the report's canonical form: the report without this member, as JSON with keys sorted, no whitespace and non-ASCII characters as UTF-8. The site verifies it and groups reports by a keyed digest of the public key; neither the key nor the signature is shown or exported.",
       "type": "object",
       "additionalProperties": false,
       "required": ["public_key", "signature"],

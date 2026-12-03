@@ -9,7 +9,7 @@
 
 LAB_URL="$ADDRESS"
 LAB_NAME="${ADDRESS#*://}"
-UA="omarchy-mac-lab-cutover"
+UA="sigmaos-mac-lab-cutover"
 # Under --local the requests go to labd's own socket, as the tunnel's would.
 VIA=()
 STATUS=""

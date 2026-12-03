@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Register $DOMAIN (omarchy-mac.org unless DOMAIN is set) at Porkbun from
+# Register $DOMAIN (sigmaos-mac.org unless DOMAIN is set) at Porkbun from
 # account credit.
 #
 #   register-domain.sh                       print the API calls; send nothing

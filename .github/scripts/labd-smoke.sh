@@ -9,7 +9,7 @@
 set -euo pipefail
 
 BIN=${1:?usage: labd-smoke.sh <bin directory> [public URL]}
-PUB=${2:-https://lab.omarchy-mac.org}
+PUB=${2:-https://lab.sigmaos-mac.org}
 HOST=${PUB#https://}
 HOST=${HOST%%/*}
 PREFIX=${PUB#https://"$HOST"}
@@ -70,7 +70,7 @@ AUTH=(-H "Authorization: Bearer $TOK")
 # The interface, under the prefix: its pages, their files and headers.
 page=$(c -D - "${FWD[@]}" "$B/")
 grep -qF "<a href=\"$PREFIX/terms\">Terms</a>" <<<"$page" || fail "the footer's link to the terms"
-grep -qF 'omarchy-m-testing.org' <<<"$page" || fail "Preview's banner"
+grep -qF 'sigmaos-m-testing.org' <<<"$page" || fail "Preview's banner"
 grep -qi '^strict-transport-security: max-age=' <<<"$page" || fail "HSTS"
 grep -qi "^content-security-policy: .*frame-ancestors 'none'" <<<"$page" || fail "frame-ancestors"
 grep -qi '^x-content-type-options: nosniff' <<<"$page" || fail "nosniff"
@@ -81,7 +81,7 @@ sheet=$(head_of "${FWD[@]}" -H 'Accept-Encoding: br' "$ROOT$css")
 grep -qi '^cache-control: public, max-age=31536000, immutable$' <<<"$sheet" || fail "the stylesheet is not kept a year"
 grep -qi '^content-encoding: br$' <<<"$sheet" || fail "the stylesheet is not sent as Brotli"
 [ "$(c "${FWD[@]}" "$B/terms" | grep -c 'This Mac is for testing: the lab may install anything on it')" = 1 ] || fail "/terms"
-[ "$(c "${FWD[@]}" "$B/privacy" | grep -c 'privacy@omarchy-mac.org')" = 1 ] || fail "/privacy"
+[ "$(c "${FWD[@]}" "$B/privacy" | grep -c 'privacy@sigmaos-mac.org')" = 1 ] || fail "/privacy"
 [ "$(code "${FWD[@]}" "$B/api/themes")" = 404 ] || fail "the old interface's themes"
 grep -qi '^x-robots-tag: noindex' <<<"$page" || fail "noindex in Preview"
 head_of "${FWD[@]}" "$B/healthz" | grep -qi '^cache-control: no-store$' || fail "no-store by default"
@@ -107,7 +107,7 @@ grep -q '^HTTP/1.1 308' <<<"$fwd" || fail "the Alias's forward"
 grep -qixF "location: $PUB/install?x=1" <<<"$fwd" || fail "the Alias's forward keeps path and query"
 grep -qi '^set-cookie' <<<"$fwd" && fail "the Alias set a cookie"
 [ "$(code "${FWD[@]}" "${AUTH[@]}" "http://$ALIAS$PREFIX/api/devices")" = 421 ] || fail "the API on the Alias"
-[ "$(c "${FWD[@]}" "${AUTH[@]}" "http://$ALIAS$PREFIX/api/devices")" = "Omarchy Mac Lab is at $PUB: use that address" ] || fail "the Alias's line"
+[ "$(c "${FWD[@]}" "${AUTH[@]}" "http://$ALIAS$PREFIX/api/devices")" = "SigmaOS Mac Lab is at $PUB: use that address" ] || fail "the Alias's line"
 
 # Sign-in is off until the OAuth app's files are there, and a labd behind the
 # tunnel never takes a stand-in for GitHub.
@@ -119,7 +119,7 @@ head_of "${FWD[@]}" "$B/sign-in" | grep -qi '^set-cookie' && fail "a signed-out 
 # In Preview the lab takes no reports, and says which site is the live one.
 up=$(c -w '\n%{http_code}' -X POST "${FWD[@]}" -H 'Content-Type: application/json' -d '{}' "$B/api/v1/reports")
 [ "${up##*$'\n'}" = 403 ] || fail "an upload in Preview was not refused"
-grep -qF 'omarchy-m-testing.org is the live site' <<<"$up" || fail "the refusal of an upload in Preview"
+grep -qF 'sigmaos-m-testing.org is the live site' <<<"$up" || fail "the refusal of an upload in Preview"
 [ "$(code "${FWD[@]}" "$B/reports/1111111111111111aaaaaaaa")" = 404 ] || fail "a report that is not there"
 
 # Early data can be replayed.

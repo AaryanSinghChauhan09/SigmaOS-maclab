@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Does the registry delegate $DOMAIN (omarchy-mac.org unless DOMAIN is set)
+# Does the registry delegate $DOMAIN (sigmaos-mac.org unless DOMAIN is set)
 # to the zone's pair, and has Cloudflare made the zone active? Changes nothing.
 #
 #   verify-delegation.sh                    print the calls; send nothing

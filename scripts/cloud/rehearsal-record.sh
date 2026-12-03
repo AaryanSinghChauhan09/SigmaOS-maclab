@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The Alias rehearsal's one record: a throwaway name under
-# omarchy-m-testing.org as a CNAME of the Lab address, at Porkbun, which
+# sigmaos-m-testing.org as a CNAME of the Lab address, at Porkbun, which
 # holds that domain's DNS until the day's step 19. It plays the record the
 # other side adds for the Alias: Porkbun's DNS is DNS only by nature.
 #
@@ -10,8 +10,8 @@
 #   rehearsal-record.sh --apply --remove --name HOST   delete it; with --check,
 #                                                      exit 1 while it is still there
 #
-#   --name HOST   one label under omarchy-m-testing.org, such as
-#                 alias-rehearsal.omarchy-m-testing.org; never www or the
+#   --name HOST   one label under sigmaos-m-testing.org, such as
+#                 alias-rehearsal.sigmaos-m-testing.org; never www or the
 #                 domain itself, which are the old site's
 #
 # A record of that name that is not a CNAME of the Lab address is not the
@@ -24,7 +24,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 parse_mode "$@"
 set -- ${ARGS[@]+"${ARGS[@]}"}
 
-REHEARSAL_DOMAIN="omarchy-m-testing.org"
+REHEARSAL_DOMAIN="sigmaos-m-testing.org"
 NAME=""
 WANT=present
 while (( $# )); do
@@ -41,7 +41,7 @@ while (( $# )); do
 done
 # A dry run with no name shows the calls for the name the rehearsal uses.
 [[ $MODE != dry-run || -n $NAME ]] || NAME="alias-rehearsal.$REHEARSAL_DOMAIN"
-[[ $NAME =~ ^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.omarchy-m-testing\.org$ && $NAME != "www.$REHEARSAL_DOMAIN" ]] ||
+[[ $NAME =~ ^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.sigmaos-m-testing\.org$ && $NAME != "www.$REHEARSAL_DOMAIN" ]] ||
   die "--name takes one throwaway label under $REHEARSAL_DOMAIN, such as alias-rehearsal.$REHEARSAL_DOMAIN. Nothing was sent"
 SUB="${NAME%."$REHEARSAL_DOMAIN"}"
 TTL=600

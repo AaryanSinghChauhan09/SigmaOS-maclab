@@ -1,5 +1,5 @@
 /*
- * omarchy-m-testing, in Omarchy's design language (omarchy.org): dark Tokyo
+ * sigmaos-m-testing, in SigmaOS's design language (sigmaos.org): dark Tokyo
  * Night, JetBrains Mono, green brand, terminal cards with their title set into
  * the top border.
  */
@@ -29,7 +29,7 @@
 }
 
 :root {
-  /* Tokyo Night, as omarchy.org's root.css names it */
+  /* Tokyo Night, as sigmaos.org's root.css names it */
   --night: #1a1b26;
   --storm: #24283b;
   --terminal-black: #414868;
@@ -337,7 +337,7 @@ a.badge-regression { text-decoration: none; }
 }
 
 .layer-aurora { color: var(--magenta); }
-.layer-omarchy { color: var(--green); }
+.layer-sigmaos { color: var(--green); }
 
 /* the matrix */
 
@@ -435,7 +435,7 @@ a.badge-regression { text-decoration: none; }
 
 .feature-head a:hover { color: var(--white); }
 .feature-head.layer-aurora a { color: var(--magenta); }
-.feature-head.layer-omarchy a { color: var(--green); }
+.feature-head.layer-sigmaos a { color: var(--green); }
 
 .matrix .cell {
   border-radius: 2px;

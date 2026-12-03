@@ -22,8 +22,8 @@ originRequest:
   keepAliveTimeout: 90s
 
 ingress:
-  - hostname: lab.omarchy-mac.org
+  - hostname: lab.sigmaos-mac.org
     service: unix:/var/lab/run/labd.sock
-  - hostname: maclab.omarchy.org
+  - hostname: maclab.sigmaos.org
     service: unix:/var/lab/run/labd.sock
   - service: http_status:404

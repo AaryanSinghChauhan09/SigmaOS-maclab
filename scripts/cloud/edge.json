@@ -26,7 +26,7 @@
       "want": [
         {
           "description": "Under /api/ and at /join: no Browser Integrity Check, no managed rules",
-          "expression": "(http.host eq \"lab.omarchy-mac.org\" and (starts_with(http.request.uri.path, \"/api/\") or http.request.uri.path eq \"/join\"))",
+          "expression": "(http.host eq \"lab.sigmaos-mac.org\" and (starts_with(http.request.uri.path, \"/api/\") or http.request.uri.path eq \"/join\"))",
           "action": "skip",
           "action_parameters": {"phases": ["http_request_firewall_managed"], "products": ["bic"]},
           "logging": {"enabled": true},
@@ -54,14 +54,14 @@
       "want": [
         {
           "description": "Public pages and exports, for a request without the session cookie or a Lab token, may be cached as labd says",
-          "expression": "(http.host eq \"lab.omarchy-mac.org\" and not http.cookie contains \"lab_session=\" and not any(lower(http.request.headers.names[*])[*] eq \"authorization\") and not ends_with(http.request.uri.path, \"/deletion\") and (http.request.uri.path in {\"/\" \"/matrix\" \"/models\" \"/features\" \"/gaps\" \"/aurora\" \"/benchmarks\" \"/candidates\" \"/reports\" \"/data\" \"/install\" \"/install/lab\" \"/terms\" \"/privacy\" \"/api/v1/reports\" \"/api/v1/reports.json\" \"/api/v1/reports.csv\" \"/api/v1/checks\" \"/api/v1/checks.csv\" \"/api/v1/matrix\" \"/api/v1/matrix.json\" \"/api/v1/benchmarks\" \"/api/v1/benchmarks.json\" \"/api/v1/aurora\" \"/api/v1/aurora.json\"} or starts_with(http.request.uri.path, \"/models/\") or starts_with(http.request.uri.path, \"/features/\") or starts_with(http.request.uri.path, \"/candidates/\") or starts_with(http.request.uri.path, \"/reports/\")))",
+          "expression": "(http.host eq \"lab.sigmaos-mac.org\" and not http.cookie contains \"lab_session=\" and not any(lower(http.request.headers.names[*])[*] eq \"authorization\") and not ends_with(http.request.uri.path, \"/deletion\") and (http.request.uri.path in {\"/\" \"/matrix\" \"/models\" \"/features\" \"/gaps\" \"/aurora\" \"/benchmarks\" \"/candidates\" \"/reports\" \"/data\" \"/install\" \"/install/lab\" \"/terms\" \"/privacy\" \"/api/v1/reports\" \"/api/v1/reports.json\" \"/api/v1/reports.csv\" \"/api/v1/checks\" \"/api/v1/checks.csv\" \"/api/v1/matrix\" \"/api/v1/matrix.json\" \"/api/v1/benchmarks\" \"/api/v1/benchmarks.json\" \"/api/v1/aurora\" \"/api/v1/aurora.json\"} or starts_with(http.request.uri.path, \"/models/\") or starts_with(http.request.uri.path, \"/features/\") or starts_with(http.request.uri.path, \"/candidates/\") or starts_with(http.request.uri.path, \"/reports/\")))",
           "action": "set_cache_settings",
           "action_parameters": {"cache": true},
           "enabled": true
         },
         {
           "description": "Under /api/: never cached, but an export asked for without the session cookie",
-          "expression": "(http.host eq \"lab.omarchy-mac.org\" and starts_with(http.request.uri.path, \"/api/\") and (http.cookie contains \"lab_session=\" or not http.request.uri.path in {\"/api/v1/reports\" \"/api/v1/reports.json\" \"/api/v1/reports.csv\" \"/api/v1/checks\" \"/api/v1/checks.csv\" \"/api/v1/matrix\" \"/api/v1/matrix.json\" \"/api/v1/benchmarks\" \"/api/v1/benchmarks.json\" \"/api/v1/aurora\" \"/api/v1/aurora.json\"}))",
+          "expression": "(http.host eq \"lab.sigmaos-mac.org\" and starts_with(http.request.uri.path, \"/api/\") and (http.cookie contains \"lab_session=\" or not http.request.uri.path in {\"/api/v1/reports\" \"/api/v1/reports.json\" \"/api/v1/reports.csv\" \"/api/v1/checks\" \"/api/v1/checks.csv\" \"/api/v1/matrix\" \"/api/v1/matrix.json\" \"/api/v1/benchmarks\" \"/api/v1/benchmarks.json\" \"/api/v1/aurora\" \"/api/v1/aurora.json\"}))",
           "action": "set_cache_settings",
           "action_parameters": {"cache": false},
           "enabled": true
@@ -81,8 +81,8 @@
       "want": []
     }
   ],
-  "alias": {"hostname": "maclab.omarchy.org", "fallback_origin": "lab.omarchy-mac.org", "wanted": false},
-  "mail": {"address": "privacy@omarchy-mac.org", "name": "privacy"},
+  "alias": {"hostname": "maclab.sigmaos.org", "fallback_origin": "lab.sigmaos-mac.org", "wanted": false},
+  "mail": {"address": "privacy@sigmaos-mac.org", "name": "privacy"},
   "owner": [
     {"name": "DNSSEC", "path": "/zones/{zone}/dnssec", "read": ".result.status", "accept": ["active"], "how": "Cloudflare: DNS > Settings > DNSSEC > Enable, then the DS record it shows goes in at Porkbun"},
     {"name": "the tunnel-health alert", "path": "/accounts/{account}/alerting/v3/policies", "read": "[.result[]? | select(.alert_type == \"tunnel_health_event\" and .enabled == true and ((.mechanisms.email // []) | length) > 0)] | length > 0", "accept": ["true"], "how": "Cloudflare: Notifications > Add > Tunnel Health Alert, by email"},

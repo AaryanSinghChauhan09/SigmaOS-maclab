@@ -35,7 +35,7 @@ HD_HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HD_HERE/../../.." && pwd)"
 ME="$(basename "$0")"
 
-ADDRESS="${LAB_ADDRESS:-https://lab.omarchy-mac.org}"
+ADDRESS="${LAB_ADDRESS:-https://lab.sigmaos-mac.org}"
 LAB_CMD="${LAB_COMMAND:-lab}"
 MODE=dry
 MAC=m1-pro
@@ -299,7 +299,7 @@ hidden() {
 logged_in() {
   command -v "$LAB_CMD" >/dev/null 2>&1 || fail "no lab command: install it with curl -fsSL $ADDRESS/install/lab | bash, then lab login $ADDRESS"
   MACLAB_URL="$ADDRESS" "$LAB_CMD" status > "$WORK/status.out" 2> "$WORK/status.err" \
-    || fail "lab is not logged in to Omarchy Mac Lab at $ADDRESS: $(plain "$WORK/status.err")"
+    || fail "lab is not logged in to SigmaOS Mac Lab at $ADDRESS: $(plain "$WORK/status.err")"
 }
 
 # ask NAME ARGS...: the probe's ask; its facts in WORK/NAME.out. ARGS are

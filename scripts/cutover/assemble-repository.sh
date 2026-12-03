@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Assemble omarchy-maclab from its two sources, on a machine with git and Go.
+# Assemble sigmaos-maclab from its two sources, on a machine with git and Go.
 #
 #   assemble-repository.sh [--maclab SRC] [--testing SRC] [--date DATE]
 #                          [--skip-tests] DEST
@@ -8,12 +8,12 @@
 #
 #   1. maclab's history (SRC's main, as it stands)
 #   2. one commit renaming the module path
-#   3. omarchy-m-testing's history, authors kept
+#   3. sigmaos-m-testing's history, authors kept
 #   4. the joining commit
 #
 # Paths both trees have keep maclab's text in the joining commit. The other
 # tree's copies, and its workflows, scripts and agent instructions, are held
-# under .held/omarchy-m-testing/ for the layout change that follows.
+# under .held/sigmaos-m-testing/ for the layout change that follows.
 #
 # It pushes nothing. Run it again into a new DEST whenever a source moves.
 # --date pins the two new commits' dates, so the same sources and the same
@@ -22,11 +22,11 @@
 set -euo pipefail
 
 MACLAB_SRC="https://github.com/chriskearney/maclab.git"
-TESTING_SRC="https://github.com/maralcbr/omarchy-m-testing.git"
+TESTING_SRC="https://github.com/maralcbr/sigmaos-m-testing.git"
 BRANCH="main"
 OLD_MODULE="github.com/iconidentify/maclab"
-NEW_MODULE="github.com/omacom/omarchy-maclab"
-HELD=".held/omarchy-m-testing"
+NEW_MODULE="github.com/AaryanSinghChauhan09/sigmaos-maclab"
+HELD=".held/sigmaos-m-testing"
 DATE=""
 RUN_TESTS=1
 DEST=""
@@ -58,7 +58,7 @@ if [[ -n "$DATE" ]]; then
   export GIT_AUTHOR_DATE="$DATE" GIT_COMMITTER_DATE="$DATE"
 fi
 
-# A path of omarchy-m-testing's that waits under $HELD.
+# A path of sigmaos-m-testing's that waits under $HELD.
 held() {
   case "$1" in
     AGENTS.md|CLAUDE.md|.github/*|scripts/*|docs/agents/*) return 0 ;;
@@ -90,7 +90,7 @@ info "2/4 the module path: $OLD_MODULE to $NEW_MODULE"
 )
 rename_commit="$(git -C "$DEST" rev-parse HEAD)"
 
-info "3/4 omarchy-m-testing's history from $TESTING_SRC"
+info "3/4 sigmaos-m-testing's history from $TESTING_SRC"
 git -C "$DEST" fetch --quiet --no-tags "$TESTING_SRC" "refs/heads/$BRANCH"
 testing_tip="$(git -C "$DEST" rev-parse FETCH_HEAD)"
 testing_commits="$(git -C "$DEST" rev-list --count "$testing_tip")"
@@ -108,9 +108,9 @@ held_count=0
     printf '%s\t%s\0' "${entry%%$'\t'*}" "$path"
   done | git update-index -z --add --index-info
   git checkout-index --all
-  git commit --quiet -m "Join omarchy-m-testing's history" \
-    -m "maclab's history stands at ${maclab_tip:0:12} with the module path renamed after it; omarchy-m-testing's stands at ${testing_tip:0:12}." \
-    -m "Paths both trees have keep maclab's text. omarchy-m-testing's copies, its workflows, scripts and agent instructions wait under $HELD/ until the layout is settled."
+  git commit --quiet -m "Join sigmaos-m-testing's history" \
+    -m "maclab's history stands at ${maclab_tip:0:12} with the module path renamed after it; sigmaos-m-testing's stands at ${testing_tip:0:12}." \
+    -m "Paths both trees have keep maclab's text. sigmaos-m-testing's copies, its workflows, scripts and agent instructions wait under $HELD/ until the layout is settled."
 )
 held_count="$(git -C "$DEST" ls-files -- "$HELD" | wc -l | tr -d ' ')"
 
@@ -122,7 +122,7 @@ notes="$(mktemp)"
   [[ -z "$(git remote)" ]] || die "a remote is left"
   [[ -z "$(git status --porcelain)" ]] || die "the working tree is not clean"
   [[ "$(git rev-parse 'HEAD^1')" == "$rename_commit" ]] || die "the joining commit's first parent is not the rename"
-  [[ "$(git rev-parse 'HEAD^2')" == "$testing_tip" ]] || die "the joining commit's second parent is not omarchy-m-testing's tip"
+  [[ "$(git rev-parse 'HEAD^2')" == "$testing_tip" ]] || die "the joining commit's second parent is not sigmaos-m-testing's tip"
   [[ "$(git rev-parse 'HEAD^1^')" == "$maclab_tip" ]] || die "the rename does not follow maclab's tip"
 
   want=$(( maclab_commits + 1 + testing_commits + 1 ))
@@ -157,7 +157,7 @@ info ""
 info "assembled $DEST"
 info "  maclab            $maclab_commits commits to ${maclab_tip:0:12}"
 info "  rename            ${rename_commit:0:12}"
-info "  omarchy-m-testing $testing_commits commits to ${testing_tip:0:12}"
+info "  sigmaos-m-testing $testing_commits commits to ${testing_tip:0:12}"
 info "  main              $(git -C "$DEST" rev-list --count HEAD) commits to $(git -C "$DEST" rev-parse --short=12 HEAD)"
 info "  authors           $(authors HEAD | wc -l | tr -d ' ')"
 info "  held              $held_count files under $HELD/"

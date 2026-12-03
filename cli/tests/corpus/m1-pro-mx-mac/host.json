@@ -3,7 +3,7 @@
   "source": "Real evidence from the M1 Pro, 2026-09-12: reviews/pr-9835/m1-hardware.log and m1-validation.md (uname, model, PCI, Hyprland input devices, Wi-Fi address). No kernel log or device-tree dump of the M1 exists yet; the v0.1 dogfood run records them. The package, encryption, first-boot, mac-check, GPU, battery and CPU answers were never captured on the M1: they are reconstructed from what is known of the install (mx-mac, GRUB, linux-asahi) and noted as such. The inventory answers come from the booted kernel's own package, linux-asahi 7.1.13.asahi1-1 and its headers (device tree, module aliases, build config). The M1 has since moved to the converged image, so its mx-mac answers (packages, encryption, mac-check, GPU tools, speaker services) can no longer be captured and stay reconstructed; tests/corpus/m1-pro-converged is its real run. The camera, function-key and ports answers are stand-ins, noted on each entry, until the next dogfood run records them.",
   "pseudonymized": "Committed evidence is pseudonymized: every Wi-Fi network name, MAC address, IP address, UUID, boot id and account name in it was swapped for a fake of the same shape before commit, so the corpus exercises the scrubber on real log formats without publishing the real values. 'forbidden' lists the identifiers (decoys and lab hostnames) that must never survive into a recording or report.",
   "forbidden": [
-    "omarchy-m1-pro",
+    "sigmaos-m1-pro",
     "kestrel",
     "fe80::4bd6:ad26:defe:d029",
     "10.52.165.194"
@@ -92,13 +92,13 @@
       "argv": [
         "pacman",
         "-Q",
-        "omarchy",
-        "omarchy-dev",
-        "omarchy-settings",
-        "omarchy-settings-dev",
-        "omarchy-mac",
-        "omarchy-mac-boot",
-        "omarchy-mac-keyring",
+        "sigmaos",
+        "sigmaos-dev",
+        "sigmaos-settings",
+        "sigmaos-settings-dev",
+        "sigmaos-mac",
+        "sigmaos-mac-boot",
+        "sigmaos-mac-keyring",
         "linux-aurora",
         "linux-asahi",
         "m1n1",
@@ -112,9 +112,9 @@
         "alsa-ucm-conf-asahi"
       ],
       "returncode": 1,
-      "stdout": "omarchy-dev 4.0.2.r6879.gaae2586-1\nomarchy-settings-dev 4.0.2.r6879.gaae2586-1\nlinux-asahi 7.1.13.asahi1-1\nm1n1 1.5.2-1\nuboot-asahi 2025.10.asahi1-1\nmesa 1:26.1.4-1\nvulkan-asahi 1:26.1.4-1\nasahi-audio 4.1-1\nspeakersafetyd 2.0.1-1\nalsa-ucm-conf-asahi 10-1\n",
-      "stderr": "error: package 'omarchy' was not found\nerror: package 'omarchy-settings' was not found\nerror: package 'omarchy-mac' was not found\nerror: package 'omarchy-mac-boot' was not found\nerror: package 'omarchy-mac-keyring' was not found\nerror: package 'linux-aurora' was not found\nerror: package 'm1n1-aurora' was not found\nerror: package 'limine' was not found\n",
-      "note": "omarchy-dev 4.0.2.r6879.gaae2586-1 and the linux-asahi kernel (/boot/initramfs-linux-asahi.img) are from m1-hardware.log and m1-package-preflight.md; reconstructed, not captured on the M1 on 2026-09-12: the other versions"
+      "stdout": "sigmaos-dev 4.0.2.r6879.gaae2586-1\nsigmaos-settings-dev 4.0.2.r6879.gaae2586-1\nlinux-asahi 7.1.13.asahi1-1\nm1n1 1.5.2-1\nuboot-asahi 2025.10.asahi1-1\nmesa 1:26.1.4-1\nvulkan-asahi 1:26.1.4-1\nasahi-audio 4.1-1\nspeakersafetyd 2.0.1-1\nalsa-ucm-conf-asahi 10-1\n",
+      "stderr": "error: package 'sigmaos' was not found\nerror: package 'sigmaos-settings' was not found\nerror: package 'sigmaos-mac' was not found\nerror: package 'sigmaos-mac-boot' was not found\nerror: package 'sigmaos-mac-keyring' was not found\nerror: package 'linux-aurora' was not found\nerror: package 'm1n1-aurora' was not found\nerror: package 'limine' was not found\n",
+      "note": "sigmaos-dev 4.0.2.r6879.gaae2586-1 and the linux-asahi kernel (/boot/initramfs-linux-asahi.img) are from m1-hardware.log and m1-package-preflight.md; reconstructed, not captured on the M1 on 2026-09-12: the other versions"
     },
     {
       "argv": [
@@ -147,7 +147,7 @@
     {
       "argv": [
         "journalctl",
-        "--unit=omarchy-provision-hardware.service",
+        "--unit=sigmaos-provision-hardware.service",
         "--output=short-iso",
         "--no-pager"
       ],
@@ -165,7 +165,7 @@
         "corpus": "mac-check.txt"
       },
       "stderr": "",
-      "note": "reconstructed, not captured on the M1 on 2026-09-12: what mac-check prints on mx-mac with GRUB and linux-asahi: no omarchy-vendor-firmware.service, NetworkManager's default Wi-Fi backend; placeholder boot-file hashes; the v0.1 dogfood run records the real output"
+      "note": "reconstructed, not captured on the M1 on 2026-09-12: what mac-check prints on mx-mac with GRUB and linux-asahi: no sigmaos-vendor-firmware.service, NetworkManager's default Wi-Fi backend; placeholder boot-file hashes; the v0.1 dogfood run records the real output"
     },
     {
       "argv": [
@@ -337,7 +337,7 @@
       "returncode": 1,
       "stdout": "ffmpeg 2:9.0.2-1\n",
       "stderr": "error: package 'vkmark' was not found\n",
-      "note": "stand-in: this run had no benchmark section (omarchy-m-test 0.1.3); what pacman answers on a Mac without vkmark and with ffmpeg (mpv needs it), with Arch Linux ARM extra's vkmark 2025.01 and its assimp dependency, so the benchmarks are offered and, with no answer, declined"
+      "note": "stand-in: this run had no benchmark section (sigmaos-m-test 0.1.3); what pacman answers on a Mac without vkmark and with ffmpeg (mpv needs it), with Arch Linux ARM extra's vkmark 2025.01 and its assimp dependency, so the benchmarks are offered and, with no answer, declined"
     },
     {
       "argv": [
@@ -351,7 +351,7 @@
       "returncode": 0,
       "stdout": "assimp\nvkmark\n",
       "stderr": "",
-      "note": "stand-in: this run had no benchmark section (omarchy-m-test 0.1.3); what pacman answers on a Mac without vkmark and with ffmpeg (mpv needs it), with Arch Linux ARM extra's vkmark 2025.01 and its assimp dependency, so the benchmarks are offered and, with no answer, declined"
+      "note": "stand-in: this run had no benchmark section (sigmaos-m-test 0.1.3); what pacman answers on a Mac without vkmark and with ffmpeg (mpv needs it), with Arch Linux ARM extra's vkmark 2025.01 and its assimp dependency, so the benchmarks are offered and, with no answer, declined"
     },
     {
       "argv": [
@@ -363,7 +363,7 @@
       "returncode": 1,
       "stdout": "",
       "stderr": "error: package 'assimp' was not found\nerror: package 'vkmark' was not found\n",
-      "note": "stand-in: this run had no benchmark section (omarchy-m-test 0.1.3); what pacman answers on a Mac without vkmark and with ffmpeg (mpv needs it), with Arch Linux ARM extra's vkmark 2025.01 and its assimp dependency, so the benchmarks are offered and, with no answer, declined"
+      "note": "stand-in: this run had no benchmark section (sigmaos-m-test 0.1.3); what pacman answers on a Mac without vkmark and with ffmpeg (mpv needs it), with Arch Linux ARM extra's vkmark 2025.01 and its assimp dependency, so the benchmarks are offered and, with no answer, declined"
     },
     {
       "argv": [
@@ -446,21 +446,21 @@
       "argv": [
         "sh",
         "-c",
-        "swipe=$(hyprctl getoption gestures:workspace_swipe 2>/dev/null | sed -n 's/^int: *//p')\n[ -n \"$swipe\" ] && echo \"swipe-live $swipe\"\nfield() { printf '%s\\n' \"$1\" | sed -nE \"s/.*$2=\\\"?([A-Za-z0-9_-]+)\\\"?([,;}].*)?$/\\1/p\"; }\nn=0\nfor f in \"$HOME\"/.local/share/omarchy/default/hypr/*.lua \"$HOME\"/.local/share/omarchy/default/hypr/*.conf \\\n         \"$HOME\"/.config/hypr/*.lua \"$HOME\"/.config/hypr/*.conf; do\n  [ -r \"$f\" ] || continue\n  n=$((n + 1))\n  { sed -e 's/--.*$//' -e 's/#.*$//' \"$f\" | tr -d ' \\t' | tr '\\n' ';'; echo; } |\n    sed -e 's/^/;/' -e 's/hl\\./\\nhl./g' -e 's/;gesture=/\\ngesture=/g' -e 's/;workspace_swipe=/\\nworkspace_swipe=/g' |\n    while IFS= read -r c; do\n      case $c in\n        'hl.gesture({'*)\n          c=${c%%\\}*}\n          [ \"$(field \"$c\" fingers)\" = 3 ] || continue\n          action=$(printf '%s\\n' \"$c\" | sed -nE 's/.*action=\"([a-z]+)\"([,;].*)?$/\\1/p')\n          case $action in workspace|unset) ;; *) action=other;; esac\n          echo \"gesture 3 $(field \"$c\" direction) $action\";;\n        'gesture=3,'*)\n          c=${c#gesture=}; c=${c%%;*}\n          old=$IFS; IFS=,; set -- $c; IFS=$old\n          dir=$2; shift 2; action=other\n          for a in \"$@\"; do case $a in *:*) ;; workspace|unset) action=$a; break;; *) break;; esac; done\n          echo \"gesture 3 $dir $action\";;\n        'workspace_swipe='*)\n          case ${c#workspace_swipe=} in true*|1*|yes*|on*) echo \"workspace-swipe 1\";; *) echo \"workspace-swipe 0\";; esac;;\n      esac\n    done\ndone\necho \"files $n\"\n"
+        "swipe=$(hyprctl getoption gestures:workspace_swipe 2>/dev/null | sed -n 's/^int: *//p')\n[ -n \"$swipe\" ] && echo \"swipe-live $swipe\"\nfield() { printf '%s\\n' \"$1\" | sed -nE \"s/.*$2=\\\"?([A-Za-z0-9_-]+)\\\"?([,;}].*)?$/\\1/p\"; }\nn=0\nfor f in \"$HOME\"/.local/share/sigmaos/default/hypr/*.lua \"$HOME\"/.local/share/sigmaos/default/hypr/*.conf \\\n         \"$HOME\"/.config/hypr/*.lua \"$HOME\"/.config/hypr/*.conf; do\n  [ -r \"$f\" ] || continue\n  n=$((n + 1))\n  { sed -e 's/--.*$//' -e 's/#.*$//' \"$f\" | tr -d ' \\t' | tr '\\n' ';'; echo; } |\n    sed -e 's/^/;/' -e 's/hl\\./\\nhl./g' -e 's/;gesture=/\\ngesture=/g' -e 's/;workspace_swipe=/\\nworkspace_swipe=/g' |\n    while IFS= read -r c; do\n      case $c in\n        'hl.gesture({'*)\n          c=${c%%\\}*}\n          [ \"$(field \"$c\" fingers)\" = 3 ] || continue\n          action=$(printf '%s\\n' \"$c\" | sed -nE 's/.*action=\"([a-z]+)\"([,;].*)?$/\\1/p')\n          case $action in workspace|unset) ;; *) action=other;; esac\n          echo \"gesture 3 $(field \"$c\" direction) $action\";;\n        'gesture=3,'*)\n          c=${c#gesture=}; c=${c%%;*}\n          old=$IFS; IFS=,; set -- $c; IFS=$old\n          dir=$2; shift 2; action=other\n          for a in \"$@\"; do case $a in *:*) ;; workspace|unset) action=$a; break;; *) break;; esac; done\n          echo \"gesture 3 $dir $action\";;\n        'workspace_swipe='*)\n          case ${c#workspace_swipe=} in true*|1*|yes*|on*) echo \"workspace-swipe 1\";; *) echo \"workspace-swipe 0\";; esac;;\n      esac\n    done\ndone\necho \"files $n\"\n"
       ],
       "returncode": 0,
       "stdout": "files 2\n",
       "stderr": "",
-      "note": "stand-in: Omarchy's default hypr/input.lua and the user's untouched config/hypr/input.lua (the three-finger workspace swipe commented out), as the script prints them; hyprctl can't reach Hyprland over SSH"
+      "note": "stand-in: SigmaOS's default hypr/input.lua and the user's untouched config/hypr/input.lua (the three-finger workspace swipe commented out), as the script prints them; hyprctl can't reach Hyprland over SSH"
     },
     {
       "argv": [
-        "omarchy-battery-charge-limit"
+        "sigmaos-battery-charge-limit"
       ],
       "returncode": 127,
       "stdout": "",
-      "stderr": "omarchy-battery-charge-limit: command not found\n",
-      "note": "mx-mac predates omarchy-mac's charge limit command (omarchy-mac 62)"
+      "stderr": "sigmaos-battery-charge-limit: command not found\n",
+      "note": "mx-mac predates sigmaos-mac's charge limit command (sigmaos-mac 62)"
     },
     {
       "argv": [
@@ -607,14 +607,14 @@
       "text": "apple,j314s\u0000apple,t6000\u0000apple,arm-platform\u0000"
     },
     "/proc/sys/kernel/hostname": {
-      "text": "omarchy-m1-pro\n"
+      "text": "sigmaos-m1-pro\n"
     },
     "/etc/os-release": {
-      "text": "NAME=\"Omarchy\"\nPRETTY_NAME=\"Omarchy\"\nID=omarchy\nID_LIKE=arch\nBUILD_ID=\"4.0.2.r6879.gaae2586\"\nVERSION_ID=\"4.0.2.r6879.gaae2586\"\nHOME_URL=\"https://omarchy.org/\"\n",
-      "note": "omarchy-settings-dev's os-release override (its PKGBUILD in reviews/pr-9835)"
+      "text": "NAME=\"SigmaOS\"\nPRETTY_NAME=\"SigmaOS\"\nID=sigmaos\nID_LIKE=arch\nBUILD_ID=\"4.0.2.r6879.gaae2586\"\nVERSION_ID=\"4.0.2.r6879.gaae2586\"\nHOME_URL=\"https://sigmaos.org/\"\n",
+      "note": "sigmaos-settings-dev's os-release override (its PKGBUILD in reviews/pr-9835)"
     },
-    "/var/lib/omarchy/image/target": null,
-    "/var/lib/omarchy/image/target.booted": null,
+    "/var/lib/sigmaos/image/target": null,
+    "/var/lib/sigmaos/image/target.booted": null,
     "/sys/class/power_supply/macsmc-battery/type": {
       "text": "Battery\n"
     },
@@ -682,9 +682,9 @@
       "note": "reconstructed, not captured on the M1 on 2026-09-12: the start threshold the driver derives from the recorded 100% limit"
     },
     "/etc/udev/macsmc-battery.conf": null,
-    "/usr/lib/udev/rules.d/94-omarchy-mac-battery-charge-limit.rules": null,
-    "/usr/lib/omarchy-mac/battery-charge-limit-restore": null,
-    "/usr/lib/systemd/system/omarchy-provision-hardware.service.d/20-mac-first-boot.conf": null
+    "/usr/lib/udev/rules.d/94-sigmaos-mac-battery-charge-limit.rules": null,
+    "/usr/lib/sigmaos-mac/battery-charge-limit-restore": null,
+    "/usr/lib/systemd/system/sigmaos-provision-hardware.service.d/20-mac-first-boot.conf": null
   },
   "dirs": {
     "/home": [

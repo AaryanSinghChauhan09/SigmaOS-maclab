@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>{{if .Title}}{{.Title}} · {{end}}Omarchy Mac Lab</title>
+<title>{{if .Title}}{{.Title}} · {{end}}SigmaOS Mac Lab</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="What works on each Apple Silicon Mac under Omarchy, tested by omarchy-m-test.">
+<meta name="description" content="What works on each Apple Silicon Mac under SigmaOS, tested by sigmaos-m-test.">
 <meta name="theme-color" content="#0e1015">
 {{if .Preview}}<meta name="robots" content="noindex">
 {{end}}<link rel="icon" href="{{asset "icon.png"}}" type="image/png">
@@ -17,7 +17,7 @@
 <body>
 <header class="site-header">
 <div class="header-row">
-<a class="brand" href="{{href "/"}}"><img class="brand-logo" src="{{asset "omarchy-logo.svg"}}" alt="" width="24" height="24"><span class="brand-name">omarchy<span class="brand-suffix"> mac lab</span></span></a>
+<a class="brand" href="{{href "/"}}"><img class="brand-logo" src="{{asset "sigmaos-logo.svg"}}" alt="" width="24" height="24"><span class="brand-name">sigmaos<span class="brand-suffix"> mac lab</span></span></a>
 <nav class="site-nav" aria-label="Results">
 {{range .Row1}}<a href="{{href .Path}}"{{if eq .ID $.Nav}} class="current" aria-current="page"{{end}}>{{.Label}}</a>
 {{end}}</nav>
@@ -40,9 +40,9 @@
 {{template "main" .}}
 </main>
 <footer class="site-footer">
-<p>Published data: <a href="{{href "/data"}}">CC0</a>. <a href="https://github.com/omacom/omarchy-maclab">Source</a>.</p>
+<p>Published data: <a href="{{href "/data"}}">CC0</a>. <a href="https://github.com/AaryanSinghChauhan09/sigmaos-maclab">Source</a>.</p>
 <p><a href="{{href "/terms"}}">Terms</a> · <a href="{{href "/privacy"}}">Privacy</a></p>
-<p class="dim">The Omarchy name and logo belong to the Omarchy project and are used with permission. Inter and JetBrains Mono are under the SIL Open Font License.</p>
+<p class="dim">The SigmaOS name and logo belong to the SigmaOS project and are used with permission. Inter and JetBrains Mono are under the SIL Open Font License.</p>
 </footer>
 </body>
 </html>

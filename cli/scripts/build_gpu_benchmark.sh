@@ -3,10 +3,10 @@
 set -euo pipefail
 umask 022
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
-src=$root/cli/omarchy_m_test/gpu_native
+src=$root/cli/sigmaos_m_test/gpu_native
 dest=${1:?Usage: build_gpu_benchmark.sh OUTPUT_DIRECTORY}
 mkdir -p -- "$dest"
-scratch=$(mktemp -d "${TMPDIR:-/tmp}/omarchy-gpu-build.XXXXXXXX")
+scratch=$(mktemp -d "${TMPDIR:-/tmp}/sigmaos-gpu-build.XXXXXXXX")
 trap 'rm -rf -- "$scratch"' EXIT
 for file in compute.comp fullscreen.vert raster.frag texture.frag; do
   glslangValidator -V --target-env vulkan1.0 "$src/$file" -o "$scratch/$file.spv"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The old site's name, omarchy-m-testing.org, on Cloudflare (the Cutover's
+# The old site's name, sigmaos-m-testing.org, on Cloudflare (the Cutover's
 # steps 19 and 25; spec section 16, "The old world's end"). Nothing here is
 # applied before the day.
 #
@@ -22,7 +22,7 @@
 # zone --apply reads the records at Porkbun, whose two keys come from
 # --porkbun-keys FILE (see lib.sh), and needs CLOUDFLARE_ACCOUNT_ID in
 # lab.env to make the zone. It moves no nameserver: that is nameservers.sh,
-# started by the owner with DOMAIN=omarchy-m-testing.org. The address
+# started by the owner with DOMAIN=sigmaos-m-testing.org. The address
 # records of the apex and www are proxied, so that the certificate is
 # Cloudflare's and the redirect rule can answer; every other record is as
 # it was. The redirect is a rule and nothing else: no Worker, and the lab

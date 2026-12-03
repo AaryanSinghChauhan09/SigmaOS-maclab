@@ -3,28 +3,28 @@
 # what macOS has.
 # shellcheck shell=bash disable=SC2034
 
-RELEASE_SIGNER="release@omarchy-m-testing.org"
-RELEASE_NAMESPACE="omarchy-m-test-release"
+RELEASE_SIGNER="release@sigmaos-m-testing.org"
+RELEASE_NAMESPACE="sigmaos-m-test-release"
 RELEASE_BUNDLE="lab-server-darwin-arm64.tar.gz"
 RELEASE_TAG='^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$'
-RELEASE_URL="https://github.com/omacom/omarchy-maclab/releases/download"
+RELEASE_URL="https://github.com/AaryanSinghChauhan09/sigmaos-maclab/releases/download"
 
-LAB_HOST="lab.omarchy-mac.org"
-LABD_LABEL="org.omarchy-mac.lab.labd"
+LAB_HOST="lab.sigmaos-mac.org"
+LABD_LABEL="org.sigmaos-mac.lab.labd"
 LABD_LISTEN="127.0.0.1:7770"
 OOBD_LABEL="com.maclab.oobd"
 OOBD_LISTEN="127.0.0.1:7780"
 RESET_TOOL_NAME="macvdmtool"
-CLOUDFLARED_LABEL="org.omarchy-mac.lab.cloudflared"
+CLOUDFLARED_LABEL="org.sigmaos-mac.lab.cloudflared"
 FRONT_DOOR="https://$LAB_HOST"
-SIGNAL_LABEL="org.omarchy-mac.lab.signal-cli"
-LITESTREAM_LABEL="org.omarchy-mac.lab.litestream"
-BACKUP_LABEL="org.omarchy-mac.lab.backup"
-DRILL_LABEL="org.omarchy-mac.lab.restore-drill"
-DEAD_MAN_LABEL="org.omarchy-mac.lab.dead-man"
+SIGNAL_LABEL="org.sigmaos-mac.lab.signal-cli"
+LITESTREAM_LABEL="org.sigmaos-mac.lab.litestream"
+BACKUP_LABEL="org.sigmaos-mac.lab.backup"
+DRILL_LABEL="org.sigmaos-mac.lab.restore-drill"
+DEAD_MAN_LABEL="org.sigmaos-mac.lab.dead-man"
 # tailscaled, the open-source daemon, in place of the Standalone app; the
 # tag the mini joins the tailnet under, so that its key does not expire.
-TAILSCALED_LABEL="org.omarchy-mac.lab.tailscaled"
+TAILSCALED_LABEL="org.sigmaos-mac.lab.tailscaled"
 TAILNET_TAG="tag:lab"
 # Where the checks kept outside the house are pinged: healthchecks.io.
 CHECKS_AT="https://hc-ping.com"
@@ -37,8 +37,8 @@ FORMULA_LIST="https://formulae.brew.sh/api/formula"
 TAP_FILES="https://raw.githubusercontent.com"
 # The Builder, and the daemon that starts container's server for it and
 # keeps it up. The volumes are the sizes of the spec.
-CONTAINER_LABEL="org.omarchy-mac.lab.container"
-BUILDER_LABEL="org.omarchy-mac.lab.builder"
+CONTAINER_LABEL="org.sigmaos-mac.lab.container"
+BUILDER_LABEL="org.sigmaos-mac.lab.builder"
 BUILDER_VOLUMES="maclab-cache:40G maclab-pkgcache:120G"
 # The two images: the name, lab-builder's option for it and the folder of
 # the build it is made from. Each is tagged by what it is made from
@@ -105,7 +105,7 @@ BEFORE_DEPLOY="$LAB_HOME/before-deploy"
 # over the restart of the mini. Its second half is started by a LaunchDaemon
 # that it installs before the restart and removes when it is done.
 MAINTENANCE="$LAB_ROOT/maintenance"
-MAINTENANCE_LABEL="org.omarchy-mac.lab.maintenance"
+MAINTENANCE_LABEL="org.sigmaos-mac.lab.maintenance"
 # Backups. The live databases stay out of restic: it carries the copies the
 # nightly run makes in snapshots/. What the guest and R2 are reached with is
 # in one folder only the lab account reads.

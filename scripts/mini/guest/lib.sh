@@ -7,9 +7,9 @@ RESTIC_USER=restic
 SFTP_USER=litestream
 MIRROR_USER=mirror
 ROOT_USER=root
-REPOSITORY_URL="https://github.com/omacom/omarchy-maclab.git"
-RELEASES_API="https://api.github.com/repos/omacom/omarchy-maclab/releases"
-RELEASES_FILES="https://github.com/omacom/omarchy-maclab/releases/download/"
+REPOSITORY_URL="https://github.com/AaryanSinghChauhan09/sigmaos-maclab.git"
+RELEASES_API="https://api.github.com/repos/AaryanSinghChauhan09/sigmaos-maclab/releases"
+RELEASES_FILES="https://github.com/AaryanSinghChauhan09/sigmaos-maclab/releases/download/"
 
 # The tests stand a folder in for / (LAB_GUEST_ROOT) and the account running
 # them in for every account; sudo drops the variable.

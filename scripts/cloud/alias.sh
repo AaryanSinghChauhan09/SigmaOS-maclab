@@ -12,7 +12,7 @@
 #                               exit 1 while it is still there
 #
 #   --name HOST        another name than the Alias: only a throwaway name
-#                      under omarchy-m-testing.org, for the rehearsal
+#                      under sigmaos-m-testing.org, for the rehearsal
 #                      (scripts/cutover/alias-rehearsal)
 #   --token-file FILE  the Cloudflare API token, in a file only you can read;
 #                      without it the script asks, and does not show it
@@ -29,7 +29,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 parse_mode "$@"
 set -- ${ARGS[@]+"${ARGS[@]}"}
 
-REHEARSAL_DOMAIN="omarchy-m-testing.org"
+REHEARSAL_DOMAIN="sigmaos-m-testing.org"
 NAME="$ALIAS_HOST"
 WANT=present
 while (( $# )); do
@@ -45,7 +45,7 @@ while (( $# )); do
   shift
 done
 if [[ $NAME != "$ALIAS_HOST" ]]; then
-  [[ $NAME =~ ^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.omarchy-m-testing\.org$ && $NAME != "www.$REHEARSAL_DOMAIN" ]] ||
+  [[ $NAME =~ ^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.sigmaos-m-testing\.org$ && $NAME != "www.$REHEARSAL_DOMAIN" ]] ||
     die "the lab has one Alias, $ALIAS_HOST. --name takes only a throwaway name under $REHEARSAL_DOMAIN, such as alias-rehearsal.$REHEARSAL_DOMAIN. Nothing was sent"
 fi
 

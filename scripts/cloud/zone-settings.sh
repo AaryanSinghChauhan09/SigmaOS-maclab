@@ -8,7 +8,7 @@
 #
 #   --token-file FILE     the Cloudflare API token, in a file only you can
 #                         read; without it the script asks, and does not show it
-#   --forward-to MAILBOX  where privacy@omarchy-mac.org is forwarded. --apply
+#   --forward-to MAILBOX  where privacy@sigmaos-mac.org is forwarded. --apply
 #                         needs it; with --check the rule must name it
 #
 # Set and checked: each setting that is off or on, the one skip rule, the one

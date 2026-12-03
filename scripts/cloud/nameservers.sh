@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Point $DOMAIN (omarchy-mac.org unless DOMAIN is set) at the pair of
+# Point $DOMAIN (sigmaos-mac.org unless DOMAIN is set) at the pair of
 # nameservers Cloudflare gave its zone.
 #
 #   nameservers.sh            print the API calls; send nothing

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "tool": {
-    "name": "omarchy-m-test",
+    "name": "sigmaos-m-test",
     "version": "0.2.0"
   },
   "consent_version": 6,
@@ -25,19 +25,19 @@
     },
     "packages": [
       {
-        "name": "omarchy",
+        "name": "sigmaos",
         "version": "4.0.0.alpha.quattro.r1790484851.g0052582276d9-1.362956774610001"
       },
       {
-        "name": "omarchy-settings",
+        "name": "sigmaos-settings",
         "version": "4.0.0.alpha.quattro.r1790484851.g0052582276d9-1.362956774610001"
       },
       {
-        "name": "omarchy-mac",
+        "name": "sigmaos-mac",
         "version": "0.1.0-5.362956774610001"
       },
       {
-        "name": "omarchy-mac-boot",
+        "name": "sigmaos-mac-boot",
         "version": "20260926-1.362956774610001"
       },
       {
@@ -703,10 +703,10 @@
       "classification": {
         "outcome": "works",
         "feature": "boot-chain",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -720,10 +720,10 @@
       "classification": {
         "outcome": "works",
         "feature": "boot-chain",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -732,17 +732,17 @@
       "kind": "automatic",
       "status": "pass",
       "evidence": [
-        "INFO  boot-file        <hex>  /boot/efi/EFI/Linux/omarchy_linux-aurora.efi",
+        "INFO  boot-file        <hex>  /boot/efi/EFI/Linux/sigmaos_linux-aurora.efi",
         "INFO  boot-file        <hex>  /boot/efi/limine.conf",
         "INFO  boot-file        <hex>  /boot/efi/m1n1/boot.bin"
       ],
       "classification": {
         "outcome": "works",
         "feature": "boot-chain",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -756,10 +756,10 @@
       "classification": {
         "outcome": "works",
         "feature": "disk-encryption",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -768,15 +768,15 @@
       "kind": "automatic",
       "status": "pass",
       "evidence": [
-        "PASS  repos            omarchy asahi-alarm core extra alarm aur"
+        "PASS  repos            sigmaos asahi-alarm core extra alarm aur"
       ],
       "classification": {
         "outcome": "works",
         "feature": "package-repositories",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -785,15 +785,15 @@
       "kind": "automatic",
       "status": "pass",
       "evidence": [
-        "PASS  kernel-repo      linux-aurora updates from [omarchy]"
+        "PASS  kernel-repo      linux-aurora updates from [sigmaos]"
       ],
       "classification": {
         "outcome": "works",
         "feature": "package-repositories",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -807,10 +807,10 @@
       "classification": {
         "outcome": "works",
         "feature": "first-boot-hardware-setup",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -819,19 +819,19 @@
       "kind": "automatic",
       "status": "pass",
       "evidence": [
-        "omarchy-provision-hardware.service is disabled on this image by design: omarchy-mac-first-boot runs the deferred hardware setup (20-mac-first-boot.conf)",
-        "2026-09-27T17:20:05+10:00 <hostname> omarchy-mac-first-boot[6454]: Creating this Mac's package keyring...",
-        "2026-09-27T17:20:19+10:00 <hostname> omarchy-mac-first-boot[6454]: Ready for account setup.",
-        "2026-09-27T17:20:19+10:00 <hostname> systemd[1]: Finished Omarchy first boot: finish this Mac's image, then owner setup.",
-        "nothing left queued (/var/lib/omarchy/image/deferred-steps is gone)"
+        "sigmaos-provision-hardware.service is disabled on this image by design: sigmaos-mac-first-boot runs the deferred hardware setup (20-mac-first-boot.conf)",
+        "2026-09-27T17:20:05+10:00 <hostname> sigmaos-mac-first-boot[6454]: Creating this Mac's package keyring...",
+        "2026-09-27T17:20:19+10:00 <hostname> sigmaos-mac-first-boot[6454]: Ready for account setup.",
+        "2026-09-27T17:20:19+10:00 <hostname> systemd[1]: Finished SigmaOS first boot: finish this Mac's image, then owner setup.",
+        "nothing left queued (/var/lib/sigmaos/image/deferred-steps is gone)"
       ],
       "classification": {
         "outcome": "works",
         "feature": "first-boot-hardware-setup",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -840,15 +840,15 @@
       "kind": "automatic",
       "status": "pass",
       "evidence": [
-        "PASS  vendor-firmware  omarchy-vendor-firmware.service finished in this boot"
+        "PASS  vendor-firmware  sigmaos-vendor-firmware.service finished in this boot"
       ],
       "classification": {
         "outcome": "works",
         "feature": "vendor-firmware",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -862,10 +862,10 @@
       "classification": {
         "outcome": "works",
         "feature": "system-services",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -879,10 +879,10 @@
       "classification": {
         "outcome": "works",
         "feature": "snapshots",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -912,10 +912,10 @@
       "classification": {
         "outcome": "works",
         "feature": "firmware-loading",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1179,11 +1179,11 @@
       "classification": {
         "outcome": "works",
         "feature": "notch-bar",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "upstream",
           "aurora": "asahi",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1198,11 +1198,11 @@
       "classification": {
         "outcome": "not-tested",
         "feature": "notch-bar",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "upstream",
           "aurora": "asahi",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1303,11 +1303,11 @@
       "classification": {
         "outcome": "works",
         "feature": "speaker-protection",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "linux-asahi",
           "aurora": "asahi",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1321,11 +1321,11 @@
       "classification": {
         "outcome": "works",
         "feature": "speaker-protection",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "linux-asahi",
           "aurora": "asahi",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1339,11 +1339,11 @@
       "classification": {
         "outcome": "works",
         "feature": "mic-mapping",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "linux-asahi",
           "aurora": "asahi",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1352,7 +1352,7 @@
       "kind": "automatic",
       "status": "pass",
       "evidence": [
-        "default input: omarchy_asahi_mic",
+        "default input: sigmaos_asahi_mic",
         "captured 65536 samples: peak 276, rms 66.4 (16-bit)"
       ],
       "classification": {
@@ -1433,11 +1433,11 @@
       "classification": {
         "outcome": "works",
         "feature": "iwd-wifi-backend",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "upstream",
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1485,11 +1485,11 @@
       "classification": {
         "outcome": "not-tested",
         "feature": "wifi-5ghz-first-join",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "upstream",
           "aurora": "asahi",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1520,11 +1520,11 @@
       "classification": {
         "outcome": "not-tested",
         "feature": "clamshell",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "linux-asahi",
           "aurora": "supported",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1588,11 +1588,11 @@
       "classification": {
         "outcome": "works",
         "feature": "auto-keyboard-light",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "upstream",
           "aurora": "asahi",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1609,11 +1609,11 @@
       "classification": {
         "outcome": "not-tested",
         "feature": "auto-keyboard-light",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "upstream",
           "aurora": "asahi",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },
@@ -1949,11 +1949,11 @@
       "kind": "automatic",
       "status": "fail",
       "evidence": [
-        "`omarchy-battery-charge-limit` shows 100%, as the SMC has",
-        "omarchy-mac's udev rule and helper that restore a saved limit at boot are installed",
+        "`sigmaos-battery-charge-limit` shows 100%, as the SMC has",
+        "sigmaos-mac's udev rule and helper that restore a saved limit at boot are installed",
         "nothing saved in /etc/udev/macsmc-battery.conf",
-        "`omarchy battery charge limit 80`: the SMC reads back 100% (charging restarts at 100%), nothing saved for the next boot",
-        "`omarchy battery charge limit 100`: the SMC reads back 100% (charging restarts at 100%)",
+        "`sigmaos battery charge limit 80`: the SMC reads back 100% (charging restarts at 100%), nothing saved for the next boot",
+        "`sigmaos battery charge limit 100`: the SMC reads back 100% (charging restarts at 100%)",
         "80% didn't stick",
         "80% wasn't saved in /etc/udev/macsmc-battery.conf, so the next boot wouldn't keep it",
         "the saved limit put back as it was (no /etc/udev/macsmc-battery.conf)"
@@ -1961,11 +1961,11 @@
       "classification": {
         "outcome": "fails",
         "feature": "battery-charge-limit",
-        "layer": "omarchy",
+        "layer": "sigmaos",
         "expected": {
           "asahi": "upstream",
           "aurora": "asahi",
-          "omarchy": "supported"
+          "sigmaos": "supported"
         }
       }
     },

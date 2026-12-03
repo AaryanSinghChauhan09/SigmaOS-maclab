@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build every file of a Lab release, unsigned: release/build.sh OUTDIR
 #
-#   OUTDIR/omarchy-m-test.tar.gz   the test tool; unpacks to omarchy-m-test/
+#   OUTDIR/sigmaos-m-test.tar.gz   the test tool; unpacks to sigmaos-m-test/
 #   OUTDIR/VERSION                 its number on its own, which the tool's
 #                                  newer-release check reads
 #   OUTDIR/lab-darwin-arm64, lab-linux-arm64, lab-linux-amd64
@@ -18,8 +18,8 @@
 #   OUTDIR/.stage/                 the bundle unpacked, for release/sign.sh
 #
 # LAB_RELEASE is the tag being built, vX.Y.Z or vX.Y.Z-rc.N. It is the one
-# number of a Lab release: stamped into omarchy-m-test (over TOOL_VERSION in
-# cli/omarchy_m_test/__init__.py), lab and labd, and into lab-agent beside the
+# number of a Lab release: stamped into sigmaos-m-test (over TOOL_VERSION in
+# cli/sigmaos_m_test/__init__.py), lab and labd, and into lab-agent beside the
 # agent's own. With no LAB_RELEASE the Go commands say "dev" and the test tool
 # keeps the tree's number.
 #
@@ -31,11 +31,11 @@
 # and its Out-of-band controller refuses every reset: the release workflow
 # always gives one.
 #
-# The tarball unpacks with bin/, the omarchy_m_test package (the feature
-# catalogue bundled as omarchy_m_test/catalogue.json, Asahi's reference kernel
-# config as omarchy_m_test/asahi-kernel/, omarchy-mac's check scripts under
-# omarchy_m_test/vendor/, the on-screen video check under
-# omarchy_m_test/testcard/) and VERSION. The bundle holds bin/ (labd, oobd and
+# The tarball unpacks with bin/, the sigmaos_m_test package (the feature
+# catalogue bundled as sigmaos_m_test/catalogue.json, Asahi's reference kernel
+# config as sigmaos_m_test/asahi-kernel/, sigmaos-mac's check scripts under
+# sigmaos_m_test/vendor/, the on-screen video check under
+# sigmaos_m_test/testcard/) and VERSION. The bundle holds bin/ (labd, oobd and
 # lab-builder for the mini, the reset tool, the lab-agent handed to Macs), builder/, deploy/,
 # scripts/mini/, texts/ (the Volunteer's terms and the privacy statement, the
 # files labd serves at /terms and /privacy), VERSION (the tag) and NOTES (the
@@ -50,7 +50,7 @@ repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 gnu_tools
 die() { echo "release/build.sh: $*" >&2; exit 1; }
 
-version="$(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import omarchy_m_test as t; print(t.TOOL_VERSION)' "$repo/cli")"
+version="$(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import sigmaos_m_test as t; print(t.TOOL_VERSION)' "$repo/cli")"
 tag="${LAB_RELEASE:-}"
 if [[ -n $tag ]]; then
   [[ $tag =~ $RELEASE_TAG ]] || die "$tag is not a Lab release's tag (vX.Y.Z or vX.Y.Z-rc.N)"
@@ -67,27 +67,27 @@ key="$(release_key "$signers")"
 out="$(mkdir -p "$1" && cd "$1" && pwd)"
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
-root="$stage/omarchy-m-test"
-mkdir -p "$root/bin" "$root/omarchy_m_test"
-install -m 0755 "$repo/cli/bin/omarchy-m-test" "$root/bin/omarchy-m-test"
-install -m 0644 "$repo"/cli/omarchy_m_test/*.py "$root/omarchy_m_test/"
+root="$stage/sigmaos-m-test"
+mkdir -p "$root/bin" "$root/sigmaos_m_test"
+install -m 0755 "$repo/cli/bin/sigmaos-m-test" "$root/bin/sigmaos-m-test"
+install -m 0644 "$repo"/cli/sigmaos_m_test/*.py "$root/sigmaos_m_test/"
 if [[ -n $tag ]]; then
-  sed -E "s/^TOOL_VERSION = \".*\"\$/TOOL_VERSION = \"$version\"/" "$repo/cli/omarchy_m_test/__init__.py" > "$root/omarchy_m_test/__init__.py"
-  grep -qxF "TOOL_VERSION = \"$version\"" "$root/omarchy_m_test/__init__.py" || die "couldn't stamp $version into the test tool"
+  sed -E "s/^TOOL_VERSION = \".*\"\$/TOOL_VERSION = \"$version\"/" "$repo/cli/sigmaos_m_test/__init__.py" > "$root/sigmaos_m_test/__init__.py"
+  grep -qxF "TOOL_VERSION = \"$version\"" "$root/sigmaos_m_test/__init__.py" || die "couldn't stamp $version into the test tool"
 fi
-install -m 0644 "$repo/catalogue/catalogue.json" "$root/omarchy_m_test/catalogue.json"
-mkdir -p "$root/omarchy_m_test/asahi-kernel"
-install -m 0644 "$repo/catalogue/asahi-kernel/source.json" "$repo/catalogue/asahi-kernel/config" "$root/omarchy_m_test/asahi-kernel/"
-mkdir -p "$root/omarchy_m_test/macos-reference"
-install -m 0644 "$repo"/catalogue/macos-reference/*.json "$root/omarchy_m_test/macos-reference/"
-# Vendored check scripts and the video test card script (omarchy_m_test/bundled.py runs them), modes kept.
-(cd "$repo/cli/omarchy_m_test" && find vendor testcard gpu_native gl_spec -type f ! -name '*.pyc' ! -path '*/__pycache__/*' ! -path '*/bin/*' | sort | while read -r f; do
-  install -D -m "$([[ -x $f ]] && echo 0755 || echo 0644)" "$f" "$root/omarchy_m_test/$f"
+install -m 0644 "$repo/catalogue/catalogue.json" "$root/sigmaos_m_test/catalogue.json"
+mkdir -p "$root/sigmaos_m_test/asahi-kernel"
+install -m 0644 "$repo/catalogue/asahi-kernel/source.json" "$repo/catalogue/asahi-kernel/config" "$root/sigmaos_m_test/asahi-kernel/"
+mkdir -p "$root/sigmaos_m_test/macos-reference"
+install -m 0644 "$repo"/catalogue/macos-reference/*.json "$root/sigmaos_m_test/macos-reference/"
+# Vendored check scripts and the video test card script (sigmaos_m_test/bundled.py runs them), modes kept.
+(cd "$repo/cli/sigmaos_m_test" && find vendor testcard gpu_native gl_spec -type f ! -name '*.pyc' ! -path '*/__pycache__/*' ! -path '*/bin/*' | sort | while read -r f; do
+  install -D -m "$([[ -x $f ]] && echo 0755 || echo 0644)" "$f" "$root/sigmaos_m_test/$f"
 done)
 # Native helper inclusion is explicit; source-only archives report it unsupported.
 # Release CI builds one AArch64 helper, not a compiler/install step on users' Macs.
-if [[ -n ${OMARCHY_GPU_BINARY_DIR:-} ]]; then
-  python3 - "$OMARCHY_GPU_BINARY_DIR" "$repo/cli/omarchy_m_test/gpu_native" <<'PY'
+if [[ -n ${SIGMAOS_GPU_BINARY_DIR:-} ]]; then
+  python3 - "$SIGMAOS_GPU_BINARY_DIR" "$repo/cli/sigmaos_m_test/gpu_native" <<'PY'
 import hashlib,json,pathlib,struct,sys
 base=pathlib.Path(sys.argv[1]);p=base/'gpu-benchmark-vulkan';b=p.read_bytes();j=json.loads((base/'gpu-benchmark-build.json').read_text())
 assert b[:6]==b'\x7fELF\x02\x01' and struct.unpack_from('<H',b,18)[0]==183,'release helper must be AArch64'
@@ -97,14 +97,14 @@ sources={name:hashlib.sha256((src/name).read_bytes()).hexdigest() for name in na
 assert sources==j['sources'],'helper was built from different packaged sources'
 assert hashlib.sha256(json.dumps(sources,sort_keys=True,separators=(',',':')).encode()).hexdigest()==j['source_sha256']
 PY
-  install -Dm755 "$OMARCHY_GPU_BINARY_DIR/gpu-benchmark-vulkan" "$root/omarchy_m_test/gpu_native/bin/gpu-benchmark-vulkan"
-  install -Dm644 "$OMARCHY_GPU_BINARY_DIR/gpu-benchmark-build.json" "$root/omarchy_m_test/gpu_native/bin/gpu-benchmark-build.json"
+  install -Dm755 "$SIGMAOS_GPU_BINARY_DIR/gpu-benchmark-vulkan" "$root/sigmaos_m_test/gpu_native/bin/gpu-benchmark-vulkan"
+  install -Dm644 "$SIGMAOS_GPU_BINARY_DIR/gpu-benchmark-build.json" "$root/sigmaos_m_test/gpu_native/bin/gpu-benchmark-build.json"
 fi
 printf '%s\n' "$version" > "$root/VERSION"
 
 # Reproducible: fixed order, owners and times.
 epoch="${SOURCE_DATE_EPOCH:-$(git -C "$repo" log -1 --format=%ct 2>/dev/null || echo 0)}"
-pack "$stage" omarchy-m-test "$epoch" > "$out/omarchy-m-test.tar.gz"
+pack "$stage" sigmaos-m-test "$epoch" > "$out/sigmaos-m-test.tar.gz"
 printf '%s\n' "$version" > "$out/VERSION"
 
 # lab for its three machines, and the mini's bundle.
@@ -130,7 +130,7 @@ printf '%s\n' "$epoch" > "$out/.stage/epoch"
 pack "$out/.stage" lab-server "$epoch" > "$out/$RELEASE_BUNDLE"
 runner="$out/.stage/lab-macos-runner"
 install -m 0755 "$repo/release/macos-runner/install.sh" "$runner/install.sh"
-install -m 0644 "$repo/release/macos-runner/org.omarchy.maclab.macos-runner.plist" "$runner/"
+install -m 0644 "$repo/release/macos-runner/org.sigmaos.maclab.macos-runner.plist" "$runner/"
 install -m 0644 "$repo/LICENSE" "$runner/"
 printf '%s\n' "${tag:-dev}" > "$runner/VERSION"
 pack "$out/.stage" lab-macos-runner "$epoch" > "$out/$RELEASE_MACOS_RUNNER"
@@ -144,4 +144,4 @@ install -m 0644 "$repo/LICENSE" "$repo/THIRD_PARTY_NOTICES.md" "$ctl/"
 printf '%s\n' "${tag:-dev}" > "$ctl/VERSION"
 pack "$stage" lab-controller "$epoch" > "$out/$RELEASE_CONTROLLER"
 
-echo "built ${tag:-omarchy-m-test $version and a dev Lab release}, unsigned: $out"
+echo "built ${tag:-sigmaos-m-test $version and a dev Lab release}, unsigned: $out"

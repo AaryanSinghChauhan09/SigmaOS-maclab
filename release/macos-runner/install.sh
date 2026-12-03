@@ -11,14 +11,14 @@
 # hands when the run does not report in time.
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-label=org.omarchy.maclab.macos-runner
+label=org.sigmaos.maclab.macos-runner
 plist=/Library/LaunchDaemons/$label.plist
 [[ $(uname -s) == Darwin ]] || { echo "install.sh: for macOS" >&2; exit 1; }
 [[ $EUID -eq 0 ]] || { echo "install.sh: run with sudo" >&2; exit 1; }
 if [[ ${1:-} == --uninstall ]]; then
   launchctl bootout system "$plist" 2>/dev/null || true
   rm -f "$plist" /usr/local/lab/bin/lab-macos-runner
-  rm -rf "/Library/Application Support/Omarchy Mac Lab"
+  rm -rf "/Library/Application Support/SigmaOS Mac Lab"
   echo "lab-macos-runner removed"
   exit 0
 fi

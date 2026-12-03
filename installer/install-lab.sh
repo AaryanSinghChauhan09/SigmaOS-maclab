@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Install or update lab, the command line of Omarchy Mac Lab.
+# Install or update lab, the command line of SigmaOS Mac Lab.
 #
-#   curl -fsSL https://lab.omarchy-mac.org/install/lab | bash
+#   curl -fsSL https://lab.sigmaos-mac.org/install/lab | bash
 #
 # Downloads the latest Lab release's lab for this machine (macOS on Apple
 # Silicon, Linux on arm64 or x86-64), verifies its signature against the
@@ -9,21 +9,21 @@
 # ~/.local/bin/lab. Running it again updates in place. Nothing else changes,
 # and nothing needs root.
 #
-# A lab already at ~/.local/bin/lab that is not Omarchy Mac Lab's (a build of
+# A lab already at ~/.local/bin/lab that is not SigmaOS Mac Lab's (a build of
 # maclab's own, for another lab) is never replaced: the install stops.
 #
-# OMARCHY_LAB_RELEASES overrides where the release is downloaded from; the
+# SIGMAOS_LAB_RELEASES overrides where the release is downloaded from; the
 # signature is still checked against the pinned key.
 
 # Everything runs inside main, so a download cut short never runs half a script.
 main() {
   set -euo pipefail
 
-  local releases="${OMARCHY_LAB_RELEASES:-https://github.com/omacom/omarchy-maclab/releases/latest/download}"
-  local signer="release@omarchy-m-testing.org"
-  local namespace="omarchy-m-test-release"
+  local releases="${SIGMAOS_LAB_RELEASES:-https://github.com/AaryanSinghChauhan09/sigmaos-maclab/releases/latest/download}"
+  local signer="release@sigmaos-m-testing.org"
+  local namespace="sigmaos-m-test-release"
   # The release signing public key, the same one every file of a Lab release is checked against.
-  local allowed_signer='release@omarchy-m-testing.org namespaces="omarchy-m-test-release" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKHA9ywzf4hxAd5Ohzw8tRg5i2lxHAxp2mDV0PWi5o0u'
+  local allowed_signer='release@sigmaos-m-testing.org namespaces="sigmaos-m-test-release" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKHA9ywzf4hxAd5Ohzw8tRg5i2lxHAxp2mDV0PWi5o0u'
 
   local bin_dir="$HOME/.local/bin"
   local bin="$bin_dir/lab"
@@ -54,19 +54,19 @@ main() {
   local file="lab-$os-$arch"
 
   # Global, not local: the EXIT trap runs after main has returned.
-  OMARCHY_LAB_WORK="$(mktemp -d)"
-  trap 'rm -rf "$OMARCHY_LAB_WORK"' EXIT
-  local work="$OMARCHY_LAB_WORK"
+  SIGMAOS_LAB_WORK="$(mktemp -d)"
+  trap 'rm -rf "$SIGMAOS_LAB_WORK"' EXIT
+  local work="$SIGMAOS_LAB_WORK"
 
-  # What is there now. Ours answers `lab version` by naming Omarchy Mac Lab;
+  # What is there now. Ours answers `lab version` by naming SigmaOS Mac Lab;
   # it is asked in an empty home with no login, so it reaches no lab.
   local previous=""
   if [[ -e "$bin" || -L "$bin" ]]; then
     mkdir -p "$work/home"
     local said=""
     said="$(env -i HOME="$work/home" XDG_CONFIG_HOME="$work/home/.config" PATH="$PATH" "$bin" version 2>/dev/null || true)"
-    if [[ "$said" != "lab "* || "$said" != *"Omarchy Mac Lab"* ]]; then
-      echo "$bin is not Omarchy Mac Lab's lab (it may be a lab built for another lab), so it was left alone. Nothing was installed." >&2
+    if [[ "$said" != "lab "* || "$said" != *"SigmaOS Mac Lab"* ]]; then
+      echo "$bin is not SigmaOS Mac Lab's lab (it may be a lab built for another lab), so it was left alone. Nothing was installed." >&2
       echo "Move it to a name of your choosing, then run this again." >&2
       exit 1
     fi
@@ -81,7 +81,7 @@ main() {
   printf '%s\n' "$allowed_signer" > "$work/allowed_signers"
   if ! ssh-keygen -Y verify -f "$work/allowed_signers" -I "$signer" -n "$namespace" \
       -s "$work/$file.sig" < "$work/$file" > "$work/verify.log" 2>&1; then
-    echo "The download's signature doesn't match the release key of Omarchy Mac Lab. Nothing was installed." >&2
+    echo "The download's signature doesn't match the release key of SigmaOS Mac Lab. Nothing was installed." >&2
     sed 's/^/  /' "$work/verify.log" >&2
     exit 1
   fi
@@ -112,8 +112,8 @@ main() {
   fi
 
   case ":$PATH:" in
-    *":$bin_dir:"*) echo "Log in with: lab login https://lab.omarchy-mac.org" ;;
-    *) echo "Log in with: $bin login https://lab.omarchy-mac.org (add $bin_dir to your PATH to type just lab)" ;;
+    *":$bin_dir:"*) echo "Log in with: lab login https://lab.sigmaos-mac.org" ;;
+    *) echo "Log in with: $bin login https://lab.sigmaos-mac.org (add $bin_dir to your PATH to type just lab)" ;;
   esac
 }
 

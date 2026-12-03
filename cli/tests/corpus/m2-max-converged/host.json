@@ -1,9 +1,9 @@
 {
   "description": "MacBook Pro (16-inch, M2 Max, 2023) on converged image 4, over SSH: raw host answers for record mode",
-  "source": "Real run of omarchy-m-test 0.1.3 --dry-run --record on the M2 Max, 2026-09-27 (Brisbane), over SSH with nobody at the Mac, a few minutes after a fresh install of converged image 4 (omarchy 4.0.0 quattro, omarchy-mac 0.1.0, linux-aurora 7.1.12.aurora2-10, Limine, LUKS root). vulkan-tools and mesa-utils aren't installed. Every answer is what the Mac gave, except the camera, function-key and ports answers (checks added after this run): those are stand-ins, noted on each entry, until the next dogfood run records them.",
+  "source": "Real run of sigmaos-m-test 0.1.3 --dry-run --record on the M2 Max, 2026-09-27 (Brisbane), over SSH with nobody at the Mac, a few minutes after a fresh install of converged image 4 (sigmaos 4.0.0 quattro, sigmaos-mac 0.1.0, linux-aurora 7.1.12.aurora2-10, Limine, LUKS root). vulkan-tools and mesa-utils aren't installed. Every answer is what the Mac gave, except the camera, function-key and ports answers (checks added after this run): those are stand-ins, noted on each entry, until the next dogfood run records them.",
   "pseudonymized": "Committed evidence is pseudonymized: record mode saved it scrubbed, and every placeholder (<hostname>, <user>, <home>, <ssid>, <ip>, <mac>, <uuid>, <hex>, <disk>, <email>, <serial>) was swapped back for a same-shape decoy, so rerunning record mode over it exercises the scrubber and gives the recording the Mac saved. The saved connections are three decoys (Wi-Fi, a bridge and a tunnel) plus NetworkManager's own \"Wired connection 1\" and lo. The bridge and tunnel decoys stand in for their interface names: those aren't personal and are no longer learned as network names, so they aren't in 'forbidden'; log lines where record mode had already turned them into <ssid> keep the Wi-Fi decoy. NetworkManager's <info> is its own. 'forbidden' lists the decoys and the lab hostname. The camera module's serial in the ISP's log lines is swapped for a fake of the same shape too.",
   "forbidden": [
-    "omarchy-m2-max",
+    "sigmaos-m2-max",
     "kestrel",
     "/home/kestrel",
     "Wattlebird-5G",
@@ -60,13 +60,13 @@
       "argv": [
         "pacman",
         "-Q",
-        "omarchy",
-        "omarchy-dev",
-        "omarchy-settings",
-        "omarchy-settings-dev",
-        "omarchy-mac",
-        "omarchy-mac-boot",
-        "omarchy-mac-keyring",
+        "sigmaos",
+        "sigmaos-dev",
+        "sigmaos-settings",
+        "sigmaos-settings-dev",
+        "sigmaos-mac",
+        "sigmaos-mac-boot",
+        "sigmaos-mac-keyring",
         "linux-aurora",
         "linux-asahi",
         "m1n1",
@@ -80,8 +80,8 @@
         "alsa-ucm-conf-asahi"
       ],
       "returncode": 1,
-      "stdout": "omarchy 4.0.0.alpha.quattro.r1790420202.g1937418f520b-1.362376005140001\nomarchy-settings 4.0.0.alpha.quattro.r1790420202.g1937418f520b-1.362376005140001\nomarchy-mac 0.1.0-5.362376005140001\nomarchy-mac-boot 20260926-1.362376005140001\nlinux-aurora 7.1.12.aurora2-10\nlinux-aurora 7.1.12.aurora2-10\nm1n1-aurora 1.6.1.aurora1-3\nm1n1-aurora 1.6.1.aurora1-3\nuboot-asahi 2026.07.asahi2-4\nlimine 12.9.0-1\nmesa 1:26.2.3-1\nvulkan-asahi 1:26.2.3-1\nasahi-audio 4.1-1\nspeakersafetyd 2.0.1-1\nalsa-ucm-conf-asahi 10-1\n",
-      "stderr": "error: package 'omarchy-dev' was not found\nerror: package 'omarchy-settings-dev' was not found\nerror: package 'omarchy-mac-keyring' was not found\n"
+      "stdout": "sigmaos 4.0.0.alpha.quattro.r1790420202.g1937418f520b-1.362376005140001\nsigmaos-settings 4.0.0.alpha.quattro.r1790420202.g1937418f520b-1.362376005140001\nsigmaos-mac 0.1.0-5.362376005140001\nsigmaos-mac-boot 20260926-1.362376005140001\nlinux-aurora 7.1.12.aurora2-10\nlinux-aurora 7.1.12.aurora2-10\nm1n1-aurora 1.6.1.aurora1-3\nm1n1-aurora 1.6.1.aurora1-3\nuboot-asahi 2026.07.asahi2-4\nlimine 12.9.0-1\nmesa 1:26.2.3-1\nvulkan-asahi 1:26.2.3-1\nasahi-audio 4.1-1\nspeakersafetyd 2.0.1-1\nalsa-ucm-conf-asahi 10-1\n",
+      "stderr": "error: package 'sigmaos-dev' was not found\nerror: package 'sigmaos-settings-dev' was not found\nerror: package 'sigmaos-mac-keyring' was not found\n"
     },
     {
       "argv": [
@@ -122,12 +122,12 @@
     {
       "argv": [
         "journalctl",
-        "--unit=omarchy-provision-hardware.service",
+        "--unit=sigmaos-provision-hardware.service",
         "--output=short-iso",
         "--no-pager"
       ],
       "returncode": 0,
-      "stdout": "2026-09-27T00:25:06+10:00 omarchy-m2-max systemd[1]: Omarchy first-boot hardware setup deferred from the image build skipped, unmet condition check ConditionPathExists=/var/lib/omarchy/image/deferred-steps\n",
+      "stdout": "2026-09-27T00:25:06+10:00 sigmaos-m2-max systemd[1]: SigmaOS first-boot hardware setup deferred from the image build skipped, unmet condition check ConditionPathExists=/var/lib/sigmaos/image/deferred-steps\n",
       "stderr": ""
     },
     {
@@ -255,7 +255,7 @@
         "get-default-source"
       ],
       "returncode": 0,
-      "stdout": "omarchy_asahi_mic.monitor\n",
+      "stdout": "sigmaos_asahi_mic.monitor\n",
       "stderr": ""
     },
     {
@@ -265,7 +265,7 @@
         "timeout 3 parec --raw --format=s16le --channels=1 --rate=48000 --device=\"$2\" | python3 -c \"$1\"",
         "sh",
         "import array, math, sys\ndata = sys.stdin.buffer.read()\nsamples = array.array('h', data[: len(data) // 2 * 2])\nif sys.byteorder == 'big':\n    samples.byteswap()\npeak = max(map(abs, samples), default=0)\nrms = math.sqrt(sum(v * v for v in samples) / len(samples)) if samples else 0.0\nprint(f'samples {len(samples)} peak {peak} rms {rms:.1f}')\n",
-        "omarchy_asahi_mic.monitor"
+        "sigmaos_asahi_mic.monitor"
       ],
       "returncode": 0,
       "stdout": "samples 65536 peak 857 rms 75.2\n",
@@ -448,7 +448,7 @@
         "-a"
       ],
       "returncode": 0,
-      "stdout": "Linux omarchy-m2-max 7.1.12-2-10-ARCH #1 SMP PREEMPT_DYNAMIC Fri, 25 Sep 2026 07:35:14 +0000 aarch64 GNU/Linux\n",
+      "stdout": "Linux sigmaos-m2-max 7.1.12-2-10-ARCH #1 SMP PREEMPT_DYNAMIC Fri, 25 Sep 2026 07:35:14 +0000 aarch64 GNU/Linux\n",
       "stderr": ""
     },
     {
@@ -490,7 +490,7 @@
       "returncode": 1,
       "stdout": "ffmpeg 2:9.0.2-1\n",
       "stderr": "error: package 'vkmark' was not found\n",
-      "note": "stand-in: this run had no benchmark section (omarchy-m-test 0.1.3); what pacman answers on a Mac without vkmark and with ffmpeg (mpv needs it), with Arch Linux ARM extra's vkmark 2025.01 and its assimp dependency, so the benchmarks are offered and, with no answer, declined"
+      "note": "stand-in: this run had no benchmark section (sigmaos-m-test 0.1.3); what pacman answers on a Mac without vkmark and with ffmpeg (mpv needs it), with Arch Linux ARM extra's vkmark 2025.01 and its assimp dependency, so the benchmarks are offered and, with no answer, declined"
     },
     {
       "argv": [
@@ -504,7 +504,7 @@
       "returncode": 0,
       "stdout": "assimp\nvkmark\n",
       "stderr": "",
-      "note": "stand-in: this run had no benchmark section (omarchy-m-test 0.1.3); what pacman answers on a Mac without vkmark and with ffmpeg (mpv needs it), with Arch Linux ARM extra's vkmark 2025.01 and its assimp dependency, so the benchmarks are offered and, with no answer, declined"
+      "note": "stand-in: this run had no benchmark section (sigmaos-m-test 0.1.3); what pacman answers on a Mac without vkmark and with ffmpeg (mpv needs it), with Arch Linux ARM extra's vkmark 2025.01 and its assimp dependency, so the benchmarks are offered and, with no answer, declined"
     },
     {
       "argv": [
@@ -516,7 +516,7 @@
       "returncode": 1,
       "stdout": "",
       "stderr": "error: package 'assimp' was not found\nerror: package 'vkmark' was not found\n",
-      "note": "stand-in: this run had no benchmark section (omarchy-m-test 0.1.3); what pacman answers on a Mac without vkmark and with ffmpeg (mpv needs it), with Arch Linux ARM extra's vkmark 2025.01 and its assimp dependency, so the benchmarks are offered and, with no answer, declined"
+      "note": "stand-in: this run had no benchmark section (sigmaos-m-test 0.1.3); what pacman answers on a Mac without vkmark and with ffmpeg (mpv needs it), with Arch Linux ARM extra's vkmark 2025.01 and its assimp dependency, so the benchmarks are offered and, with no answer, declined"
     },
     {
       "argv": [
@@ -599,21 +599,21 @@
       "argv": [
         "sh",
         "-c",
-        "swipe=$(hyprctl getoption gestures:workspace_swipe 2>/dev/null | sed -n 's/^int: *//p')\n[ -n \"$swipe\" ] && echo \"swipe-live $swipe\"\nfield() { printf '%s\\n' \"$1\" | sed -nE \"s/.*$2=\\\"?([A-Za-z0-9_-]+)\\\"?([,;}].*)?$/\\1/p\"; }\nn=0\nfor f in \"$HOME\"/.local/share/omarchy/default/hypr/*.lua \"$HOME\"/.local/share/omarchy/default/hypr/*.conf \\\n         \"$HOME\"/.config/hypr/*.lua \"$HOME\"/.config/hypr/*.conf; do\n  [ -r \"$f\" ] || continue\n  n=$((n + 1))\n  { sed -e 's/--.*$//' -e 's/#.*$//' \"$f\" | tr -d ' \\t' | tr '\\n' ';'; echo; } |\n    sed -e 's/^/;/' -e 's/hl\\./\\nhl./g' -e 's/;gesture=/\\ngesture=/g' -e 's/;workspace_swipe=/\\nworkspace_swipe=/g' |\n    while IFS= read -r c; do\n      case $c in\n        'hl.gesture({'*)\n          c=${c%%\\}*}\n          [ \"$(field \"$c\" fingers)\" = 3 ] || continue\n          action=$(printf '%s\\n' \"$c\" | sed -nE 's/.*action=\"([a-z]+)\"([,;].*)?$/\\1/p')\n          case $action in workspace|unset) ;; *) action=other;; esac\n          echo \"gesture 3 $(field \"$c\" direction) $action\";;\n        'gesture=3,'*)\n          c=${c#gesture=}; c=${c%%;*}\n          old=$IFS; IFS=,; set -- $c; IFS=$old\n          dir=$2; shift 2; action=other\n          for a in \"$@\"; do case $a in *:*) ;; workspace|unset) action=$a; break;; *) break;; esac; done\n          echo \"gesture 3 $dir $action\";;\n        'workspace_swipe='*)\n          case ${c#workspace_swipe=} in true*|1*|yes*|on*) echo \"workspace-swipe 1\";; *) echo \"workspace-swipe 0\";; esac;;\n      esac\n    done\ndone\necho \"files $n\"\n"
+        "swipe=$(hyprctl getoption gestures:workspace_swipe 2>/dev/null | sed -n 's/^int: *//p')\n[ -n \"$swipe\" ] && echo \"swipe-live $swipe\"\nfield() { printf '%s\\n' \"$1\" | sed -nE \"s/.*$2=\\\"?([A-Za-z0-9_-]+)\\\"?([,;}].*)?$/\\1/p\"; }\nn=0\nfor f in \"$HOME\"/.local/share/sigmaos/default/hypr/*.lua \"$HOME\"/.local/share/sigmaos/default/hypr/*.conf \\\n         \"$HOME\"/.config/hypr/*.lua \"$HOME\"/.config/hypr/*.conf; do\n  [ -r \"$f\" ] || continue\n  n=$((n + 1))\n  { sed -e 's/--.*$//' -e 's/#.*$//' \"$f\" | tr -d ' \\t' | tr '\\n' ';'; echo; } |\n    sed -e 's/^/;/' -e 's/hl\\./\\nhl./g' -e 's/;gesture=/\\ngesture=/g' -e 's/;workspace_swipe=/\\nworkspace_swipe=/g' |\n    while IFS= read -r c; do\n      case $c in\n        'hl.gesture({'*)\n          c=${c%%\\}*}\n          [ \"$(field \"$c\" fingers)\" = 3 ] || continue\n          action=$(printf '%s\\n' \"$c\" | sed -nE 's/.*action=\"([a-z]+)\"([,;].*)?$/\\1/p')\n          case $action in workspace|unset) ;; *) action=other;; esac\n          echo \"gesture 3 $(field \"$c\" direction) $action\";;\n        'gesture=3,'*)\n          c=${c#gesture=}; c=${c%%;*}\n          old=$IFS; IFS=,; set -- $c; IFS=$old\n          dir=$2; shift 2; action=other\n          for a in \"$@\"; do case $a in *:*) ;; workspace|unset) action=$a; break;; *) break;; esac; done\n          echo \"gesture 3 $dir $action\";;\n        'workspace_swipe='*)\n          case ${c#workspace_swipe=} in true*|1*|yes*|on*) echo \"workspace-swipe 1\";; *) echo \"workspace-swipe 0\";; esac;;\n      esac\n    done\ndone\necho \"files $n\"\n"
       ],
       "returncode": 0,
       "stdout": "files 2\n",
       "stderr": "",
-      "note": "stand-in: Omarchy's default hypr/input.lua and the user's untouched config/hypr/input.lua (the three-finger workspace swipe commented out), as the script prints them; hyprctl can't reach Hyprland over SSH"
+      "note": "stand-in: SigmaOS's default hypr/input.lua and the user's untouched config/hypr/input.lua (the three-finger workspace swipe commented out), as the script prints them; hyprctl can't reach Hyprland over SSH"
     },
     {
       "argv": [
-        "omarchy-battery-charge-limit"
+        "sigmaos-battery-charge-limit"
       ],
       "returncode": 0,
       "stdout": "Charge limit: 100% (restart charging at 100%)\n",
       "stderr": "",
-      "note": "stand-in reconstructed from the M2's image 2 (62-battery-before.txt (omarchy-mac 62, image 2, 2026-09-26)): `omarchy battery charge limit` with no argument. The next dogfood run records it"
+      "note": "stand-in reconstructed from the M2's image 2 (62-battery-before.txt (sigmaos-mac 62, image 2, 2026-09-26)): `sigmaos battery charge limit` with no argument. The next dogfood run records it"
     },
     {
       "argv": [
@@ -654,12 +654,12 @@
     {
       "argv": [
         "journalctl",
-        "--unit=omarchy-mac-first-boot.service",
+        "--unit=sigmaos-mac-first-boot.service",
         "--output=short-iso",
         "--no-pager"
       ],
       "returncode": 0,
-      "stdout": "2026-09-27T00:24:52+10:00 omarchy systemd[1]: Starting Omarchy first boot: finish this Mac's image, then owner setup...\n2026-09-27T00:24:52+10:00 omarchy omarchy-mac-first-boot[5969]: Creating this Mac's package keyring...\n2026-09-27T00:25:06+10:00 omarchy omarchy-mac-first-boot[5969]: Ready for account setup.\n2026-09-27T00:25:06+10:00 omarchy systemd[1]: omarchy-mac-first-boot.service: Deactivated successfully.\n2026-09-27T00:25:06+10:00 omarchy systemd[1]: Finished Omarchy first boot: finish this Mac's image, then owner setup.\n2026-09-27T00:25:06+10:00 omarchy systemd[1]: omarchy-mac-first-boot.service: Consumed 12.000s CPU time over 14.380s wall clock time, 365.4M memory peak.\n-- Boot ed684b424f994567b99f2636756a876f --\n2026-09-27T00:33:28+10:00 omarchy-m2-max systemd[1]: Omarchy first boot: finish this Mac's image, then owner setup skipped, unmet condition check ConditionPathExists=/var/lib/omarchy/mac-first-boot/pending\n-- Boot 0d302c25b7fe4d7f9cf41d00638d1a89 --\n2026-09-27T10:40:12+10:00 omarchy-m2-max systemd[1]: Omarchy first boot: finish this Mac's image, then owner setup skipped, unmet condition check ConditionPathExists=/var/lib/omarchy/mac-first-boot/pending\n",
+      "stdout": "2026-09-27T00:24:52+10:00 sigmaos systemd[1]: Starting SigmaOS first boot: finish this Mac's image, then owner setup...\n2026-09-27T00:24:52+10:00 sigmaos sigmaos-mac-first-boot[5969]: Creating this Mac's package keyring...\n2026-09-27T00:25:06+10:00 sigmaos sigmaos-mac-first-boot[5969]: Ready for account setup.\n2026-09-27T00:25:06+10:00 sigmaos systemd[1]: sigmaos-mac-first-boot.service: Deactivated successfully.\n2026-09-27T00:25:06+10:00 sigmaos systemd[1]: Finished SigmaOS first boot: finish this Mac's image, then owner setup.\n2026-09-27T00:25:06+10:00 sigmaos systemd[1]: sigmaos-mac-first-boot.service: Consumed 12.000s CPU time over 14.380s wall clock time, 365.4M memory peak.\n-- Boot ed684b424f994567b99f2636756a876f --\n2026-09-27T00:33:28+10:00 sigmaos-m2-max systemd[1]: SigmaOS first boot: finish this Mac's image, then owner setup skipped, unmet condition check ConditionPathExists=/var/lib/sigmaos/mac-first-boot/pending\n-- Boot 0d302c25b7fe4d7f9cf41d00638d1a89 --\n2026-09-27T10:40:12+10:00 sigmaos-m2-max systemd[1]: SigmaOS first boot: finish this Mac's image, then owner setup skipped, unmet condition check ConditionPathExists=/var/lib/sigmaos/mac-first-boot/pending\n",
       "stderr": "",
       "note": "M2 Max at its desk, 2026-09-27 (read-only, after the owner's 0.1.4 run); the journal without its sudo lines and with two of its five boots"
     },
@@ -784,16 +784,16 @@
       "text": "Apple MacBook Pro (16-inch, M2 Max, 2023)\u0000"
     },
     "/proc/sys/kernel/hostname": {
-      "text": "omarchy-m2-max\n"
+      "text": "sigmaos-m2-max\n"
     },
     "/etc/os-release": {
       "text": "NAME=\"Arch Linux ARM\"\nPRETTY_NAME=\"Arch Linux ARM\"\nID=archarm\nID_LIKE=arch\nBUILD_ID=rolling\nANSI_COLOR=\"38;2;23;147;209\"\nHOME_URL=\"https://archlinuxarm.org/\"\nDOCUMENTATION_URL=\"https://archlinuxarm.org/wiki\"\nSUPPORT_URL=\"https://archlinuxarm.org/forum\"\nBUG_REPORT_URL=\"https://github.com/archlinuxarm/PKGBUILDs/issues\"\nLOGO=archlinux-logo\n"
     },
-    "/var/lib/omarchy/image/target": null,
-    "/var/lib/omarchy/image/target.booted": {
+    "/var/lib/sigmaos/image/target": null,
+    "/var/lib/sigmaos/image/target.booted": {
       "text": "format=1\nplatform=apple-silicon\n"
     },
-    "/var/lib/omarchy/factory-sealed": null,
+    "/var/lib/sigmaos/factory-sealed": null,
     "/sys/bus/iio/devices/iio:device0/in_illuminance_input": null,
     "/sys/bus/iio/devices/iio:device1/in_illuminance_input": {
       "text": "31\n"
@@ -861,23 +861,23 @@
     "/sys/module/hid_apple/parameters/fnmode": null,
     "/sys/class/power_supply/macsmc-battery/charge_control_start_threshold": {
       "text": "100\n",
-      "note": "stand-in reconstructed from the M2's image 2 (62-battery-before.txt (omarchy-mac 62, image 2, 2026-09-26)): the start threshold under a 100% limit. The next dogfood run records it"
+      "note": "stand-in reconstructed from the M2's image 2 (62-battery-before.txt (sigmaos-mac 62, image 2, 2026-09-26)): the start threshold under a 100% limit. The next dogfood run records it"
     },
     "/etc/udev/macsmc-battery.conf": null,
-    "/usr/lib/udev/rules.d/94-omarchy-mac-battery-charge-limit.rules": {
-      "text": "# Reapply the charge limit saved by omarchy-battery-charge-limit when the Apple SMC battery appears.\nACTION==\"add\", SUBSYSTEM==\"power_supply\", KERNEL==\"macsmc-battery\", RUN+=\"/usr/lib/omarchy-mac/battery-charge-limit-restore\"\n",
-      "note": "stand-in reconstructed from the M2's image 2 (62-battery-before.txt (omarchy-mac 62, image 2, 2026-09-26)): omarchy-mac's rule, as installed. The next dogfood run records it"
+    "/usr/lib/udev/rules.d/94-sigmaos-mac-battery-charge-limit.rules": {
+      "text": "# Reapply the charge limit saved by sigmaos-battery-charge-limit when the Apple SMC battery appears.\nACTION==\"add\", SUBSYSTEM==\"power_supply\", KERNEL==\"macsmc-battery\", RUN+=\"/usr/lib/sigmaos-mac/battery-charge-limit-restore\"\n",
+      "note": "stand-in reconstructed from the M2's image 2 (62-battery-before.txt (sigmaos-mac 62, image 2, 2026-09-26)): sigmaos-mac's rule, as installed. The next dogfood run records it"
     },
-    "/usr/lib/omarchy-mac/battery-charge-limit-restore": {
-      "text": "#!/bin/bash\n# udev runs this as the SMC battery appears, so a saved charge limit survives\n# reboots. It never fails the event: anything unexpected leaves the SMC alone.\nset -euo pipefail\n\nsaved_file=\"/etc/udev/macsmc-battery.conf\"\nend_file=\"/sys/class/power_supply/macsmc-battery/charge_control_end_threshold\"\n\n[[ $(omarchy-hw-platform 2>/dev/null) == \"apple-silicon\" ]] || exit 0\n[[ -r $saved_file && -w $end_file ]] || exit 0\n\nlimit=\"\"\nwhile IFS= read -r line || [[ -n $line ]]; do\n  if [[ $line == CHARGE_CONTROL_END_THRESHOLD=* ]]; then\n    limit=${line#*=}\n  fi\ndone <\"$saved_file\"\n\nif [[ $limit == \"80\" || $limit == \"100\" ]]; then\n  printf '%s\\n' \"$limit\" >\"$end_file\" || true\nfi\n",
-      "note": "stand-in reconstructed from the M2's image 2 (62-battery-before.txt (omarchy-mac 62, image 2, 2026-09-26)): omarchy-mac's helper, as installed. The next dogfood run records it"
+    "/usr/lib/sigmaos-mac/battery-charge-limit-restore": {
+      "text": "#!/bin/bash\n# udev runs this as the SMC battery appears, so a saved charge limit survives\n# reboots. It never fails the event: anything unexpected leaves the SMC alone.\nset -euo pipefail\n\nsaved_file=\"/etc/udev/macsmc-battery.conf\"\nend_file=\"/sys/class/power_supply/macsmc-battery/charge_control_end_threshold\"\n\n[[ $(sigmaos-hw-platform 2>/dev/null) == \"apple-silicon\" ]] || exit 0\n[[ -r $saved_file && -w $end_file ]] || exit 0\n\nlimit=\"\"\nwhile IFS= read -r line || [[ -n $line ]]; do\n  if [[ $line == CHARGE_CONTROL_END_THRESHOLD=* ]]; then\n    limit=${line#*=}\n  fi\ndone <\"$saved_file\"\n\nif [[ $limit == \"80\" || $limit == \"100\" ]]; then\n  printf '%s\\n' \"$limit\" >\"$end_file\" || true\nfi\n",
+      "note": "stand-in reconstructed from the M2's image 2 (62-battery-before.txt (sigmaos-mac 62, image 2, 2026-09-26)): sigmaos-mac's helper, as installed. The next dogfood run records it"
     },
-    "/usr/lib/systemd/system/omarchy-provision-hardware.service.d/20-mac-first-boot.conf": {
-      "text": "# Deferred hardware setup waits for first boot, which creates the package\n# keyring its steps need and runs the queue itself, and never starts while\n# first boot is still pending. What first boot left queued is usually a step\n# that needs the network (one that installs a package the image does not\n# carry). network-online.target waits for nothing on\n# Omarchy (NetworkManager-wait-online.service is masked), so the retry waits\n# for NetworkManager to bring up its saved connections itself; with nothing to\n# connect it goes on at once.\n[Unit]\nAfter=omarchy-mac-first-boot.service NetworkManager.service\nConditionPathExists=!/var/lib/omarchy/mac-first-boot/pending\n\n[Service]\nExecStartPre=-/usr/bin/nm-online -q -s -t 30\n",
+    "/usr/lib/systemd/system/sigmaos-provision-hardware.service.d/20-mac-first-boot.conf": {
+      "text": "# Deferred hardware setup waits for first boot, which creates the package\n# keyring its steps need and runs the queue itself, and never starts while\n# first boot is still pending. What first boot left queued is usually a step\n# that needs the network (one that installs a package the image does not\n# carry). network-online.target waits for nothing on\n# SigmaOS (NetworkManager-wait-online.service is masked), so the retry waits\n# for NetworkManager to bring up its saved connections itself; with nothing to\n# connect it goes on at once.\n[Unit]\nAfter=sigmaos-mac-first-boot.service NetworkManager.service\nConditionPathExists=!/var/lib/sigmaos/mac-first-boot/pending\n\n[Service]\nExecStartPre=-/usr/bin/nm-online -q -s -t 30\n",
       "note": "M2 Max at its desk, 2026-09-27 (read-only, after the owner's 0.1.4 run); the journal without its sudo lines and with two of its five boots"
     },
-    "/var/lib/omarchy/mac-first-boot/pending": null,
-    "/var/lib/omarchy/image/deferred-steps": null
+    "/var/lib/sigmaos/mac-first-boot/pending": null,
+    "/var/lib/sigmaos/image/deferred-steps": null
   },
   "dirs": {
     "/home": [
