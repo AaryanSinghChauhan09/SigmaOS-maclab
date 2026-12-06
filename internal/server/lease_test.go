@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // submitAs queues a job on the lab's Mac with the token of a Maintainer and

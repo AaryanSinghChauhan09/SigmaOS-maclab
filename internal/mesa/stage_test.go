@@ -5,7 +5,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 	"os"
 	"os/exec"
 	"path/filepath"

@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // A Volunteer's Mac never loses its lock screen to the lab. Tests need a

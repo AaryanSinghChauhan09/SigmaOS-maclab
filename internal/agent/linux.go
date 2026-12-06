@@ -21,7 +21,7 @@ import (
 
 	"golang.org/x/sys/unix"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // KnownGood is the kernel the Mac falls back to. setup records it while

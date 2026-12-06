@@ -16,8 +16,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
-	"github.com/omacom/omarchy-maclab/internal/reports"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/reports"
 )
 
 // The lab publishing a job's report (spec, section 9). The jobs here are

@@ -11,7 +11,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/omacom/omarchy-maclab/internal/upload"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/upload"
 )
 
 // errStartOver is a partial file that is not the start of what labd serves.

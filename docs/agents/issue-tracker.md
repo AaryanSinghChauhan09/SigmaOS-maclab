@@ -1,6 +1,6 @@
 # Issue tracker: GitHub
 
-Issues for this repo live as GitHub issues on `omacom/omarchy-maclab`, the only tracker. Use the `gh` CLI for all operations.
+Issues for this repo live as GitHub issues on `AaryanSinghChauhan09/SigmaOS-maclab`, the only tracker. Use the `gh` CLI for all operations.
 
 ## Conventions
 

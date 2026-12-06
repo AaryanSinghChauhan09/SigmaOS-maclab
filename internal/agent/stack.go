@@ -3,7 +3,7 @@ package agent
 import (
 	"strings"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // installedStack is the installed version of each package of the Omarchy

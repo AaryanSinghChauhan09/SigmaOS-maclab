@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/githubtest"
-	"github.com/omacom/omarchy-maclab/internal/reports"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/githubtest"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/reports"
 )
 
 func carriedData(t *testing.T) (dir string, st *store) {

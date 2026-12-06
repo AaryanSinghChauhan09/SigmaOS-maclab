@@ -22,7 +22,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // compareHandsLimit is how long a Compare waits for a person to press Done.

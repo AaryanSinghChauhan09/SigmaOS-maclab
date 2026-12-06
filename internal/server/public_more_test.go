@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/reports"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/reports"
 )
 
 // Kernel gaps, Candidates, Aurora and Benchmarks, translated from the old

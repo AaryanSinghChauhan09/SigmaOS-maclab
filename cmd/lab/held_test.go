@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/client"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/client"
 )
 
 func labAt(t *testing.T, h http.HandlerFunc) *client.Client {

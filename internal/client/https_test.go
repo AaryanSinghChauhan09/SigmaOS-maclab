@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
-	"github.com/omacom/omarchy-maclab/internal/labhttp"
-	"github.com/omacom/omarchy-maclab/internal/testpki"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/labhttp"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/testpki"
 )
 
 func loadWith(t *testing.T, env map[string]string) (*Client, error) {

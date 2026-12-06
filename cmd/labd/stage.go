@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/omacom/omarchy-maclab/internal/server"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/server"
 )
 
 const stageUsage = `usage: labd stage --data DIR

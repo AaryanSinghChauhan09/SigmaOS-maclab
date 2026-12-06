@@ -19,9 +19,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/agent"
-	"github.com/omacom/omarchy-maclab/internal/api"
-	"github.com/omacom/omarchy-maclab/internal/sshsig/sshsigtest"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/agent"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/sshsig/sshsigtest"
 )
 
 // The lab's own software on a Mac: lab-agent comes from the lab server
@@ -891,7 +891,7 @@ func TestTheBuiltInTestRunsNothingOfTheLabsInstallLine(t *testing.T) {
 	}
 	k, other := sshsigtest.NewKey(t), sshsigtest.NewKey(t)
 	real := newReportsLab(t, func(c *Config) { c.ReleaseKey = k.Public }).do("GET", "/install", "").Body.String()
-	const latest = "https://github.com/omacom/omarchy-maclab/releases/latest/download"
+	const latest = "https://github.com/AaryanSinghChauhan09/SigmaOS-maclab/releases/latest/download"
 	var line string
 	stub := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/install" {
@@ -1048,7 +1048,7 @@ func TestInstallLabInstallsChecksUpdatesAndStopsAtALabThatIsNotOurs(t *testing.T
 // key its labd was built with, is public for five minutes and the same for
 // whoever asks.
 func TestBothInstallLinesServeTheReleaseCandidateInPreviewAndTheLatestAfter(t *testing.T) {
-	const latest = "https://github.com/omacom/omarchy-maclab/releases/latest/download"
+	const latest = "https://github.com/AaryanSinghChauhan09/SigmaOS-maclab/releases/latest/download"
 	files := map[string]string{}
 	for line, file := range map[string]string{"/install": "install.sh", "/install/lab": "install-lab.sh"} {
 		b, err := os.ReadFile(filepath.Join("..", "..", "installer", file))
@@ -1071,7 +1071,7 @@ func TestBothInstallLinesServeTheReleaseCandidateInPreviewAndTheLatestAfter(t *t
 			return w.Body.String()
 		}
 		for _, tag := range []string{"v0.2.0-rc.3", "v0.2.0"} {
-			want := strings.Replace(file, latest, "https://github.com/omacom/omarchy-maclab/releases/download/"+tag, 1)
+			want := strings.Replace(file, latest, "https://github.com/AaryanSinghChauhan09/SigmaOS-maclab/releases/download/"+tag, 1)
 			if got := served(func(c *Config) { c.Preview, c.Release = true, tag }); got != want {
 				t.Errorf("%s in Preview on %s does not serve that release and nothing else changed", line, tag)
 			}

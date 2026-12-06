@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/client"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/client"
 )
 
 // enrollTokenLab is a labd that only answers POST /api/enroll-tokens, with a

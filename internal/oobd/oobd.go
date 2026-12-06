@@ -19,7 +19,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/oob"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oob"
 )
 
 // MiniRIDs are the mini's three rear USB-C ports as the reset tool numbers

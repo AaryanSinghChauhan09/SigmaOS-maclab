@@ -8,9 +8,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/agent/tests/bench"
-	"github.com/omacom/omarchy-maclab/internal/api"
-	"github.com/omacom/omarchy-maclab/internal/mesa"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/agent/tests/bench"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/mesa"
 )
 
 var gcMu sync.Mutex

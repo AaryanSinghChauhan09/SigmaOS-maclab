@@ -19,8 +19,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
-	"github.com/omacom/omarchy-maclab/internal/reports"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/reports"
 )
 
 // omtPackagingChecks look for the running kernel among the installed packages

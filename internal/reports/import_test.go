@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/oldsite"
-	"github.com/omacom/omarchy-maclab/internal/oldsite/oldsitetest"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldsite"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldsite/oldsitetest"
 )
 
 // The import of the old site's reports, from a dump of a made-up old site

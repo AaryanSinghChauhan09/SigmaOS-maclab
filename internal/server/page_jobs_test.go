@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // pjJob stores a job on mac as account asked for it; account 0 is the lab's

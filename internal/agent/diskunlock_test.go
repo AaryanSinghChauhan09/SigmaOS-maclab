@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // An auto-unlocked Mac's known-good cmdline, as lab-only-autounlock leaves it

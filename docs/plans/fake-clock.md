@@ -65,13 +65,13 @@ Non-test code that bypasses the seam:
 
 | Ticket | PR | State |
 |---|---|---|
-| 1 labd waits on its clock | [#15](https://github.com/omacom/omarchy-maclab/pull/15) | merged |
-| 2 sim waits on a clock | [#16](https://github.com/omacom/omarchy-maclab/pull/16) | merged |
-| 3 test lab on a scaled clock | [#17](https://github.com/omacom/omarchy-maclab/pull/17) | merged |
+| 1 labd waits on its clock | [#15](https://github.com/AaryanSinghChauhan09/SigmaOS-maclab/pull/15) | merged |
+| 2 sim waits on a clock | [#16](https://github.com/AaryanSinghChauhan09/SigmaOS-maclab/pull/16) | merged |
+| 3 test lab on a scaled clock | [#17](https://github.com/AaryanSinghChauhan09/SigmaOS-maclab/pull/17) | merged |
 | 4 drop the server shards | | dropped: the package's serial time is still ~1250 s, so the shards still pay |
 | 5 cutover runbook waits | | dropped: `cutovertest`'s time is the front door's wire timings, which stay real, and the builder gate's waits, already set from the environment; the out-of-band waits follow labd, which ticket 7 speeds up |
-| 6 mini scripts' waits | [#19](https://github.com/omacom/omarchy-maclab/pull/19) | merged |
-| 7 scaled labd in the script suites | [#18](https://github.com/omacom/omarchy-maclab/pull/18) | merged |
+| 6 mini scripts' waits | [#19](https://github.com/AaryanSinghChauhan09/SigmaOS-maclab/pull/19) | merged |
+| 7 scaled labd in the script suites | [#18](https://github.com/AaryanSinghChauhan09/SigmaOS-maclab/pull/18) | merged |
 | 8 agent package | | dropped: its slow tests time real child processes, which stay on the wall clock; ~20 s at most |
 | 9 tests' own waits | | not started: the next real gain |
 

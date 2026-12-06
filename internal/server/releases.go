@@ -25,9 +25,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
-	"github.com/omacom/omarchy-maclab/internal/detect"
-	"github.com/omacom/omarchy-maclab/internal/installed"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/detect"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/installed"
 )
 
 // noteMax is how long a verdict's note may be.

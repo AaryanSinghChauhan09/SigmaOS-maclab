@@ -36,7 +36,7 @@ Still not readable by a member: `gh api orgs/omacom/actions/permissions` answers
 
 What the release workflow needs them to allow, to be seen when the `release` environment is made and the first tag is pushed:
 
-- Actions enabled for `omacom/omarchy-maclab`.
+- Actions enabled for `AaryanSinghChauhan09/SigmaOS-maclab`.
 - These actions allowed: `actions/checkout`, `actions/setup-go`, `actions/setup-python`, `actions/upload-artifact`, `actions/download-artifact`. All are GitHub's own.
 - The `ubuntu-24.04-arm` hosted runner, which public repositories get.
 - An environment with a required reviewer and a `v*` tag rule, which public repositories get on the free plan.

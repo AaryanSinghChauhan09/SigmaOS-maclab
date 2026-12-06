@@ -12,8 +12,8 @@ import (
 	"path"
 	"path/filepath"
 
-	"github.com/omacom/omarchy-maclab/internal/agent/tests/bench"
-	"github.com/omacom/omarchy-maclab/internal/client"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/agent/tests/bench"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/client"
 )
 
 const benchUsage = "lab bench mirror [--from <dir>]"

@@ -5,7 +5,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 func jobsCfg(t *testing.T, kind string) *Config {

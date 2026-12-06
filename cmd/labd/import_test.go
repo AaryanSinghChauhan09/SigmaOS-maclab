@@ -19,11 +19,11 @@ import (
 	"crypto/sha256"
 	"encoding/pem"
 
-	"github.com/omacom/omarchy-maclab/internal/githubtest"
-	"github.com/omacom/omarchy-maclab/internal/oldsite"
-	"github.com/omacom/omarchy-maclab/internal/oldsite/oldsitetest"
-	"github.com/omacom/omarchy-maclab/internal/reports"
-	"github.com/omacom/omarchy-maclab/internal/server"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/githubtest"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldsite"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldsite/oldsitetest"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/reports"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/server"
 )
 
 const typedAddress = "postgresql://postgres:hunter2-not-real@old.site.example:6543/railway"

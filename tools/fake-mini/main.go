@@ -40,11 +40,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/agent"
-	"github.com/omacom/omarchy-maclab/internal/githubtest"
-	"github.com/omacom/omarchy-maclab/internal/labhttp"
-	"github.com/omacom/omarchy-maclab/internal/oob"
-	"github.com/omacom/omarchy-maclab/internal/oobd"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/agent"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/githubtest"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/labhttp"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oob"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oobd"
 )
 
 // Product ids the real mini read on the M1 Pro and the M2 Max.

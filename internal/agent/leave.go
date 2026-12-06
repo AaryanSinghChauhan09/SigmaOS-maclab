@@ -22,7 +22,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // leaveLayout is where the lab put things on a Mac, as paths, so the plan of

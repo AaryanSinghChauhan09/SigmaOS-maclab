@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/sshsig"
-	"github.com/omacom/omarchy-maclab/internal/sshsig/sshsigtest"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/sshsig"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/sshsig/sshsigtest"
 )
 
 const namespace = "omarchy-m-test-release"

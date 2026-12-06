@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/catalogue"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/catalogue"
 )
 
 // Translated from the old site's tests of what its pages count:

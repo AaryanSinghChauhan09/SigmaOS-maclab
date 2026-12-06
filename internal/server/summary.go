@@ -3,7 +3,7 @@ package server
 import (
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // nextSummary is the first 08:00 Brisbane after t.

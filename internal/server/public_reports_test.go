@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/reports"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/reports"
 )
 
 // The reports list, a report's page and the exports, translated from the

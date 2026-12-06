@@ -32,7 +32,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // builderCred is the builder a request comes from: one generation of a

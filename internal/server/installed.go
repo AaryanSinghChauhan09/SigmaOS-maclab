@@ -41,8 +41,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
-	"github.com/omacom/omarchy-maclab/internal/installed"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/installed"
 )
 
 const installedMinAgent = "0.8.0" // the lab's own identity checks, the install operation

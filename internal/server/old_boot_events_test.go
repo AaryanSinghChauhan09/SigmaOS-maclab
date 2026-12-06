@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/agent"
-	"github.com/omacom/omarchy-maclab/internal/api"
-	"github.com/omacom/omarchy-maclab/internal/detect"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/agent"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/detect"
 )
 
 // A fatal console line from the boot the Mac is still on is not the test

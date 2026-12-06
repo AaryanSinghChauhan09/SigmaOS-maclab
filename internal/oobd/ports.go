@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/oob"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oob"
 )
 
 // SystemPorts reads the ports with what macOS has: ioreg for the port

@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // accessFile holds what the Volunteer allows Maintainers on the Mac, under

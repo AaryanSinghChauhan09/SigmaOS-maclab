@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/omacom/omarchy-maclab/catalogue"
-	"github.com/omacom/omarchy-maclab/schema"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/catalogue"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/schema"
 )
 
 // SchemaVersion is the report schema these rules accept.

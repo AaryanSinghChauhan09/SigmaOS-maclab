@@ -27,8 +27,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/client"
-	"github.com/omacom/omarchy-maclab/internal/labhttp"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/client"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/labhttp"
 )
 
 const usage = `usage: hardening-probe <command>

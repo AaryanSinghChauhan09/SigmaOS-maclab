@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/agent"
-	"github.com/omacom/omarchy-maclab/internal/oob"
-	"github.com/omacom/omarchy-maclab/internal/oobd"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/agent"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oob"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oobd"
 )
 
 // The mini's ports as the tests name them.

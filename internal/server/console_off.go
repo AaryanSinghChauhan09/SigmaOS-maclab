@@ -3,7 +3,7 @@ package server
 import (
 	"net/http"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // The serial console is out of Omarchy Mac Lab: a Hard reset is the only

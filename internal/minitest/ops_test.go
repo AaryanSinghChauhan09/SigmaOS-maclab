@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/server"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/server"
 )
 
 const agentsGroup = "YWdlbnRzLWdyb3VwLWlkLWFnZW50cy1ncm91cC1pZC0="

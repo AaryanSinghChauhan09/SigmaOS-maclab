@@ -9,7 +9,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // Scope is what a request's caller may see and do. A Maintainer sees the

@@ -13,7 +13,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/omacom/omarchy-maclab/internal/labhttp"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/labhttp"
 )
 
 // Release is the Lab release this program came from, which every request

@@ -15,7 +15,7 @@ import (
 	"syscall"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // buildingContainer plays Apple's container CLI for one kernel build: the

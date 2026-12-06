@@ -11,8 +11,8 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
-	"github.com/omacom/omarchy-maclab/internal/client"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/client"
 )
 
 const setUse = "lab set create <name> --pkg NAME=repo:VERSION|file:SHA256[@VERSION]|build:ID ... | capture <name> --from <mac> | list | show <name>"

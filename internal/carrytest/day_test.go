@@ -19,8 +19,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/oldlabtest"
-	"github.com/omacom/omarchy-maclab/internal/server"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldlabtest"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/server"
 )
 
 // The day's scripts for the owner's Mac (scripts/cutover/day, back,
@@ -161,7 +161,7 @@ func (o *outside) serveLab(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Location", "https://github.com/login/oauth/authorize?client_id="+app+"&scope=")
 		w.WriteHeader(http.StatusSeeOther)
 	case "/install":
-		io.WriteString(w, "#!/bin/bash\n# https://github.com/omacom/omarchy-maclab/releases/latest/download\n")
+		io.WriteString(w, "#!/bin/bash\n# https://github.com/AaryanSinghChauhan09/SigmaOS-maclab/releases/latest/download\n")
 	case "/", "/terms", "/privacy":
 		if !noFooter {
 			io.WriteString(w, `<p><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>`)
@@ -601,7 +601,7 @@ func TestTheDressRunOfTheDay(t *testing.T) {
 		t.Errorf("Cloudflare was sent: %v (%d purges)", o.writes, o.purges)
 	}
 	// The tag is the owner's: step 25 is done only once 0.2.0 is the latest Lab release.
-	d.stops(1, "", []string{"--done", "25"}, "step 25 is not done yet: the latest Lab release of omacom/omarchy-maclab is not 0.2.0")
+	d.stops(1, "", []string{"--done", "25"}, "step 25 is not done yet: the latest Lab release of AaryanSinghChauhan09/SigmaOS-maclab is not 0.2.0")
 	o.set(func() { o.published = "0.2.0" })
 	d.stops(3, "", []string{"--done", "25"}, "step 25 is done", "step 26 is yours", "gh release create v0.2.0 --repo maralcbr/omarchy-m-testing")
 

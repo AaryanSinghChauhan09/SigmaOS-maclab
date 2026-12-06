@@ -9,7 +9,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/server"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/server"
 )
 
 // breakGlass is `labd break-glass`: it mints a Lab token for a named person

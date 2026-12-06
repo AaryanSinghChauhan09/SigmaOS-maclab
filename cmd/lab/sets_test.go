@@ -8,7 +8,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // lab set create, capture, list and show are the API's calls, one each.

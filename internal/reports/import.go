@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/oldsite"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldsite"
 )
 
 // The import of the old site's reports. It fills an empty reports.db from

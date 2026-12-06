@@ -18,8 +18,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/reports"
-	"github.com/omacom/omarchy-maclab/internal/web"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/reports"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/web"
 )
 
 // The upload and the report's two old links, through labd's own front: the

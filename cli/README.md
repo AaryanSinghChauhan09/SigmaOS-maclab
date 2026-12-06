@@ -109,7 +109,7 @@ The run names its build before the checks and again with the report: the Omarchy
 
 Every result is explained against the feature catalogue (`../catalogue/catalogue.json`; a release ships it as `omarchy_m_test/catalogue.json`): works, not yet supported by Aurora, not yet supported by Asahi, unknown hardware and so on. The report records the catalogue version. `--catalogue FILE` runs with a draft catalogue; `--explain REPORT` re-explains a saved report against the current catalogue without running anything.
 
-Before each run it looks up the latest Lab release's number (`releases/latest/download/VERSION` of `omacom/omarchy-maclab` on GitHub, 5 s timeout) and says so when a newer one exists, with the lab's install line (`curl -fsSL https://lab.omarchy-mac.org/install | bash`). A Release candidate is never GitHub's latest, and a number that isn't `X.Y.Z` is never announced. Offline or any odd answer: it says nothing and carries on.
+Before each run it looks up the latest Lab release's number (`releases/latest/download/VERSION` of `AaryanSinghChauhan09/SigmaOS-maclab` on GitHub, 5 s timeout) and says so when a newer one exists, with the lab's install line (`curl -fsSL https://lab.omarchy-mac.org/install | bash`). A Release candidate is never GitHub's latest, and a number that isn't `X.Y.Z` is never announced. Offline or any odd answer: it says nothing and carries on.
 
 ## Compute: MLX and the Neural Engine
 

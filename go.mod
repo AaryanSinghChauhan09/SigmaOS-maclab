@@ -1,4 +1,4 @@
-module github.com/omacom/omarchy-maclab
+module github.com/AaryanSinghChauhan09/SigmaOS-maclab
 
 go 1.27.1
 

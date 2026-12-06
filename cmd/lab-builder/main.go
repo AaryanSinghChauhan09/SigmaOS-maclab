@@ -40,10 +40,10 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
-	"github.com/omacom/omarchy-maclab/internal/labhttp"
-	"github.com/omacom/omarchy-maclab/internal/oob"
-	"github.com/omacom/omarchy-maclab/internal/upload"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/labhttp"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oob"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/upload"
 )
 
 // version is the Lab release lab-builder was built as, which it names itself

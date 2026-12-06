@@ -13,7 +13,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/omacom/omarchy-maclab/internal/macosrunner"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/macosrunner"
 )
 
 const usage = `lab-macos-runner: the macOS side of Omarchy Mac Lab's macOS runs

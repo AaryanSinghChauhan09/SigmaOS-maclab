@@ -28,7 +28,7 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/stdlib"
 
-	"github.com/omacom/omarchy-maclab/internal/oldsite"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldsite"
 )
 
 // tables is the old site's schema (site/db/schema.rb) as Postgres tells it:

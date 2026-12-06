@@ -8,8 +8,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
-	"github.com/omacom/omarchy-maclab/internal/mesa"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/mesa"
 )
 
 // First-class Mesa jobs test pinned split packages (see api.MesaSpec).

@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // The identity checks of an Installed run are the lab's own: lab-agent runs

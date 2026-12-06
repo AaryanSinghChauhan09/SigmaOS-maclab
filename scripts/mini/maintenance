@@ -77,7 +77,7 @@ done
 [[ -z $from || $from =~ ^(https://|file:///)[A-Za-z0-9._~/:@%+-]*$ ]] || fail "$from is neither https:// nor file:///"
 (( DRY )) || need_root
 
-RELEASES_LATEST="https://api.github.com/repos/omacom/omarchy-maclab/releases/latest"
+RELEASES_LATEST="https://api.github.com/repos/AaryanSinghChauhan09/SigmaOS-maclab/releases/latest"
 [[ -z $SYSROOT ]] || RELEASES_LATEST="${LAB_RELEASES_LATEST:-$RELEASES_LATEST}"
 STATE="$MAINTENANCE/run"
 PLIST="$LAUNCHD_DIR/$MAINTENANCE_LABEL.plist"

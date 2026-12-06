@@ -24,9 +24,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
-	"github.com/omacom/omarchy-maclab/internal/client"
-	"github.com/omacom/omarchy-maclab/internal/loop"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/client"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/loop"
 )
 
 var reSHA256 = regexp.MustCompile(`^[0-9a-f]{64}$`)

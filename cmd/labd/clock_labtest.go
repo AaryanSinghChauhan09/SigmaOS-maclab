@@ -6,7 +6,7 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/omacom/omarchy-maclab/internal/agent"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/agent"
 )
 
 // labClock, in a labd built with -tags labtest for the script suites, is the

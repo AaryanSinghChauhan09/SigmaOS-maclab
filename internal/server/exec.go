@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // hExec runs a shell command on a Mac, as root, through lab-agent. This is

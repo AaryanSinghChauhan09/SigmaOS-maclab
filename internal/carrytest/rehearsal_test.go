@@ -13,9 +13,9 @@ import (
 
 	"golang.org/x/crypto/pbkdf2"
 
-	"github.com/omacom/omarchy-maclab/internal/githubtest"
-	"github.com/omacom/omarchy-maclab/internal/oldlabtest"
-	"github.com/omacom/omarchy-maclab/internal/oldsite/oldsitetest"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/githubtest"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldlabtest"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldsite/oldsitetest"
 )
 
 // The old site's machine-id key, as the old site derives it, from a secret

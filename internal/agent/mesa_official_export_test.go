@@ -2,8 +2,8 @@ package agent
 
 import (
 	"encoding/json"
-	"github.com/omacom/omarchy-maclab/internal/api"
-	"github.com/omacom/omarchy-maclab/internal/mesa"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/mesa"
 	"os"
 	"path/filepath"
 	"testing"

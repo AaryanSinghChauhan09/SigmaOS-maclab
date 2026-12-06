@@ -10,7 +10,7 @@ import (
 	"regexp"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 func effectiveRecoveryMode(requested, inherited string) string {

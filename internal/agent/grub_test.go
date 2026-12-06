@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // m1air: /boot lives on the btrfs root in subvolume @, the ESP is FAT at /boot/efi.

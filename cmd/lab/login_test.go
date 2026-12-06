@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/client"
-	"github.com/omacom/omarchy-maclab/internal/testhome"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/client"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/testhome"
 )
 
 // No test of lab reads or writes the config directory of whoever runs the

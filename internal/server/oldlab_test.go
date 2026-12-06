@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
-	"github.com/omacom/omarchy-maclab/internal/oldlabtest"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldlabtest"
 )
 
 var oldLabShapes = map[string]oldlabtest.Shape{"at the fork": oldlabtest.AtFork, "on omarchy-gpu": oldlabtest.OnOmarchyGPU}

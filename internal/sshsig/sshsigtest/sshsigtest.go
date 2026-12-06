@@ -10,7 +10,7 @@ import (
 	"encoding/pem"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/sshsig"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/sshsig"
 )
 
 // Key is a throwaway signing key.

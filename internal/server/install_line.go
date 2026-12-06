@@ -22,7 +22,7 @@ import (
 )
 
 const (
-	releaseDownloads = "https://github.com/omacom/omarchy-maclab/releases"
+	releaseDownloads = "https://github.com/AaryanSinghChauhan09/SigmaOS-maclab/releases"
 	latestRelease    = releaseDownloads + "/latest/download"
 )
 

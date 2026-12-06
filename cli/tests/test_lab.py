@@ -202,7 +202,7 @@ def bumped(part: int) -> str:
 class LabAddressTest(unittest.TestCase):
     def test_the_install_line_and_the_releases_name_the_lab(self):
         self.assertEqual(updates.INSTALL_COMMAND, "curl -fsSL https://lab.omarchy-mac.org/install | bash")
-        self.assertEqual(updates.LATEST_VERSION_URL, "https://github.com/omacom/omarchy-maclab/releases/latest/download/VERSION")
+        self.assertEqual(updates.LATEST_VERSION_URL, "https://github.com/AaryanSinghChauhan09/SigmaOS-maclab/releases/latest/download/VERSION")
 
     def test_a_release_candidate_is_never_announced(self):
         for latest in (f"{bumped(0)}-rc.1", f"v{bumped(1)}-rc.12", f"{bumped(2)}rc1"):

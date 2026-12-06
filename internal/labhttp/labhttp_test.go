@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/testpki"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/testpki"
 )
 
 // tlsServer serves h over TLS with a certificate for hosts signed by ca.

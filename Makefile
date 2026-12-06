@@ -6,7 +6,7 @@ LDFLAGS = -s -w
 # release/allowed_signers.
 LAB_RELEASE ?= dev
 RELEASE_KEY ?= $(shell awk 'NF { print $$(NF-1), $$NF; exit }' release/allowed_signers)
-MODULE = github.com/omacom/omarchy-maclab
+MODULE = github.com/AaryanSinghChauhan09/SigmaOS-maclab
 STAMP = -X main.version=$(LAB_RELEASE)
 AGENT_STAMP = -X $(MODULE)/internal/agent.LabRelease=$(LAB_RELEASE) -X '$(MODULE)/internal/agent.ReleaseKey=$(RELEASE_KEY)'
 LABD_STAMP = $(STAMP) -X 'main.releaseKey=$(RELEASE_KEY)'

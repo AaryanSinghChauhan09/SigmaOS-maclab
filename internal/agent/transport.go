@@ -6,7 +6,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/labhttp"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/labhttp"
 )
 
 // How lab-agent reaches labd: labhttp's policy, from what setup recorded in

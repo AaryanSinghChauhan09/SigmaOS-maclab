@@ -14,8 +14,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
-	"github.com/omacom/omarchy-maclab/internal/sshsig/sshsigtest"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/sshsig/sshsigtest"
 )
 
 // agentFile is a lab-agent as the lab hands it out, for a test: a program

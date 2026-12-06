@@ -13,7 +13,7 @@ import (
 // is served by the lab: translated from the old site's site_test.rb.
 
 const (
-	latestDownload = "https://github.com/omacom/omarchy-maclab/releases/latest/download"
+	latestDownload = "https://github.com/AaryanSinghChauhan09/SigmaOS-maclab/releases/latest/download"
 	realReleaseKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKHA9ywzf4hxAd5Ohzw8tRg5i2lxHAxp2mDV0PWi5o0u"
 )
 
@@ -81,7 +81,7 @@ func TestInPreviewTheInstallLineServesTheReleaseTheLabRuns(t *testing.T) {
 		return w.Body.String()
 	}
 	for _, tag := range []string{"v0.2.0-rc.3", "v0.2.0"} {
-		want := strings.Replace(file, latestDownload, "https://github.com/omacom/omarchy-maclab/releases/download/"+tag, 1)
+		want := strings.Replace(file, latestDownload, "https://github.com/AaryanSinghChauhan09/SigmaOS-maclab/releases/download/"+tag, 1)
 		if got := served(true, tag); got != want {
 			t.Errorf("in Preview, a lab on %s does not serve that release and nothing else changed", tag)
 		}

@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/sqlitedb"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/sqlitedb"
 )
 
 const (

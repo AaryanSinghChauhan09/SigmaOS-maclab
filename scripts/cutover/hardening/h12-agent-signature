@@ -26,7 +26,7 @@ usage() { sed -n '2,20p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2; exit 2;
 hd_options "$@"
 no_rest
 NAMESPACE=omarchy-m-test-release
-MODULE=github.com/omacom/omarchy-maclab
+MODULE=github.com/AaryanSinghChauhan09/SigmaOS-maclab
 
 if [[ $MODE == dry ]]; then
   cat <<PLAN

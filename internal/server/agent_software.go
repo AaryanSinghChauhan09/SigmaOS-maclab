@@ -23,9 +23,9 @@ import (
 	"os"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/installer"
-	"github.com/omacom/omarchy-maclab/internal/agent"
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/installer"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/agent"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // agentUpdateMinAgent is the first lab-agent that updates itself.

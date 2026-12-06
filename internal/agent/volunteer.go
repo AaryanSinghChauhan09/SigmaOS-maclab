@@ -9,7 +9,7 @@ import (
 
 	"rsc.io/qr"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // A volunteerCommand is one of the commands a Volunteer types on their own

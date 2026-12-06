@@ -9,7 +9,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
-	esp "github.com/omacom/omarchy-maclab/internal/esprotation"
+	esp "github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/esprotation"
 	"os"
 	"path/filepath"
 	"time"

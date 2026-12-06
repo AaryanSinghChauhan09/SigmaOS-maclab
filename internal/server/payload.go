@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // payloadMinAgent is the first lab-agent that puts payload files in $MACLAB_IN;

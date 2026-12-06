@@ -15,7 +15,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // joinLab is a lab that counts: every request a Mac sends it, in order.

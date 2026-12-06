@@ -21,7 +21,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 const candidateKG = "root=UUID=abcd rootflags=subvol=@,compress=zstd rd.luks.name=1111=root rd.luks.key=1111=/etc/cryptsetup-keys.d/root.key quiet splash"

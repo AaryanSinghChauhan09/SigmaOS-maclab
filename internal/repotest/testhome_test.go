@@ -13,7 +13,7 @@ import (
 	"testing"
 )
 
-const module = "github.com/omacom/omarchy-maclab"
+const module = "github.com/AaryanSinghChauhan09/SigmaOS-maclab"
 
 var (
 	asksForAHome = regexp.MustCompile(`\bos\.User(Home|Config|Cache)Dir\(`)

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/schema"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/schema"
 )
 
 func TestABodyThatIsntJSONIsABadRequest(t *testing.T) {

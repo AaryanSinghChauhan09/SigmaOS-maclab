@@ -7,8 +7,8 @@ import (
 	"slices"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
-	"github.com/omacom/omarchy-maclab/internal/window"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/window"
 )
 
 // windowHoldLocked is why a job expected to take d may not start on the Mac

@@ -13,7 +13,7 @@ import re
 from . import LAB_ADDRESS, TOOL_NAME, TOOL_VERSION
 from .host import Host, NetworkError
 
-RELEASES = "https://github.com/omacom/omarchy-maclab/releases"
+RELEASES = "https://github.com/AaryanSinghChauhan09/SigmaOS-maclab/releases"
 LATEST_VERSION_URL = RELEASES + "/latest/download/VERSION"
 INSTALL_COMMAND = f"curl -fsSL {LAB_ADDRESS}/install | bash"
 

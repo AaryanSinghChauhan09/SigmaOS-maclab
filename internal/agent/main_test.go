@@ -6,7 +6,7 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/testhome"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/testhome"
 )
 
 // macOS keeps its temporary folder behind a symlink (/var), and the code under

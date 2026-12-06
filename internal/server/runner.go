@@ -12,12 +12,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/agent"
-	"github.com/omacom/omarchy-maclab/internal/api"
-	"github.com/omacom/omarchy-maclab/internal/detect"
-	"github.com/omacom/omarchy-maclab/internal/installed"
-	"github.com/omacom/omarchy-maclab/internal/mesa"
-	"github.com/omacom/omarchy-maclab/internal/window"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/agent"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/detect"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/installed"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/mesa"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/window"
 )
 
 type jobRun struct {

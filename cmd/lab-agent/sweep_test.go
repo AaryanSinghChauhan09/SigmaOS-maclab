@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/agent"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/agent"
 )
 
 // The spec's table of `lab-agent` (section 10) and its Unchanged list.

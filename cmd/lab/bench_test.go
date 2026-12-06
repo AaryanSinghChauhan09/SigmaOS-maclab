@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/agent/tests/bench"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/agent/tests/bench"
 )
 
 func pinned(name, body, url string) bench.Item {

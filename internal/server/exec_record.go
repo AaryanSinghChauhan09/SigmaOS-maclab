@@ -13,7 +13,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 func (st *store) addExec(deviceID string, e api.ExecEvent) (int64, error) {

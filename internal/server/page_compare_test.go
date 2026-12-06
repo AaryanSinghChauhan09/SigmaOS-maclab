@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // pcSets stores the sets "7.2" (captured) and "kernel-aurora16" for a

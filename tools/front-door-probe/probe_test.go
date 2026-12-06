@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/testhome"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/testhome"
 )
 
 func TestMain(m *testing.M) { testhome.Main(m) }

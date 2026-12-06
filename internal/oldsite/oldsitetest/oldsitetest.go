@@ -22,7 +22,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/oldsite"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldsite"
 )
 
 // The public ids and old deletion secrets tests ask for by name.

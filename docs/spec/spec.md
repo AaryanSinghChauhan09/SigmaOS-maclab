@@ -636,7 +636,7 @@ Unchanged: the running agent, and `window`, `pause`, `open`, `notify`, `access`,
 
 ### The repository
 
-- `omacom/omarchy-maclab`: a fresh public repository with maclab's history (`chriskearney/maclab` `main` as it stands on the day of import) and omarchy-m-testing's 255 commits, authors kept; not a GitHub fork. Order: maclab's history, the module path rename (`github.com/iconidentify/maclab` to `github.com/omacom/omarchy-maclab`, one commit), then omarchy-m-testing's history. Created as the first step of the build. ("Fork mechanics and upstream policy")
+- `AaryanSinghChauhan09/SigmaOS-maclab`: a fresh public repository with maclab's history (`chriskearney/maclab` `main` as it stands on the day of import) and omarchy-m-testing's 255 commits, authors kept; not a GitHub fork. Order: maclab's history, the module path rename (`github.com/iconidentify/maclab` to `github.com/AaryanSinghChauhan09/SigmaOS-maclab`, one commit), then omarchy-m-testing's history. Created as the first step of the build. ("Fork mechanics and upstream policy")
 - Accepted: the owner is a member of `omacom`, not one of its owners; they can administer, transfer or delete the repository. ("Fork mechanics and upstream policy")
 - **Licence.** MIT. One `LICENSE` keeping `Copyright (c) 2026 Chris Kearney` and adding `Copyright (c) 2026 Marcelo Alcantara and contributors`; `THIRD_PARTY_NOTICES.md` extended; one README line saying the code began as maclab. ("Fork mechanics and upstream policy")
 - **Who develops.** The owner is admin. Write access only for Maintainers; everyone else by pull request from a fork. `main` is protected: a pull request, green CI and the Codex review. The repository's Issues is the only tracker. ("Fork mechanics and upstream policy")
@@ -970,7 +970,7 @@ In one line: the lab runs closed at its own name until every test is green; then
 | # | Step | Who |
 |---|---|---|
 | 1 | The old repository's open work is settled: [maralcbr/omarchy-m-testing#61](https://github.com/maralcbr/omarchy-m-testing/pull/61) rebased and merged; [maralcbr/omarchy-m-testing#51](https://github.com/maralcbr/omarchy-m-testing/pull/51) merged if it passes review, else closed with a request to re-open on the new repository; [maralcbr/omarchy-m-testing#1](https://github.com/maralcbr/omarchy-m-testing/issues/1) closed; [maralcbr/omarchy-m-testing#63](https://github.com/maralcbr/omarchy-m-testing/issues/63) filed again by hand, then closed with a link | owner |
-| 2 | The old repository's history is pushed into `omacom/omarchy-maclab`. Nothing merges in the old repository afterwards | owner |
+| 2 | The old repository's history is pushed into `AaryanSinghChauhan09/SigmaOS-maclab`. Nothing merges in the old repository afterwards | owner |
 | 3 | The name Macs and CLIs are given: the Lab address. Nothing to apply ("Serving maclab.omarchy.org") | - |
 | 4 | The Release candidate of 0.2.0 is built | scripts |
 | 5 | The existing signing key is put in the new repository's `release` environment and in Bitwarden | owner |

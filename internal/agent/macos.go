@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // MacOSBoot is how boot-macos-once reaches the Mac; the zero value is the

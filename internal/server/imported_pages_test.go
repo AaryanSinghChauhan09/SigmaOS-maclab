@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/oldsite"
-	"github.com/omacom/omarchy-maclab/internal/oldsite/oldsitetest"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldsite"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldsite/oldsitetest"
 )
 
 // The parity gate's last question, asked of the import's fixture: the old

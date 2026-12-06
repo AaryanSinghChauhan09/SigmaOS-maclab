@@ -13,9 +13,9 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/catalogue"
-	"github.com/omacom/omarchy-maclab/internal/reports"
-	"github.com/omacom/omarchy-maclab/internal/web"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/catalogue"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/reports"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/web"
 )
 
 // oldSite is the live site until the lab opens.

@@ -22,8 +22,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/stdlib"
 
-	"github.com/omacom/omarchy-maclab/internal/oldsite"
-	"github.com/omacom/omarchy-maclab/internal/oldsite/oldsitetest"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldsite"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldsite/oldsitetest"
 )
 
 var update = flag.Bool("update", false, "rewrite testdata/old-site.sql.gz from the corpus")

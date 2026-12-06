@@ -18,7 +18,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/agent"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/agent"
 )
 
 // lineGroup is one of the two groups, as the lines table names it.

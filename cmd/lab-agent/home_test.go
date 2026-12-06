@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/testhome"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/testhome"
 )
 
 // No test here reads or writes the home of whoever runs the tests.

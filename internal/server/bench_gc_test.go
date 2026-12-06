@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/agent/tests/bench"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/agent/tests/bench"
 )
 
 // The pinned benchmark files stay in the artifact store however old, and over

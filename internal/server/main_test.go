@@ -17,7 +17,7 @@ import (
 	"syscall"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/testhome"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/testhome"
 )
 
 // The package's tests wait on real clocks: one after another they take over

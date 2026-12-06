@@ -11,7 +11,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/reports"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/reports"
 )
 
 func (s *Server) exportRoutes() []route {

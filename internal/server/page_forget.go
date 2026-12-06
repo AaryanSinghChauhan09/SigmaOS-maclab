@@ -7,7 +7,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/omacom/omarchy-maclab/internal/web"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/web"
 )
 
 func init() {

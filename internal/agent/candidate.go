@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // A Candidate boot runs a Package set from a snapshot of @ (see api.CmdCandidateStage).

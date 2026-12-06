@@ -11,7 +11,7 @@ import (
 	"net/http"
 	"sync"
 
-	"github.com/omacom/omarchy-maclab/internal/web"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/web"
 )
 
 type maintainerKey struct{}

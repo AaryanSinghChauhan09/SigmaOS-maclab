@@ -5,7 +5,7 @@ import (
 	"math/big"
 	"regexp"
 
-	"github.com/omacom/omarchy-maclab/catalogue"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/catalogue"
 )
 
 // MacOSReference is what macOS measures on a Mac

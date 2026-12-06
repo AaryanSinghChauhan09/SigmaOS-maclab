@@ -14,7 +14,7 @@ import (
 
 	"github.com/jackc/pgx/v5/stdlib"
 
-	"github.com/omacom/omarchy-maclab/internal/oldsite/oldsitetest"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldsite/oldsitetest"
 )
 
 func newAuthority(t *testing.T) *oldsitetest.Authority { return oldsitetest.NewAuthority(t) }

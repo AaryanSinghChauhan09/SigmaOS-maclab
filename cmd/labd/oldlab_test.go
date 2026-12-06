@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/oldlabtest"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldlabtest"
 )
 
 const oldLabCounted = "records 2\njobs 253\nbuilds 90\n"

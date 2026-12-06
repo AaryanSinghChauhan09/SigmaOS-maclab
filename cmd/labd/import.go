@@ -17,10 +17,10 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/omacom/omarchy-maclab/internal/oldsite"
-	"github.com/omacom/omarchy-maclab/internal/oldsite/pg"
-	"github.com/omacom/omarchy-maclab/internal/reports"
-	"github.com/omacom/omarchy-maclab/internal/server"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldsite"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldsite/pg"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/reports"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/server"
 )
 
 // `labd import` carries the old site's reports into the lab, on the server

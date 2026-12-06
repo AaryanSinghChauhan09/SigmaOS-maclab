@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/githubtest"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/githubtest"
 )
 
 // The header pair of a public page for a visitor with no session: the

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/omacom/omarchy-maclab/internal/api"
+	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
 // lab agent-update <mac> has a Lab-owned Mac take the lab's lab-agent; what
