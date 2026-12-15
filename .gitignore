@@ -39,3 +39,5 @@ omarchy-m-test-report.json
 
 # The mini and the old lab's host as the owner reaches them (deploy/mini.conf.example)
 /deploy/mini.conf
+/target
+Cargo.lock
