@@ -1,6 +1,6 @@
 require "test_helper"
 
-# Seam B: omarchy-m-test --sign-in. The CLI sends the golden sign-in (a GitHub
+# Seam B: sigmaos-m-test --sign-in. The CLI sends the golden sign-in (a GitHub
 # token, signed by its machine key); the site checks with GitHub that this
 # app issued the token, binds the handle to the machine key and revokes the
 # token. That machine's later runs are tester runs while the handle is on the

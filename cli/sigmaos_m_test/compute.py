@@ -18,11 +18,11 @@ ane.enabled
           kernel's ANE and accelerator build options, the modules and firmware
           on disk, IOMMU state and the ANE kernel-log lines.
 ane.works Passes when the Neural Engine runs a tiny known program correctly. It
-          runs `omarchy-ane-smoke` (omarchy-ane's shipped add program, 20 calls
+          runs `sigmaos-ane-smoke` (sigmaos-ane's shipped add program, 20 calls
           through libane, every output compared bit for bit with the exact fp16
           sum of fixed inputs) and reports the chip, the die and the call times.
           It fails on a wrong output, a crash or a hang, and skips when there is
-          no ANE, the ANE is not enabled, omarchy-ane is not installed or this
+          no ANE, the ANE is not enabled, sigmaos-ane is not installed or this
           chip has no program yet. It runs only the smoke tool (no root, no
           module load); the tool takes the ANE lock itself and removes its own
           temporary directory.
@@ -38,7 +38,7 @@ from .session import Context
 
 GPU_MLX, ANE_ENABLED, ANE_WORKS = "gpu.mlx", "ane.enabled", "ane.works"
 CHECK_IDS = (GPU_MLX, ANE_ENABLED, ANE_WORKS)
-SMOKE = "omarchy-ane-smoke"
+SMOKE = "sigmaos-ane-smoke"
 SMOKE_SECONDS = 50  # the tool's own limit for the whole run, inside the 60 s the host allows
 SMOKE_CALLS = 20
 HEX64 = re.compile(r"[0-9a-f]{64}")
@@ -51,7 +51,7 @@ ACCEL_DEV, ACCEL_CLASS = "/dev/accel", "/sys/class/accel"
 IOMMU_GROUPS, IOMMU_CLASS = "/sys/kernel/iommu_groups", "/sys/class/iommu"
 FIRMWARE = "/usr/lib/firmware"
 PACKAGES = ("mesa", "mesa-aurora", "vulkan-asahi", "vulkan-honeykrisp", "vulkan-tools", "linux-aurora", "linux-asahi",
-            "m1n1", "m1n1-aurora", "uboot-asahi", "mlx", "mlx-omarchy")
+            "m1n1", "m1n1-aurora", "uboot-asahi", "mlx", "mlx-sigmaos")
 MLX_INFO = ("device_name", "marketing_name", "driver", "driver_info", "gpu_cores")
 VULKAN_FIELDS = ("deviceName", "deviceType", "driverID", "driverName", "driverInfo", "apiVersion", "conformanceVersion")
 ANE_MODULE = re.compile(r"(?:apple_)?ane(?:_[a-z0-9]+)*")
@@ -277,7 +277,7 @@ def _ane(host: Host, release: str | None, log: str) -> dict:
 
 
 def _ane_works(host: Host, ane: dict) -> dict:
-    """Run omarchy-ane-smoke once when there is an enabled ANE; keep only its small result line."""
+    """Run sigmaos-ane-smoke once when there is an enabled ANE; keep only its small result line."""
     if not ane.get("nodes"):
         return {"state": "no-ane"}
     enabled = bool(ane.get("modules")) and bool(ane.get("dev_accel") or ane.get("class_accel")) and any(d["bound"] for d in ane.get("devices", []))
@@ -478,7 +478,7 @@ def ane_result(found: dict) -> dict:
 
 
 def ane_works_result(found: dict) -> dict:
-    """ane.works: omarchy-ane-smoke ran its add program on the ANE and every call was bit-exact."""
+    """ane.works: sigmaos-ane-smoke ran its add program on the ANE and every call was bit-exact."""
     works = found.get("ane_works")
     state = works.get("state") if isinstance(works, dict) else None
     if state is None:
@@ -488,7 +488,7 @@ def ane_works_result(found: dict) -> dict:
     if state == "not-enabled":
         return _automatic(ANE_WORKS, "skip", ["the ANE is not enabled (see ane.enabled), so no program was run"])
     if state == "missing":
-        return _automatic(ANE_WORKS, "skip", [f"{SMOKE} is not installed, so no program was run; install the omarchy-ane package to test that the ANE computes correctly"])
+        return _automatic(ANE_WORKS, "skip", [f"{SMOKE} is not installed, so no program was run; install the sigmaos-ane package to test that the ANE computes correctly"])
     if state == "timeout":
         return _automatic(ANE_WORKS, "fail", [f"{SMOKE} did not finish within {SMOKE_SECONDS + 10} s: the ANE or its driver hung or stopped answering"])
     chip, code = works.get("chip", "unknown chip"), works.get("exit")

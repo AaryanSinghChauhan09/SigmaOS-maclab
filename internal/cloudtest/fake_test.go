@@ -21,8 +21,8 @@ import (
 const (
 	zoneID    = "0123456789abcdef0123456789abcdef"
 	accountID = "fedcba9876543210fedcba9876543210"
-	labDomain = "omarchy-mac.org"
-	labHost   = "lab.omarchy-mac.org"
+	labDomain = "sigmaos-mac.org"
+	labHost   = "lab.sigmaos-mac.org"
 	mailbox   = "owner@example.org"
 	ray       = "8f00ba4dfeed1234-BNE"
 )
@@ -125,7 +125,7 @@ type fake struct {
 	fallback  map[string]any   // the zone's fallback origin; nil when none is set
 	hostnames []map[string]any // the zone's custom hostnames
 	noSaaS    bool             // Cloudflare for SaaS is not enabled on the zone
-	old       *oldZone         // omarchy-m-testing.org's zone; nil while the account has none
+	old       *oldZone         // sigmaos-m-testing.org's zone; nil while the account has none
 	porkbun   []map[string]any
 	purges    []string
 	broken    string // a path that answers with a web error page

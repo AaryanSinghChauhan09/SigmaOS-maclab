@@ -14,7 +14,7 @@ class RegressionsTest < ActionDispatch::IntegrationTest
   end
 
   def on_stack(report, stack) = report.tap { |r| r["system"]["stack"] = stack }
-  def on_version(report, version) = report.tap { |r| r["system"]["packages"].find { |p| p["name"] == "omarchy" }["version"] = "#{version}-1" }
+  def on_version(report, version) = report.tap { |r| r["system"]["packages"].find { |p| p["name"] == "sigmaos" }["version"] = "#{version}-1" }
 
   # The golden report with every failing check working, then these outcomes.
   def working(name, outcomes = {})
@@ -49,7 +49,7 @@ class RegressionsTest < ActionDispatch::IntegrationTest
     badge = gpu_badges(failing).find { |b| b["class"].include?("regression") }
     assert_equal "regression", badge.text
     assert_equal path_of(pass["report_url"]), badge["href"]
-    assert_includes matrix_gpu, "regression", "the 4.1.0 row, across Omarchy versions"
+    assert_includes matrix_gpu, "regression", "the 4.1.0 row, across SigmaOS versions"
 
     get "/gaps"
     row = css_select(%(#regressions tr.regression-row[data-feature="gpu"][data-board="#{M2}"][data-stack="converged"])).sole

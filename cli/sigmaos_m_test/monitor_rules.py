@@ -1,4 +1,4 @@
-"""Read monitor intent without executing user configuration (hyprlang and Omarchy's Lua).
+"""Read monitor intent without executing user configuration (hyprlang and SigmaOS's Lua).
 
 Follow static sources in order. A named rule wins over the fallback; the
 last rule for a selector wins. Anything this reader can't resolve statically
@@ -9,23 +9,23 @@ leaves intent unknown, so the native-mode check skips rather than fails:
     define anything, or that sits inside a block (if, for, while, a function)
     or a branching (and/or) statement;
   - a load this reader can't resolve: require() of anything but a literal
-    module, dofile/loadfile/load other than Omarchy's bootstrap line, any
+    module, dofile/loadfile/load other than SigmaOS's bootstrap line, any
     package.* change but a plain package.path prepend, goto, an early return;
   - a conditional load of a module that sets monitor rules, is unknown, or
     changes package.path. A conditional load of a module with no monitor
-    rules doesn't matter either way, which is how Omarchy's own
+    rules doesn't matter either way, which is how SigmaOS's own
     `if ... then require(...) end` bindings stay readable;
   - loading a module with monitor rules a second time (caching, reloads).
 
-Lua modules resolve the way Omarchy's bootstrap sets package.path
-(~/.local/state, ~/.config, $OMARCHY_PATH), each loaded once, and only after
-the bootstrap line ran and only while bootstrap.lua is Omarchy's current one.
-Omarchy's helpers are read for what they do, not executed, and only while
-their bodies are Omarchy's current ones (KNOWN_HELPERS) and only through
+Lua modules resolve the way SigmaOS's bootstrap sets package.path
+(~/.local/state, ~/.config, $SIGMAOS_PATH), each loaded once, and only after
+the bootstrap line ran and only while bootstrap.lua is SigmaOS's current one.
+SigmaOS's helpers are read for what they do, not executed, and only while
+their bodies are SigmaOS's current ones (KNOWN_HELPERS) and only through
 reads of their own fields: require_optional.module("x") is an optional load
 of x; require_all.files(dir, prefix, {exclude=..., reload=...}) loads dir's
 regular *.lua files in sorted order, when dir is literals joined with
-paths.home/config_home/state_home/omarchy_path or a local set that way once.
+paths.home/config_home/state_home/sigmaos_path or a local set that way once.
 
 A command the configuration runs that names a monitor-changing tool
 (hyprctl keyword monitor/eval, kanshi, wlr-randr...) is unknown too; a
@@ -51,7 +51,7 @@ MAX_READS = 256  # files read (a module search also tries absent paths, which co
 MAX_ATTEMPTS = 1024
 MAX_NESTING = 32  # files loading files: deeper than this is unknown
 KEY_FIELDS = ("output", "mode", "resolution", "disabled", "mirror", "mirror_of")
-BOOTSTRAP = 'dofile((os.getenv("OMARCHY_PATH")or"/usr/share/omarchy").."/default/hypr/bootstrap.lua")'
+BOOTSTRAP = 'dofile((os.getenv("SIGMAOS_PATH")or"/usr/share/sigmaos").."/default/hypr/bootstrap.lua")'
 
 
 @dataclass(frozen=True)
@@ -113,9 +113,9 @@ class Reader:
         self.config = _env(host, "XDG_CONFIG_HOME", f"{home}/.config")
         self.paths = {"home": home, "config_home": self.config,
                       "state_home": _env(host, "XDG_STATE_HOME", f"{home}/.local/state"),
-                      "omarchy_path": _env(host, "OMARCHY_PATH", "/usr/share/omarchy")}
-        # Omarchy's bootstrap: package.path is ~/.local/state, ~/.config, then $OMARCHY_PATH
-        self.lua_roots = [f"{home}/.local/state", f"{home}/.config", host.env("OMARCHY_PATH") or "/usr/share/omarchy"]
+                      "sigmaos_path": _env(host, "SIGMAOS_PATH", "/usr/share/sigmaos")}
+        # SigmaOS's bootstrap: package.path is ~/.local/state, ~/.config, then $SIGMAOS_PATH
+        self.lua_roots = [f"{home}/.local/state", f"{home}/.config", host.env("SIGMAOS_PATH") or "/usr/share/sigmaos"]
         self.rules = Rules()
         self.variables = {"HOME": home, "XDG_CONFIG_HOME": self.config}  # hyprlang $variables: shared across sources
         self.active: set[str] = set()
@@ -156,7 +156,7 @@ class Reader:
 
     def require(self, module: str, sink: Rules, optional: bool = False, reload: bool = False) -> None:
         if not self.bootstrapped:
-            raise _Unknown  # package.path is Omarchy's only once its bootstrap ran
+            raise _Unknown  # package.path is SigmaOS's only once its bootstrap ran
         if module in self.ruled:
             raise _Unknown  # cached or loaded again (reload, a module returning false): not modelled
         if module in self.loaded and not reload:
@@ -180,7 +180,7 @@ class Reader:
     def bootstrap(self) -> None:
         if self.bootstrapped:
             raise _Unknown  # a second bootstrap clears the module cache: not modelled
-        path = f"{self.host.env('OMARCHY_PATH') or '/usr/share/omarchy'}/default/hypr/bootstrap.lua"
+        path = f"{self.host.env('SIGMAOS_PATH') or '/usr/share/sigmaos'}/default/hypr/bootstrap.lua"
         text = self.text(path)
         if text is None or helper_digest(_tokens(text)) != KNOWN_HELPERS["bootstrap"]:
             raise _Unknown  # not the bootstrap this reader knows the package.path of
@@ -474,7 +474,7 @@ STATEMENT = {"local", "if", "then", "else", "elseif", "end", "do", "while", "for
              "function", "goto", "break", ";"}
 EFFECTS = {"hl", "require", "dofile", "loadfile", "load", "loadstring", "package", "_G", "_ENV",
            "require_all", "require_optional"}
-# The real API and what Omarchy's bootstrap relies on: rebinding or replacing any of them isn't modelled.
+# The real API and what SigmaOS's bootstrap relies on: rebinding or replacing any of them isn't modelled.
 SHADOWED = {"hl", "require", "dofile", "loadfile", "load", "loadstring", "package", "_G", "_ENV", "os", "io", "debug",
             "setmetatable", "getmetatable", "rawset", "string", "table", "pairs", "ipairs"}
 LIBRARIES = {"os", "string", "table", "io"}  # used only as os.getenv(...), io.open(...) and the like
@@ -486,7 +486,7 @@ OPAQUE = {"debug", "rawset", "rawget", "setmetatable", "getmetatable", "rawequal
 HELPERS = {"default.hypr.paths": "paths", "default.hypr.require_all": "require_all",
            "default.hypr.require_optional": "require_optional"}
 # The helper implementations this reader interprets, by digest of their tokens (comments and spacing don't count):
-# Omarchy's current paths.lua, require_all.lua (with exclude and reload) and require_optional.lua. Any other body
+# SigmaOS's current paths.lua, require_all.lua (with exclude and reload) and require_optional.lua. Any other body
 # (an older or edited helper) leaves intent unknown rather than being guessed at.
 KNOWN_HELPERS = {
     "paths": "06c24b72f4dda24d8cd3080b85e1b643998159254145b3cc996d3a2e1bed1bd2",
@@ -494,7 +494,7 @@ KNOWN_HELPERS = {
     "require_optional": "03547db105b3d66d7e9d80f5aebc5f6c0f249ac4a5a9175e0559687fbe78456f",
     "bootstrap": "199761d1f1c8548296a6e4f805847981eb7158829146abbf72ab4a8a5677bad5",
 }
-HELPER_FIELDS = {"paths": {"home", "config_home", "state_home", "omarchy_path"},
+HELPER_FIELDS = {"paths": {"home", "config_home", "state_home", "sigmaos_path"},
                  "require_all": {"files"}, "require_optional": {"module"}}
 
 
@@ -585,7 +585,7 @@ class _LuaFile:
     def __init__(self, reader: Reader, path: str, tokens: list[Tok], sink: Rules):
         self.reader, self.path, self.tokens, self.sink = reader, path, tokens, sink
         self.locals: dict[str, str] = {}  # local name -> a statically known directory
-        self.helpers: dict[str, str] = {}  # local name -> which Omarchy helper it is bound to (paths, require_all...)
+        self.helpers: dict[str, str] = {}  # local name -> which SigmaOS helper it is bound to (paths, require_all...)
         self.branched = _branching(tokens)
         self.bound = _bindings(tokens)
         self.nesting = _nesting(tokens)
@@ -628,7 +628,7 @@ class _LuaFile:
         return nxt.kind in ("str", "long") or nxt.value in CONTINUES or nxt.value in (".", ":")
 
     def helper(self, name: str) -> str | None:
-        """ra.files -> "require_all.files" when ra is bound (once) here to Omarchy's require_all; else None."""
+        """ra.files -> "require_all.files" when ra is bound (once) here to SigmaOS's require_all; else None."""
         head, _, rest = name.partition(".")
         if head in self.helpers and rest and self.bound.get(head) == 1:
             return f"{self.helpers[head]}.{rest}"
@@ -701,7 +701,7 @@ class _LuaFile:
         return None
 
     def local(self, name: str, start: int, depth: int) -> None:
-        """local name = <value> on one line: a known directory, or an Omarchy helper's require; else neither."""
+        """local name = <value> on one line: a known directory, or an SigmaOS helper's require; else neither."""
         tokens = self.tokens
         self.locals.pop(name, None)
         self.helpers.pop(name, None)
@@ -888,7 +888,7 @@ def _lua_table(table: list[Tok]) -> Rule | None:
         if not _inert(value):
             return None  # a field that calls or defines something runs before the rule is made
         if key not in KEY_FIELDS:
-            continue  # scale = omarchy_monitor_scale: doesn't decide the mode
+            continue  # scale = sigmaos_monitor_scale: doesn't decide the mode
         if len(value) != 1:
             return None  # "USB" .. "-1", a call, an expression
         literal = value[0].literal()

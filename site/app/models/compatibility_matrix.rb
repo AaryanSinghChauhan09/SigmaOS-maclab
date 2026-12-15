@@ -1,10 +1,10 @@
-# The compatibility matrix: one row per Mac model, Omarchy stack/version and
+# The compatibility matrix: one row per Mac model, SigmaOS stack/version and
 # build (Build: the runtime commit and build stamp, kernel and boot package),
 # one cell per catalogue feature some check tests, from the visible reports.
 # by_build: false merges a release's builds into one row ("converged 4.0.0").
 # by_model: true merges releases too, with each machine's latest actual check results per stack.
 class CompatibilityMatrix
-  STACKS = %w[converged mx-mac legacy-omarchy-mac reference].freeze
+  STACKS = %w[converged mx-mac legacy-sigmaos-mac reference].freeze
 
   Row = Data.define(:configuration, :model_name, :chip, :soc, :reports, :cells) do
     def cell(feature_id) = cells.fetch(feature_id) { MatrixCell.new({}, []) }
@@ -83,7 +83,7 @@ class CompatibilityMatrix
             cell.hidden? ? json.merge(hidden: true) : json
           end
         }
-        row_json[:releases] = row.reports.map(&:omarchy_version).uniq if @by_model
+        row_json[:releases] = row.reports.map(&:sigmaos_version).uniq if @by_model
         row_json
       end
     }

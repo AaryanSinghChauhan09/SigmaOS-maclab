@@ -97,7 +97,7 @@ func (l *signInLab) fromMac(target, body, address string) macAnswer {
 	r.Header.Set("CF-Connecting-IP", address)
 	r.Header.Set("Content-Type", "application/json")
 	r.Header.Set("Accept", "application/json")
-	r.Header.Set("User-Agent", "omarchy-m-test/0.2.0")
+	r.Header.Set("User-Agent", "sigmaos-m-test/0.2.0")
 	w := httptest.NewRecorder()
 	l.h.ServeHTTP(w, r)
 	a := macAnswer{status: w.Code, header: w.Header(), raw: w.Body.String()}
@@ -109,7 +109,7 @@ const macAddress = "198.51.100.20"
 
 var macTokens int
 
-// macSignIn runs `omarchy-m-test --sign-in` on the Mac for the account: the
+// macSignIn runs `sigmaos-m-test --sign-in` on the Mac for the account: the
 // device flow's token, as the fake GitHub's app issued it, in a signed
 // sign-in.
 func (l *signInLab) macSignIn(mac string, account int64) macAnswer {
@@ -238,7 +238,7 @@ func TestMacSignInKeepsTheOldSitesWireNames(t *testing.T) {
 	// A token GitHub does not know as this app's signs nobody in.
 	l.gh.IssueElsewhere("gho_fromAnotherApp", ownerID)
 	no := l.fromMac(signInPath, macSigned(t, "a", reports.NamespaceSignIn, `{"binding_version":1,"github_token":"gho_fromAnotherApp"}`), macAddress)
-	if no.status != http.StatusUnauthorized || no.body["error"] != "GitHub didn't confirm the sign-in (GitHub answered HTTP 404). Run omarchy-m-test --sign-in again." {
+	if no.status != http.StatusUnauthorized || no.body["error"] != "GitHub didn't confirm the sign-in (GitHub answered HTTP 404). Run sigmaos-m-test --sign-in again." {
 		t.Errorf("a token of another app: %d %s", no.status, no.raw)
 	}
 	if n := len(l.macSignIns(ownerID)); n != 0 {
@@ -313,7 +313,7 @@ func TestASignInFromOutsideTheMTeamStaysAndPeopleShowsItNotCounted(t *testing.T)
 	if a.status != http.StatusCreated || a.body["tester"] != false {
 		t.Fatalf("sign-in: %d %s", a.status, a.raw)
 	}
-	if want := "Signed in as @grace. This Mac's runs are published as Community runs; Verified runs come from Macs of the Omarchy M team."; a.body["message"] != want {
+	if want := "Signed in as @grace. This Mac's runs are published as Community runs; Verified runs come from Macs of the SigmaOS M team."; a.body["message"] != want {
 		t.Errorf("message %q", a.body["message"])
 	}
 	l.mustMacSignIn("e1", edithID)
@@ -380,7 +380,7 @@ func TestABlockEndsMacSignInsAndABlockedPersonGetsTheSentence(t *testing.T) {
 
 	revoked := len(l.gh.Revoked())
 	a := l.macSignIn("a", edithID)
-	if a.status != http.StatusForbidden || a.raw != `{"error":"This GitHub account is blocked from Omarchy Mac Lab."}`+"\n" || a.body["error"] != blockedSentence {
+	if a.status != http.StatusForbidden || a.raw != `{"error":"This GitHub account is blocked from SigmaOS Mac Lab."}`+"\n" || a.body["error"] != blockedSentence {
 		t.Errorf("a Blocked person's sign-in: %d %s", a.status, a.raw)
 	}
 	if len(l.gh.Revoked()) != revoked+1 {
@@ -607,7 +607,7 @@ func TestMacSignInIsLimitedOnTheCallersAddress(t *testing.T) {
 // site, and nothing is counted or kept.
 func TestInPreviewMacSignInIsRefusedPointingAtTheOldSite(t *testing.T) {
 	l := macLab(t, func(c *Config) { c.Preview = true })
-	const line = "Omarchy Mac Lab is not open yet and signs no Mac in. Until it opens, omarchy-m-testing.org is the live site: sign in there."
+	const line = "SigmaOS Mac Lab is not open yet and signs no Mac in. Until it opens, sigmaos-m-testing.org is the live site: sign in there."
 	for i := range reports.SignInsPerHour + 5 {
 		a := l.macSignIn("a", ownerID)
 		if a.status != http.StatusForbidden || a.body["error"] != line {
@@ -653,7 +653,7 @@ func TestALabThatCannotSignAMacInSaysSoItself(t *testing.T) {
 	l := macLab(t, nil)
 	l.gh.Break(http.StatusBadGateway)
 	a := l.macSignIn("a", ownerID)
-	if a.status != http.StatusUnauthorized || a.body["error"] != "GitHub didn't confirm the sign-in (GitHub answered HTTP 502). Run omarchy-m-test --sign-in again." {
+	if a.status != http.StatusUnauthorized || a.body["error"] != "GitHub didn't confirm the sign-in (GitHub answered HTTP 502). Run sigmaos-m-test --sign-in again." {
 		t.Errorf("GitHub down: %d %s", a.status, a.raw)
 	}
 	l.gh.Break(0)

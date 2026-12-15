@@ -45,7 +45,7 @@ const (
 // were: they start again when labd does.
 type Uploads struct {
 	// OnMTeam reports whether the person with that account id is on the
-	// Omarchy M team now: what makes the report of a Mac signed in as them
+	// SigmaOS M team now: what makes the report of a Mac signed in as them
 	// a Verified run. Nil is nobody: every run is a Community run.
 	OnMTeam func(accountID int64) bool
 

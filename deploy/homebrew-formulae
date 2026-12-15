@@ -5,11 +5,11 @@
 # (/usr/local/lab/tools/current/<formula>/bin/<tool>), never /opt/homebrew.
 # Versions follow Homebrew and change only in a Maintenance run.
 
-cloudflared   # the tunnel: deploy/org.omarchy-mac.lab.cloudflared.plist
+cloudflared   # the tunnel: deploy/org.sigmaos-mac.lab.cloudflared.plist
 
 # The tailnet: tailscaled, the open-source daemon, and its command. It takes
 # the place of the Tailscale Standalone app, under the lab's own
-# deploy/org.omarchy-mac.lab.tailscaled.plist: never Homebrew's service, never
+# deploy/org.sigmaos-mac.lab.tailscaled.plist: never Homebrew's service, never
 # tailscaled install-system-daemon.
 tailscale
 
@@ -18,8 +18,8 @@ tailscale
 signal-cli
 
 # Backups. Litestream is a tap's formula: Homebrew core has none.
-benbjohnson/litestream/litestream   # both databases to the house, a second behind: deploy/org.omarchy-mac.lab.litestream.plist
-restic        # the nightly backup: deploy/org.omarchy-mac.lab.backup.plist
+benbjohnson/litestream/litestream   # both databases to the house, a second behind: deploy/org.sigmaos-mac.lab.litestream.plist
+restic        # the nightly backup: deploy/org.sigmaos-mac.lab.backup.plist
 
 # Not qrencode: its program loads libpng from /opt/homebrew, so the copy would
 # refuse it. scripts/mini/signal link has the Deployed labd draw the QR code

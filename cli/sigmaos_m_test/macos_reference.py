@@ -16,7 +16,7 @@ import re
 
 from . import bundled
 
-SCHEMA = "omarchy-m-test/macos-reference"
+SCHEMA = "sigmaos-m-test/macos-reference"
 VERSION = 1
 TIERS = ("256GB", "512GB", "1TB", "2TB", "4TB", "8TB")
 METRICS = ("cpu_ladders", "h264_decode_fps", "hevc_decode_fps", "idle_power_w", "ane")

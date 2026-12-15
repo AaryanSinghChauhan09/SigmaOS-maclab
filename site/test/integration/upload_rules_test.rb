@@ -9,7 +9,7 @@ class UploadRulesTest < ActionDispatch::IntegrationTest
 
       assert_response :unprocessable_content
       assert_equal "This report uses report schema v#{version}, which is outdated: the site accepts v1. " \
-                   "Update omarchy-m-test (curl -fsSL http://www.example.com/install | bash) and run it again.", body["error"]
+                   "Update sigmaos-m-test (curl -fsSL http://www.example.com/install | bash) and run it again.", body["error"]
       assert_equal [ "schema_version #{version} is older than 1" ], body["details"]
     end
     assert_equal 0, Report.count

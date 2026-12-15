@@ -23,9 +23,9 @@
   <% end %>
 <% end %>
 <%= card "builds", id: "builds" do %>
-  <p class="dim">Every build a run was on: the Omarchy runtime's commit and build stamp, with its kernel and boot package. Its candidate set is the one the image names, or a known set built with exactly its omarchy package (matched: shown, not counted towards promotion).</p>
+  <p class="dim">Every build a run was on: the SigmaOS runtime's commit and build stamp, with its kernel and boot package. Its candidate set is the one the image names, or a known set built with exactly its sigmaos package (matched: shown, not counted towards promotion).</p>
   <% if @builds.empty? %>
-    <p class="dim">No runs on an Omarchy build yet.</p>
+    <p class="dim">No runs on an SigmaOS build yet.</p>
   <% else %>
     <table class="list">
       <thead><tr><th>Build</th><th>Linux Aurora</th><th>Boot package</th><th>Candidate set</th><th>Latest run</th><th>Runs</th><th>Tester runs</th><th>Models</th><th>Tester versions</th></tr></thead>

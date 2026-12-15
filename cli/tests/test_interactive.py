@@ -13,19 +13,19 @@ import os
 import unittest
 from types import SimpleNamespace
 
-from omarchy_m_test import changes, human, packages, sleep
-from omarchy_m_test.app import main
-from omarchy_m_test.host import CommandResult
-from omarchy_m_test.presence import UNATTENDED_KEY
-from omarchy_m_test.recording import EOF, INTERRUPT
-from omarchy_m_test.session import Changes, Context, Section
+from sigmaos_m_test import changes, human, packages, sleep
+from sigmaos_m_test.app import main
+from sigmaos_m_test.host import CommandResult
+from sigmaos_m_test.presence import UNATTENDED_KEY
+from sigmaos_m_test.recording import EOF, INTERRUPT
+from sigmaos_m_test.session import Changes, Context, Section
 from tests.desktop import CHECKPOINT, TERMINAL, at_the_seat, bare_desktop, omarchy_desktop, recording
 from tests.live_mac import CATALOGUE_PATH, NODE, UNLOAD, LiveMac, MacState, live_recording
 from tests.schema_validator import errors
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCHEMA_PATH = os.path.join(os.path.dirname(os.path.dirname(HERE)), "schema", "report-v1.schema.json")
-REPORT_FILE = "omarchy-m-test-report.json"
+REPORT_FILE = "sigmaos-m-test-report.json"
 ENTER = ""
 ARGS = ["--dry-run", "--catalogue", CATALOGUE_PATH]
 TONE_QUESTION = "Did you hear the tone?"
@@ -274,7 +274,7 @@ class PresenceTest(unittest.TestCase):
         self.assertIn("skipped: running over SSH", check(host, "test.wifi-rejoin")["evidence"][0])
 
     def test_without_a_session_id_logind_is_asked_for_the_users_graphical_session(self):
-        # A terminal Omarchy's uwsm started runs outside the login session: no XDG_SESSION_ID.
+        # A terminal SigmaOS's uwsm started runs outside the login session: no XDG_SESSION_ID.
         host = self.run_wifi(env={"XDG_SESSION_ID": ""})
 
         self.assertIn(["loginctl", "show-session", "auto", "--property=Remote", "--property=Seat", "--property=Active"], host.commands_run)
@@ -568,14 +568,14 @@ FORBIDDEN = (
     ["systemctl", "hibernate"],
     ["systemctl", "start", "reboot.target"],
     ["shutdown", "-r", "now"],
-    ["env", "LANG=C", "omarchy-system-reboot"],
+    ["env", "LANG=C", "sigmaos-system-reboot"],
     ["busctl", "call", "org.freedesktop.login1", "/org/freedesktop/login1", "org.freedesktop.login1.Manager", "Reboot", "b", "false"],
     ["bash", "-c", "sleep 1; reboot"],
     ["sudo", "-n", "cryptsetup", "luksAddKey", "/dev/nvme0n1p5"],
     ["sudo", "systemd-cryptenroll", "--tpm2-device=auto", "/dev/nvme0n1p5"],
     ["sudo", "-n", "mkinitcpio", "-P"],
     ["sudo", "-n", "limine-update"],
-    ["sudo", "-n", "rm", "-f", "/boot/EFI/Linux/omarchy.efi"],
+    ["sudo", "-n", "rm", "-f", "/boot/EFI/Linux/sigmaos.efi"],
     ["sudo", "-n", "tee", "/etc/kernel/cmdline"],
     ["sudo", "-n", "efibootmgr", "-o", "0001"],
     ["sudo", "-n", "dd", "if=/dev/zero", "of=/dev/nvme0n1"],
@@ -679,7 +679,7 @@ class NeverRebootsOrTouchesBootTest(unittest.TestCase):
 
 
 def _apple():
-    from omarchy_m_test.sections import APPLE
+    from sigmaos_m_test.sections import APPLE
     return APPLE
 
 

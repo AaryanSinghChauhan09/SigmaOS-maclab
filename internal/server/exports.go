@@ -55,13 +55,13 @@ func (s *Server) hReportsJSON(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) hReportsCSV(w http.ResponseWriter, r *http.Request) {
 	if p := s.published(w); p != nil {
-		sendCSV(w, "omarchy-mac-lab-reports.csv", p.ReportsCSV(p.Filter(r.URL.Query(), reports.ListKeys), s.reportURL(r)))
+		sendCSV(w, "sigmaos-mac-lab-reports.csv", p.ReportsCSV(p.Filter(r.URL.Query(), reports.ListKeys), s.reportURL(r)))
 	}
 }
 
 func (s *Server) hChecksCSV(w http.ResponseWriter, r *http.Request) {
 	if p := s.published(w); p != nil {
-		sendCSV(w, "omarchy-mac-lab-checks.csv", p.ChecksCSV(p.Filter(r.URL.Query(), nil)))
+		sendCSV(w, "sigmaos-mac-lab-checks.csv", p.ChecksCSV(p.Filter(r.URL.Query(), nil)))
 	}
 }
 

@@ -1,6 +1,6 @@
 # Test reviewed kernel, Mesa and boot artifacts
 
-`lab boot-test` is a local artifact-to-workflow frontend of Omarchy Mac Lab's `lab`. It inspects exact input files, compiles a reviewed device adapter, and invokes the actual `lab-workflow` runner with a plan-bound authorization. It does not install or restart a controller service. The controller must already advertise explicit job and transaction recovery-mode isolation.
+`lab boot-test` is a local artifact-to-workflow frontend of SigmaOS Mac Lab's `lab`. It inspects exact input files, compiles a reviewed device adapter, and invokes the actual `lab-workflow` runner with a plan-bound authorization. It does not install or restart a controller service. The controller must already advertise explicit job and transaction recovery-mode isolation.
 
 ## Build an isolated command prefix
 
@@ -34,7 +34,7 @@ lab boot-test --catalog-descriptor catalog.pin.json --profile PROFILE_ID \
 
 A request contains an explicit device, `recovery_mode`, and an exact `artifacts` map from profile slot names to local files. The equivalent named flags are `--kernel`, `--kernel-headers`, repeated `--mesa-package name=path`, `--bootloader`, and `--artifact name=path`; their roles come from the selected profile. A boot-setup package and a raw Stage2 artifact are different slot kinds. Supplying one never proves execution of the other.
 
-The recovery mode is `network-only`. The request format still knows `serial-assisted`, which the lab refuses: the serial console is not part of Omarchy Mac Lab.
+The recovery mode is `network-only`. The request format still knows `serial-assisted`, which the lab refuses: the serial console is not part of SigmaOS Mac Lab.
 
 Preparation makes no API or target calls. It hashes the actual files and safely scans bounded archive metadata without extracting or executing package scripts. It checks exact package name/version/architecture and optional selected kernel Image, config and native-provider payload hashes. Malformed paths, duplicates, wrong versions, unexpected special entries, changed files or incomplete reviewed payloads are refused. Source metadata does not prove a running kernel, firmware or GPU driver. Actual child stdout/stderr and failure records stay private and bounded.
 

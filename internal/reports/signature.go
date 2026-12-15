@@ -20,10 +20,10 @@ import (
 
 const (
 	// NamespaceReport is the SSHSIG namespace of a report.
-	NamespaceReport = "omarchy-m-test-report"
+	NamespaceReport = "sigmaos-m-test-report"
 	// NamespaceSignIn is that of a Mac sign-in and of the requests made
 	// under one. The wire name stays "tester".
-	NamespaceSignIn = "omarchy-m-test-tester"
+	NamespaceSignIn = "sigmaos-m-test-tester"
 
 	keyType = "ssh-ed25519"
 )

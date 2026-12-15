@@ -12,7 +12,7 @@
     <table class="list features-table">
       <thead>
         <tr>
-          <th scope="col">Feature</th><th scope="col">Asahi</th><th scope="col">Aurora</th><th scope="col">Omarchy</th>
+          <th scope="col">Feature</th><th scope="col">Asahi</th><th scope="col">Aurora</th><th scope="col">SigmaOS</th>
           <% @rows.each_with_index do |row, index| %>
             <th class="config-head" scope="col"><a href="#configuration-<%= index + 1 %>" title="<%= row.configuration.label %>" aria-label="Build <%= index + 1 %>: <%= row.configuration.label %>">#<%= index + 1 %></a></th>
           <% end %>

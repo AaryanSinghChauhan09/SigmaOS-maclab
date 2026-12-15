@@ -13,11 +13,11 @@ import tempfile
 import types
 import unittest
 
-from omarchy_m_test import bundled, catalogue, cpu_ladder, hwread, macos_reference, power, storage
-from omarchy_m_test.host import HARDWARE_SNAPSHOT
-from omarchy_m_test.machine import Machine
-from omarchy_m_test.recording import RecordedHost
-from omarchy_m_test.session import Changes, Context
+from sigmaos_m_test import bundled, catalogue, cpu_ladder, hwread, macos_reference, power, storage
+from sigmaos_m_test.host import HARDWARE_SNAPSHOT
+from sigmaos_m_test.machine import Machine
+from sigmaos_m_test.recording import RecordedHost
+from sigmaos_m_test.session import Changes, Context
 from tests.test_core_checks import M2_MAX, results, run
 from tests.test_seam_a import REPO
 from tests.test_thermal import FakeSysfs
@@ -310,7 +310,7 @@ class ScriptTest(unittest.TestCase):
         self.assertEqual(tuple(name for name, _ in script.TIERS), macos_reference.TIERS)
 
     def test_its_clip_matches_the_clis(self):
-        from omarchy_m_test import benchmarks
+        from sigmaos_m_test import benchmarks
 
         self.assertEqual((script.CLIP_SOURCE, script.CLIP_SECONDS, script.LOOPS), (benchmarks.CLIP_SOURCE, benchmarks.CLIP_SECONDS, benchmarks.LOOPS))
         self.assertEqual(dict(script.ENCODERS), {codec: encoder for codec, _, _, encoder in benchmarks.CODECS})

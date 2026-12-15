@@ -22,7 +22,7 @@ func TestMain(m *testing.M) {
 	testhome.Main(m)
 }
 
-// aLab answers as Omarchy Mac Lab does to the Lab token lab_good, and says
+// aLab answers as SigmaOS Mac Lab does to the Lab token lab_good, and says
 // it runs release.
 func aLab(t *testing.T, release string) (url string, requests *[]string) {
 	t.Helper()
@@ -67,7 +67,7 @@ func TestLoginPromptsForTheTokenAndNeverTakesItAsAnArgument(t *testing.T) {
 	if err := login([]string{url}, strings.NewReader("  lab_good\n"), &out); err != nil {
 		t.Fatal(err)
 	}
-	if out.String() != "Logged in to Omarchy Mac Lab as @ada.\n" {
+	if out.String() != "Logged in to SigmaOS Mac Lab as @ada.\n" {
 		t.Fatalf("lab login says %q", out.String())
 	}
 	if !stored() {
@@ -109,9 +109,9 @@ func TestLoginSaysWhenTheLabRunsANewerRelease(t *testing.T) {
 		if err := login([]string{url}, strings.NewReader("lab_good\n"), &out); err != nil {
 			t.Fatal(err)
 		}
-		want := "Logged in to Omarchy Mac Lab as @ada.\n"
+		want := "Logged in to SigmaOS Mac Lab as @ada.\n"
 		if c.newer {
-			want += "Omarchy Mac Lab runs a newer release, " + c.labs + ". Update lab: curl -fsSL " + url + "/install/lab | bash\n"
+			want += "SigmaOS Mac Lab runs a newer release, " + c.labs + ". Update lab: curl -fsSL " + url + "/install/lab | bash\n"
 		}
 		if out.String() != want {
 			t.Errorf("lab %s at a lab running %q says %q", c.own, c.labs, out.String())
@@ -126,7 +126,7 @@ func TestVersionPrintsItsReleaseAndTheLabs(t *testing.T) {
 	url, requests := aLab(t, "v0.3.0-rc.1")
 	var out bytes.Buffer
 	err := showVersion(context.Background(), &out)
-	if err != nil || !strings.HasPrefix(out.String(), "lab v0.2.0\nNot logged in to Omarchy Mac Lab. ") || strings.Count(out.String(), "\n") != 2 {
+	if err != nil || !strings.HasPrefix(out.String(), "lab v0.2.0\nNot logged in to SigmaOS Mac Lab. ") || strings.Count(out.String(), "\n") != 2 {
 		t.Fatalf("lab version with no login: %q, %v", out.String(), err)
 	}
 	if len(*requests) != 0 {
@@ -146,8 +146,8 @@ func TestVersionPrintsItsReleaseAndTheLabs(t *testing.T) {
 
 func TestForgetAndMaintainerAreRetired(t *testing.T) {
 	for cmd, want := range map[string]string{
-		"forget":     "`lab forget` is not part of Omarchy Mac Lab.",
-		"maintainer": "`lab maintainer` is not part of Omarchy Mac Lab: Maintainer is a mark on People.",
+		"forget":     "`lab forget` is not part of SigmaOS Mac Lab.",
+		"maintainer": "`lab maintainer` is not part of SigmaOS Mac Lab: Maintainer is a mark on People.",
 	} {
 		if err := retired(cmd); err == nil || err.Error() != want {
 			t.Errorf("lab %s says %v", cmd, err)
@@ -164,7 +164,7 @@ func TestForgetAndMaintainerAreRetired(t *testing.T) {
 			t.Errorf("lab help: %s", line)
 		}
 	}
-	if !strings.Contains(usage, "Omarchy Mac Lab") {
-		t.Error("lab help does not name Omarchy Mac Lab")
+	if !strings.Contains(usage, "SigmaOS Mac Lab") {
+		t.Error("lab help does not name SigmaOS Mac Lab")
 	}
 }

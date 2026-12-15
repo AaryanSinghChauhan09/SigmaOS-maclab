@@ -11,7 +11,7 @@ import (
 
 const (
 	tunnelScript = "tunnel.sh"
-	tunnelName   = "omarchy-mac-lab"
+	tunnelName   = "sigmaos-mac-lab"
 )
 
 // credential reads what tunnel.sh wrote: cloudflared's token form, one line

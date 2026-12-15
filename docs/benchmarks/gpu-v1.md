@@ -7,8 +7,8 @@ This opt-in, offline mode measures fixed offscreen Vulkan workloads on native Ap
 Use a reviewed AArch64 release containing the native helper. Save work first: experimental GPU drivers can hang. Leave the Mac idle, use AC power and keep the normal cooling controls enabled. The command never installs packages, changes governors or thermal controls, reboots, edits boot files, updates itself or uploads a document.
 
 ```sh
-omarchy-m-test --gpu-benchmark --benchmark-seed 42 --benchmark-block 1 --output gpu-block1.json
-omarchy-m-test --gpu-compare left.json right.json --output comparison.json
+sigmaos-m-test --gpu-benchmark --benchmark-seed 42 --benchmark-block 1 --output gpu-block1.json
+sigmaos-m-test --gpu-compare left.json right.json --output comparison.json
 ```
 
 The normal interactive risk confirmation remains unless `--accept-gpu-risk` is supplied by an attended test operator. Default: two discarded warmup rounds and seven measured rounds; `--benchmark-repetitions 5..31` changes the latter. Each round interleaves all seven cases in reproducible seeded order. Every case runs in a fresh helper with empty private configuration/cache directories, so this is a process-cold benchmark, including pipeline setup outside timing, rather than a persistent application or sustained thermal benchmark. Two compute controls first require correct output and detection of exactly one deliberately corrupted expected word.
@@ -41,7 +41,7 @@ Each metric reports median, R7 quartiles, IQR, MAD, min/max and raw samples in n
 
 A passing run requires exactly one selected Apple integrated Vulkan GPU advertising the Mesa vendor ID0x10005 and Honeykrisp driver ID26 (not Apple PCI vendor0x106b) and an actual mapped system-native Asahi/Honeykrisp/Borealis implementation, hashed along with the loader. Software devices and non-system override libraries cannot pass. The helper starts with a minimal environment and private HOME/XDG/cache; inherited ICD, LD and debug overrides are not carried in. Device/API/driver numeric identity, workload extent/count, source hash, helper hash, loaded library hashes, selected package versions, running kernel release/config hash, firmware/system/OS/m1n1 chosen properties, model/board/SoC, temperature/frequency/AC/memory samples are allowlisted. Missing firmware properties or frequency sensors stay absent; exact loaded GPU firmware ABI, kernel build artifact hash, utilization, energy/power and comprehensive optional-device feature inventory are not yet captured. A package version alone does not prove which kernel or firmware binary ran. Keep a separately reviewed artifact/boot provenance receipt for claims requiring those exact pins.
 
-`schema/gpu-benchmark-v1.schema.json` is separate from the normal hardware report/site schema. The CLI attempts to sign with the existing per-machine key under namespace `omarchy-m-test-gpu-benchmark` and writes a private local file. If signing is unavailable, it clearly reports this and saves an unsigned document; a passing workload status does not establish signature authenticity. The machine public key is the existing signing identity. Documents contain no host/user/home/IP/MAC/SSID/disk identifiers, absolute executable/asset paths, environment, UUIDs or raw driver/kernel logs. Unknown probe fields and raw stderr are discarded before signing. A failing adversarial fixture verifies this boundary. Normal hardware reporting and its schema stay unchanged; this mode does not call its upload path. There is no server ingestion support for this new document yet.
+`schema/gpu-benchmark-v1.schema.json` is separate from the normal hardware report/site schema. The CLI attempts to sign with the existing per-machine key under namespace `sigmaos-m-test-gpu-benchmark` and writes a private local file. If signing is unavailable, it clearly reports this and saves an unsigned document; a passing workload status does not establish signature authenticity. The machine public key is the existing signing identity. Documents contain no host/user/home/IP/MAC/SSID/disk identifiers, absolute executable/asset paths, environment, UUIDs or raw driver/kernel logs. Unknown probe fields and raw stderr are discarded before signing. A failing adversarial fixture verifies this boundary. Normal hardware reporting and its schema stay unchanged; this mode does not call its upload path. There is no server ingestion support for this new document yet.
 
 ## Build and qualification
 
@@ -49,7 +49,7 @@ A passing run requires exactly one selected Apple integrated Vulkan GPU advertis
 # Developer/CI operation only; prerequisites must already be provided.
 cli/scripts/build_gpu_benchmark.sh /owned/build-output
 /owned/build-output/gpu-benchmark-vulkan --host-self-test
-OMARCHY_GPU_BINARY_DIR=/owned/aarch64-output release/build.sh /owned/release-output
+SIGMAOS_GPU_BINARY_DIR=/owned/aarch64-output release/build.sh /owned/release-output
 ```
 
 The build records compiler/header/shader tool versions, shader/source/helper SHA256 values, validates SPIR-V and treats C warnings as errors. `--host-self-test` checks arithmetic/oracle/counter guards before Vulkan initialization. Release CI builds on ARM; source-only archives truthfully report `helper-not-built`. No compiler/package installer runs on a subscriber Mac. The normal release version still needs a maintainer version bump before publishing this unreleased feature.

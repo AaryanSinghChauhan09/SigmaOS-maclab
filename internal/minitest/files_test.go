@@ -254,7 +254,7 @@ func TestLabdsLaunchDaemon(t *testing.T) {
 		"--socket":     "/var/lab/run/labd.sock",
 		"--data":       "/var/lab/data",
 		"--public-url": "https://" + shell(t, "LAB_HOST"),
-		"--alias":      "maclab.omarchy.org",
+		"--alias":      "maclab.sigmaos.org",
 		"--sign-in":    "/var/lab/secrets",
 		// labd's copy of the Out-of-band controller's token is the lab
 		// account's own file, and the controller is on this machine.

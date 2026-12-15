@@ -498,7 +498,7 @@ func TestTheReportPageReadsLikeTerminalOutputWithItsBuildAndBadge(t *testing.T) 
 	l := newPublicLab(t, nil)
 	id := l.add(goldenDoc(t, "m2-max-image2"), "a")
 	page := l.page("/reports/" + id)
-	if !page.says(t, ".terminal .terminal-bar", "omarchy-m-test") || !page.hasText(t, ".terminal .badge-community", "Community run") {
+	if !page.says(t, ".terminal .terminal-bar", "sigmaos-m-test") || !page.hasText(t, ".terminal .badge-community", "Community run") {
 		t.Error("the terminal bar or the badge")
 	}
 	// One title per check-id prefix, plus the hardware inventory.
@@ -511,7 +511,7 @@ func TestTheReportPageReadsLikeTerminalOutputWithItsBuildAndBadge(t *testing.T) 
 			t.Errorf("%s is not SKIP", check)
 		}
 	}
-	if !page.hasText(t, "dd", "converged 4.0.0-alpha") || !page.hasText(t, "dd", "omarchy, limine, encryption on") {
+	if !page.hasText(t, "dd", "converged 4.0.0-alpha") || !page.hasText(t, "dd", "sigmaos, limine, encryption on") {
 		t.Error("the stack or the system line")
 	}
 	if !page.hasText(t, `li[id="check-setup.first-boot-hardware"] .status.status-fail`, "FAIL") ||
@@ -534,7 +534,7 @@ func TestTheReportPageHeaderNamesTheBuildItsKernelBootPackageAndTool(t *testing.
 	l := newPublicLab(t, nil)
 	l.production()
 	page := l.page("/reports/" + m3ID)
-	if !page.hasText(t, "dd#build .build-id", m3Build) || !page.says(t, "dd#build", "linux-aurora 7.1.12.aurora2-11 · omarchy-mac-boot 20260926-1 · tool 0.1.8") {
+	if !page.hasText(t, "dd#build .build-id", m3Build) || !page.says(t, "dd#build", "linux-aurora 7.1.12.aurora2-11 · sigmaos-mac-boot 20260926-1 · tool 0.1.8") {
 		t.Errorf("the build: %q", page.sole(t, "dd#build").words())
 	}
 	if page.count(t, "details#packages[open] tr") != 13 || !page.hasText(t, "details#packages tr td", "4.0.0.alpha.quattro.r1790450903.gf60e1ba4c476-1.2026092602") {
@@ -572,7 +572,7 @@ func onNewImage(t *testing.T, image doc) doc {
 func TestARunOnAnImageNamingItsSetShowsTheImageRecordAndCountsForTheSet(t *testing.T) {
 	l := newPublicLab(t, nil)
 	id := l.add(onNewImage(t, imageRecord()), "a")
-	words := imageSet + " (runtime 1937418.362376005140001, linux-aurora 7.1.12.aurora2-10, omarchy-mac-boot 20260926-1, built 2026-09-28T03:04:05Z, package set abababababab)"
+	words := imageSet + " (runtime 1937418.362376005140001, linux-aurora 7.1.12.aurora2-10, sigmaos-mac-boot 20260926-1, built 2026-09-28T03:04:05Z, package set abababababab)"
 	page := l.page("/reports/" + id)
 	if !page.hasText(t, "dd#build .build-id", imageSet) || page.count(t, `dd#build a[href="/candidates/`+imageSet+`"]`) == 0 {
 		t.Error("the build is not labelled by its set, or does not link it")
@@ -580,7 +580,7 @@ func TestARunOnAnImageNamingItsSetShowsTheImageRecordAndCountsForTheSet(t *testi
 	if got := page.sole(t, "dd#build .build-id").attr("title"); got != words {
 		t.Errorf("the build's words %q", got)
 	}
-	if !page.says(t, "dd#build", "runtime 1937418.362376005140001 · linux-aurora 7.1.12.aurora2-10 · omarchy-mac-boot 20260926-1 · built 2026-09-28T03:04:05Z · tool") {
+	if !page.says(t, "dd#build", "runtime 1937418.362376005140001 · linux-aurora 7.1.12.aurora2-10 · sigmaos-mac-boot 20260926-1 · built 2026-09-28T03:04:05Z · tool") {
 		t.Errorf("the build: %q", page.sole(t, "dd#build").words())
 	}
 	if want := "format 1, platform apple-silicon, candidate_set " + imageSet + ", candidate_source_commit 1937418f520b, builder_commit c6fedc32c111, " +
@@ -655,7 +655,7 @@ func TestARegressionOnAReportLinksTheVerifiedPass(t *testing.T) {
 		t.Error("a Community pass made a regression")
 	}
 	pass := l.add(goldenDoc(t, "m2-max-image2"), "verified:t")
-	later := l.add(setPackage(t, goldenWith(t, "m2-max-image2", gpuFails...), "omarchy", "4.1.0-1"), "a")
+	later := l.add(setPackage(t, goldenWith(t, "m2-max-image2", gpuFails...), "sigmaos", "4.1.0-1"), "a")
 	badge := regression(later)
 	if badge == nil || badge.attr("href") != "/reports/"+pass || !strings.Contains(badge.attr("class"), "badge-regression") {
 		t.Fatalf("no regression badge linking the pass: %v", badge)
@@ -761,7 +761,7 @@ func TestReportsCSVHasOneRowPerReport(t *testing.T) {
 		t.Fatalf("%d rows", len(rows))
 	}
 	row := byColumn(rows)[0]
-	for name, want := range map[string]string{"id": m2, "board": "j416c", "stack": "converged", "omarchy_version": "4.0.0-alpha", "checks": "89",
+	for name, want := range map[string]string{"id": m2, "board": "j416c", "stack": "converged", "sigmaos_version": "4.0.0-alpha", "checks": "89",
 		"pass": "37", "fail": "4", "skip": "48", "encryption": "on", "url": labAddress + "/reports/" + m2, "schema_version": "1", "expected_gaps": "2"} {
 		if row[name] != want {
 			t.Errorf("%s is %q, want %q", name, row[name], want)
@@ -790,7 +790,7 @@ func TestChecksCSVHasOneRowPerCheckResult(t *testing.T) {
 	for _, row := range byColumn(rows) {
 		if row["report_id"] == m2 && row["status"] == "fail" {
 			for name, want := range map[string]string{"check_id": "setup.first-boot-hardware", "outcome": "fails", "feature": "first-boot-hardware-setup",
-				"layer": "omarchy", "expected_aurora": "supported", "expected_omarchy": "supported", "expected_asahi": "", "kind": "automatic",
+				"layer": "sigmaos", "expected_aurora": "supported", "expected_sigmaos": "supported", "expected_asahi": "", "kind": "automatic",
 				"answered_by_default": "false", "build": "99ace40.361571887310001", "uploaded_at": "2026-10-04T12:00:00Z"} {
 				if row[name] != want {
 					t.Errorf("%s is %q, want %q", name, row[name], want)
@@ -881,7 +881,7 @@ func TestTheExportsCarryTheBuildOfEveryReport(t *testing.T) {
 	}
 	m3 := exportedBy[m3ID]["build"].(doc)
 	same(t, "the M3's build", m3, doc{"id": m3Build, "label": m3Build, "words": m3Words, "commit": "f60e1ba", "stamp": "2026092602", "linux_aurora": "7.1.12.aurora2-11",
-		"omarchy_mac_boot": "20260926-1", "tool_version": "0.1.8"})
+		"sigmaos_mac_boot": "20260926-1", "tool_version": "0.1.8"})
 	same(t, "a matched set", at(exportedBy["q8avqMwJH59VSjxM5TxAyF38"], "build", "candidate_set"), any("apple-test-0052582276d9-20260927"))
 	for _, entry := range productionReports(t) {
 		if entry.ID == m3ID {
@@ -893,7 +893,7 @@ func TestTheExportsCarryTheBuildOfEveryReport(t *testing.T) {
 		if row["id"] != m3ID {
 			continue
 		}
-		same(t, "reports.csv's build", []string{row["build"], row["build_commit"], row["build_stamp"], row["linux_aurora"], row["omarchy_mac_boot"], row["build_candidate_set"], row["build_words"]},
+		same(t, "reports.csv's build", []string{row["build"], row["build_commit"], row["build_stamp"], row["linux_aurora"], row["sigmaos_mac_boot"], row["build_candidate_set"], row["build_words"]},
 			[]string{m3Build, "f60e1ba", "2026092602", "7.1.12.aurora2-11", "20260926-1", "", m3Words})
 		if gaps, _ := strconv.Atoi(row["expected_gaps"]); gaps < 4 {
 			t.Errorf("expected_gaps %q", row["expected_gaps"])
@@ -984,12 +984,12 @@ func TestChecksCSVTakesTheRunFiltersAndTheResultFilters(t *testing.T) {
 		t.Fatal("no gap rows")
 	}
 	for _, row := range gaps {
-		if !contains([]string{"not-in-aurora", "not-in-asahi", "not-in-omarchy"}, row[index("outcome")]) {
+		if !contains([]string{"not-in-aurora", "not-in-asahi", "not-in-sigmaos"}, row[index("outcome")]) {
 			t.Errorf("a gap row with outcome %q", row[index("outcome")])
 		}
 	}
-	for _, row := range rowsFor("?model=j613&state=works&layer=omarchy&confirmed=1") {
-		if row[index("outcome")] != "works" || row[index("layer")] != "omarchy" || row[index("answered_by_default")] != "false" {
+	for _, row := range rowsFor("?model=j613&state=works&layer=sigmaos&confirmed=1") {
+		if row[index("outcome")] != "works" || row[index("layer")] != "sigmaos" || row[index("answered_by_default")] != "false" {
 			t.Errorf("a row past the three filters: %v", row)
 		}
 	}

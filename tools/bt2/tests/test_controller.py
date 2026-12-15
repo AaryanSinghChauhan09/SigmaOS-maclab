@@ -183,9 +183,9 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(cfg['expected_bootbin_sha256'], H(e.bootbin))
         self.assertEqual({o['name']: o['version'] for o in cfg['originals']},
                          {'linux-aurora': '7.2.11.aurora6-1', 'mesa-aurora': '1:26.3.0_devel.147a-1',
-                          'vulkan-aurora': '1:26.3.0_devel.147a-1', 'omarchy-mac-boot': '20261010-1'})
+                          'vulkan-aurora': '1:26.3.0_devel.147a-1', 'sigmaos-mac-boot': '20261010-1'})
         self.assertEqual(sorted(a['name'] for a in man['artifacts']),
-                         ['linux-aurora', 'm1n1-aurora', 'mesa-aurora', 'omarchy-mac-boot', 'uboot-asahi', 'vulkan-aurora'])
+                         ['linux-aurora', 'm1n1-aurora', 'mesa-aurora', 'sigmaos-mac-boot', 'uboot-asahi', 'vulkan-aurora'])
         self.assertEqual(man['release'], 'bt2-m1-test1')
         self.assertEqual(e.lab.frozen['bt2-m1-test1']['manifest_sha256'], H(man_raw))
         self.assertTrue((e.frozen / 'bt2-m1-test1' / 'PINS.preinstall').is_file())
@@ -449,20 +449,20 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(base_man['release'], base_rel)
         self.assertEqual(sorted('%s %s' % (a['name'], a['version']) for a in base_man['artifacts']),
                          ['linux-aurora 7.2.11.aurora6-1', 'm1n1-aurora 1.6.1.aurora20-4',
-                          'mesa-aurora 1:26.3.0_devel.147a-1', 'omarchy-mac-boot 20261010-1',
+                          'mesa-aurora 1:26.3.0_devel.147a-1', 'sigmaos-mac-boot 20261010-1',
                           'uboot-asahi 2026.07.asahi2-4', 'vulkan-aurora 1:26.3.0_devel.147a-1'])
         self.assertEqual(base_man['kernel']['release'], pkgs.KREL6)
         self.assertEqual(base_man['macs']['m1']['boot_bin_sha256'], H(e.bootbin))
         self.assertEqual(e.lab.frozen[base_rel]['manifest_sha256'], H((e.rd() / 'base/manifest.json').read_bytes()))
         base_job, cand_job = list(e.lab.jobs.values())
         self.assertEqual(base_job['spec']['installed_manifest'], e.lab.frozen[base_rel]['manifest_sha256'])
-        self.assertEqual([t['name'] for t in base_job['spec']['tests']], ['boot-health', 'gui-smoke', 'omarchy-m-test'])
+        self.assertEqual([t['name'] for t in base_job['spec']['tests']], ['boot-health', 'gui-smoke', 'sigmaos-m-test'])
         self.assertEqual((base_job['spec']['recovery_transaction'], base_job['spec']['holder']), (e.rid, HOLDER))
         self.assertEqual(cand_job['spec']['installed_manifest'], e.lab.frozen[rel]['manifest_sha256'])
         # the candidate's frozen preinstall IS the base job's output, byte for byte
         pre = e.frozen / rel / 'preinstall' / 'm1'
         files = e.lab.job_files[base_job['id']]
-        self.assertEqual((pre / 'omt-report.json').read_bytes(), files['test-omarchy-m-test/omt-report.json'])
+        self.assertEqual((pre / 'omt-report.json').read_bytes(), files['test-sigmaos-m-test/omt-report.json'])
         self.assertEqual((pre / 'dmesg-errors.txt').read_bytes(), files['installed/dmesg-errors.txt'])
         self.assertEqual((pre / 'baseline-job.json').read_bytes(), files['installed/job.json'])
         self.assertEqual((pre / 'omt-status.json').read_bytes(), installed.status_json(
@@ -513,10 +513,10 @@ class ControllerTests(unittest.TestCase):
         for job in (base_job, cand_job):
             users = {t['name']: agent_runs_as(t) for t in job['spec']['tests']}
             self.assertEqual(users['eryk-bench'], 'root')
-            self.assertEqual((users['gui-smoke'], users['omarchy-m-test']), ('chrisk', 'chrisk'))
+            self.assertEqual((users['gui-smoke'], users['sigmaos-m-test']), ('chrisk', 'chrisk'))
             self.assertNotIn('gui', job['spec']['tests'][-1])
         self.assertEqual([t['name'] for t in base_job['spec']['tests']],
-                         ['boot-health', 'gui-smoke', 'omarchy-m-test', 'eryk-bench'])
+                         ['boot-health', 'gui-smoke', 'sigmaos-m-test', 'eryk-bench'])
         self.assertEqual([t['name'] for t in cand_job['spec']['tests']][-2:], ['native-gl-vk', 'eryk-bench'])
         base_in = json.loads((e.rd() / 'extra/input-baseline.json').read_bytes())
         cand_in = json.loads((e.rd() / 'extra/input-candidate.json').read_bytes())
@@ -780,7 +780,7 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(e.run(), 0, e.diag())
         done = [r for r in e.records() if r.get('step') == 'fresh-preinstall' and r['event'] == 'done'][0]['summary']
         self.assertEqual((done['base_outcome'], done['base_omt_vs_stale'], done['base_failed_tests']),
-                         ('tests_failed', 'REGRESSION', ['omarchy-m-test']))
+                         ('tests_failed', 'REGRESSION', ['sigmaos-m-test']))
         prov = json.loads((e.frozen / 'bt2-m1-test1' / 'PREINSTALL-FRESH.json').read_bytes())
         self.assertEqual(prov['base_outcome'], 'tests_failed')
 
@@ -840,16 +840,16 @@ class ControllerTests(unittest.TestCase):
 
     def test_fresh_baseline_m3pro_absent_boot_package(self):
         e = self.env('m3pro', trailer=b'chosen.asahi,t6030-gpu=1\n')
-        e.mac.packages.pop('omarchy-mac-boot')          # m3pro: the boot package is not installed at all
+        e.mac.packages.pop('sigmaos-mac-boot')          # m3pro: the boot package is not installed at all
         self.assertEqual(e.run(baseline='fresh'), 0, e.diag())   # forced: auto picks stale on the m3pro
         done = [r for r in e.records() if r.get('step') == 'base-manifest' and r['event'] == 'done'][0]['summary']
-        self.assertEqual(done['absent_originals'], ['omarchy-mac-boot'])
-        self.assertNotIn('omarchy-mac-boot', ' '.join(done['artifacts']))
+        self.assertEqual(done['absent_originals'], ['sigmaos-mac-boot'])
+        self.assertNotIn('sigmaos-mac-boot', ' '.join(done['artifacts']))
         self.assertEqual(done['krel'], pkgs.KREL6)
         self.assertFalse(done['kernel_is_known_good'])             # the packaged original, not the custom default
         cfg = json.loads((e.rd() / 'config.json').read_bytes())
-        self.assertIn({'name': 'omarchy-mac-boot', 'version': None}, cfg['originals'])
-        self.assertNotIn('omarchy-mac-boot', e.mac.packages)       # rolled back to absent
+        self.assertIn({'name': 'sigmaos-mac-boot', 'version': None}, cfg['originals'])
+        self.assertNotIn('sigmaos-mac-boot', e.mac.packages)       # rolled back to absent
 
     def test_gate_foreign_lease_refuses_before_mutation(self):
         e = self.env()
@@ -982,8 +982,8 @@ class NativeTests(unittest.TestCase):
     def sample_input(self, providers=None):
         tools = native.template_tools(self.src['template'])
         man = {'release': 'bt2-m1-test1', 'kernel': {'release': pkgs.KREL7, 'vmlinuz_sha256': 'a' * 64}}
-        entry = {'found': True, 'path': 'boot():/EFI/Linux/omarchy_linux-aurora.efi#' + 'c' * 128,
-                 'cmdline_tokens': ['root=UUID=x', 'rw', 'quiet'], 'uki_file': '/boot/efi/EFI/Linux/omarchy_linux-aurora.efi',
+        entry = {'found': True, 'path': 'boot():/EFI/Linux/sigmaos_linux-aurora.efi#' + 'c' * 128,
+                 'cmdline_tokens': ['root=UUID=x', 'rw', 'quiet'], 'uki_file': '/boot/efi/EFI/Linux/sigmaos_linux-aurora.efi',
                  'uki_sha256': 'e' * 64, 'entry_sha256': 'd' * 64, 'uki_sections': {'.uname': {'text': pkgs.KREL7}}}
         prof = json.loads((ROOT / 'tests/devices/m1.json').read_text())
         facts = {'wifi': WIFI, 'gui': {'user': 'chrisk', 'uid': 1000}}
@@ -1041,7 +1041,7 @@ class NativeTests(unittest.TestCase):
         self.assertEqual(inp['providers']['vulkan']['sha256'], H(b'vk-7c'))
         self.assertEqual(inp['providers']['egl']['note'], native.EGL_NOTE)
         self.assertEqual(inp['tools'], native.template_tools(self.src['template']))
-        self.assertEqual(inp['candidate_uki'], {'path': '/boot/efi/EFI/Linux/omarchy_linux-aurora.efi', 'sha256': 'e' * 64})
+        self.assertEqual(inp['candidate_uki'], {'path': '/boot/efi/EFI/Linux/sigmaos_linux-aurora.efi', 'sha256': 'e' * 64})
         self.assertEqual(inp['checker_sha256'], native.CHECKER_SHA)
         self.assertEqual(inp['cohort_sha256'], H(native.encode(self.cohort())))
         with self.assertRaises(native.NativeError):           # input recomputed from other archives than the cohort

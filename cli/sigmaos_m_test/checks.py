@@ -1,10 +1,10 @@
 """The automatic checks of a run. Each check returns one schema-v1 check result.
 
-One function per section (sections.py): each wraps omarchy-mac's check
+One function per section (sections.py): each wraps sigmaos-mac's check
 scripts (scripts.py) and adds the checks they don't cover (hardware.py).
 mac-check covers several sections and runs once, for the first of them that
-isn't skipped. On a reference distro the Omarchy-layer results are skipped:
-only the hardware is compared with Omarchy.
+isn't skipped. On a reference distro the SigmaOS-layer results are skipped:
+only the hardware is compared with SigmaOS.
 """
 
 from __future__ import annotations
@@ -163,11 +163,11 @@ def cpu(ctx: Context) -> list[dict]:
 
 
 def only(check_ids: tuple[str, ...], results: list[dict], ctx: Context) -> list[dict]:
-    """A section's results: its own checks, in its order, compared as a reference run off Omarchy."""
+    """A section's results: its own checks, in its order, compared as a reference run off SigmaOS."""
     by_id = {result["id"]: result for result in results}
     ordered = [by_id[check_id] for check_id in check_ids]
     system = _system(ctx)
-    if not system.is_omarchy:
+    if not system.is_sigmaos:
         ordered = [_reference(result, system, ctx.catalogue) for result in ordered]
     return ordered
 
@@ -179,6 +179,6 @@ def _system(ctx: Context) -> System:
 
 def _reference(result: dict, system: System, catalogue: Catalogue) -> dict:
     feature = catalogue.feature_for_check(result["id"])
-    if feature is None or feature["layer"] != "omarchy":
+    if feature is None or feature["layer"] != "sigmaos":
         return result
-    return {**result, "status": "skip", "evidence": [f"reference run on {system.distro}: Omarchy integration isn't checked"]}
+    return {**result, "status": "skip", "evidence": [f"reference run on {system.distro}: SigmaOS integration isn't checked"]}

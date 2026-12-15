@@ -47,7 +47,7 @@ func (p Person) Role() web.Kind {
 	return web.NoRole
 }
 
-// OnMTeam reports whether the person is on the Omarchy M team: by the mark,
+// OnMTeam reports whether the person is on the SigmaOS M team: by the mark,
 // or as a Maintainer or an Admin, who always are. It decides a Lease and a
 // Verified run.
 func (p Person) OnMTeam() bool { return !p.Blocked && (p.Admin || p.Maintainer || p.MTeam) }
@@ -290,7 +290,7 @@ func notYet(k knownPerson) string {
 	return ""
 }
 
-// markMTeam marks the person as a member of the Omarchy M team.
+// markMTeam marks the person as a member of the SigmaOS M team.
 func (s *Server) markMTeam(r *http.Request, k knownPerson) error {
 	switch {
 	case k.Blocked:

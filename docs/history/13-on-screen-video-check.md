@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-Parent spec: maralcbr/omarchy-m-testing#1
+Parent spec: maralcbr/sigmaos-m-testing#1
 
 - [x] Known test card generated or bundled; played for H.264 and HEVC with hardware decode
 - [x] Screenshot sampled in known regions for expected colours (standard-library PNG decoding)

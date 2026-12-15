@@ -47,8 +47,8 @@ func TestMain(m *testing.M) {
 }
 
 const (
-	labdLabel       = "org.omarchy-mac.lab.labd"
-	litestreamLabel = "org.omarchy-mac.lab.litestream"
+	labdLabel       = "org.sigmaos-mac.lab.labd"
+	litestreamLabel = "org.sigmaos-mac.lab.litestream"
 	counted         = "records 2 jobs 253 builds 90"
 )
 
@@ -195,7 +195,7 @@ case "$1" in
   bootstrap)
     [[ -f $3 ]] || exit 5
     : > "$state"
-    if [[ $label == org.omarchy-mac.lab.labd && -n ${STUB_LABD:-} ]]; then
+    if [[ $label == org.sigmaos-mac.lab.labd && -n ${STUB_LABD:-} ]]; then
       "$STUB_LABD" --listen 127.0.0.1:0 --data "$STUB_DATA" > "$STUB_STATE/labd.out" 2>&1 &
       for n in $(seq 100); do
         [[ ! -f $STUB_DATA/reports.db ]] || break
@@ -370,7 +370,7 @@ func newMini(t *testing.T, shape oldlabtest.Shape) *mini {
 		"LAB_VERIFY_TRIES=1",
 		"LAB_AS_LAB="+bin+"/as-lab",
 		"LAB_LOOPBACK="+strings.TrimPrefix(loop.URL, "http://"),
-		"MACLAB_OLD_LAB=owner@omarchy-gpu",
+		"MACLAB_OLD_LAB=owner@sigmaos-gpu",
 	)
 	return m
 }
@@ -475,7 +475,7 @@ func TestTheOldLabsDataGoesFromItsHostToTheMini(t *testing.T) {
 		t.Fatalf("the dry run of stop: %s\n%s", out, m.calls())
 	}
 	out := m.ok("old-lab", "stop")
-	if !strings.Contains(m.calls(), "ssh owner@omarchy-gpu: systemctl --user disable --now 'labd'") || !strings.Contains(out, "inactive disabled") {
+	if !strings.Contains(m.calls(), "ssh owner@sigmaos-gpu: systemctl --user disable --now 'labd'") || !strings.Contains(out, "inactive disabled") {
 		t.Fatalf("stop: %s\n%s", out, m.calls())
 	}
 	if out := m.ok("old-lab", "stop"); !strings.Contains(out, "already") {
@@ -643,7 +643,7 @@ func TestACopyThatIsNotTheOldDirectoryIsRefused(t *testing.T) {
 	if out := m.refused("old-lab", "upgrade", "--stage", m.stage, "--account-id", "7", "owner"); !strings.Contains(out, "old-lab copy first") {
 		t.Errorf("an upgrade with no whole copy: %s", out)
 	}
-	for _, bad := range [][]string{{"copy", "--from", "omarchy-gpu; rm -rf ."}, {"copy", "--data", "x'; rm -rf ."}, {"stop", "--unit", "labd; true"}, {"forget"}, {}} {
+	for _, bad := range [][]string{{"copy", "--from", "sigmaos-gpu; rm -rf ."}, {"copy", "--data", "x'; rm -rf ."}, {"stop", "--unit", "labd; true"}, {"forget"}, {}} {
 		before := m.calls()
 		m.refused("old-lab", bad...)
 		if m.calls() != before {

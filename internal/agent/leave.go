@@ -179,7 +179,7 @@ func (p leavePlan) apply(keepAgent bool) error {
 }
 
 // rewriteBootFile replaces a boot file the lab edited. limine.conf is written
-// under the same locks Omarchy's Limine tools take.
+// under the same locks SigmaOS's Limine tools take.
 func rewriteBootFile(path, content string) error {
 	if unlock, err := lockBootPartition(time.Minute); err == nil {
 		defer unlock()
@@ -451,5 +451,5 @@ func desktopNotice(sys System, guiUser, text string) {
 	if err != nil {
 		return
 	}
-	exec.Command("runuser", append([]string{"-u", u.Username, "--", "env"}, append(env, "notify-send", "-u", "critical", "Omarchy Mac Lab", text)...)...).Run()
+	exec.Command("runuser", append([]string{"-u", u.Username, "--", "env"}, append(env, "notify-send", "-u", "critical", "SigmaOS Mac Lab", text)...)...).Run()
 }

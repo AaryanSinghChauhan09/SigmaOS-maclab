@@ -8,7 +8,7 @@ package reports
 //	                         model and stack found it working
 //	fails           orange   doesn't work although it should on this Mac, with no
 //	                         earlier Verified pass to call it a regression
-//	missing         blue     expected missing: not yet in Aurora, Asahi or Omarchy
+//	missing         blue     expected missing: not yet in Aurora, Asahi or SigmaOS
 //	unknown         magenta  unknown hardware
 //	not-applicable  (none)   this Mac doesn't have the hardware
 //	not-tested      grey     no check was run
@@ -26,7 +26,7 @@ var stateMeanings = map[string]string{
 	"partial":        "partly works: some checks pass and others don't, or machines disagree",
 	"regression":     "regression: an earlier Verified run on this model found it working",
 	"fails":          "doesn't work, although it should on this Mac",
-	"missing":        "expected missing: not supported yet by Aurora, Asahi or Omarchy",
+	"missing":        "expected missing: not supported yet by Aurora, Asahi or SigmaOS",
 	"unknown":        "unknown hardware: nothing in the catalogue drives it",
 	"not-applicable": "this Mac doesn't have the hardware",
 	"not-tested":     "not tested",
@@ -38,7 +38,7 @@ var stateGlyphs = map[string]string{
 }
 
 var outcomeStates = map[string]string{
-	"works": "works", "fails": "fails", "not-in-aurora": "missing", "not-in-asahi": "missing", "not-in-omarchy": "missing",
+	"works": "works", "fails": "fails", "not-in-aurora": "missing", "not-in-asahi": "missing", "not-in-sigmaos": "missing",
 	"not-applicable": "not-applicable", "unknown-hardware": "unknown", "not-tested": "not-tested",
 }
 

@@ -21,14 +21,14 @@ func TestReviewedLimineBLIContract(t *testing.T) {
 			files := map[string]string{}
 			err := observeBLI(Plan{Entry: "SiliconForest/old"}, bliFixture(v), func(n string) ([]byte, error) {
 				if n == "LoaderEntrySelected" {
-					return bliFixture("Omarchy.linux-aurora"), nil
+					return bliFixture("SigmaOS.linux-aurora"), nil
 				}
 				return nil, nil
 			}, files)
 			if err != nil {
 				t.Fatal(err)
 			}
-			if files["BLI:LoaderInfo"] != Digest(bliFixture(v)) || files["BLI:LoaderEntrySelected"] != Digest(bliFixture("Omarchy.linux-aurora")) || files["BLI:LoaderEntryDefault"] != Digest(nil) || files["BLI:LoaderEntryOneShot"] != Digest(nil) {
+			if files["BLI:LoaderInfo"] != Digest(bliFixture(v)) || files["BLI:LoaderEntrySelected"] != Digest(bliFixture("SigmaOS.linux-aurora")) || files["BLI:LoaderEntryDefault"] != Digest(nil) || files["BLI:LoaderEntryOneShot"] != Digest(nil) {
 				t.Fatal("BLI identity pins lost")
 			}
 		})
@@ -52,7 +52,7 @@ func TestLimine1291BLIProtectionRetained(t *testing.T) {
 					return bliFixture(tc.value), nil
 				}
 				if n == "LoaderEntrySelected" {
-					return bliFixture("Omarchy.linux-aurora"), nil
+					return bliFixture("SigmaOS.linux-aurora"), nil
 				}
 				return nil, nil
 			}, map[string]string{})
@@ -68,7 +68,7 @@ func TestLimine1291BLIProtectionRetained(t *testing.T) {
 }
 func TestLimine1291EntryIDAndCollisionRefusal(t *testing.T) {
 	for _, tc := range []struct{ path, id string }{
-		{"/Omarchy/linux-aurora", "Omarchy.linux-aurora"},
+		{"/SigmaOS/linux-aurora", "SigmaOS.linux-aurora"},
 		{"/SiliconForest/old +_@.-", "SiliconForest.old-+_@.-"},
 		{"/", "-"}, {"/.", ".-"}, {"/..", "..-"},
 		{"/" + strings.Repeat("a", 240), strings.Repeat("a", 232)},

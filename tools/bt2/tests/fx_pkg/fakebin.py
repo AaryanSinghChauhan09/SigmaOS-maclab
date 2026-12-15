@@ -8,7 +8,7 @@ pacman:  -Q [names] | -Qqo PATH | -Qlq NAME | [--config C] -U [--print --print-f
          .pkg.tar.zst archives, 'exists in filesystem' conflicts, backup= .pacnew/.pacsave, db.lck, and simulated
          hooks: kernel-modules-hook (save/restore running tree, ignore-existing), depmod, UKI regeneration +
          limine auto entry rewrite, update-m1n1 (boot.bin changes only with BT2_FAKE_BOOTBIN_CHANGES=1), and the
-         omarchy-mac-boot post_install that starts omarchy-mac-efi-vars.service on a first install.
+         sigmaos-mac-boot post_install that starts sigmaos-mac-efi-vars.service on a first install.
          Faults: BT2_FAKE_FAIL_PKG=<name> (die mid-extraction), BT2_FAKE_HANG=1 (hang holding db.lck),
          BT2_FAKE_NO_KMOD=1 (kernel-modules-hook absent: the running tree is not saved/restored),
          BT2_FAKE_HOOK_ERROR=1 (hook error line, exit 0), BT2_FAKE_PRINT_EXTRA=<name> (extra repo target in --print),
@@ -342,7 +342,7 @@ def hook_uki(pkgs):
                 with open(R('/' + f), 'rb') as fh:
                     vml = fh.read()
                 uki = build_uki(krel, vml)
-                rel = 'EFI/Linux/omarchy_%s.efi' % pkg
+                rel = 'EFI/Linux/sigmaos_%s.efi' % pkg
                 atomic_write(R('/boot/efi/' + rel), uki, 0o755)
                 update_menu(pkg, krel, rel, uki)
                 out('(uki) ==> Building UKI for %s (%s) -> %s' % (pkg, krel, rel))
@@ -361,11 +361,11 @@ def hook_m1n1():
 
 def post_install_boot():
     sd = sd_load()
-    sd['units']['omarchy-mac-efi-vars.service'] = {
+    sd['units']['sigmaos-mac-efi-vars.service'] = {
         'ActiveState': 'active', 'SubState': 'exited', 'UnitFileState': 'static',
-        'FragmentPath': '/usr/lib/systemd/system/omarchy-mac-efi-vars.service', 'DropInPaths': ''}
+        'FragmentPath': '/usr/lib/systemd/system/sigmaos-mac-efi-vars.service', 'DropInPaths': ''}
     sd_save(sd)
-    out('(post_install) starting omarchy-mac-efi-vars.service')
+    out('(post_install) starting sigmaos-mac-efi-vars.service')
 
 
 # -- pacman ----------------------------------------------------------------------------------------
@@ -475,7 +475,7 @@ def _commit_upgrade(db, targets):
         old = db.get(a.name)
         verb = 'installing' if not old else ('downgrading' if vercmp(a.version, old['version']) < 0 else 'upgrading')
         out('(%d/%d) %s %s' % (idx, len(targets), verb, a.name))
-        if a.name == 'omarchy-mac-boot' and not old:
+        if a.name == 'sigmaos-mac-boot' and not old:
             fresh_boot = True
         new_set = set(a.filelist())
         others_files = set()
@@ -540,7 +540,7 @@ def _commit_upgrade(db, targets):
                 depmod(k)
                 out('(depmod) Updating module dependencies for %s' % k)
         uki_pkgs = [a.name for a in targets if a.kernels()]
-        if any(a.name == 'omarchy-mac-boot' for a in targets):   # boot package install => rebuild_all
+        if any(a.name == 'sigmaos-mac-boot' for a in targets):   # boot package install => rebuild_all
             uki_pkgs = sorted(set(uki_pkgs) | {n for n, p in db.items()
                                                if any(f.endswith('/vmlinuz') and f.startswith('usr/lib/modules/')
                                                       for f in p['files'])})

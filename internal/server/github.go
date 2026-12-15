@@ -4,7 +4,7 @@ package server
 // with a browser. labd asks for no scope, reads the account's numeric id and
 // its handle from GET /user, and lets the token go: it is never stored.
 //
-// A Mac signs in with the device flow, which omarchy-m-test runs with the
+// A Mac signs in with the device flow, which sigmaos-m-test runs with the
 // app's client id alone and hands labd the token once: tokenUser checks that
 // this app issued it and names its account, and revoke lets it go.
 
@@ -167,7 +167,7 @@ func (s githubStatus) Error() string { return fmt.Sprintf("GitHub answered HTTP 
 
 func githubDo(req *http.Request, into any) error {
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "omarchy-mac-lab")
+	req.Header.Set("User-Agent", "sigmaos-mac-lab")
 	res, err := githubHTTP.Do(req)
 	if err != nil {
 		var ue *url.Error

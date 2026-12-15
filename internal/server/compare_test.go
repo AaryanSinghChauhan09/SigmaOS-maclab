@@ -124,7 +124,7 @@ func near(p *float64, want float64) bool { return p != nil && math.Abs(*p-want) 
 
 // A Compare of the Mac's own system against a set benchmarks and checks the
 // known-good system as A, boots the set as a Candidate boot for B, and
-// reports each benchmark's change against the Mac's noise, omarchy-m-test's
+// reports each benchmark's change against the Mac's noise, sigmaos-m-test's
 // checks that regressed or were fixed, and each side's facts.
 func TestCompareCurrentAgainstASet(t *testing.T) {
 	l, mesa := compareLab(t, nil)
@@ -176,7 +176,7 @@ func TestCompareCurrentAgainstASet(t *testing.T) {
 		}
 	}
 	if wifi == nil || wifi.A != "pass" || wifi.B != "fail" || wifi.Change != api.CheckRegressed || res.Regressed != 1 {
-		t.Errorf("omarchy-m-test: %+v (%d regressed)", res.Checks, res.Regressed)
+		t.Errorf("sigmaos-m-test: %+v (%d regressed)", res.Checks, res.Regressed)
 	}
 	// The Candidate boot's root holds no /.snapshots subvolume: the lab's
 	// doing, not the set's.

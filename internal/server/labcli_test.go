@@ -17,7 +17,7 @@ import (
 const (
 	maclabsAgent   = "Go-http-client/1.1"
 	labInstallLine = "curl -fsSL " + labAddress + "/install/lab | bash"
-	notOurLab      = "This `lab` was not built for Omarchy Mac Lab. Install the one that was: " + labInstallLine + "\n"
+	notOurLab      = "This `lab` was not built for SigmaOS Mac Lab. Install the one that was: " + labInstallLine + "\n"
 )
 
 // asProgram asks labd through the tunnel as the program that names itself
@@ -103,7 +103,7 @@ func TestAnOlderLabIsRefusedInOneLineAndANewerOneNever(t *testing.T) {
 	} {
 		w := l.asProgram(agent, "lab_adm_secret", "POST", "/api/devices/m1/exec")
 		number := strings.TrimPrefix(agent, "lab/")
-		want := "lab " + number + " is too old for Omarchy Mac Lab, which needs 0.3.0 or later. Update it: " + labInstallLine + "\n"
+		want := "lab " + number + " is too old for SigmaOS Mac Lab, which needs 0.3.0 or later. Update it: " + labInstallLine + "\n"
 		switch refused := strings.Contains(w.Body.String(), "too old"); {
 		case ok && refused:
 			t.Errorf("%s was refused: %s", agent, w.Body.String())
@@ -119,7 +119,7 @@ func TestAnOlderLabIsRefusedInOneLineAndANewerOneNever(t *testing.T) {
 	if w := plain.asProgram("lab/"+MinLabRelease, "lab_adm_secret", "GET", "/api/devices"); w.Code != http.StatusOK {
 		t.Errorf("a lab of the minimum release, %s: %d %s", MinLabRelease, w.Code, w.Body.String())
 	}
-	if w := plain.asProgram("lab/0.1.9", "lab_adm_secret", "GET", "/api/devices"); !strings.Contains(w.Body.String(), "lab 0.1.9 is too old for Omarchy Mac Lab, which needs "+MinLabRelease+" or later") {
+	if w := plain.asProgram("lab/0.1.9", "lab_adm_secret", "GET", "/api/devices"); !strings.Contains(w.Body.String(), "lab 0.1.9 is too old for SigmaOS Mac Lab, which needs "+MinLabRelease+" or later") {
 		t.Errorf("a lab older than the minimum release: %d %s", w.Code, w.Body.String())
 	}
 }
@@ -154,7 +154,7 @@ func TestLabLoginAtTheLabAtTheAliasAndWithAnExpiredToken(t *testing.T) {
 	}
 
 	if who, err := client.Login(ctx, l.frontDoor(aliasHost), token, "", false); who != nil || err == nil ||
-		err.Error() != "Omarchy Mac Lab is at "+labAddress+": use that address" || stored() {
+		err.Error() != "SigmaOS Mac Lab is at "+labAddress+": use that address" || stored() {
 		t.Fatalf("lab login at the Alias: %v, stored %v", err, stored())
 	}
 	if _, err := client.Login(ctx, l.frontDoor(labHost), "lab_0000000000000000000000000000000000000000", "", false); err == nil || err.Error() != "not a Lab token" || stored() {

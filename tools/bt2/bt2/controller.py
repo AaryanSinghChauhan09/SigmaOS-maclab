@@ -50,7 +50,7 @@ LEASE_MIN = 7200
 LEASE_RENEW_BELOW = 3600    # renew at step boundaries / while waiting when less is left
 ESP_RESERVE = 125829120     # 120 MiB (SPEC esp-prep)
 ROOT_RESERVE = 2147483648   # 2 GiB (SPEC capture)
-BOOT_PACKAGE = 'omarchy-mac-boot'
+BOOT_PACKAGE = 'sigmaos-mac-boot'
 REBOOT_WAIT = 360           # 6 min for a new boot id
 POLL = 10
 JOB_BUDGET = 4 * 3600
@@ -71,7 +71,7 @@ CTS_TIMEOUT = 1500          # pinned per-list deqp deadlines + extract/verify + 
 CTS_SLACK = 300             # CTS_TIMEOUT minus the sum of list deadlines must leave at least this
 JOB_STEPS = ('submit', 'base-submit')    # a submitted labd job may leave the Mac on a tagged boot
 # Fresh baseline (default): an installed-mode job of the Mac's ORIGINAL cohort runs after capture + hold-writers;
-# its omarchy-m-test report, kernel error lines and job record become this run's frozen preinstall. Installed jobs
+# its sigmaos-m-test report, kernel error lines and job record become this run's frozen preinstall. Installed jobs
 # never promote (server/installed.go:15-16), so labd's known-good references stay untouched. 'stale' byte-copies
 # the device profile's baseline_release preinstall (the pre-2026-10-27 behaviour).
 # 'auto' (default): fresh when the Mac's known-good kernel ships in one of its original packages (the base job then
@@ -81,7 +81,7 @@ BASELINE_MODES = ('auto', 'fresh', 'stale')
 GPU_PROVIDER_PACKAGES = ('mesa-aurora', 'vulkan-aurora')   # whose files the native GL/VK test pins
 BASE_SUFFIX = '-base'
 BASE_OK_OUTCOMES = ('pass', 'tests_failed')   # tests_failed: e.g. its omt regressed vs the stale pins (irrelevant)
-OMT_REPORT_FILE = 'test-omarchy-m-test/omt-report.json'
+OMT_REPORT_FILE = 'test-sigmaos-m-test/omt-report.json'
 DMESG_FILE = 'installed/dmesg-errors.txt'     # = boot0/dmesg-errors.txt (server/installed.go:455,464)
 SEALED_JOB_FILE = 'installed/job.json'        # labd's sealed record (server/installed.go:517)
 
@@ -960,7 +960,7 @@ class Controller:
         candidates replace + the kept boot-chain packages). labd's identity check of the base job compares exactly
         these artifacts (version + installed mtree), the kernel payload, the installer entry and the whole boot.bin
         (internal/installed/installed.go:396-497), so every one of them is proven here before anything changes.
-        A candidate with no installed original (m3pro: omarchy-mac-boot is absent) is simply not in it: labd checks
+        A candidate with no installed original (m3pro: sigmaos-mac-boot is absent) is simply not in it: labd checks
         only the manifest's artifacts, so an absent package needs no row."""
         dev = self.device
         insps, seen = [], set()
@@ -1439,9 +1439,9 @@ class Controller:
         try:
             status, tool, kernel = installed.report_status(report)
         except (ValueError, installed.InstalledError) as e:
-            raise StepFailure('base job omarchy-m-test report: %s' % e, changed=False)
-        check(status and '' not in status, 'base job omarchy-m-test report has no usable checks')
-        check(kernel == base_krel, 'base job omarchy-m-test ran on %r, not %s' % (kernel, base_krel))
+            raise StepFailure('base job sigmaos-m-test report: %s' % e, changed=False)
+        check(status and '' not in status, 'base job sigmaos-m-test report has no usable checks')
+        check(kernel == base_krel, 'base job sigmaos-m-test ran on %r, not %s' % (kernel, base_krel))
         dmesg = self._job_file(jid, DMESG_FILE)
         try:
             sealed = self._job_file(jid, SEALED_JOB_FILE)
@@ -2107,7 +2107,7 @@ def build_parser():
     r.add_argument('--baseline', default='auto', choices=BASELINE_MODES,
                    help='auto (default): fresh when the known-good kernel is packaged, else stale; '
                    'fresh: an installed-mode job of the Mac\'s original packages, run right before the '
-                   'install, is the omarchy-m-test/kernel-error baseline; stale: byte copy of the device profile\'s '
+                   'install, is the sigmaos-m-test/kernel-error baseline; stale: byte copy of the device profile\'s '
                    'baseline_release preinstall (debugging only)')
     x = sub.add_parser('restore', parents=[common])
     x.add_argument('--run', required=True)

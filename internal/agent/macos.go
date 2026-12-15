@@ -28,7 +28,7 @@ type blessVolume struct {
 var reVolume = regexp.MustCompile(`^\s*(\*?)\s*(\d+)\)\s+(.+?)\s*$`)
 
 // parseVolumes reads asahi-bless --list-volumes: "1) Macintosh HD",
-// "*2) Omarchy", the star on the persistent default.
+// "*2) SigmaOS", the star on the persistent default.
 func parseVolumes(out string) []blessVolume {
 	var vs []blessVolume
 	for _, line := range strings.Split(out, "\n") {
@@ -41,7 +41,7 @@ func parseVolumes(out string) []blessVolume {
 
 func linuxVolume(name string) bool {
 	n := strings.ToLower(name)
-	return strings.Contains(n, "omarchy") || strings.Contains(n, "linux") || strings.Contains(n, "asahi")
+	return strings.Contains(n, "sigmaos") || strings.Contains(n, "linux") || strings.Contains(n, "asahi")
 }
 
 // macOSVolume picks the volume to boot once: not the persistent default,

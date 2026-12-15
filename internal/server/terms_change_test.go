@@ -20,7 +20,7 @@ import (
 // The M team and the Maintainers accept nothing.
 
 // newTerms are terms other than the shipped ones, as a Deploy brings.
-var newTerms = web.Text{Body: "Omarchy Mac Lab: the terms for a Volunteer's Mac\n2026-12-01\n\n1. Test machines only.\n", Date: "2026-12-01",
+var newTerms = web.Text{Body: "SigmaOS Mac Lab: the terms for a Volunteer's Mac\n2026-12-01\n\n1. Test machines only.\n", Date: "2026-12-01",
 	SHA256: "1111111111111111111111111111111111111111111111111111111111111111"}
 
 // termsLab is a lab with two Macs lent by Linus, who is External, and one

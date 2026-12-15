@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-Parent spec: maralcbr/omarchy-m-testing#1
+Parent spec: maralcbr/sigmaos-m-testing#1
 
 - [x] A record mode captures host-boundary responses into a replayable recording, scrubbed before it is saved
 - [x] Recordings seeded from existing M2 and M1 evidence and replayable in the Seam A tests

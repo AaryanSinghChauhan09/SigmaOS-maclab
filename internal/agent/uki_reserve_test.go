@@ -160,7 +160,7 @@ func TestLimineStageProblem(t *testing.T) {
 		}
 	}
 	esp := t.TempDir()
-	own := filepath.Join(esp, "EFI/Linux/omarchy_linux-asahi.efi")
+	own := filepath.Join(esp, "EFI/Linux/sigmaos_linux-asahi.efi")
 	sized(t, own, neoUKI)
 	sized(t, filepath.Join(esp, "EFI/Linux/snapshots/old.efi"), 1000)
 	sized(t, filepath.Join(esp, "EFI/Linux/notes.txt"), 300<<20) // not a UKI

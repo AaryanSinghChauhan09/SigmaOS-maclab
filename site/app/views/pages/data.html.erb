@@ -14,5 +14,5 @@
   </table>
 <% end %>
 <%= card "api" do %>
-  <p><code>POST <%= api_v1_reports_path %></code> takes a report in <a href="https://github.com/maralcbr/omarchy-m-testing/blob/main/schema/report-v<%= ReportSchema::VERSION %>.schema.json">report schema v<%= ReportSchema::VERSION %></a> and answers with its link and deletion link. Reports in older schemas and unknown check ids are refused with an upgrade message; uploads are limited to <%= Api::V1::ReportsController::UPLOADS_PER_HOUR %> an hour per network.</p>
+  <p><code>POST <%= api_v1_reports_path %></code> takes a report in <a href="https://github.com/maralcbr/sigmaos-m-testing/blob/main/schema/report-v<%= ReportSchema::VERSION %>.schema.json">report schema v<%= ReportSchema::VERSION %></a> and answers with its link and deletion link. Reports in older schemas and unknown check ids are refused with an upgrade message; uploads are limited to <%= Api::V1::ReportsController::UPLOADS_PER_HOUR %> an hour per network.</p>
 <% end %>

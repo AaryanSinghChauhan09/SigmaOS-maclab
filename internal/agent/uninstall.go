@@ -698,7 +698,7 @@ func (u *uninstaller) serialGetty() error {
 	return u.systemctl("daemon-reload")
 }
 
-// autologin removes the lab's SDDM autologin and turns Omarchy's stay-awake
+// autologin removes the lab's SDDM autologin and turns SigmaOS's stay-awake
 // off for the user it named, or setup's --stay-awake turned it on for,
 // unless that user had it on before setup.
 func (u *uninstaller) autologin() error {
@@ -725,7 +725,7 @@ func (u *uninstaller) autologin() error {
 			if f := filepath.Join(home, stayAwake); exists(f) {
 				// as the user, like setup: root must not follow links in their home
 				if err := u.do(func() error { return u.cmd("runuser", "-u", user, "--", "rm", "-f", f) },
-					"turn Omarchy's stay-awake off for %s (remove %s)", user, f); err != nil {
+					"turn SigmaOS's stay-awake off for %s (remove %s)", user, f); err != nil {
 					return err
 				}
 			}

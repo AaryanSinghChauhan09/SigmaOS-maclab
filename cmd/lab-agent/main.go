@@ -17,7 +17,7 @@ import (
 	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/labhttp"
 )
 
-const usage = `lab-agent: the Mac side of Omarchy Mac Lab
+const usage = `lab-agent: the Mac side of SigmaOS Mac Lab
 
   sudo lab-agent setup --server <Lab address> --token-stdin [--gui-user you] [--accept-terms <sha256>]
         [--autologin|--stay-awake] [--volatile-journal] [--ca-file <pem>] [--allow-plain-http]
@@ -43,7 +43,7 @@ const usage = `lab-agent: the Mac side of Omarchy Mac Lab
   sudo lab-agent access qualification|full
                                   what Maintainers may do: Qualification (the default) allows no lab exec,
                                   --script or --gui-script; lowering it stops what it no longer allows
-  sudo lab-agent publish on|off   whether this Mac's omarchy-m-test reports may be published (off until
+  sudo lab-agent publish on|off   whether this Mac's sigmaos-m-test reports may be published (off until
                                   you turn it on); on lists the deletion links of those published
   sudo lab-agent log              every Maintainer action on this Mac, from its own Audit log (works offline)
   sudo lab-agent jobs             the lab's jobs on this Mac
@@ -53,7 +53,7 @@ const usage = `lab-agent: the Mac side of Omarchy Mac Lab
   sudo lab-agent uninstall [--dry-run] [--force]   tell labd the Mac is leaving, then undo everything setup did
   sudo lab-agent boot-macos-once [--volume NAME]
                                   boot macOS once for the macOS run labd queued (asahi-bless --next): refused,
-                                  changing nothing, when none is queued; the boot after returns to Omarchy
+                                  changing nothing, when none is queued; the boot after returns to SigmaOS
   sudo lab-agent preflight        what makes this Mac unsafe to test on
   sudo lab-agent known-good       the kernel setup would record as known-good (read-only)
   lab-agent run                   the daemon (started by lab-agent.service)

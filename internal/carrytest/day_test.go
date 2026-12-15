@@ -209,14 +209,14 @@ func (o *outside) serveCloud(w http.ResponseWriter, r *http.Request) {
 		o.writes = append(o.writes, r.Method+" "+path)
 	}
 	switch {
-	case path == "/zones" && r.Method == "GET" && r.URL.Query().Get("name") == "omarchy-m-testing.org":
-		ok([]any{map[string]any{"id": oldZone, "name": "omarchy-m-testing.org", "status": o.zoneStatus, "account": map[string]any{"id": "acct"}}})
-	case path == "/zones" && r.Method == "GET" && r.URL.Query().Get("name") == "omarchy-mac.org":
-		ok([]any{map[string]any{"id": labZone, "name": "omarchy-mac.org", "status": "active", "account": map[string]any{"id": "acct"}}})
+	case path == "/zones" && r.Method == "GET" && r.URL.Query().Get("name") == "sigmaos-m-testing.org":
+		ok([]any{map[string]any{"id": oldZone, "name": "sigmaos-m-testing.org", "status": o.zoneStatus, "account": map[string]any{"id": "acct"}}})
+	case path == "/zones" && r.Method == "GET" && r.URL.Query().Get("name") == "sigmaos-mac.org":
+		ok([]any{map[string]any{"id": labZone, "name": "sigmaos-mac.org", "status": "active", "account": map[string]any{"id": "acct"}}})
 	case path == "/zones/"+oldZone+"/ssl/certificate_packs" && r.Method == "GET":
 		packs := []any{}
 		if o.certificate {
-			packs = append(packs, map[string]any{"status": "active", "hosts": []string{"omarchy-m-testing.org", "*.omarchy-m-testing.org"}})
+			packs = append(packs, map[string]any{"status": "active", "hosts": []string{"sigmaos-m-testing.org", "*.sigmaos-m-testing.org"}})
 		}
 		ok(packs)
 	case path == "/zones/"+oldZone+redirectAt && r.Method == "GET":
@@ -452,12 +452,12 @@ func TestTheDaysDryRunWalksEveryStepInOrderAndAsksNothing(t *testing.T) {
 		}
 	}
 	for _, want := range []string{
-		"scripts/cloud/old-name.sh zone --apply", "DOMAIN=omarchy-m-testing.org scripts/cloud/nameservers.sh --apply",
+		"scripts/cloud/old-name.sh zone --apply", "DOMAIN=sigmaos-m-testing.org scripts/cloud/nameservers.sh --apply",
 		"ssh -t USER@HOST 'sudo ~/lab-cutover/rehearsal-import dump --dump /var/lab/import/the-day-",
-		"Authorization callback URL: https://lab.omarchy-mac.org/auth/github/callback",
+		"Authorization callback URL: https://lab.sigmaos-mac.org/auth/github/callback",
 		"ssh -t USER@HOST 'sudo ~/lab-cutover/open --m-team 14'", "scripts/cloud/purge-cache.sh --apply", "scripts/cloud/old-name.sh redirect --apply",
-		"git push origin v0.2.0", "omarchy-m-testing.org moved to lab.omarchy-mac.org today. Old links still work. Update omarchy-m-test when it asks.",
-		"gh repo archive maralcbr/omarchy-m-testing", "scripts/cutover/back",
+		"git push origin v0.2.0", "sigmaos-m-testing.org moved to lab.sigmaos-mac.org today. Old links still work. Update sigmaos-m-test when it asks.",
+		"gh repo archive maralcbr/sigmaos-m-testing", "scripts/cutover/back",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("the dry run does not say %q", want)
@@ -517,7 +517,7 @@ func TestTheDressRunOfTheDay(t *testing.T) {
 	// Step 19 wants the Alias rehearsal passed, since it cannot run afterwards.
 	d.stops(1, "", nil, "step 18 is done", "step 19 stops here: no passed Alias rehearsal")
 	d.record("2026-11-12-alias-rehearsal.md", "# The Alias rehearsal\n\nResult: pass\n")
-	out := d.stops(3, "", nil, "step 19 is yours", "DOMAIN=omarchy-m-testing.org scripts/cloud/nameservers.sh --apply", "--run --done 19")
+	out := d.stops(3, "", nil, "step 19 is yours", "DOMAIN=sigmaos-m-testing.org scripts/cloud/nameservers.sh --apply", "--run --done 19")
 	// The day prints its own path, which on a CI machine can hold "runner" too.
 	if strings.Contains(strings.ReplaceAll(out, repo(t), ""), "runner") || strings.Count(read(t, d.runLog), "\n") != 3 {
 		t.Errorf("started again, the day ran step 18 once more:\n%s", read(t, d.runLog))
@@ -531,12 +531,12 @@ func TestTheDressRunOfTheDay(t *testing.T) {
 	}
 
 	// Step 20, the Freeze, waits for the zone to be active with its certificate.
-	d.stops(1, "", []string{"--done", "19"}, "step 19 is done", "step 20 stops here: Cloudflare does not show omarchy-m-testing.org active")
+	d.stops(1, "", []string{"--done", "19"}, "step 19 is done", "step 20 stops here: Cloudflare does not show sigmaos-m-testing.org active")
 	o.set(func() { o.zoneStatus = "active" })
 	d.stops(1, "", nil, "step 20 stops here")
 	o.set(func() { o.certificate = true })
 	d.stops(3, "", nil, "step 20 is yours", "upload one throwaway report", `Click the service "site" > Settings > Source > Disconnect`)
-	d.stops(1, "", []string{"--done", "20"}, "step 20 is not done yet: omarchy-m-testing.org still serves the old site")
+	d.stops(1, "", []string{"--done", "20"}, "step 20 is not done yet: sigmaos-m-testing.org still serves the old site")
 	// Step 21 is told only once the old site is stopped.
 	o.set(func() { o.siteUp = false })
 	final := "/var/lab/import/the-day-" + strings.ReplaceAll(today, "-", "") + ".dump"
@@ -562,13 +562,13 @@ func TestTheDressRunOfTheDay(t *testing.T) {
 	}
 
 	// Step 23: the lab must name the existing OAuth app before it counts as done.
-	d.stops(3, "", []string{"--done", "22"}, "step 23 is yours", "Authorization callback URL: https://lab.omarchy-mac.org/auth/github/callback", "scripts/mini/sign-in")
+	d.stops(3, "", []string{"--done", "22"}, "step 23 is yours", "Authorization callback URL: https://lab.sigmaos-mac.org/auth/github/callback", "scripts/mini/sign-in")
 	d.stops(1, "", []string{"--done", "23"}, "step 23 is not done yet: the lab's Sign in link names client id dev-app-client-id")
 	s := d.labdBehind(existingApp)
 	d.stops(3, "", []string{"--done", "23"}, "step 23 is done", "step 24 is yours", "mark each of the 14 M team members")
 	d.mark(13)
 	// Step 24a: the two texts and the footer.
-	d.stops(3, "", []string{"--done", "24"}, "step 24a is yours", "privacy@omarchy-mac.org")
+	d.stops(3, "", []string{"--done", "24"}, "step 24a is yours", "privacy@sigmaos-mac.org")
 	// Step 25 waits for the owner's go.
 	d.stops(3, "", []string{"--done", "24a"}, "step 25 waits for you to say go", "ssh -t owner@mini.test 'sudo ~/lab-cutover/open --m-team 14'", "scripts/cloud/purge-cache.sh --apply")
 	d.stops(3, "", nil, "step 25 waits for you to say go")
@@ -603,7 +603,7 @@ func TestTheDressRunOfTheDay(t *testing.T) {
 	// The tag is the owner's: step 25 is done only once 0.2.0 is the latest Lab release.
 	d.stops(1, "", []string{"--done", "25"}, "step 25 is not done yet: the latest Lab release of AaryanSinghChauhan09/SigmaOS-maclab is not 0.2.0")
 	o.set(func() { o.published = "0.2.0" })
-	d.stops(3, "", []string{"--done", "25"}, "step 25 is done", "step 26 is yours", "gh release create v0.2.0 --repo maralcbr/omarchy-m-testing")
+	d.stops(3, "", []string{"--done", "25"}, "step 25 is done", "step 26 is yours", "gh release create v0.2.0 --repo maralcbr/sigmaos-m-testing")
 
 	// The open lab, as the opening left it.
 	page := func(path string) (string, http.Header) {
@@ -617,7 +617,7 @@ func TestTheDressRunOfTheDay(t *testing.T) {
 		b, _ := io.ReadAll(res.Body)
 		return string(b), res.Header
 	}
-	if body, hdr := page("/"); !strings.Contains(body, "omarchy-m-testing.org is now here") || strings.Contains(body, "not open yet") || hdr.Get("X-Robots-Tag") != "" {
+	if body, hdr := page("/"); !strings.Contains(body, "sigmaos-m-testing.org is now here") || strings.Contains(body, "not open yet") || hdr.Get("X-Robots-Tag") != "" {
 		t.Errorf("the open lab's home page: banner or noindex wrong (X-Robots-Tag %q)", hdr.Get("X-Robots-Tag"))
 	}
 	if body, _ := page("/install"); !strings.Contains(body, "/releases/latest/download") {
@@ -628,7 +628,7 @@ func TestTheDressRunOfTheDay(t *testing.T) {
 	}
 
 	// The rest of the day is the owner's, a step at a time.
-	d.stops(3, "", []string{"--done", "26"}, "step 27 is yours", "omarchy-m-testing.org moved to lab.omarchy-mac.org today.")
+	d.stops(3, "", []string{"--done", "26"}, "step 27 is yours", "sigmaos-m-testing.org moved to lab.sigmaos-mac.org today.")
 	d.stops(3, "", []string{"--done", "27"}, "step 28 is yours", "scripts/cutover/confirmed --run --mini owner@mini.test --old-links <FILE> --acceptance "+d.acceptance+"\n")
 	d.stops(1, "", []string{"--done", "29"}, "the day is at step 28, not 29")
 	d.stops(1, "", []string{"--done", "28"}, "step 28 is not done yet: no record DATE-confirmed.md")
@@ -731,7 +731,7 @@ func TestEachStepBeforeTheOpeningStopsWhenItsCheckIsFalse(t *testing.T) {
 	// Step 21 with the old site still up.
 	d.days("18", "19", "20")
 	o.set(func() { o.siteUp = true; o.stage = "preview" })
-	d.stops(1, "", nil, "step 21 stops here: omarchy-m-testing.org still serves the old site")
+	d.stops(1, "", nil, "step 21 stops here: sigmaos-m-testing.org still serves the old site")
 	// Step 24 with the development app still in place.
 	d.days("18", "19", "20", "21", "22a", "22", "23")
 	d.stops(1, "", nil, "step 24 stops here: the lab's Sign in link does not name the existing OAuth app")
@@ -777,7 +777,7 @@ func TestTheWayBackBeforeStep25(t *testing.T) {
 	d.days("18", "19", "20", "21", "22a", "22", "23", "24")
 	o.set(func() { o.siteUp = false; o.app = existingApp })
 	out, code := back("--run")
-	if code != 3 || !strings.Contains(out, "Authorization callback URL: https://omarchy-m-testing.org/auth/github/callback") || !strings.Contains(out, "Redeploy") || !strings.Contains(out, "ssh -t owner@mini.test 'sudo /usr/local/lab/current/scripts/mini/sign-in'") {
+	if code != 3 || !strings.Contains(out, "Authorization callback URL: https://sigmaos-m-testing.org/auth/github/callback") || !strings.Contains(out, "Redeploy") || !strings.Contains(out, "ssh -t owner@mini.test 'sudo /usr/local/lab/current/scripts/mini/sign-in'") {
 		t.Fatalf("the way back: exit %d\n%s", code, out)
 	}
 	if out, code := back("--run", "--done"); code != 1 || !strings.Contains(out, "does not answer 200 yet") {
@@ -887,10 +887,10 @@ func TestTheConfirmedChecklistCoversWhatAScriptCan(t *testing.T) {
 	write(t, scripts+"/backup", "#!/bin/bash\necho backup >> \"$STUB_LOG\"\n[[ -f $STUB_STATE/backup.fails ]] && exit 1\ndate > \"$LAB_SYSROOT/var/lab/log/backup.ok\"\n", 0o755)
 	write(t, scripts+"/restore-drill", "#!/bin/bash\necho restore-drill >> \"$STUB_LOG\"\ndate > \"$LAB_SYSROOT/var/lab/log/restore-drill.ok\"\n", 0o755)
 	deadLog := m.path("var/lab/log/dead-man.log")
-	write(t, deadLog, "dead-man: "+opened.Add(-time.Hour).UTC().Format(time.RFC3339)+" the lab did not answer at https://lab.omarchy-mac.org/healthz: the check was not pinged\n", 0o600)
+	write(t, deadLog, "dead-man: "+opened.Add(-time.Hour).UTC().Format(time.RFC3339)+" the lab did not answer at https://lab.sigmaos-mac.org/healthz: the check was not pinged\n", 0o600)
 	links := filepath.Join(m.base, "owner", "old-links")
 	secret := "s3cr3t-of-the-deletion-link"
-	write(t, links, "https://omarchy-m-testing.org/reports/abc123\nhttps://omarchy-m-testing.org/reports/abc123/deletion?token="+secret+"\n", 0o600)
+	write(t, links, "https://sigmaos-m-testing.org/reports/abc123\nhttps://sigmaos-m-testing.org/reports/abc123/deletion?token="+secret+"\n", 0o600)
 	record := filepath.Join(d.acceptance, today+"-confirmed.md")
 	confirmed := func(args ...string) (string, int) {
 		os.Remove(record)
@@ -925,7 +925,7 @@ func TestTheConfirmedChecklistCoversWhatAScriptCan(t *testing.T) {
 	if got := m.calls(); !strings.Contains(got, "backup\n") || !strings.Contains(got, "restore-drill\n") {
 		t.Errorf("the mini's backup and Restore drill were not run:\n%s", got)
 	}
-	if n := count(t, m.path("var/lab/data/labd.db"), `SELECT count(*) FROM lines WHERE channel = 'lab' AND text LIKE 'Omarchy Mac Lab, %'`); n != 1 {
+	if n := count(t, m.path("var/lab/data/labd.db"), `SELECT count(*) FROM lines WHERE channel = 'lab' AND text LIKE 'SigmaOS Mac Lab, %'`); n != 1 {
 		t.Errorf("%d daily summaries recorded for the Lab group, want the one by hand", n)
 	}
 	// The day takes step 28 only with the owner's line.
@@ -962,7 +962,7 @@ func TestTheConfirmedChecklistCoversWhatAScriptCan(t *testing.T) {
 		}, "point 5: fail: on the mini: backup=fail restore=fail"},
 		{"a Dark minute since the opening", func() func() {
 			was := read(t, deadLog)
-			write(t, deadLog, was+"dead-man: "+opened.Add(time.Minute).UTC().Format(time.RFC3339)+" the lab did not answer 200 at https://lab.omarchy-mac.org/healthz: the check was not pinged\n", 0o600)
+			write(t, deadLog, was+"dead-man: "+opened.Add(time.Minute).UTC().Format(time.RFC3339)+" the lab did not answer 200 at https://lab.sigmaos-mac.org/healthz: the check was not pinged\n", 0o600)
 			return func() { write(t, deadLog, was, 0o600) }
 		}, "dead_man_dark_minutes=1"},
 	} {

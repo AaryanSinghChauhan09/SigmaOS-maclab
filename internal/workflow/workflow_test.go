@@ -531,9 +531,9 @@ func TestHelperOrphanIsDrainedButCannotBecomeSuccess(t *testing.T) {
 }
 
 func TestOMTMustActuallyRunInGUIWithExactServerDefault(t *testing.T) {
-	want := api.JobSpec{Device: "testmac", Kernel: strings.Repeat("a", 64), Tests: []api.TestSpec{{Name: "omarchy-m-test", Builtin: "omarchy-m-test", GUI: true}}}
+	want := api.JobSpec{Device: "testmac", Kernel: strings.Repeat("a", 64), Tests: []api.TestSpec{{Name: "sigmaos-m-test", Builtin: "sigmaos-m-test", GUI: true}}}
 	good := want
-	good.Tests = []api.TestSpec{{Name: "omarchy-m-test", Builtin: "omarchy-m-test", GUI: true, TimeoutSec: 900}}
+	good.Tests = []api.TestSpec{{Name: "sigmaos-m-test", Builtin: "sigmaos-m-test", GUI: true, TimeoutSec: 900}}
 	if e := matchSubmitted(want, good); e != nil {
 		t.Fatal(e)
 	}

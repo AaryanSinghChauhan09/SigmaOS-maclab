@@ -14,8 +14,8 @@ import (
 )
 
 const (
-	theAlias        = "maclab.omarchy.org"
-	rehearsalName   = "alias-rehearsal.omarchy-m-testing.org"
+	theAlias        = "maclab.sigmaos.org"
+	rehearsalName   = "alias-rehearsal.sigmaos-m-testing.org"
 	rehearsalRoutes = "usr/local/lab/rehearsal/cloudflared.yml"
 )
 
@@ -60,7 +60,7 @@ func TestRehearsalAliasPutsLabdAndTheTunnelUnderTheThrowawayNameAndBack(t *testi
 	if out := m.ok("rehearsal-alias"); !strings.Contains(out, theAlias) || !strings.Contains(out, "Deployed") {
 		t.Errorf("asked which Alias, it said:\n%s", out)
 	}
-	for _, bad := range [][]string{{"lab.omarchy-mac.org"}, {theAlias}, {"example.org"}, {"www.omarchy-m-testing.org"}, {"omarchy-m-testing.org"}, {"a.b.omarchy-m-testing.org"}, {"x.omarchy-m-testing.org; id"}, {rehearsalName, "more"}, {"--alias"}} {
+	for _, bad := range [][]string{{"lab.sigmaos-mac.org"}, {theAlias}, {"example.org"}, {"www.sigmaos-m-testing.org"}, {"sigmaos-m-testing.org"}, {"a.b.sigmaos-m-testing.org"}, {"x.sigmaos-m-testing.org; id"}, {rehearsalName, "more"}, {"--alias"}} {
 		os.Remove(m.log)
 		m.refused("rehearsal-alias", bad...)
 		if read(t, labd) != deployedLabd || read(t, tunnel) != deployedTunnel || strings.Contains(m.callsOrNone(), "launchctl boot") || exists(m.path(rehearsalRoutes)) {
@@ -85,7 +85,7 @@ func TestRehearsalAliasPutsLabdAndTheTunnelUnderTheThrowawayNameAndBack(t *testi
 	}
 	routes := read(t, m.path(rehearsalRoutes))
 	want := strings.Replace(read(t, filepath.Join(repo(t), "deploy", "cloudflared.yml")), "hostname: "+theAlias, "hostname: "+rehearsalName, 1)
-	if routes != want || strings.Contains(routes, theAlias) || !strings.Contains(routes, "hostname: lab.omarchy-mac.org") || !strings.Contains(routes, "http_status:404") {
+	if routes != want || strings.Contains(routes, theAlias) || !strings.Contains(routes, "hostname: lab.sigmaos-mac.org") || !strings.Contains(routes, "http_status:404") {
 		t.Errorf("the rehearsal's route file:\n%s", routes)
 	}
 	for _, f := range []string{labd, tunnel, m.path(rehearsalRoutes)} {
@@ -180,7 +180,7 @@ func TestHoldStopsADaemonForSomeSecondsAndStartsItAgain(t *testing.T) {
 // the tunnel is gone.
 func TestHoldRefusesWhatItDoesNotHold(t *testing.T) {
 	m, _, _ := rehearsalReady(t)
-	for _, bad := range [][]string{{}, {"cloudflared"}, {"oobd", "10"}, {"labd", "0"}, {"labd", "241"}, {"labd", "ten"}, {"labd", "10", "20"}, {"cloudflared", "-5"}, {"org.omarchy-mac.lab.labd", "10"}} {
+	for _, bad := range [][]string{{}, {"cloudflared"}, {"oobd", "10"}, {"labd", "0"}, {"labd", "241"}, {"labd", "ten"}, {"labd", "10", "20"}, {"cloudflared", "-5"}, {"org.sigmaos-mac.lab.labd", "10"}} {
 		os.Remove(m.log)
 		m.refused("hold", bad...)
 		if strings.Contains(m.callsOrNone(), "launchctl boot") {

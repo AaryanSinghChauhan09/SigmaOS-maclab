@@ -141,8 +141,8 @@ func TestLabHelpIsTheSpecsTable(t *testing.T) {
 			t.Errorf("lab help lists the retired lab %s", name)
 		}
 	}
-	if !strings.Contains(usage, "Omarchy Mac Lab") {
-		t.Error("lab help does not name Omarchy Mac Lab")
+	if !strings.Contains(usage, "SigmaOS Mac Lab") {
+		t.Error("lab help does not name SigmaOS Mac Lab")
 	}
 }
 
@@ -193,7 +193,7 @@ func TestTheCommandsAreTheSpecsTable(t *testing.T) {
 		}
 	}
 	for _, name := range specRetired {
-		if err := retired(name); err == nil || !strings.Contains(err.Error(), "Omarchy Mac Lab") {
+		if err := retired(name); err == nil || !strings.Contains(err.Error(), "SigmaOS Mac Lab") {
 			t.Errorf("the retired lab %s says %v", name, err)
 		}
 	}
@@ -255,10 +255,10 @@ func TestTheToolsOfLabMCPFollowTheCommandsOneForOne(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer session.Close()
-	if name := session.InitializeResult().ServerInfo.Name; name != "omarchy-mac-lab" {
+	if name := session.InitializeResult().ServerInfo.Name; name != "sigmaos-mac-lab" {
 		t.Errorf("lab mcp calls itself %q", name)
 	}
-	if said := session.InitializeResult().Instructions; !strings.Contains(said, "Omarchy Mac Lab") || strings.Contains(strings.ToLower(said), "serial") {
+	if said := session.InitializeResult().Instructions; !strings.Contains(said, "SigmaOS Mac Lab") || strings.Contains(strings.ToLower(said), "serial") {
 		t.Errorf("lab mcp introduces itself with:\n%s", said)
 	}
 	list, err := session.ListTools(ctx, nil)

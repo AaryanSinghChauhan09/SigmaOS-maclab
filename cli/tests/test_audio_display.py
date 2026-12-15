@@ -14,12 +14,12 @@ import json
 import os
 import unittest
 
-from omarchy_m_test import audio, display, human, inputs, network, ports
-from omarchy_m_test.app import main
-from omarchy_m_test.host import CommandResult
-from omarchy_m_test.inventory import KERNEL_LOG
-from omarchy_m_test.recording import ENDED, EOF, INTERRUPT
-from omarchy_m_test.sections import APPLE
+from sigmaos_m_test import audio, display, human, inputs, network, ports
+from sigmaos_m_test.app import main
+from sigmaos_m_test.host import CommandResult
+from sigmaos_m_test.inventory import KERNEL_LOG
+from sigmaos_m_test.recording import ENDED, EOF, INTERRUPT
+from sigmaos_m_test.sections import APPLE
 from tests.desktop import at_the_seat
 from tests.live_mac import NODE, LiveMac, MacState, live_recording
 from tests.schema_validator import errors
@@ -28,7 +28,7 @@ from tests.test_interactive import ARGS, ENTER, SCHEMA, check, prompts, report
 
 SECTIONS = {section.id: section for section in APPLE}
 SINK = "audio_effect.j416-convolver"
-SOURCE = "omarchy_asahi_mic.monitor"
+SOURCE = "sigmaos_asahi_mic.monitor"
 TONE = audio.tone_argv(SINK)
 VOLUME_DOWN = ["wpctl", "set-volume", NODE, "0.30"]
 VOLUME_BACK = ["wpctl", "set-volume", NODE, "0.45"]
@@ -44,7 +44,7 @@ BRIGHTNESS_PROMPT = display.BRIGHTNESS_QUESTION + " [Y/n/s] "
 CURSOR_PROMPT = display.CURSOR_QUESTION + " [Y/n/s] "
 KEYBOARD_PROMPT = display.KEYBOARD_QUESTION + " [Y/n/s] "
 # The Input section's function-key and trackpad questions, after the keyboard light's.
-KEYS_AND_TRACKPAD = ["s", "s", "s", "s"]  # the function keys, then the three gestures Omarchy leaves on
+KEYS_AND_TRACKPAD = ["s", "s", "s", "s"]  # the function keys, then the three gestures SigmaOS leaves on
 
 
 def answer(rec: dict, argv: list[str], returncode: int = 0, stdout: str = "", stderr: str = "") -> dict:
@@ -192,7 +192,7 @@ class SpeakerToneTest(unittest.TestCase):
         self.assertEqual(host.state.volume, "0.45")
 
     def test_the_tone_and_microphone_commands_pass_the_safety_guard(self):
-        from omarchy_m_test.safety import refusal
+        from sigmaos_m_test.safety import refusal
 
         self.assertIsNone(refusal(TONE))
         self.assertIsNone(refusal(audio.mic_argv(SOURCE)))
@@ -270,7 +270,7 @@ class NotchAndCursorTest(unittest.TestCase):
 
         notch, pointer = check(host, "display.notch-bar"), check(host, "display.cursor")
         self.assertEqual((notch["kind"], notch["status"], notch["classification"]["feature"]), ("human", "pass", "notch-bar"))
-        self.assertEqual(notch["classification"]["layer"], "omarchy")
+        self.assertEqual(notch["classification"]["layer"], "sigmaos")
         self.assertEqual((pointer["status"], pointer["classification"]["outcome"]), ("fail", "fails"))
         self.assertIn("note: trails over the bar", pointer["evidence"])
         self.assertEqual(prompts(host)[1:], [NOTCH_PROMPT, BRIGHTNESS_PROMPT, CURSOR_PROMPT])

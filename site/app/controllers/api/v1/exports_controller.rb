@@ -6,7 +6,7 @@ module Api
     # filters the pages do (ReportFilter), and the matrix ?group=release.
     class ExportsController < ActionController::API
       def checks
-        send_data DataExport.checks_csv(ReportFilter.new(params)), type: "text/csv; charset=utf-8", filename: "omarchy-m-testing-checks.csv"
+        send_data DataExport.checks_csv(ReportFilter.new(params)), type: "text/csv; charset=utf-8", filename: "sigmaos-m-testing-checks.csv"
       end
 
       def matrix

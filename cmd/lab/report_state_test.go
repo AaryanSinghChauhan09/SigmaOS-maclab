@@ -29,10 +29,10 @@ func TestJobAndJobsSayTheReportsStateInOneOfFourWords(t *testing.T) {
 	}
 	jobs := []*api.Job{
 		job("j-not", api.ReportNotPublished, func(o *api.OMTResult) { o.PublishNote = "publishing is off on m2-max, a Volunteer's Mac" }),
-		job("j-pub", api.ReportPublished, func(o *api.OMTResult) { o.Published, o.ReportID = "https://lab.omarchy-mac.org/reports/abc", "abc" }),
-		job("j-hid", api.ReportHidden, func(o *api.OMTResult) { o.Published, o.ReportID = "https://lab.omarchy-mac.org/reports/def", "def" }),
+		job("j-pub", api.ReportPublished, func(o *api.OMTResult) { o.Published, o.ReportID = "https://lab.sigmaos-mac.org/reports/abc", "abc" }),
+		job("j-hid", api.ReportHidden, func(o *api.OMTResult) { o.Published, o.ReportID = "https://lab.sigmaos-mac.org/reports/def", "def" }),
 		job("j-del", api.ReportIsDeleted, func(o *api.OMTResult) {
-			o.Published, o.ReportID = "https://lab.omarchy-mac.org/reports/ghi", "ghi"
+			o.Published, o.ReportID = "https://lab.sigmaos-mac.org/reports/ghi", "ghi"
 			o.ReportDeleted = &api.ReportDeleted{By: "@ravi", Time: at.Add(48 * time.Hour)}
 		}),
 		job("j-none", "", nil),
@@ -75,7 +75,7 @@ func TestJobAndJobsSayTheReportsStateInOneOfFourWords(t *testing.T) {
 
 	for id, want := range map[string]string{
 		"j-not": "    report: not published (publishing is off on m2-max, a Volunteer's Mac)\n",
-		"j-pub": "    report: published https://lab.omarchy-mac.org/reports/abc\n",
+		"j-pub": "    report: published https://lab.sigmaos-mac.org/reports/abc\n",
 		"j-hid": "    report: hidden\n",
 		"j-del": "    report: deleted by @ravi on " + at.Add(48*time.Hour).Local().Format("2006-01-02 15:04") + "\n",
 	} {
@@ -92,7 +92,7 @@ func TestJobAndJobsSayTheReportsStateInOneOfFourWords(t *testing.T) {
 	}
 	// A lab older than the four words: what the job itself carries.
 	jobs[1].Result.OMT.ReportState = ""
-	if out, _ := runLab(t, c, "job", "j-pub"); !strings.Contains(out, "    report: published https://lab.omarchy-mac.org/reports/abc\n") {
+	if out, _ := runLab(t, c, "job", "j-pub"); !strings.Contains(out, "    report: published https://lab.sigmaos-mac.org/reports/abc\n") {
 		t.Errorf("a job from a lab that says no state:\n%s", out)
 	}
 }

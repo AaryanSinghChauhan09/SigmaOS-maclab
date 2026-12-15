@@ -133,7 +133,7 @@ func TestGrubArmedLeavesMissingEnvFile(t *testing.T) {
 func TestAGrubThatDoesNotSourceCustomCfgStopsTheJoin(t *testing.T) {
 	dir := t.TempDir()
 	g := &grubLayout{Dir: dir, EnvFile: filepath.Join(t.TempDir(), envName)}
-	os.WriteFile(filepath.Join(dir, "grub.cfg"), []byte("menuentry 'Omarchy' {\n  linux /vmlinuz-linux-asahi\n}\n"), 0o644)
+	os.WriteFile(filepath.Join(dir, "grub.cfg"), []byte("menuentry 'SigmaOS' {\n  linux /vmlinuz-linux-asahi\n}\n"), 0o644)
 	if got := bootloaderStops(g); len(got) != 1 || !strings.Contains(got[0], "does not source custom.cfg") {
 		t.Errorf("a grub.cfg without custom.cfg: %q", got)
 	}

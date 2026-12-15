@@ -1,9 +1,9 @@
 PRIVACY
 Statement of 2026-11-16
 
-Omarchy Mac Lab is a volunteer project run by its Maintainers. Its server
+SigmaOS Mac Lab is a volunteer project run by its Maintainers. Its server
 is in Brisbane, Australia, kept by @maralcbr. Write to
-privacy@omarchy-mac.org.
+privacy@sigmaos-mac.org.
 
 Visiting. No cookie, no analytics, no tracking. The lab logs the internet
 address of each request for 30 days, to keep the lab safe. Pages reach you
@@ -15,7 +15,7 @@ Signing in. Sign-in is by GitHub. From GitHub the lab keeps your account
 number and handle and nothing else: no email, no name, no picture. A cookie
 keeps your browser signed in until you sign out or 30 days pass unused. For
 a Lab token you make, the lab keeps when and from which address it was last
-used. Maintainers see your handle; so does the Omarchy M team if you lend
+used. Maintainers see your handle; so does the SigmaOS M team if you lend
 or lease a Mac. The public never does.
 
 Reports. A report holds hardware facts and test results. The test tool

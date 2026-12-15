@@ -251,7 +251,7 @@ var parityViews = []struct {
 	{"build", [][2]string{{"confirmed", "1"}}}, {"model", [][2]string{{"confirmed", "1"}}}, {"release", [][2]string{{"confirmed", "1"}}},
 	{"build", [][2]string{{"state", "works"}}}, {"build", [][2]string{{"state", "gap"}}}, {"build", [][2]string{{"state", "untested"}}}, {"build", [][2]string{{"state", "fails"}}},
 	{"model", [][2]string{{"state", "regression"}}}, {"model", [][2]string{{"state", "partial"}}},
-	{"build", [][2]string{{"layer", "aurora"}}}, {"model", [][2]string{{"layer", "omarchy"}, {"state", "works"}}},
+	{"build", [][2]string{{"layer", "aurora"}}}, {"model", [][2]string{{"layer", "sigmaos"}, {"state", "works"}}},
 	{"build", [][2]string{{"runs", "tester"}}}, {"model", [][2]string{{"runs", "tester"}}}, {"model", [][2]string{{"runs", "community"}}},
 	{"build", [][2]string{{"gen", "m1"}}}, {"model", [][2]string{{"gen", "M2"}}}, {"model", [][2]string{{"kernel", "7.1.12-2-11-ARCH"}}},
 	{"build", [][2]string{{"from", "2026-09-27"}, {"to", "2026-09-27"}}}, {"release", [][2]string{{"tool", "0.1.8"}}}, {"build", [][2]string{{"chip", "M1 Pro"}, {"soc", "t6000"}}},

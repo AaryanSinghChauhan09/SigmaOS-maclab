@@ -37,7 +37,7 @@ the CPUs' performance domains; the CPU section checks it works), the
 architected timer (the kernel core sets it up) and U-Boot's SMBIOS node
 (the boot loader's, nothing for Linux). Nor is a node whose driver the
 running kernel builds as a module that loads only on request: the SEP
-(apple-sep has no module alias; Omarchy loads it when Touch ID is turned on,
+(apple-sep has no module alias; SigmaOS loads it when Touch ID is turned on,
 and the Touch ID section checks it then).
 
 The report's inventory block carries only node types, statuses, driver-bound

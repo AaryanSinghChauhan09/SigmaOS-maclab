@@ -19,7 +19,7 @@ import (
 //
 //	build     a build (Build.Matches: its runtime id, label or words)
 //	set       the candidate set the build is on (Build.Set)
-//	release   the Omarchy release (Run.OmarchyVersion, "4.0.0", "4.0.0-dev")
+//	release   the SigmaOS release (Run.OmarchyVersion, "4.0.0", "4.0.0-dev")
 //	kernel    the running kernel release (Run.Kernel, uname -r)
 //	stack     the stack (Stacks)
 //	model     a Mac model, by board ("j416c")
@@ -27,7 +27,7 @@ import (
 //	chip      a chip ("M1 Pro")
 //	soc       an SoC ("t6000")
 //	runs      "tester" (Verified runs only) or "community"
-//	tool      the omarchy-m-test version that ran it ("0.1.8")
+//	tool      the sigmaos-m-test version that ran it ("0.1.8")
 //	from, to  uploaded on or after, on or before a day (YYYY-MM-DD, UTC)
 //
 // Which results:

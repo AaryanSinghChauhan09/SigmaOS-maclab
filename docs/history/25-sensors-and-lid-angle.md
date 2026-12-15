@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-Parent spec: maralcbr/omarchy-m-testing#63
+Parent spec: maralcbr/sigmaos-m-testing#63
 
 - [x] `sensors.motion`: accelerometer magnitude 9.8 m/s² ±15% at rest, gyro near 0; absent sensors say why
 - [x] `sensors.lid-angle`: reading within 0–360°; skipped on boards without a lid

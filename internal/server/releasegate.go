@@ -113,7 +113,7 @@ func runnerFailures(j *api.Job) string {
 
 // scriptUnopened is bash's error when test t never ran because bash couldn't
 // open its script, or "". The agent runs every test as bash <job
-// dir>/test-<name>.sh, as the desktop user for a GUI test (omarchy-m-test
+// dir>/test-<name>.sh, as the desktop user for a GUI test (sigmaos-m-test
 // among them), who may not be able to reach the job's directory. Then bash's
 // own error for that path is the last thing the test printed, and it exited
 // 126 for "Permission denied" or 127 for "No such file or directory". A test
@@ -148,7 +148,7 @@ func builtinNames(j *api.Job, b string) []string {
 	return names
 }
 
-// omtCompared says whether job j's omarchy-m-test run was compared with a
+// omtCompared says whether job j's sigmaos-m-test run was compared with a
 // known-good run of it on the Mac. One with nothing to compare with checked
 // nothing about the kernel: it has no regressions because it had no
 // reference. A job from before labd recorded the reference's job has only
@@ -176,8 +176,8 @@ func customCmdline(s api.JobSpec) string {
 }
 
 // lessTested says how a job checked less than a plain run on its Mac, or "":
-// omarchy-m-test allowances, or a test that every job there runs (boot-health,
-// and omarchy-m-test when omt) missing. Tests are known by their builtin.
+// sigmaos-m-test allowances, or a test that every job there runs (boot-health,
+// and sigmaos-m-test when omt) missing. Tests are known by their builtin.
 func lessTested(j *api.Job, omt bool) string {
 	var why []string
 	if o := j.Result.OMT; o != nil {
@@ -228,7 +228,7 @@ type gateOpts struct {
 	// volunteers counts volunteers' Macs (enrolled with ./volunteer), whose
 	// agents the lab doesn't control. Otherwise their runs are not counted.
 	volunteers bool
-	// omt names the Macs whose jobs all run omarchy-m-test now: it decides for
+	// omt names the Macs whose jobs all run sigmaos-m-test now: it decides for
 	// jobs that didn't record whether theirs did.
 	omt map[string]bool
 	// exclude names jobs set aside for this query, say a failure the lab
@@ -263,8 +263,8 @@ func gateRun(j *api.Job, res string) api.GateRun {
 
 // rollUp judges a kernel from each Mac's plain runs on it (jobs come newest
 // first). A plain run boots the Mac's known-good cmdline and runs at least
-// the tests every job on that Mac runs, with no omarchy-m-test allowances,
-// and its omarchy-m-test, where the Mac runs it, was compared with a
+// the tests every job on that Mac runs, with no sigmaos-m-test allowances,
+// and its sigmaos-m-test, where the Mac runs it, was compared with a
 // known-good run. A run with a changed cmdline boots something a release
 // doesn't, so it counts neither way. A run that tested less counts when it
 // failed, since it failed even so, but not when it passed. Canceled and
@@ -275,7 +275,7 @@ func gateRun(j *api.Job, res string) api.GateRun {
 //
 // A job is judged by its Mac as it was when the job was submitted: its chip
 // family, whether it was a volunteer's and whether its jobs ran
-// omarchy-m-test. A job from before labd recorded that is judged by the Mac
+// sigmaos-m-test. A job from before labd recorded that is judged by the Mac
 // as it is now. A Mac labd no longer has (lab forget) doesn't count: its runs
 // are listed as not counted under its family, or under the report when its
 // jobs didn't record their family.
@@ -354,7 +354,7 @@ func rollUp(k api.GateKernel, devs []api.Device, jobs []*api.Job, required []str
 			why = "tested less than a plain run: " + l
 		}
 		if why == "" && res == api.GatePass && omt && !omtCompared(j) {
-			why = "no OMT reference: omarchy-m-test had no known-good run on " + d + " to compare with (lab baseline makes one)"
+			why = "no OMT reference: sigmaos-m-test had no known-good run on " + d + " to compare with (lab baseline makes one)"
 		}
 		switch {
 		case why != "":

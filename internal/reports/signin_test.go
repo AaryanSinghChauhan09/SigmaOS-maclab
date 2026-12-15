@@ -303,7 +303,7 @@ func TestASignInByAPersonOutsideTheMTeamStaysAndItsRunsAreCommunityRuns(t *testi
 	if a.status != http.StatusCreated || a.body["tester"] != false {
 		t.Fatalf("answered %d %v", a.status, a.body)
 	}
-	if got := a.text("message"); got != "Signed in as @MaralcBR. This Mac's runs are published as Community runs; Verified runs come from Macs of the Omarchy M team." {
+	if got := a.text("message"); got != "Signed in as @MaralcBR. This Mac's runs are published as Community runs; Verified runs come from Macs of the SigmaOS M team." {
 		t.Errorf("message %q", got)
 	}
 	if got := d.signedIn(t); len(got) != 1 {
@@ -341,7 +341,7 @@ func TestATokenAnotherAppIssuedOrAnUnknownOneBindsNothing(t *testing.T) {
 	d.github.other[goldenToken] = account{1, "maralcbr"}
 
 	a := d.signIn(t)
-	if a.status != http.StatusUnauthorized || a.text("error") != "GitHub didn't confirm the sign-in (GitHub answered HTTP 404). Run omarchy-m-test --sign-in again." {
+	if a.status != http.StatusUnauthorized || a.text("error") != "GitHub didn't confirm the sign-in (GitHub answered HTTP 404). Run sigmaos-m-test --sign-in again." {
 		t.Errorf("answered %d %v", a.status, a.body)
 	}
 	if got := d.signedIn(t); len(got) != 0 {
@@ -381,7 +381,7 @@ func TestASignInChangedAfterItWasSignedOrSignedAsAReportIsRefused(t *testing.T) 
 func TestAnythingButASignInIsRefused(t *testing.T) {
 	d := newSignInDesk(t)
 	golden := func() *Object { return parse(t, goldenSignInText(t, "sign-in")) }
-	const malformed = "The sign-in isn't what omarchy-m-test sends. Update omarchy-m-test and sign in again."
+	const malformed = "The sign-in isn't what sigmaos-m-test sends. Update sigmaos-m-test and sign in again."
 	for name, c := range map[string]struct {
 		body any
 		says string
@@ -535,7 +535,7 @@ func TestABlockedPersonGetsTheBlockedSentenceAndTheirMacsReportsAreCommunityRuns
 	d.people.blocked[4242] = true
 
 	a := d.signIn(t)
-	wantBody(t, a, http.StatusForbidden, map[string]any{"error": "This GitHub account is blocked from Omarchy Mac Lab."})
+	wantBody(t, a, http.StatusForbidden, map[string]any{"error": "This GitHub account is blocked from SigmaOS Mac Lab."})
 	if got := d.signedIn(t); len(got) != 0 {
 		t.Errorf("sign-ins %q", got)
 	}
@@ -695,7 +695,7 @@ func TestACopyOfASignOutReplayedAfterTheMachineSignedInAgainUnbindsNothing(t *te
 
 	d.signInAt(t, time.Unix(goldenAt-60, 0)) // dated before the copied sign-out: still a later sign-in
 	a := d.request(t, goldenSignInText(t, "sign-out"), time.Unix(goldenAt+180, 0))
-	wantBody(t, a, http.StatusConflict, map[string]any{"error": "This Mac signed in again after this sign-out was made, so it was refused. Run omarchy-m-test --sign-out again."})
+	wantBody(t, a, http.StatusConflict, map[string]any{"error": "This Mac signed in again after this sign-out was made, so it was refused. Run sigmaos-m-test --sign-out again."})
 	if got := d.signedIn(t); !reflect.DeepEqual(got, []string{"MaralcBR 4242"}) {
 		t.Errorf("sign-ins %q", got)
 	}
@@ -784,7 +784,7 @@ func TestASignInCannotPassForARequestNorAnythingElse(t *testing.T) {
 		"a list":                      []any{integer(1)},
 	} {
 		a := d.request(t, body, time.Unix(goldenAt, 0))
-		wantBody(t, a, http.StatusUnprocessableEntity, map[string]any{"error": "The request isn't what omarchy-m-test sends. Update omarchy-m-test and try again."})
+		wantBody(t, a, http.StatusUnprocessableEntity, map[string]any{"error": "The request isn't what sigmaos-m-test sends. Update sigmaos-m-test and try again."})
 		if t.Failed() {
 			t.Fatalf("%s", name)
 		}

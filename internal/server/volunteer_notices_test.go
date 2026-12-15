@@ -570,7 +570,7 @@ func (m Notification) Action() bool {
 var noticeWordings = []*regexp.Regexp{
 	regexp.MustCompile(`^It needs a restart: hold its power button \(the Touch ID key, top right of the keyboard\) for 10 seconds, until the screen stays black, then wait 5 seconds and press it once to turn it back on\. Open My Macs\.$`),
 	regexp.MustCompile(`^It needs a restart: unplug its power cable for 10 seconds, then plug it back in; if it does not start, press the power button on the back once\. Open My Macs\.$`),
-	regexp.MustCompile(`^This Mac's enrollment in Omarchy Mac Lab was ended\. Open My Macs\.$`),
+	regexp.MustCompile(`^This Mac's enrollment in SigmaOS Mac Lab was ended\. Open My Macs\.$`),
 	regexp.MustCompile(`^Job [a-z0-9-]+ is starting\. The Mac will reboot for it, and the job takes at most about \d+ min\. Please do not reboot or shut it down until the done Notice\. Open My Macs\.$`),
 	regexp.MustCompile(`^Job [a-z0-9-]+ is done \([a-z_-]+\)\. The lab is finished with this Mac for now: you can reboot it or use it\. Open My Macs\.$`),
 	regexp.MustCompile(`^The lab's terms changed\. This Mac is waiting for you: open My Macs\.$`),

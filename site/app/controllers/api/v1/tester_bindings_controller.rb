@@ -1,6 +1,6 @@
 module Api
   module V1
-    # POST /api/v1/tester_bindings: omarchy-m-test --sign-in, after the GitHub
+    # POST /api/v1/tester_bindings: sigmaos-m-test --sign-in, after the GitHub
     # device flow. The body is signed by the machine's key, like a report,
     # under MachineSignature::TESTER_NAMESPACE:
     #
@@ -27,7 +27,7 @@ module Api
         return refuse("The sign-in is larger than #{MAX_BODY_BYTES / 1.kilobyte} KiB.", :content_too_large) if request.content_length.to_i > MAX_BODY_BYTES
 
         payload = JSON.parse(request.raw_post)
-        return refuse("The sign-in isn't what omarchy-m-test sends. Update omarchy-m-test and sign in again.") unless well_formed?(payload)
+        return refuse("The sign-in isn't what sigmaos-m-test sends. Update sigmaos-m-test and sign in again.") unless well_formed?(payload)
 
         signature = MachineSignature.verify!(payload, namespace: MachineSignature::TESTER_NAMESPACE)
         identity = Github.client.app_token_user(payload["github_token"])
@@ -53,7 +53,7 @@ module Api
       rescue MachineSignature::Invalid => invalid
         refuse("The sign-in's signature is not valid, so it was refused (#{invalid.message}).")
       rescue Github::Error => error
-        refuse("GitHub didn't confirm the sign-in (#{error.message}). Run omarchy-m-test --sign-in again.", :unauthorized)
+        refuse("GitHub didn't confirm the sign-in (#{error.message}). Run sigmaos-m-test --sign-in again.", :unauthorized)
       end
 
       private

@@ -210,7 +210,7 @@ func TestTheRulesAreTheSpecs(t *testing.T) {
 	}
 	// The skip rule and the cache rules stay written for the Lab address.
 	for _, r := range append(append([]map[string]any{}, skip...), cache...) {
-		if strings.Contains(r["expression"].(string), "maclab.omarchy.org") {
+		if strings.Contains(r["expression"].(string), "maclab.sigmaos.org") {
 			t.Errorf("a rule names the Alias: %v", r["expression"])
 		}
 	}
@@ -491,7 +491,7 @@ func TestEveryCallNamesItsClientAndCarriesTheToken(t *testing.T) {
 		t.Fatalf("%d calls", len(calls))
 	}
 	for _, c := range calls {
-		if c.Auth != "Bearer "+f.token || c.Agent != "omarchy-mac-lab-scripts" {
+		if c.Auth != "Bearer "+f.token || c.Agent != "sigmaos-mac-lab-scripts" {
 			t.Fatalf("%s %s: token or User-Agent missing (%q)", c.Method, c.Path, c.Agent)
 		}
 	}

@@ -106,9 +106,9 @@ func TestAgentBodyLimits(t *testing.T) {
 	}
 	// The facts of a Mac with plenty to say: a long command line and many
 	// preflight problems and warnings.
-	facts := api.Facts{Hostname: "omarchy", Machine: "aarch64", DTModel: "Apple MacBook Air (13-inch, M2, 2022)",
+	facts := api.Facts{Hostname: "sigmaos", Machine: "aarch64", DTModel: "Apple MacBook Air (13-inch, M2, 2022)",
 		Compatible: []string{"apple,j413", "apple,t8112", "apple,arm-platform"}, Bootloader: "limine", Initramfs: "mkinitcpio",
-		Watchdog: true, PanicTimeout: 10, GUIUser: "omarchy", AgentVersion: "0.9.0"}
+		Watchdog: true, PanicTimeout: 10, GUIUser: "sigmaos", AgentVersion: "0.9.0"}
 	for i := range 20 {
 		facts.Problems = append(facts.Problems, fmt.Sprintf("problem %d: /boot has %d MB free; a lab kernel and its initramfs need 200 MB, so clear old kernels out first", i, i))
 		facts.Warnings = append(facts.Warnings, fmt.Sprintf("warning %d: journald keeps the journal in memory only, so a lab boot that fails takes its journal with it", i))
@@ -139,7 +139,7 @@ func TestAgentBodyLimits(t *testing.T) {
 	if code, body := post("/api/agent/checkin", e.Secret, huge(`{"boot_id":"b1","facts":{"hostname":"`, checkinBodyMax, `"}}`)); code != 413 {
 		t.Errorf("a check-in over %d bytes: %d %s", checkinBodyMax, code, body)
 	}
-	if d := s.dev("m1").snapshot(); d.Facts.Hostname != "omarchy" {
+	if d := s.dev("m1").snapshot(); d.Facts.Hostname != "sigmaos" {
 		t.Errorf("the refused check-in's facts were kept: hostname of %d bytes", len(d.Facts.Hostname))
 	}
 
@@ -563,7 +563,7 @@ func TestTheSiteOnlyTakesAwayAndUndoesOnlyWhatItTook(t *testing.T) {
 	// lab's line, not one about the Mac.
 	summaries := func() (n int) {
 		for _, line := range l.labLines() {
-			if strings.HasPrefix(line, "Omarchy Mac Lab, ") {
+			if strings.HasPrefix(line, "SigmaOS Mac Lab, ") {
 				n++
 			}
 		}

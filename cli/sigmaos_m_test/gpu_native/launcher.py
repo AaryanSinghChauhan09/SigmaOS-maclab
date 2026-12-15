@@ -114,7 +114,7 @@ def run(workload,negative=False):
     start_faults=fault_counts();samples=[];output=bytearray();drivers=[];p=None;reason=None;started=time.monotonic()
     # Cache/config isolation is recreated for every independent helper process.
     # No user's config, implicit user ICD or game data is read into the document.
-    with tempfile.TemporaryDirectory(prefix='omarchy-m-test-gpu.') as temporary:
+    with tempfile.TemporaryDirectory(prefix='sigmaos-m-test-gpu.') as temporary:
         env={'PATH':'/usr/local/bin:/usr/bin:/bin','LC_ALL':'C','HOME':temporary,
              'XDG_CACHE_HOME':temporary+'/cache','XDG_CONFIG_HOME':temporary+'/config',
              'XDG_DATA_HOME':temporary+'/data','MESA_SHADER_CACHE_DIR':temporary+'/shader-cache'}

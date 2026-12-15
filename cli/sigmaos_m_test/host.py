@@ -9,7 +9,7 @@ what a real Mac answered.
 Operations:
   run(argv)                  run a command (no shell), capture its output
   run_bundled(name, args)    run one of the tool's own bundled scripts (bundled.py),
-                             e.g. omarchy-mac's mac-check; recorded as bundled_argv()
+                             e.g. sigmaos-mac's mac-check; recorded as bundled_argv()
   read_file(path)            read a regular file's bytes; FileNotFoundError if absent. Bounded:
                              anything but a regular file (a FIFO, a device, a directory) is
                              refused, more than READ_LIMIT_BYTES is EFBIG, and a read that
@@ -108,12 +108,12 @@ PROGRAM_TIMEOUT_SECONDS = {
 }
 # A script that starts with LONG_RUNNING waits on the human (the lid, the charger): it gets WATCH_TIMEOUT_SECONDS.
 # The clock the timeout counts stops while the Mac is asleep (CLOCK_MONOTONIC), so a suspend doesn't use it up.
-LONG_RUNNING = ": omarchy-m-test waits on the human\n"
+LONG_RUNNING = ": sigmaos-m-test waits on the human\n"
 WATCH_TIMEOUT_SECONDS = 1800
 # Bundled check scripts run many commands (mac-check's boot check rebuilds and
 # compares the m1n1 image), so they get longer.
 BUNDLED_TIMEOUT_SECONDS = 300
-# The read-only omarchy-mac checks take seconds; a wedged audio or display server must not hold the run for minutes.
+# The read-only sigmaos-mac checks take seconds; a wedged audio or display server must not hold the run for minutes.
 BUNDLED_TIMEOUTS = {"apple-audio-check": 90, "apple-display-check": 90, "gpu-benchmark": 60, "gl-spec": 30}
 # Inside a bundled script, the programs that get their own limit (the shim), and how long.
 SHIMMED_PROGRAMS = {**PROGRAM_TIMEOUT_SECONDS, "journalctl": 30, "pacman": 60}
@@ -291,7 +291,7 @@ def non_interactive(argv: Sequence[str]) -> list[str]:
 _SHIM = """#!/bin/sh
 trap 'kill -TERM $! 2>/dev/null; echo "{marker} {name} -" 2>/dev/null >&{fd}; exit 124' TERM INT
 exec 7<&0
-PATH=$OMARCHY_M_TEST_PATH timeout -k 2 {seconds} {command} "$@" <&7 7<&- {fd}>&- &
+PATH=$SIGMAOS_M_TEST_PATH timeout -k 2 {seconds} {command} "$@" <&7 7<&- {fd}>&- &
 child=$!
 wait "$child"
 status=$?
@@ -321,7 +321,7 @@ limit=
 case $program in
 {limits}
 esac
-if [ -z "$limit" ]; then PATH=$OMARCHY_M_TEST_PATH exec sudo -n "$@"; fi
+if [ -z "$limit" ]; then PATH=$SIGMAOS_M_TEST_PATH exec sudo -n "$@"; fi
 {shimmed}"""
 
 
@@ -353,10 +353,10 @@ class RealHost:
         except FileNotFoundError as missing:
             return CommandResult(127, "", f"{missing}\n")
         timeout = BUNDLED_TIMEOUTS.get(name, BUNDLED_TIMEOUT_SECONDS)
-        env = {"OMARCHY_M_TEST_PATH": os.environ.get("PATH", os.defpath)}
+        env = {"SIGMAOS_M_TEST_PATH": os.environ.get("PATH", os.defpath)}
         shims = self._shim_dir()
         if shims:
-            env["PATH"] = shims + os.pathsep + env["OMARCHY_M_TEST_PATH"]
+            env["PATH"] = shims + os.pathsep + env["SIGMAOS_M_TEST_PATH"]
         return self._run(["bash", "-c", _WITH_MARKER_FD, path, *args], timeout, name, env)
 
     def _shim_dir(self) -> str | None:
@@ -365,7 +365,7 @@ class RealHost:
             if shutil.which("timeout") is None:  # coreutils' timeout(1) does the limiting; without it, no shim
                 return None
             try:
-                directory = tempfile.mkdtemp(prefix="omarchy-m-test-shims.")
+                directory = tempfile.mkdtemp(prefix="sigmaos-m-test-shims.")
                 atexit.register(shutil.rmtree, directory, True)
                 for program, seconds in SHIMMED_PROGRAMS.items():
                     self._write_shim(directory, program, _shim(program, seconds, program))
@@ -620,7 +620,7 @@ def bounded(work, path: str, timeout: float | None = None):
         finally:
             _stuck.release()
 
-    worker = threading.Thread(target=run, name="omarchy-m-test-read", daemon=True)
+    worker = threading.Thread(target=run, name="sigmaos-m-test-read", daemon=True)
     worker.start()
     timeout = READ_TIMEOUT_SECONDS if timeout is None else timeout
     worker.join(timeout)

@@ -2,7 +2,7 @@
 
 ## Why preflight refuses them
 
-Every job of Omarchy Mac Lab reboots the Mac, often several times, with no one at it. If the
+Every job of SigmaOS Mac Lab reboots the Mac, often several times, with no one at it. If the
 root volume is LUKS-encrypted, each of those boots stops at the disk passphrase
 prompt and waits, and the job fails as a boot that never came back. So
 `lab-agent setup` and `lab-agent preflight` refuse a Mac whose root (or
@@ -12,8 +12,8 @@ key file the initramfs can read before `/` is unlocked unlocks it (see
 
 ## What you can do today
 
-1. **Reinstall without disk encryption.** In the Omarchy Mac installer, turn
-   off "Encrypt the Omarchy disk". Use this for any Mac that holds anything of
+1. **Reinstall without disk encryption.** In the SigmaOS Mac installer, turn
+   off "Encrypt the SigmaOS disk". Use this for any Mac that holds anything of
    its own.
 
 2. **Lab-only auto-unlock** (`scripts/lab-only-autounlock`), opt-in, and
@@ -56,13 +56,13 @@ sudo scripts/lab-only-autounlock disable
 `enable` refuses unless the root is LUKS2, unlocked by one `rd.luks.name=` or
 `rd.luks.uuid=` on the kernel command line, by a systemd initramfs
 (`systemd` and `sd-encrypt` hooks, not `encrypt`), and the Mac boots Limine
-UKIs. In the boot where an Omarchy Mac encrypts its root in place (the first
+UKIs. In the boot where an SigmaOS Mac encrypts its root in place (the first
 boot of a fresh install), the running command line has no `rd.luks.*`: the
 initramfs opened the new volume itself. The script then takes the volume
 from `/etc/crypttab` (the entry for the mapping `/` is on, by `UUID=`) and
 requires the command line the next boot gets (`GRUB_CMDLINE_LINUX`, see
 step 4) to carry exactly one matching `rd.luks.name=<uuid>=<volume>`, which
-`omarchy-mac-encrypt` writes there. The unlock path is the same either way:
+`sigmaos-mac-encrypt` writes there. The unlock path is the same either way:
 `sd-encrypt` unlocks from `rd.luks.*` on the command line, and a plain
 `/etc/crypttab` line never reaches the initramfs. It then:
 
@@ -74,12 +74,12 @@ step 4) to carry exactly one matching `rd.luks.name=<uuid>=<volume>`, which
    every boot). cryptsetup asks for your existing passphrase on the terminal;
 3. adds `FILES+=(<key>)` in `/etc/mkinitcpio.conf.d/99-lab-only-autounlock.conf`;
 4. adds `rd.luks.key=<uuid>=<key>` to the kernel command line, after backing
-   up the file it edits. On an Omarchy Mac that is `GRUB_CMDLINE_LINUX` in
-   `/etc/default/grub`: `omarchy-mac-limine-cmdline` derives Limine's command
+   up the file it edits. On an SigmaOS Mac that is `GRUB_CMDLINE_LINUX` in
+   `/etc/default/grub`: `sigmaos-mac-limine-cmdline` derives Limine's command
    line from it at every rebuild, so an edit to `/etc/default/limine` would
    never reach `limine.conf`. Elsewhere it is the last
    `KERNEL_CMDLINE[default]` line of `/etc/default/limine`;
-5. rebuilds the boot images (`omarchy-mac-boot-update`, or `limine-update`;
+5. rebuilds the boot images (`sigmaos-mac-boot-update`, or `limine-update`;
    and `mkinitcpio -P` first when `/boot` holds initramfs images);
 6. checks that every UKI holds the current key file's exact contents and the
    `rd.luks.key=` argument, that every `/boot/initramfs-*.img` holds the same
@@ -87,7 +87,7 @@ step 4) to carry exactly one matching `rd.luks.name=<uuid>=<volume>`, which
    the volume, and that every entry in `limine.conf` boots without the
    passphrase: the image it boots (a UKI, or a `linux` entry's initramfs)
    holds the current key, and the command line it boots has the argument. An
-   entry's own `cmdline:` wins over the UKI's embedded one; on an Omarchy Mac
+   entry's own `cmdline:` wins over the UKI's embedded one; on an SigmaOS Mac
    each entry carries its own. The default entry above all: `default_entry`
    resolved as Limine does (unset is 1; a number counts the entries as the
    menu first shows them, from 1, directories included and a directory's
@@ -108,13 +108,13 @@ Besides the layout above, it refuses a crypttab entry for the volume that the in
 gets (`/etc/crypttab.initramfs`, or an `/etc/crypttab` line with
 `x-initrd.attach`),
 another `rd.luks.key=` for it on the command line, a command line that isn't
-one plain double-quoted value, and an Omarchy Mac (the `omarchy-mac-*` tools
+one plain double-quoted value, and an SigmaOS Mac (the `sigmaos-mac-*` tools
 are there) with no `/etc/default/grub`.
 
 Reboot: there should be no passphrase prompt, and preflight should accept the
 Mac. Preflight reads the running command line, so a Mac enabled in its
 encrypting first boot passes only after that reboot.
-`omarchy-apple-silicon-boot-check` reports the `rd.luks.key=` while this is
+`sigmaos-apple-silicon-boot-check` reports the `rd.luks.key=` while this is
 enabled ("still has rd.luks.key= after provisioning"); that is expected. On
 the first hardware run (chriskearney/maclab#38) preflight accepted both
 encrypted Macs with no change to the lab's code, and their Lab boots unlocked
@@ -125,7 +125,7 @@ opens (or that it is **dead**, opening none), the drop-in, the command-line
 argument in the file and in the running boot, each boot image, every boot
 entry (the default first) and whether it boots without the passphrase or why not,
 and any boot image holding the key that users other than root can read. On
-an Omarchy Mac with `/boot/omarchy/encrypt.state`, the owner's and recovery
+an SigmaOS Mac with `/boot/sigmaos/encrypt.state`, the owner's and recovery
 key slots are never touched, and any other slot is listed. With or without
 it, a slot made the way this script makes them (pbkdf2, 1000 iterations)
 that the key file doesn't open is listed as unexplained.
@@ -180,7 +180,7 @@ sudo cryptsetup luksRemoveKey <device> /etc/cryptsetup-keys.d/root.key
 ```
 
 (`<device>` is the LUKS partition; the key file is named after the volume,
-`root` on an Omarchy Mac.) Then remove the key file, the drop-in and the
+`root` on an SigmaOS Mac.) Then remove the key file, the drop-in and the
 argument, and rebuild the boot images.
 
 ## Things to know
@@ -195,13 +195,13 @@ argument, and rebuild the boot images.
   key file, and its command line keeps the known-good boot's `rd.luks.*`
   (setup records it from a boot that had them) whatever cmdline base or
   strip the job asks for.
-- On an Omarchy Mac, `omarchy-apple-silicon-boot-check` (full mode) reports
+- On an SigmaOS Mac, `sigmaos-apple-silicon-boot-check` (full mode) reports
   the extra key slot as a failure while auto-unlock is enabled. The check
-  stops there, so `omarchy-m-test` reports `boot.chain` as skipped ("lab-only
+  stops there, so `sigmaos-m-test` reports `boot.chain` as skipped ("lab-only
   auto-unlock key slot present") when the drop-in and this boot's
   `rd.luks.key=` account for exactly one extra slot; any other extra slot
   still fails. It doesn't prove the key file opens that slot (that would
-  take `cryptsetup open`, which `omarchy-m-test` never runs), and the result
+  take `cryptsetup open`, which `sigmaos-m-test` never runs), and the result
   says the slot wasn't verified.
 - If a boot goes wrong, pick the Limine fallback or a snapshot entry, or type
   the passphrase: it still works.

@@ -87,7 +87,7 @@ func TestASerialAssistedJobIsRefusedBeforeLabdIsAsked(t *testing.T) {
 	defer s.Close()
 	c := &Client{URL: s.URL, Token: "CPU_ONLY", http: s.Client()}
 	_, err := c.Submit(context.Background(), api.JobSpec{Device: "m1", RecoveryMode: api.RecoverySerialAssisted})
-	if err == nil || err.Error() != "The serial console is not part of Omarchy Mac Lab." {
+	if err == nil || err.Error() != "The serial console is not part of SigmaOS Mac Lab." {
 		t.Fatalf("a serial-assisted job: %v", err)
 	}
 }

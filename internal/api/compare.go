@@ -2,7 +2,7 @@ package api
 
 import "time"
 
-// A Compare runs the same benchmarks and omarchy-m-test on one Mac on two
+// A Compare runs the same benchmarks and sigmaos-m-test on one Mac on two
 // sides: A, the Mac's known-good system or a Package set, and B, a Package
 // set, each set through a Candidate boot; and, when asked, in macOS too. The
 // report is private to Maintainers until one publishes it.
@@ -74,7 +74,7 @@ type CompareSide struct {
 	Error   string        `json:"error,omitempty"`
 }
 
-// CompareOMT is one side's omarchy-m-test run.
+// CompareOMT is one side's sigmaos-m-test run.
 type CompareOMT struct {
 	Tool   string            `json:"tool,omitempty"`
 	Pass   int               `json:"pass"`
@@ -104,7 +104,7 @@ type CompareRow struct {
 	MacOSNote      string   `json:"macos_note,omitempty"`
 }
 
-// The change of one omarchy-m-test check from A to B.
+// The change of one sigmaos-m-test check from A to B.
 const (
 	CheckPass      = "pass"
 	CheckFail      = "fail"
@@ -115,7 +115,7 @@ const (
 	CheckNotCompared = "not compared"
 )
 
-// CompareCheck is one omarchy-m-test check on both sides.
+// CompareCheck is one sigmaos-m-test check on both sides.
 type CompareCheck struct {
 	ID     string `json:"id"`
 	A      string `json:"a"`

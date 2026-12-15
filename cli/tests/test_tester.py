@@ -1,4 +1,4 @@
-"""Seam A: Mac sign-in (omarchy-m-test --sign-in), GitHub's device flow.
+"""Seam A: Mac sign-in (sigmaos-m-test --sign-in), GitHub's device flow.
 
 GitHub's answers are scripted form POSTs; the site's answer is a scripted
 upload response. The sign-in the CLI sends the site is signed for real, with
@@ -17,10 +17,10 @@ import sys
 import tempfile
 import unittest
 
-from omarchy_m_test import tester
-from omarchy_m_test.app import main
-from omarchy_m_test.host import HttpResponse, NetworkError
-from omarchy_m_test.recording import INTERRUPT, RECORDED_CLOCK, RecordedHost
+from sigmaos_m_test import tester
+from sigmaos_m_test.app import main
+from sigmaos_m_test.host import HttpResponse, NetworkError
+from sigmaos_m_test.recording import INTERRUPT, RECORDED_CLOCK, RecordedHost
 from tests.test_seam_a import SCHEMA_DIR, SITE, read
 from tests.test_signing import signing_mac, with_fixture_key
 
@@ -128,7 +128,7 @@ class SignInTest(unittest.TestCase):
         sent = json.loads(mac.posts[0].body)
         self.assertEqual(sent, json.loads(read(GOLDEN_SIGN_IN)))
         self.assertTrue(verifies(sent, tester.NAMESPACE))
-        self.assertFalse(verifies(sent, "omarchy-m-test-report"), "a sign-in must not pass for a report signature")
+        self.assertFalse(verifies(sent, "sigmaos-m-test-report"), "a sign-in must not pass for a report signature")
 
     def test_the_token_is_never_written_or_shown(self):
         _, mac = self.sign_in([device(), GRANTED], [bound()])
@@ -144,7 +144,7 @@ class SignInTest(unittest.TestCase):
         status, mac = self.sign_in([device(), GRANTED], [bound("someone", allowlisted=False)])
 
         self.assertEqual(status, 0)
-        self.assertIn("Signed in as @someone. This Mac's runs are published as Community runs; Verified runs come from Macs of the Omarchy M team.", mac.output)
+        self.assertIn("Signed in as @someone. This Mac's runs are published as Community runs; Verified runs come from Macs of the SigmaOS M team.", mac.output)
 
     def test_cancelling_on_github_binds_nothing(self):
         status, mac = self.sign_in([device(), PENDING, github(error="access_denied")])
@@ -258,13 +258,13 @@ class OfferTest(unittest.TestCase):
         self.assertEqual(mac.waited[0], (1, "  Waiting for GitHub: 5:00 left. Press any key to skip."))
         self.assertEqual(mac.waited[-1][1], "  Waiting for GitHub: 4:51 left. Press any key to skip.")
         self.assertEqual(mac.slept, [])
-        self.assertIn("omarchy-m-test-report.json", " ".join(mac.written))
+        self.assertIn("sigmaos-m-test-report.json", " ".join(mac.written))
         self.assertEqual(mac.unused_script(), [])
 
     def test_an_allowlist_miss_is_said_after_signing_in(self):
         _, mac = self.run_offer(["y"], forms=[device(), GRANTED], responses=[NOT_SIGNED_IN, bound("someone", allowlisted=False)])
 
-        self.assertIn("Signed in as @someone. This Mac's runs are published as Community runs; Verified runs come from Macs of the Omarchy M team.", mac.output)
+        self.assertIn("Signed in as @someone. This Mac's runs are published as Community runs; Verified runs come from Macs of the SigmaOS M team.", mac.output)
         self.assertEqual(link_of(mac, self.state)["tester"], False)
 
     def test_no_is_remembered_and_never_asked_again(self):
@@ -274,7 +274,7 @@ class OfferTest(unittest.TestCase):
         self.assert_offered_before_the_sections(first)
         self.assertEqual(first.form_posts, [])
         self.assertEqual(link_of(first, self.state), {"declined": True, "link_version": 1})
-        self.assertIn("omarchy-m-test --sign-in signs this Mac in any time", first.output)
+        self.assertIn("sigmaos-m-test --sign-in signs this Mac in any time", first.output)
 
         _, second = self.run_offer([], link={"text": first.written[self.link]})
         self.assertNotIn(OFFER_PROMPT, second.output)
@@ -287,7 +287,7 @@ class OfferTest(unittest.TestCase):
         self.assertEqual((mac.posts, mac.form_posts), ([], []))
 
     def test_a_mac_the_site_knows_as_signed_in_is_not_asked_and_remembers_it(self):
-        # Signed in with an omarchy-m-test from before the Mac kept a record of it.
+        # Signed in with an sigmaos-m-test from before the Mac kept a record of it.
         _, mac = self.run_offer([], responses=[signed_in()])
 
         self.assertNotIn(OFFER_PROMPT, mac.output)
@@ -323,7 +323,7 @@ class OfferTest(unittest.TestCase):
         self.assertIn("Checking ", mac.output)
 
     def test_when_the_site_cant_say_whether_the_mac_is_signed_in_the_offer_waits_for_a_later_run(self):
-        # It may be signed in with an older omarchy-m-test, which kept no record: never ask it then.
+        # It may be signed in with an older sigmaos-m-test, which kept no record: never ask it then.
         status, mac = self.run_offer([], responses=[answer(503, error="down")])
 
         self.assertEqual(status, 0)
@@ -388,7 +388,7 @@ class StatusAndSignOutTest(unittest.TestCase):
     def test_status_for_a_handle_not_on_the_allowlist(self):
         _, mac = self.run_cli("--status", [signed_in("someone", allowlisted=False)])
 
-        self.assertIn("Signed in as @someone. This Mac's runs are published as Community runs; Verified runs come from Macs of the Omarchy M team.", mac.output)
+        self.assertIn("Signed in as @someone. This Mac's runs are published as Community runs; Verified runs come from Macs of the SigmaOS M team.", mac.output)
 
     def test_status_not_signed_in_forgets_a_stale_record(self):
         status, mac = self.run_cli("--status", [NOT_SIGNED_IN], link={"text": '{"link_version": 1, "login": "maralcbr", "tester": true}\n'})
@@ -402,7 +402,7 @@ class StatusAndSignOutTest(unittest.TestCase):
                                    link={"text": '{"link_version": 1, "login": "maralcbr", "tester": true}\n'})
 
         self.assertEqual(status, tester.EXIT_FAILED)
-        self.assertIn("This Mac was signed in as @maralcbr when it last checked; couldn't check with Omarchy Mac Lab now: The site is down.", mac.output)
+        self.assertIn("This Mac was signed in as @maralcbr when it last checked; couldn't check with SigmaOS Mac Lab now: The site is down.", mac.output)
 
     def test_sign_out_unbinds_on_the_site_and_the_next_run_offers_again(self):
         status, mac = self.run_cli("--sign-out", [signed_in(), answer(signed_in=False, signed_out="maralcbr")],
@@ -461,13 +461,13 @@ class TesterRunTest(unittest.TestCase):
         self.assertNotIn("It counts as", mac.output)
 
 
-BLOCKED = "This GitHub account is blocked from Omarchy Mac Lab."
+BLOCKED = "This GitHub account is blocked from SigmaOS Mac Lab."
 EDGE_PAGE = "<!DOCTYPE html>\n<html><head><title>530: Origin is unreachable</title></head><body>error code: 1033</body></html>\n"
-PREVIEW = "Omarchy Mac Lab is not open yet and signs no Mac in. Until it opens, omarchy-m-testing.org is the live site: sign in there."
+PREVIEW = "SigmaOS Mac Lab is not open yet and signs no Mac in. Until it opens, sigmaos-m-testing.org is the live site: sign in there."
 
 
 class LabRefusalTest(unittest.TestCase):
-    """What Omarchy Mac Lab's refusals of a Mac sign-in look like to the person."""
+    """What SigmaOS Mac Lab's refusals of a Mac sign-in look like to the person."""
 
     def setUp(self):
         self.state = tempfile.mkdtemp()
@@ -506,16 +506,16 @@ class LabRefusalTest(unittest.TestCase):
         status, mac = self.run_cli("--sign-in", [answer(403, error=PREVIEW)], [device(), GRANTED])
 
         self.assertEqual(status, tester.EXIT_FAILED)
-        self.assertIn("Sign-in failed: Omarchy Mac Lab is not open yet and signs no Mac in. "
-                      "Until it opens, omarchy-m-testing.org is the live site: sign in there.", mac.output)
+        self.assertIn("Sign-in failed: SigmaOS Mac Lab is not open yet and signs no Mac in. "
+                      "Until it opens, sigmaos-m-testing.org is the live site: sign in there.", mac.output)
 
     def test_while_dark_each_command_says_so_and_never_prints_the_error_page(self):
         signed = {"text": '{"link_version": 1, "login": "maralcbr", "tester": true}\n'}
         for flag, forms, said in (
-            ("--status", [], "This Mac was signed in as @maralcbr when it last checked; couldn't check with Omarchy Mac Lab now: "
-                             "Omarchy Mac Lab cannot be reached right now."),
-            ("--sign-out", [], "Sign-out failed: Omarchy Mac Lab cannot be reached right now. Nothing changed"),
-            ("--sign-in", [device(), GRANTED], "Sign-in failed: Omarchy Mac Lab cannot be reached right now. Nothing changed"),
+            ("--status", [], "This Mac was signed in as @maralcbr when it last checked; couldn't check with SigmaOS Mac Lab now: "
+                             "SigmaOS Mac Lab cannot be reached right now."),
+            ("--sign-out", [], "Sign-out failed: SigmaOS Mac Lab cannot be reached right now. Nothing changed"),
+            ("--sign-in", [device(), GRANTED], "Sign-in failed: SigmaOS Mac Lab cannot be reached right now. Nothing changed"),
         ):
             for dark in (HttpResponse(530, EDGE_PAGE), HttpResponse(502, "<html>Bad gateway</html>")):
                 with self.subTest(flag=flag, status=dark.status):
@@ -536,26 +536,26 @@ class LabRefusalTest(unittest.TestCase):
         mac.recording["files"][self.link] = None
 
         self.assertEqual(main(["--status", "--site", SITE], mac), tester.EXIT_FAILED)
-        self.assertEqual(mac.output.strip(), "Couldn't check the sign-in with Omarchy Mac Lab: Omarchy Mac Lab cannot be reached right now.")
+        self.assertEqual(mac.output.strip(), "Couldn't check the sign-in with SigmaOS Mac Lab: SigmaOS Mac Lab cannot be reached right now.")
 
     def test_at_the_alias_the_refusal_names_the_lab_address(self):
-        status, mac = self.run_cli("--status", [HttpResponse(421, "Omarchy Mac Lab is at lab.omarchy-mac.org: use that address\n")])
+        status, mac = self.run_cli("--status", [HttpResponse(421, "SigmaOS Mac Lab is at lab.sigmaos-mac.org: use that address\n")])
 
         self.assertEqual(status, tester.EXIT_FAILED)
-        self.assertIn("Omarchy Mac Lab is at lab.omarchy-mac.org: use that address.", mac.output)
+        self.assertIn("SigmaOS Mac Lab is at lab.sigmaos-mac.org: use that address.", mac.output)
         self.assertEqual(mac.written, {})
 
     def test_an_edge_challenge_is_a_plain_error(self):
         status, mac = self.run_cli("--status", [HttpResponse(403, "<html><title>Just a moment...</title></html>")])
 
         self.assertEqual(status, tester.EXIT_FAILED)
-        self.assertEqual(mac.output.strip(), f"Couldn't check the sign-in with Omarchy Mac Lab: {SITE} answered HTTP 403.")
+        self.assertEqual(mac.output.strip(), f"Couldn't check the sign-in with SigmaOS Mac Lab: {SITE} answered HTTP 403.")
 
     def test_not_signed_in_says_what_that_means(self):
         _, mac = self.run_cli("--status", [NOT_SIGNED_IN])
 
         self.assertEqual(mac.output.strip(), "Not signed in: this Mac's runs are published as Community runs. "
-                                             "omarchy-m-test --sign-in signs this Mac in with GitHub.")
+                                             "sigmaos-m-test --sign-in signs this Mac in with GitHub.")
 
     def test_the_sign_in_asks_for_the_code_in_one_line(self):
         _, mac = self.run_cli("--sign-in", [bound()], [device(), GRANTED])

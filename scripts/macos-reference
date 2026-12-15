@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture what macOS measures on this Mac, for omarchy-m-test to describe Linux against.
+"""Capture what macOS measures on this Mac, for sigmaos-m-test to describe Linux against.
 
 Run it on macOS, on AC power, on a Mac left alone, from a checkout of this repository:
 
@@ -31,11 +31,11 @@ import subprocess
 import sys
 import tempfile
 
-SCHEMA, VERSION = "omarchy-m-test/macos-reference", 1
+SCHEMA, VERSION = "sigmaos-m-test/macos-reference", 1
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IDLE_SECONDS = 60
 SETTLE_SECONDS = 30
-# Keep these the same as the CLI's: omarchy_m_test/benchmarks.py and storage.py.
+# Keep these the same as the CLI's: sigmaos_m_test/benchmarks.py and storage.py.
 CLIP_SOURCE, CLIP_SECONDS, CLIP_FRAMES, LOOPS = "testsrc2=size=1920x1080:rate=30", 5, 150, 3
 ENCODERS = (("h264", ("-c:v", "libx264", "-preset", "veryfast")),
             ("hevc", ("-c:v", "libx265", "-preset", "ultrafast", "-x265-params", "log-level=error")))
@@ -157,7 +157,7 @@ def _wait(seconds):
 
 
 def throughput(stderr):
-    """Frames per second from ffmpeg's -benchmark output, as omarchy_m_test/benchmarks.py reads it."""
+    """Frames per second from ffmpeg's -benchmark output, as sigmaos_m_test/benchmarks.py reads it."""
     frames, rtime = _FRAMES.findall(stderr), _RTIME.search(stderr)
     if not frames or not rtime or float(rtime[1]) <= 0:
         return None
@@ -183,7 +183,7 @@ def decode(directory, say, runner=run):
 
 
 def fio_argv(path):
-    """omarchy_m_test/storage.py's job, with macOS's asynchronous I/O engine."""
+    """sigmaos_m_test/storage.py's job, with macOS's asynchronous I/O engine."""
     return ["fio", "--output-format=json", f"--filename={path}", "--size=1g", "--direct=1", "--ioengine=posixaio", "--stonewall",
             "--name=write", "--rw=write", "--bs=1m", "--iodepth=8",
             "--name=read", "--rw=read", "--bs=1m", "--iodepth=8",
@@ -257,7 +257,7 @@ def capture(args, say, runner=run, tempdir=None):
     if "power" not in skip:
         metrics.update(power(say, runner))
     # In the home directory, which TMPDIR could point away from: storage has to measure the Mac's own SSD.
-    with tempfile.TemporaryDirectory(prefix=".omarchy-m-test-macos.", dir=tempdir or os.path.expanduser("~")) as directory:
+    with tempfile.TemporaryDirectory(prefix=".sigmaos-m-test-macos.", dir=tempdir or os.path.expanduser("~")) as directory:
         if "decode" not in skip:
             metrics.update(decode(directory, say, runner))
         if "storage" not in skip:
@@ -271,7 +271,7 @@ def capture(args, say, runner=run, tempdir=None):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Capture this Mac's macOS reference numbers for omarchy-m-test.")
+    parser = argparse.ArgumentParser(description="Capture this Mac's macOS reference numbers for sigmaos-m-test.")
     parser.add_argument("--brightness", default="", help='the display brightness, in your own words: "about 50%%"')
     parser.add_argument("--skip", action="append", default=[], help="parts to leave out: power, decode, storage")
     parser.add_argument("--ane-json", help="a saved Neural Engine result to add")

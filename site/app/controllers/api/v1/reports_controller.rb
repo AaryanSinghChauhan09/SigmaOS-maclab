@@ -18,7 +18,7 @@ module Api
         url_for = ->(report) { report_url(report) }
         filter = ReportFilter.new(params, keys: ReportFilter::LIST_KEYS)
         if request.format.csv?
-          send_data DataExport.reports_csv(url_for, filter), type: "text/csv; charset=utf-8", filename: "omarchy-m-testing-reports.csv"
+          send_data DataExport.reports_csv(url_for, filter), type: "text/csv; charset=utf-8", filename: "sigmaos-m-testing-reports.csv"
         else
           render json: DataExport.json(url_for, filter)
         end
@@ -37,7 +37,7 @@ module Api
           render json: outdated, status: :unprocessable_content
         elsif payload.is_a?(Hash) && !payload.key?("signature")
           render json: { error: "This report isn't signed with its Mac's key, which the site requires. " \
-                               "omarchy-m-test signs every report by itself (it needs ssh-keygen, from openssh). #{upgrade}",
+                               "sigmaos-m-test signs every report by itself (it needs ssh-keygen, from openssh). #{upgrade}",
                          details: [ "signature is missing" ] },
                  status: :unprocessable_content
         elsif (problems = ReportSchema.errors(payload)).any?
@@ -84,7 +84,7 @@ module Api
         count.to_i > UPLOADS_PER_HOUR_PER_MACHINE
       end
 
-      def upgrade = "Update omarchy-m-test (curl -fsSL #{install_url} | bash) and run it again."
+      def upgrade = "Update sigmaos-m-test (curl -fsSL #{install_url} | bash) and run it again."
 
       def outdated_schema_error(payload)
         version = payload["schema_version"] if payload.is_a?(Hash)

@@ -1,5 +1,5 @@
 #!/bin/bash
-# The old lab's data, from the labd on omarchy-gpu to the mini (the
+# The old lab's data, from the labd on sigmaos-gpu to the mini (the
 # Cutover's step 10; spec sections 5 and 15). Run on the mini, in this order:
 #
 #   old-lab stop    [--dry-run] [--from USER@HOST] [--unit NAME]

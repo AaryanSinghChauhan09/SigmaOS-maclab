@@ -41,7 +41,7 @@ type jobRun struct {
 	mesaManifest string
 	ir           *installedRun // installed-kernel jobs only
 
-	omtRef []byte // a known-good run's omarchy-m-test reference, written only if the job passes
+	omtRef []byte // a known-good run's sigmaos-m-test reference, written only if the job passes
 
 	// rerecorded is the running kernel a baseline recorded as the agent's
 	// known-good, because the one before was no longer installed
@@ -575,7 +575,7 @@ func windowCut(what string) (string, string) {
 }
 
 // retry queues an incomplete job again as a new job; like any job on a
-// Volunteer's Mac, it waits for a window it fits in. labd's own omarchy-m-test
+// Volunteer's Mac, it waits for a window it fits in. labd's own sigmaos-m-test
 // refreshes aren't retried: the next one is due anyway.
 func (r *jobRun) retry() {
 	if r.j.Spec.Holder == omtHolder {

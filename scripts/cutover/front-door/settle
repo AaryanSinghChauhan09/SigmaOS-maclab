@@ -7,7 +7,7 @@
 #       through the Lab address with 1 part and with 4 at a time, in Mbit/s:
 #       4 only when 4 at a time were at least 20% faster than 1, else 1.
 #       Written as labd's --parts-at-once in
-#       deploy/org.omarchy-mac.lab.labd.plist.
+#       deploy/org.sigmaos-mac.lab.labd.plist.
 #   settle transport QUIC_UP QUIC_DOWN HTTP2_UP HTTP2_DOWN
 #       The tunnel's transport: the faster for the same bytes up and down;
 #       within 10% QUIC stays. Written as protocol in deploy/cloudflared.yml.
@@ -98,7 +98,7 @@ case "$what" in
       parts=1
       say "1 part at a time: 4 at a time gave $four Mbit/s against $one, $gain%, which is not 20% faster"
     fi
-    put "$deploy/org.omarchy-mac.lab.labd.plist" '^ *<string>--parts-at-once</string><string>[0-9]+</string>$' \
+    put "$deploy/org.sigmaos-mac.lab.labd.plist" '^ *<string>--parts-at-once</string><string>[0-9]+</string>$' \
       "    <string>--parts-at-once</string><string>$parts</string>"
     ;;
   transport)

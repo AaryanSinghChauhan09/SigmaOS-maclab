@@ -1,6 +1,6 @@
 require "test_helper"
 
-# Seam B: a report from an unattended run (omarchy-m-test --unattended) is accepted and says so.
+# Seam B: a report from an unattended run (sigmaos-m-test --unattended) is accepted and says so.
 class UnattendedRunTest < ActionDispatch::IntegrationTest
   test "an unattended report is accepted and its page says nobody was at the Mac" do
     body = upload_report golden("m2-max-image2").merge("unattended" => true)

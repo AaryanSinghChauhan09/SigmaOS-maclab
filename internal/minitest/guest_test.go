@@ -498,7 +498,7 @@ type hub struct {
 func newHub(t *testing.T, g *guest) *hub {
 	t.Helper()
 	need(t, "git")
-	h := &hub{t: t, repo: filepath.Join(t.TempDir(), "omarchy-maclab"), fetched: map[string]int{}}
+	h := &hub{t: t, repo: filepath.Join(t.TempDir(), "sigmaos-maclab"), fetched: map[string]int{}}
 	h.git("init", "-q", "-b", "main", h.repo)
 	h.commit("one")
 	h.srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -561,7 +561,7 @@ func TestTheOwnersCopyIsAMirrorOfTheRepositoryAndOfEveryReleasesFiles(t *testing
 	g.ok("mirror")
 
 	mirror := g.path("srv/lab-backup/mirror")
-	if got := h.git("--git-dir", mirror+"/omarchy-maclab.git", "rev-parse", "v0.2.0-rc.1"); got != h.git("-C", h.repo, "rev-parse", "HEAD") {
+	if got := h.git("--git-dir", mirror+"/sigmaos-maclab.git", "rev-parse", "v0.2.0-rc.1"); got != h.git("-C", h.repo, "rev-parse", "HEAD") {
 		t.Errorf("the mirror's v0.2.0-rc.1 is %s", got)
 	}
 	for _, f := range []string{"lab-server-darwin-arm64.tar.gz", "lab-server-darwin-arm64.tar.gz.sig"} {
@@ -577,7 +577,7 @@ func TestTheOwnersCopyIsAMirrorOfTheRepositoryAndOfEveryReleasesFiles(t *testing
 	h.commit("two")
 	h.release("v0.2.0", "lab-server-darwin-arm64.tar.gz")
 	g.ok("mirror")
-	if got := h.git("--git-dir", mirror+"/omarchy-maclab.git", "rev-parse", "main"); got != h.git("-C", h.repo, "rev-parse", "HEAD") {
+	if got := h.git("--git-dir", mirror+"/sigmaos-maclab.git", "rev-parse", "main"); got != h.git("-C", h.repo, "rev-parse", "HEAD") {
 		t.Errorf("the mirror's main is %s after a new commit", got)
 	}
 	h.mu.Lock()
@@ -619,7 +619,7 @@ func TestAFailedMirrorWritesItsAlertAndTheMiniSendsIt(t *testing.T) {
 
 	// With the repository gone too, the line names it.
 	g.env = append(g.env, "LAB_MIRROR_REPOSITORY="+filepath.Join(t.TempDir(), "gone"))
-	os.RemoveAll(g.path("srv/lab-backup/mirror/omarchy-maclab.git"))
+	os.RemoveAll(g.path("srv/lab-backup/mirror/sigmaos-maclab.git"))
 	g.run("mirror")
 	if s := strings.TrimSpace(read(t, g.path("srv/lab-backup/sftp/status/mirror"))); !strings.HasPrefix(s, "failed ") || !strings.HasSuffix(s, " the repository") {
 		t.Errorf("with the repository away the line is %q", s)

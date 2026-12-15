@@ -21,7 +21,7 @@ module AdminAuthentication
   def self.admin_login?(login) = login.present? && logins.include?(login.to_s.downcase)
   def self.token = github? ? nil : ENV["ADMIN_TOKEN"].presence
   def self.available? = github? || token.present?
-  def self.digest(token) = OpenSSL::Digest::SHA256.hexdigest("omarchy-m-testing admin #{token}")
+  def self.digest(token) = OpenSSL::Digest::SHA256.hexdigest("sigmaos-m-testing admin #{token}")
 
   def self.valid?(token)
     AdminAuthentication.token.present? && token.present? &&

@@ -1,20 +1,20 @@
-"""What this Mac runs: the Omarchy stack or reference distro, its packages,
+"""What this Mac runs: the SigmaOS stack or reference distro, its packages,
 disk encryption and candidate set. It becomes the report's "system" block.
 
 Stacks, decided in this order:
-  converged           the omarchy-mac package, or Omarchy's own omarchy package
+  converged           the sigmaos-mac package, or SigmaOS's own sigmaos package
                       (converged images, quattro-upstream installs); omacom's
-                      omarchy-dev comes with omarchy-mac, so it stays converged
-  mx-mac              the omarchy-mx-mac fork's omarchy-dev without omarchy-mac
-  legacy-omarchy-mac  no Omarchy package, but omarchy-mac-keyring or a checkout's
-                      omarchy-version on PATH
+                      sigmaos-dev comes with sigmaos-mac, so it stays converged
+  mx-mac              the sigmaos-mx-mac fork's sigmaos-dev without sigmaos-mac
+  legacy-sigmaos-mac  no SigmaOS package, but sigmaos-mac-keyring or a checkout's
+                      sigmaos-version on PATH
   reference           another distro on the Mac (Fedora Asahi Remix, Asahi ALARM, ...)
 
 Only package names and versions, the os-release ID, the kinds of block devices
 under the root filesystem and the image's own build records (allowlisted keys
 of its target record) are read: never device names, UUIDs or key slots.
 
-The build a run is on (build_identity) is derived from those: the Omarchy
+The build a run is on (build_identity) is derived from those: the SigmaOS
 runtime commit and the candidate-set stamp its packages carry, plus the boot
 package and Aurora kernel versions. The site derives the same (Build).
 """
@@ -28,19 +28,19 @@ from .host import Host
 
 OS_RELEASE = "/etc/os-release"
 # The image-target manifest a converged image's builder writes; the first
-# boot retires it to target.booted (omarchy-mac's install/helpers/image-target.sh).
+# boot retires it to target.booted (sigmaos-mac's install/helpers/image-target.sh).
 # Its format ignores unknown keys, so the image builder records its provenance
 # there (candidate_set=, builder_commit=, image_profile=, ...); older images
 # only have format= and platform=. The factory seal, on the root after a
 # factory reset, names the set too.
-TARGET_RECORDS = ("/var/lib/omarchy/image/target", "/var/lib/omarchy/image/target.booted")
-FACTORY_SEAL = "/var/lib/omarchy/factory-sealed"
+TARGET_RECORDS = ("/var/lib/sigmaos/image/target", "/var/lib/sigmaos/image/target.booted")
+FACTORY_SEAL = "/var/lib/sigmaos/factory-sealed"
 
 STACK_PACKAGES = (
-    "omarchy", "omarchy-dev", "omarchy-settings", "omarchy-settings-dev", "omarchy-mac", "omarchy-mac-boot", "omarchy-mac-keyring",
+    "sigmaos", "sigmaos-dev", "sigmaos-settings", "sigmaos-settings-dev", "sigmaos-mac", "sigmaos-mac-boot", "sigmaos-mac-keyring",
 )
 BOOT_PACKAGES = ("linux-aurora", "linux-asahi", "m1n1", "m1n1-aurora", "uboot-asahi", "limine")
-# What Omarchy's hardware setup installs for the GPU and the speakers.
+# What SigmaOS's hardware setup installs for the GPU and the speakers.
 HARDWARE_PACKAGES = ("mesa", "vulkan-asahi", "asahi-audio", "speakersafetyd", "alsa-ucm-conf-asahi")
 # Aurora images ship their own builds of four of them (mesa-aurora, vulkan-aurora, aurora-audio,
 # alsa-ucm-conf-aurora). Each provides the Asahi name, so pacman -Q answers that name with the Aurora package:
@@ -55,13 +55,13 @@ BOOT_PROVIDERS = ("aura", "uboot-aurora")
 # The names pacman -Q can answer the query with.
 ANSWERED = PACKAGES + tuple(name for names in HARDWARE_REQUIREMENTS for name in names[1:]) + BOOT_PROVIDERS
 PACKAGE_QUERY = ["pacman", "-Q", *PACKAGES]
-OMARCHY_VERSION = ["omarchy-version"]
+SIGMAOS_VERSION = ["sigmaos-version"]
 ROOT_SOURCE = ["findmnt", "--noheadings", "--output", "SOURCE", "/"]
 
 STACK_WORDS = {
-    "converged": "Omarchy, converged image",
-    "mx-mac": "Omarchy, mx-mac",
-    "legacy-omarchy-mac": "Omarchy, legacy omarchy-mac",
+    "converged": "SigmaOS, converged image",
+    "mx-mac": "SigmaOS, mx-mac",
+    "legacy-sigmaos-mac": "SigmaOS, legacy sigmaos-mac",
     "reference": "reference run",
 }
 
@@ -88,7 +88,7 @@ _TAG = re.compile(r"[A-Za-z0-9._-]{1,128}")
 # appends to every package it builds, the same across one build's packages).
 _COMMIT = re.compile(r"\.g([0-9a-f]{7,40})(?![0-9a-f])")
 _STAMP = re.compile(r"-\d+\.(\d+)$")
-RUNTIME_PACKAGES = ("omarchy", "omarchy-settings", "omarchy-dev")
+RUNTIME_PACKAGES = ("sigmaos", "sigmaos-settings", "sigmaos-dev")
 _DISTRO = re.compile(r"[a-z0-9][a-z0-9._-]{0,39}")
 
 
@@ -104,7 +104,7 @@ class System:
     root_chain: tuple[str, ...]  # "TYPE FSTYPE" from the root filesystem down to its disk
 
     @property
-    def is_omarchy(self) -> bool:
+    def is_sigmaos(self) -> bool:
         return self.stack != "reference"
 
     def describe(self) -> str:
@@ -116,9 +116,9 @@ class System:
         return words
 
     def build(self) -> str | None:
-        """The build this run is on, e.g. "f60e1ba.2026092602 (linux-aurora 7.1.12.aurora2-11, omarchy-mac-boot 20260926-1)"
+        """The build this run is on, e.g. "f60e1ba.2026092602 (linux-aurora 7.1.12.aurora2-11, sigmaos-mac-boot 20260926-1)"
         or, on an image naming its set, "apple-test-f22c43fb7903-20260928 (runtime f22c43f.…, …, built 2026-09-28T03:04:05Z)"."""
-        return build_words(self.packages, self.candidate_set, self.image) if self.is_omarchy else None
+        return build_words(self.packages, self.candidate_set, self.image) if self.is_sigmaos else None
 
     def report(self, boot_loader: str) -> dict:
         block = {
@@ -139,16 +139,16 @@ def build_parts(packages: dict[str, str]) -> tuple[str | None, str | None]:
     """The runtime's commit (7 characters) and build stamp, from its package versions; either may be None."""
     runtime = next((packages[name] for name in RUNTIME_PACKAGES if name in packages), None)
     commit = _COMMIT.search(runtime) if runtime else None
-    stamp = next((m.group(1) for name in (*RUNTIME_PACKAGES, "omarchy-mac")
+    stamp = next((m.group(1) for name in (*RUNTIME_PACKAGES, "sigmaos-mac")
                   if name in packages and (m := _STAMP.search(packages[name]))), None)
     return (commit.group(1)[:7] if commit else None), stamp
 
 
 def build_id(packages: dict[str, str]) -> str | None:
     """The runtime build, e.g. "f60e1ba.2026092602"; a release package's own version ("4.0.2-1") when it
-    carries neither a commit nor a stamp; None without an Omarchy package."""
+    carries neither a commit nor a stamp; None without an SigmaOS package."""
     found = ".".join(part for part in build_parts(packages) if part)
-    return found or next((packages[name] for name in (*RUNTIME_PACKAGES, "omarchy-mac") if name in packages), None)
+    return found or next((packages[name] for name in (*RUNTIME_PACKAGES, "sigmaos-mac") if name in packages), None)
 
 
 def build_words(packages: dict[str, str], candidate_set: str | None = None, image: dict | None = None) -> str | None:
@@ -161,7 +161,7 @@ def build_words(packages: dict[str, str], candidate_set: str | None = None, imag
         return None
     stamp = build_parts(packages)[1]
     extras = [f"runtime {identity}"] if candidate_set else []
-    for name in ("linux-aurora", "omarchy-mac-boot"):
+    for name in ("linux-aurora", "sigmaos-mac-boot"):
         version = packages.get(name)
         if version:
             if stamp and version.endswith(f".{stamp}"):
@@ -185,12 +185,12 @@ def detect(host: Host) -> System:
             installed[parts[0]] = parts[1]
     packages = {name: installed[name] for name in ANSWERED if name in installed}
 
-    if "omarchy-mac" in packages or "omarchy" in packages:
+    if "sigmaos-mac" in packages or "sigmaos" in packages:
         stack = "converged"
-    elif "omarchy-dev" in packages:
+    elif "sigmaos-dev" in packages:
         stack = "mx-mac"
-    elif "omarchy-mac-keyring" in packages or host.run(OMARCHY_VERSION).returncode == 0:
-        stack = "legacy-omarchy-mac"
+    elif "sigmaos-mac-keyring" in packages or host.run(SIGMAOS_VERSION).returncode == 0:
+        stack = "legacy-sigmaos-mac"
     else:
         stack = "reference"
 

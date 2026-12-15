@@ -44,7 +44,7 @@ func TestAReleaseIsLinkedToTheSetWhoseVerifiedRunsNameExactlyItsPackages(t *test
 	s.add(run, "verified:a")
 	set := s.published().CandidateSet("edge-1")
 	all := packagesOn(t, run)
-	kernel, boot := all["linux-aurora"], all["omarchy-mac-boot"]
+	kernel, boot := all["linux-aurora"], all["sigmaos-mac-boot"]
 	for _, c := range []struct {
 		what     string
 		packages map[string]string
@@ -52,8 +52,8 @@ func TestAReleaseIsLinkedToTheSetWhoseVerifiedRunsNameExactlyItsPackages(t *test
 	}{
 		{"every package of the set", all, true},
 		{"its kernel package alone", map[string]string{"linux-aurora": kernel}, false},
-		{"its kernel and boot packages alone", map[string]string{"linux-aurora": kernel, "omarchy-mac-boot": boot}, false},
-		{"its omarchy package alone", map[string]string{"omarchy": all["omarchy"]}, false},
+		{"its kernel and boot packages alone", map[string]string{"linux-aurora": kernel, "sigmaos-mac-boot": boot}, false},
+		{"its sigmaos package alone", map[string]string{"sigmaos": all["sigmaos"]}, false},
 		{"another build of the kernel", with(all, func(p map[string]string) { p["linux-aurora"] = "7.1.12.aurora2-11" }), false},
 		{"one package missing", with(all, func(p map[string]string) { delete(p, "mesa") }), false},
 		{"a package the run does not list", with(all, func(p map[string]string) { p["linux-firmware"] = "1-1" }), false},
@@ -78,14 +78,14 @@ func TestACommunityRunLinksNoRelease(t *testing.T) {
 	}
 }
 
-// The lab knowing a set by its omarchy package (candidate_sets.yml) links
+// The lab knowing a set by its sigmaos package (candidate_sets.yml) links
 // no Release by that package alone: the set's other packages must match too.
 func TestAKnownSetsOmarchyPackageAloneLinksNoRelease(t *testing.T) {
 	const set = "apple-test-1937418f520b-20260926"
 	known := ""
 	for _, k := range KnownSets() {
 		if k.Name == set {
-			known = k.Omarchy
+			known = k.SigmaOS
 		}
 	}
 	if known == "" {
@@ -97,14 +97,14 @@ func TestAKnownSetsOmarchyPackageAloneLinksNoRelease(t *testing.T) {
 	s.add(onSetNamed(t, "edge-1"), "verified:b")
 	p := s.published()
 	all := packagesOn(t, named)
-	if all["omarchy"] != known {
-		t.Fatalf("the run is not on the known set's omarchy package: %s", all["omarchy"])
+	if all["sigmaos"] != known {
+		t.Fatalf("the run is not on the known set's sigmaos package: %s", all["sigmaos"])
 	}
-	if p.CandidateSet(set).Carries(map[string]string{"omarchy": known, "linux-aurora": "9.9-1"}) {
-		t.Error("a Release with the known set's omarchy package and another kernel is the set's")
+	if p.CandidateSet(set).Carries(map[string]string{"sigmaos": known, "linux-aurora": "9.9-1"}) {
+		t.Error("a Release with the known set's sigmaos package and another kernel is the set's")
 	}
-	if p.CandidateSet(set).Carries(map[string]string{"omarchy": known}) {
-		t.Error("a Release of the known set's omarchy package alone is the set's")
+	if p.CandidateSet(set).Carries(map[string]string{"sigmaos": known}) {
+		t.Error("a Release of the known set's sigmaos package alone is the set's")
 	}
 	if p.CandidateSet(set).Carries(all) {
 		t.Error("a Community run on the known set linked a Release")
@@ -116,8 +116,8 @@ func TestAKnownSetsOmarchyPackageAloneLinksNoRelease(t *testing.T) {
 	if got := p.SetsCarrying(all); !reflect.DeepEqual(got, []string{set, "edge-1"}) && !reflect.DeepEqual(got, []string{"edge-1", set}) {
 		t.Errorf("the sets of a Release of every package on both: %v", got)
 	}
-	if got := p.SetsCarrying(map[string]string{"omarchy": known}); len(got) != 0 {
-		t.Errorf("the sets of a Release of the omarchy package alone: %v", got)
+	if got := p.SetsCarrying(map[string]string{"sigmaos": known}); len(got) != 0 {
+		t.Errorf("the sets of a Release of the sigmaos package alone: %v", got)
 	}
 }
 
@@ -135,11 +135,11 @@ func onlyPackages(doc *Object, pairs ...string) *Object {
 // Verified run that lists one package links no Release of that package.
 func TestAVerifiedRunNamingOnePackageLinksNoRelease(t *testing.T) {
 	s := newShelf(t)
-	s.add(onlyPackages(onSetNamed(t, "edge-1"), "omarchy", "3.1.0-1"), "verified:a")
+	s.add(onlyPackages(onSetNamed(t, "edge-1"), "sigmaos", "3.1.0-1"), "verified:a")
 	s.add(onlyPackages(onSetNamed(t, "edge-2"), "linux-aurora", "7.1.12.aurora1-1"), "verified:b")
 	p := s.published()
 	for set, release := range map[string]map[string]string{
-		"edge-1": {"omarchy": "3.1.0-1"},
+		"edge-1": {"sigmaos": "3.1.0-1"},
 		"edge-2": {"linux-aurora": "7.1.12.aurora1-1"},
 	} {
 		if p.CandidateSet(set).Carries(release) {
@@ -156,11 +156,11 @@ func TestAVerifiedRunNamingOnePackageLinksNoRelease(t *testing.T) {
 func TestARunNamingAPackageAtTwoVersionsLinksNoRelease(t *testing.T) {
 	s := newShelf(t)
 	s.add(onlyPackages(onSetNamed(t, "edge-1"),
-		"omarchy", "3.1.0-1", "omarchy", "3.2.0-1", "linux-aurora", "7.1.12.aurora1-1"), "verified:a")
+		"sigmaos", "3.1.0-1", "sigmaos", "3.2.0-1", "linux-aurora", "7.1.12.aurora1-1"), "verified:a")
 	set := s.published().CandidateSet("edge-1")
-	for _, omarchy := range []string{"3.1.0-1", "3.2.0-1"} {
-		if set.Carries(map[string]string{"omarchy": omarchy, "linux-aurora": "7.1.12.aurora1-1"}) {
-			t.Errorf("a Release with omarchy %s is the set's, whose run names omarchy at two versions", omarchy)
+	for _, sigmaos := range []string{"3.1.0-1", "3.2.0-1"} {
+		if set.Carries(map[string]string{"sigmaos": sigmaos, "linux-aurora": "7.1.12.aurora1-1"}) {
+			t.Errorf("a Release with sigmaos %s is the set's, whose run names sigmaos at two versions", sigmaos)
 		}
 	}
 }

@@ -70,7 +70,7 @@ _CLASSIFICATION = {
     "outcome": True,
     "feature": True,
     "layer": True,
-    "expected": {"asahi": True, "aurora": True, "omarchy": True},
+    "expected": {"asahi": True, "aurora": True, "sigmaos": True},
 }
 _SYSTEM = {
     "stack": True,
@@ -110,9 +110,9 @@ REPORT_ALLOWLIST: dict[str, Any] = {
 _SCRUBBED_MACHINE_FIELDS = ("kernel",)
 
 # Names that are never personal and would wreck logs if scrubbed as hints
-# (the image's default hostname is "omarchy", Arch's is "archlinux").
+# (the image's default hostname is "sigmaos", Arch's is "archlinux").
 _NOT_PERSONAL = {
-    "root", "nobody", "localhost", "omarchy", "archlinux", "alarm", "linux", "lo",
+    "root", "nobody", "localhost", "sigmaos", "archlinux", "alarm", "linux", "lo",
     "wlan0", "eth0", "wired connection 1",
 }
 _SYSTEM_USERS = {
@@ -215,7 +215,7 @@ _PATH_CHAR = r"[^\s'\"`:;,()\[\]{}<>]"
 # Punctuation only ends a path when no more of the path follows it, so "/home/sam/x,secret" goes whole and "(/home/sam/x)," keeps its brackets and comma.
 _PATH_STEP = rf"(?:{_PATH_CHAR}|[:;,()\[\]{{}}<>]+(?={_PATH_CHAR}))"
 # A recording has to replay the storage benchmark's commands, so its exact generated paths stay; anything else there is hidden.
-_rule(rf"(?<![\w.~-])(?:/home|/Users|/var/home)/[^\s/'\"`:;,()\[\]{{}}<>]+(/\.cache/omarchy-m-test(?:/bench\.[A-Za-z0-9]{{8}}(?:/benchmark\.tmp)?)?)(?!{_PATH_STEP})", r"<home>\1")
+_rule(rf"(?<![\w.~-])(?:/home|/Users|/var/home)/[^\s/'\"`:;,()\[\]{{}}<>]+(/\.cache/sigmaos-m-test(?:/bench\.[A-Za-z0-9]{{8}}(?:/benchmark\.tmp)?)?)(?!{_PATH_STEP})", r"<home>\1")
 _rule(rf"(?<![\w.~-])(?:/home|/Users|/var/home)/{_PATH_STEP}+", "<home>")
 _rule(rf"(?<![\w.-])/root/{_PATH_STEP}*", "<home>")
 _rule(rf"(?<![\w/])~/{_PATH_STEP}*", "<home>")

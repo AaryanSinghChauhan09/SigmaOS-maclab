@@ -139,7 +139,7 @@ func TestUninstallLimine(t *testing.T) {
 	if err := m.u.uninstall(); err != nil {
 		t.Fatal(err)
 	}
-	if got, _ := os.ReadFile(m.lim.Conf); string(got) != omarchyLimineConf {
+	if got, _ := os.ReadFile(m.lim.Conf); string(got) != sigmaosLimineConf {
 		t.Errorf("limine.conf is not as setup found it:\n%s", got)
 	}
 	if exists(m.lim.Stage) {
@@ -356,7 +356,7 @@ func TestUninstallRefuses(t *testing.T) {
 	if exists(v) {
 		t.Error("the lab's one-shot is still armed")
 	}
-	if got, _ := os.ReadFile(m.lim.Conf); string(got) != omarchyLimineConf || exists(m.lim.Stage) {
+	if got, _ := os.ReadFile(m.lim.Conf); string(got) != sigmaosLimineConf || exists(m.lim.Stage) {
 		t.Errorf("limine.conf:\n%s", got)
 	}
 }
@@ -527,7 +527,7 @@ func TestUninstallRefusesLimineEnrollment(t *testing.T) {
 	if err := m.again(false); err != nil {
 		t.Fatal(err)
 	}
-	if got, _ := os.ReadFile(m.lim.Conf); string(got) != omarchyLimineConf {
+	if got, _ := os.ReadFile(m.lim.Conf); string(got) != sigmaosLimineConf {
 		t.Errorf("limine.conf:\n%s", got)
 	}
 	os.WriteFile(m.u.path("/etc/default/limine"), []byte("ENABLE_ENROLL_LIMINE_CONFIG=yes\n"), 0o644)

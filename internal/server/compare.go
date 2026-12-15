@@ -3,7 +3,7 @@ package server
 // A Compare (spec "Package sets and Compare"): on one Mac, under a Lease the
 // job holds, side A (the Mac's known-good system, or a Package set) and side
 // B (a Package set), each set through a Candidate boot, run the same pinned
-// benchmark tier, omarchy-m-test unattended and a read of the Mac's facts;
+// benchmark tier, sigmaos-m-test unattended and a read of the Mac's facts;
 // with --macos the tier runs in macOS too; with --hands the job waits on B
 // for a person to press Done. The report is the job's, private to
 // Maintainers until one publishes it.
@@ -233,7 +233,7 @@ func (r *jobRun) compare(ctx context.Context) (string, string) {
 			worse++
 		}
 	}
-	sum := fmt.Sprintf("compared %s (A) and %s (B): %d benchmarks better, %d worse; omarchy-m-test %d regressed, %d fixed", cs.Before, cs.After, better, worse, res.Regressed, res.Fixed)
+	sum := fmt.Sprintf("compared %s (A) and %s (B): %d benchmarks better, %d worse; sigmaos-m-test %d regressed, %d fixed", cs.Before, cs.After, better, worse, res.Regressed, res.Fixed)
 	if m := res.Side(api.SideMacOS); m != nil && m.Boot != api.MacOSDone {
 		sum += "; macOS: " + m.Error
 	}
@@ -929,7 +929,7 @@ func (r *jobRun) compareReport(res *api.CompareResult, learn bool) {
 	}
 }
 
-// candidateFails are the omarchy-m-test checks a Candidate boot itself
+// candidateFails are the sigmaos-m-test checks a Candidate boot itself
 // fails, whatever its set, with why. They are not compared when a side is
 // one: the check is right about the root it sees, which is the lab's.
 var candidateFails = map[string]string{

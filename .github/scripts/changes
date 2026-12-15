@@ -6,7 +6,7 @@
 #   go       anything but cli/, site/, docs/ and Markdown
 #   scripts  scripts/, deploy/, tools/, release/, cmd/ (the suites build their
 #            binaries), the suites themselves, go.mod or this workflow
-#   cli      cli/, for omarchy-m-test against labd
+#   cli      cli/, for sigmaos-m-test against labd
 #   site     site/, the port's packages it is compared with, the parity gate
 set -euo pipefail
 base="${1:-}"

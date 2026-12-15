@@ -177,7 +177,7 @@ func (st *store) compareJobs(limit int) ([]*api.Job, error) {
 }
 
 // verdictsLine is a Compare's report in a line: how many benchmarks went
-// each way, and omarchy-m-test's regressed and fixed checks.
+// each way, and sigmaos-m-test's regressed and fixed checks.
 func verdictsLine(res *api.CompareResult) string {
 	count := map[string]int{}
 	for _, r := range res.Rows {
@@ -190,7 +190,7 @@ func verdictsLine(res *api.CompareResult) string {
 		}
 	}
 	line := orStr(strings.Join(parts, ", "), "no benchmark")
-	return fmt.Sprintf("%s; omarchy-m-test %d regressed, %d fixed", line, res.Regressed, res.Fixed)
+	return fmt.Sprintf("%s; sigmaos-m-test %d regressed, %d fixed", line, res.Regressed, res.Fixed)
 }
 
 func (s *Server) pCompares(w http.ResponseWriter, r *http.Request) {

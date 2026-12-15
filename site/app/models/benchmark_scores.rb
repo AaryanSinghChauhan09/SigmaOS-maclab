@@ -1,5 +1,5 @@
 # Benchmark scores from the visible reports (checks[].score on passed
-# benchmark.* checks), compared per Mac model, Omarchy stack/version and build.
+# benchmark.* checks), compared per Mac model, SigmaOS stack/version and build.
 #
 # Scores are compared only within one benchmark: the same check id, suite
 # (the CLI's fixed scenes, clip and settings) and unit. Each machine counts
@@ -13,7 +13,7 @@ class BenchmarkScores
     "benchmark.hevc-decode" => [ "HEVC decode", "ffmpeg, VA-API hardware decode of a 1080p clip" ],
     "benchmark.h264-encode" => [ "H.264 encode", "ffmpeg, hardware encode of a 1080p test source" ],
     "benchmark.storage" => [ "Storage", "fio, sequential read of a 1 GiB file with direct I/O; compared within one SSD capacity" ],
-    "benchmark.ane" => [ "Neural Engine", "omarchy-ane-smoke, runs of its small test program" ]
+    "benchmark.ane" => [ "Neural Engine", "sigmaos-ane-smoke, runs of its small test program" ]
   }.freeze
   UNITS = { "points" => "points", "fps" => "frames/s", "MBps" => "MB/s", "ops" => "runs/s" }.freeze
   # Storage speed depends on the SSD's size, so its rows also split by capacity.

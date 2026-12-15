@@ -20,7 +20,7 @@ import (
 // but never confirms: its desktop never comes up), "skipped" (the boot
 // loader boots the default entry instead: the candidate never runs), or any kernel behavior
 // of the Sim ("panic" falls back to known-good at once, "omt-regress"
-// confirms but fails Wi-Fi in omarchy-m-test).
+// confirms but fails Wi-Fi in sigmaos-m-test).
 
 // SetCandidateBehavior sets how the named set's candidate boots go.
 func (s *Sim) SetCandidateBehavior(set, behavior string) {

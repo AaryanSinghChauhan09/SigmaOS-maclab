@@ -5,11 +5,11 @@ from __future__ import annotations
 import os
 import unittest
 
-from omarchy_m_test import TOOL_VERSION
-from omarchy_m_test.app import main
-from omarchy_m_test.host import HttpResponse
-from omarchy_m_test.recording import ENDED, RecordedHost
-from omarchy_m_test.updates import INSTALL_COMMAND, LATEST_VERSION_URL
+from sigmaos_m_test import TOOL_VERSION
+from sigmaos_m_test.app import main
+from sigmaos_m_test.host import HttpResponse
+from sigmaos_m_test.recording import ENDED, RecordedHost
+from sigmaos_m_test.updates import INSTALL_COMMAND, LATEST_VERSION_URL
 
 RECORDINGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "recordings")
 ENTER = ""
@@ -45,7 +45,7 @@ class NewerReleaseTest(unittest.TestCase):
     def test_patch_and_major_releases_count_and_a_v_prefix_is_fine(self):
         for latest in (bumped(2), "v" + bumped(0)):
             _, mac = run(HttpResponse(200, latest))
-            self.assertIn("A newer omarchy-m-test is available", mac.output, latest)
+            self.assertIn("A newer sigmaos-m-test is available", mac.output, latest)
 
     def test_the_same_or_an_older_release_says_nothing(self):
         for latest in (TOOL_VERSION, "0.0.1"):

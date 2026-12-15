@@ -117,8 +117,8 @@ class TestCaptureM1(Base):
         self.assertEqual(st['bootbin_sha256'], B.sha(self.esp('m1n1/boot.bin')))
         # menu/default
         d = st['menu']['default']
-        self.assertEqual(d['name'], 'Omarchy/linux-aurora')
-        self.assertEqual(d['path'], 'EFI/Linux/omarchy_linux-aurora.efi')
+        self.assertEqual(d['name'], 'SigmaOS/linux-aurora')
+        self.assertEqual(d['path'], 'EFI/Linux/sigmaos_linux-aurora.efi')
         self.assertTrue(d['auto_entry'])
         self.assertTrue(d['owned_by_package_uki'])
         self.assertEqual(d['uki_b2'], B.b2(self.fx.uki))
@@ -129,7 +129,7 @@ class TestCaptureM1(Base):
         self.assertEqual(etc['/etc/m1n1.conf']['type'], 'absent')
         self.assertEqual(etc['/etc/default/update-m1n1.pacnew']['type'], 'absent')
         self.assertEqual(etc['/etc/default/update-m1n1.pacsave']['type'], 'absent')
-        self.assertEqual(etc['/etc/mkinitcpio.conf.d/90-omarchy-mac.conf']['type'], 'f')
+        self.assertEqual(etc['/etc/mkinitcpio.conf.d/90-sigmaos-mac.conf']['type'], 'f')
         self.assertEqual(etc['/etc/systemd/system/limine-snapper-watcher.service'],
                          {**etc['/etc/systemd/system/limine-snapper-watcher.service'], 'type': 'l',
                           'target': '/usr/lib/systemd/system/limine-snapper-sync.service'})
@@ -159,14 +159,14 @@ class TestCaptureM1(Base):
         self.assertIn(KREL6 + '/build', names)
         # original-archive proof
         ov = st['originals_verified']
-        self.assertEqual(set(ov), {'linux-aurora', 'omarchy-mac-boot'})
+        self.assertEqual(set(ov), {'linux-aurora', 'sigmaos-mac-boot'})
         self.assertGreater(ov['linux-aurora']['files_checked'], 4)
         self.assertEqual(ov['linux-aurora']['regenerated'], ['/usr/lib/modules/%s/modules.dep' % KREL6])
-        self.assertEqual(ov['omarchy-mac-boot']['backup_skipped'], 1)
+        self.assertEqual(ov['sigmaos-mac-boot']['backup_skipped'], 1)
         # the rest
         self.assertEqual(st['conflicts'], [])
         for u in ('limine-snapper-sync.service', 'snapper-cleanup.timer', 'linux-modules-cleanup.service',
-                  'omarchy-mac-efi-vars.service'):
+                  'sigmaos-mac-efi-vars.service'):
             self.assertIn(u, st['units'])
         self.assertEqual(st['units']['limine-snapper-sync.service']['ActiveState'], 'active')
         self.assertEqual(st['efivars'], {'LoaderEntryOneShot': False, 'LoaderEntryDefault': False})
@@ -227,14 +227,14 @@ class TestM3(Base):
         self.assertEqual((rk['owned_by'], rk['copy']), ([], None))
         self.assertTrue(st['modules']['7.2.11-lab7876c8e8-cc71']['keep_marker'])
         self.assertEqual(st['modules'][KREL6]['owned_by'], ['linux-aurora'])
-        self.assertIsNone(st['packages']['omarchy-mac-boot']['version'])
+        self.assertIsNone(st['packages']['sigmaos-mac-boot']['version'])
         self.assertEqual(sorted(x['path'] for x in st['conflicts']),
-                         ['/etc/default/update-m1n1', '/etc/initcpio/install/omarchy-vendorfw'])
-        self.assertTrue(all(x['package'] == 'omarchy-mac-boot' and x['type'] == 'f' for x in st['conflicts']))
+                         ['/etc/default/update-m1n1', '/etc/initcpio/install/sigmaos-vendorfw'])
+        self.assertTrue(all(x['package'] == 'sigmaos-mac-boot' and x['type'] == 'f' for x in st['conflicts']))
         self.assertEqual([(x['path'], x['type']) for x in st['conflicts_other']],
-                         [('/usr/lib/systemd/system/omarchy-vendorfw.service', 'l')])
-        self.assertIn('omarchy-mac-efi-vars.service', st['units'])
-        self.assertEqual(st['units']['omarchy-mac-efi-vars.service']['LoadState'], 'not-found')
+                         [('/usr/lib/systemd/system/sigmaos-vendorfw.service', 'l')])
+        self.assertIn('sigmaos-mac-efi-vars.service', st['units'])
+        self.assertEqual(st['units']['sigmaos-mac-efi-vars.service']['LoadState'], 'not-found')
         menu0 = self.menu()
         out = self.call('esp-prep')
         self.assertFalse(out['changed'])
@@ -273,7 +273,7 @@ class TestEspPrepM1(Base):
         old = menu0.decode().split('\n')
         self.assertEqual(lines[lab:], old[old.index(B.LAB_BEGIN):])
         # everything else identical: undo our two edits textually
-        txt = self.menu().decode().replace('default_entry: bt2 original %s' % RUN8, 'default_entry: Omarchy/linux-aurora')
+        txt = self.menu().decode().replace('default_entry: bt2 original %s' % RUN8, 'default_entry: SigmaOS/linux-aurora')
         start = txt.index('\n/bt2 original')
         txt = txt[:start - 1] + txt[txt.index('\n' + B.LAB_BEGIN):]
         self.assertEqual(txt.encode(), menu0)
@@ -323,12 +323,12 @@ class TestEspRestoreM1(Base):
         self.call('esp-prep')
         # simulated transaction / job side effects
         new_uki = B.blob('uki-7-1', 310 * 1024)
-        self.fx.write('/boot/efi/EFI/Linux/omarchy_linux-aurora.efi', new_uki)
-        self.fx.write('/boot/efi/EFI/Linux/omarchy_linux-m3-eryk.efi', B.blob('eryk', 64 * 1024))
+        self.fx.write('/boot/efi/EFI/Linux/sigmaos_linux-aurora.efi', new_uki)
+        self.fx.write('/boot/efi/EFI/Linux/sigmaos_linux-m3-eryk.efi', B.blob('eryk', 64 * 1024))
         m = self.menu().replace(b'Kernel version: 7.2.11-6-1-ARCH', b'Kernel version: 7.2.11-7-1-ARCH')
         m = m.replace(B.b2(self.fx.uki).encode(), B.b2(new_uki).encode(), 1)
         self.fx.write('/boot/efi/limine.conf', m + b'\n/linux-m3-eryk\n    protocol: efi\n'
-                      b'    path: boot():/EFI/Linux/omarchy_linux-m3-eryk.efi\n')
+                      b'    path: boot():/EFI/Linux/sigmaos_linux-m3-eryk.efi\n')
         bb = self.fx.P('/boot/efi/m1n1/boot.bin')
         os.utime(bb, ns=(0, os.lstat(bb).st_mtime_ns + 10 ** 10))
         os.unlink(self.fx.P('/boot/efi/limine.conf.old'))
@@ -339,11 +339,11 @@ class TestEspRestoreM1(Base):
         self.assertTrue(out['changed'])
         self.assertTrue(out['menu_restored'])
         self.assertIn('m1n1/boot.bin', out['mtime_only'])
-        self.assertEqual(sorted(out['rewritten']), ['EFI/Linux/omarchy_linux-aurora.efi', 'limine.conf.old'])
+        self.assertEqual(sorted(out['rewritten']), ['EFI/Linux/sigmaos_linux-aurora.efi', 'limine.conf.old'])
         for rel, f in st['esp']['files'].items():
             self.assertEqual(B.sha(self.esp(rel)), f['sha256'], rel)
             self.assertEqual(os.lstat(self.fx.P('/boot/efi/' + rel)).st_mtime_ns, f['mtime_ns'], rel)
-        for gone in ('EFI/Linux/omarchy_linux-m3-eryk.efi', 'EFI/Linux/bt2-%s-original.efi' % RUN8,
+        for gone in ('EFI/Linux/sigmaos_linux-m3-eryk.efi', 'EFI/Linux/bt2-%s-original.efi' % RUN8,
                      'EFI/extra/new.bin', 'EFI/extra'):
             self.assertFalse(os.path.lexists(self.fx.P('/boot/efi/' + gone)), gone)
             if gone != 'EFI/extra':

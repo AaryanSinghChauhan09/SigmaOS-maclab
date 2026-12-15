@@ -14,7 +14,7 @@ isp-camera). The section:
     the Mac: a Wayland session, a local seat and no SSH (presence.py).
 
 Macs without a built-in camera (Mac mini, Mac Studio: the catalogue says
-absent) skip all three. ffmpeg and mpv come with Omarchy; where they're
+absent) skip all three. ffmpeg and mpv come with SigmaOS; where they're
 missing the checks that need them are skipped, with the reason.
 """
 
@@ -56,7 +56,7 @@ def frames_argv(node: str, frames: int = FRAMES) -> list[str]:
 
 
 def preview_argv(node: str) -> list[str]:
-    return ["timeout", str(PREVIEW_SECONDS), "mpv", "--really-quiet", "--no-config", "--title=omarchy-m-test camera",
+    return ["timeout", str(PREVIEW_SECONDS), "mpv", "--really-quiet", "--no-config", "--title=sigmaos-m-test camera",
             "--profile=low-latency", "--untimed", f"av://v4l2:/dev/{node}"]
 
 

@@ -1,9 +1,9 @@
 #!/bin/bash
 # The Alias rehearsal's side of the mini (spec section 16, step 17a). The
-# rehearsal runs on a throwaway name under omarchy-m-testing.org, and labd
+# rehearsal runs on a throwaway name under sigmaos-m-testing.org, and labd
 # forwards one Alias only, the one it is started with:
 #
-#   sudo scripts/mini/rehearsal-alias NAME.omarchy-m-testing.org
+#   sudo scripts/mini/rehearsal-alias NAME.sigmaos-m-testing.org
 #       Restarts the tunnel with NAME routed in the Alias's place, then labd
 #       with NAME as its Alias, whatever the Deployed files say. They stay so
 #       until "rehearsal-alias deployed". The lab is Dark for the seconds the
@@ -33,7 +33,7 @@ rehearsal="$LAB_ROOT/rehearsal"
 
 (( $# <= 1 )) || usage
 want="${1:-}"
-[[ -z $want || $want == deployed || ($want =~ ^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.omarchy-m-testing\.org$ && $want != www.omarchy-m-testing.org) ]] || usage
+[[ -z $want || $want == deployed || ($want =~ ^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.sigmaos-m-testing\.org$ && $want != www.sigmaos-m-testing.org) ]] || usage
 [[ -f $labd_plist && -f $tunnel_plist && -f $labd_source && -f $tunnel_source && -f $routes ]] ||
   fail "labd and the tunnel are not both set up on this machine: nothing was changed"
 

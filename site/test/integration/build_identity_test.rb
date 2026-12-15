@@ -55,7 +55,7 @@ class BuildIdentityTest < ActionDispatch::IntegrationTest
     get "/reports/#{M3}"
     assert_response :success
     assert_select "dd#build .build-id", M3_BUILD
-    assert_select "dd#build", /linux-aurora 7\.1\.12\.aurora2-11 · omarchy-mac-boot 20260926-1 · tester 0\.1\.8/
+    assert_select "dd#build", /linux-aurora 7\.1\.12\.aurora2-11 · sigmaos-mac-boot 20260926-1 · tester 0\.1\.8/
     assert_select "details#packages[open] tr", 13
     assert_select "details#packages tr td", "4.0.0.alpha.quattro.r1790450903.gf60e1ba4c476-1.2026092602"
     # No image record in these reports.
@@ -86,8 +86,8 @@ class BuildIdentityTest < ActionDispatch::IntegrationTest
     assert_equal builds.uniq, builds
     assert_equal BUILDS.values.map { |build| build["build"] }.uniq.sort, css_select("tr.matrix-row").map { |row| row["data-build"] }.uniq.sort
     # The M2 Max's runtime with a kernel installed by hand is its own row.
-    assert_equal [ "build 1937418.362376005140001 (linux-aurora 7.1.12.aurora2-10, omarchy-mac-boot 20260926-1)",
-                   "build 1937418.362376005140001 (linux-aurora 7.1.12.aurora2-10.90, omarchy-mac-boot 20260926-1)" ],
+    assert_equal [ "build 1937418.362376005140001 (linux-aurora 7.1.12.aurora2-10, sigmaos-mac-boot 20260926-1)",
+                   "build 1937418.362376005140001 (linux-aurora 7.1.12.aurora2-10.90, sigmaos-mac-boot 20260926-1)" ],
                  builds.select { |board, _| board == "j416c" }.map(&:last).sort
 
     get "/matrix", params: { group: "build", build: M1_AIR_BUILD }
@@ -148,14 +148,14 @@ class BuildIdentityTest < ActionDispatch::IntegrationTest
   test "a run on an image naming its set is labelled by the set, counted for it, and shows the image record" do
     body = upload_report on_new_image
     assert_response :created
-    words = "#{SET} (runtime 1937418.362376005140001, linux-aurora 7.1.12.aurora2-10, omarchy-mac-boot 20260926-1, " \
+    words = "#{SET} (runtime 1937418.362376005140001, linux-aurora 7.1.12.aurora2-10, sigmaos-mac-boot 20260926-1, " \
             "built 2026-09-28T03:04:05Z, package set abababababab)"
     assert_equal words, Report.sole.build.words
 
     get path_of(body["report_url"])
     assert_select "dd#build .build-id", SET
     assert_select "dd#build a[href=?]", "/candidates/#{SET}"
-    assert_select "dd#build", /runtime 1937418\.362376005140001 · linux-aurora 7\.1\.12\.aurora2-10 · omarchy-mac-boot 20260926-1 · built 2026-09-28T03:04:05Z/
+    assert_select "dd#build", /runtime 1937418\.362376005140001 · linux-aurora 7\.1\.12\.aurora2-10 · sigmaos-mac-boot 20260926-1 · built 2026-09-28T03:04:05Z/
     assert_select "dd#image", "format 1, platform apple-silicon, candidate_set #{SET}, candidate_source_commit 1937418f520b, " \
                               "builder_commit c6fedc32c111, builder_tree_clean true, image_profile test, package_set_sha256 abababababab, " \
                               "built 2026-09-28T03:04:05Z"
@@ -209,7 +209,7 @@ class BuildIdentityTest < ActionDispatch::IntegrationTest
     exported = response.parsed_body["reports"].to_h { |entry| [ entry["id"], entry ] }
     BUILDS.each { |id, build| assert_equal build["words"], exported.dig(id, "build", "words") }
     assert_equal({ "id" => M3_BUILD, "label" => M3_BUILD, "commit" => "f60e1ba", "stamp" => "2026092602", "linux_aurora" => "7.1.12.aurora2-11",
-                   "omarchy_mac_boot" => "20260926-1", "tool_version" => "0.1.8" }, exported.dig(M3, "build").except("words"))
+                   "sigmaos_mac_boot" => "20260926-1", "tool_version" => "0.1.8" }, exported.dig(M3, "build").except("words"))
     assert_equal "apple-test-0052582276d9-20260927", exported.dig("q8avqMwJH59VSjxM5TxAyF38", "build", "candidate_set")
     # The report itself stays exactly as uploaded.
     assert_equal PRODUCTION.find { |entry| entry["id"] == M3 }["report"].except("signature"), exported.dig(M3, "report")
@@ -218,7 +218,7 @@ class BuildIdentityTest < ActionDispatch::IntegrationTest
     rows = response.body.split("\r\n").map { |line| line.scan(/"((?:[^"]|"")*)"/).flatten }
     m3 = rows.drop(1).map { |row| rows[0].zip(row).to_h }.find { |row| row["id"] == M3 }
     assert_equal [ M3_BUILD, "f60e1ba", "2026092602", "7.1.12.aurora2-11", "20260926-1", "" ],
-                 m3.values_at("build", "build_commit", "build_stamp", "linux_aurora", "omarchy_mac_boot", "build_candidate_set")
+                 m3.values_at("build", "build_commit", "build_stamp", "linux_aurora", "sigmaos_mac_boot", "build_candidate_set")
     assert_operator m3["expected_gaps"].to_i, :>=, 4
 
     get "/api/v1/checks.csv"

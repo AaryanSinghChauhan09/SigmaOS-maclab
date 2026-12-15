@@ -253,7 +253,7 @@ func ukiScratchPath(p string) (string, error) {
 }
 
 // ukiSizeGuess is the UKI size preflight assumes when the ESP has none of its
-// own to measure. Omarchy's Asahi UKIs are about 60 MiB.
+// own to measure. SigmaOS's Asahi UKIs are about 60 MiB.
 const ukiSizeGuess uint64 = 64 << 20
 
 // largestUKI is the biggest UKI under <esp>/EFI/Linux, where Limine's tools

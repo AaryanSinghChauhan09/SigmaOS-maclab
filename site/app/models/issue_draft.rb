@@ -1,18 +1,18 @@
 # A prefilled GitHub "new issue" link for a failure or a gap, which the admin
 # opens and files by hand: the site never writes to GitHub. The target is the
 # project that owns the finding's layer: Asahi hardware and Aurora additions
-# go to the Aurora kernel (omacom/linux), Omarchy integration to
+# go to the Aurora kernel (omacom/linux), SigmaOS integration to
 # omacom/omarchy-mac. The body links the reports behind the finding (visible
 # ones only, since a hidden report's link doesn't open) and, for a single
 # check, its evidence, cut short so the link stays within what GitHub takes.
 class IssueDraft
-  REPOS = { "asahi" => "omacom/linux", "aurora" => "omacom/linux", "omarchy" => "omacom/omarchy-mac" }.freeze
+  REPOS = { "asahi" => "omacom/linux", "aurora" => "omacom/linux", "sigmaos" => "AaryanSinghChauhan09/SigmaOS-mac" }.freeze
   KERNEL_REPO = "omacom/linux".freeze
   MAX_BODY = 5000
   MAX_URL = 7500 # GitHub refuses much longer new-issue links; percent-encoding can triple a body
   MAX_REPORTS = 10
   MAX_EVIDENCE_LINES = 20
-  GAP_OUTCOMES = %w[fails not-in-aurora not-in-asahi not-in-omarchy unknown-hardware].freeze
+  GAP_OUTCOMES = %w[fails not-in-aurora not-in-asahi not-in-sigmaos unknown-hardware].freeze
 
   attr_reader :repo, :title, :body
 
@@ -38,7 +38,7 @@ class IssueDraft
       expected_line(classification["expected"]),
       "",
       "Report: #{url_for.call(report)}",
-      ("Last verified pass on the same model and stack: #{url_for.call(regressed_from)} (#{regressed_from.omarchy_version})" if regressed_from),
+      ("Last verified pass on the same model and stack: #{url_for.call(regressed_from)} (#{regressed_from.sigmaos_version})" if regressed_from),
       *evidence_lines(check["evidence"])
     ]
     new(layer: classification["layer"], title:, lines:)
@@ -53,7 +53,7 @@ class IssueDraft
       *feature_lines(regression.feature_id, regression.layer),
       *system_lines(latest),
       "",
-      "Last verified pass: #{url_for.call(regression.pass)} (#{regression.pass.stack_words} #{regression.pass.omarchy_version}, kernel #{regression.pass.kernel})",
+      "Last verified pass: #{url_for.call(regression.pass)} (#{regression.pass.stack_words} #{regression.pass.sigmaos_version}, kernel #{regression.pass.kernel})",
       *report_lines("Runs with the regression", regression.reports, url_for)
     ]
     new(layer: regression.layer, title: "Regression: #{Catalogue.feature_name(regression.feature_id)} · #{on(latest)}", lines:)
@@ -103,7 +103,7 @@ class IssueDraft
   def initialize(layer:, title:, lines:)
     @repo = self.class.repo_for(layer)
     @title = title
-    full = [ *lines.compact, "", "From omarchy-m-testing.org, feature catalogue v#{Catalogue.version}." ].join("\n")
+    full = [ *lines.compact, "", "From sigmaos-m-testing.org, feature catalogue v#{Catalogue.version}." ].join("\n")
     @body = full
     length = full.size
     while (@body.size > MAX_BODY || url.bytesize > MAX_URL) && length.positive?
@@ -121,7 +121,7 @@ class IssueDraft
     "#{kept}\n\n(cut short; the linked reports have the rest)"
   end
 
-  def self.on(report) = "#{report.short_model_name}, #{report.stack_words} #{report.omarchy_version}"
+  def self.on(report) = "#{report.short_model_name}, #{report.stack_words} #{report.sigmaos_version}"
   def self.mac(report) = "#{report.model_name}, #{report.chip} (#{report.soc}, board #{report.board})"
 
   def self.feature_lines(feature_id, layer)
@@ -130,7 +130,7 @@ class IssueDraft
 
   def self.system_lines(report)
     [
-      "- Stack: #{report.stack_words} #{report.omarchy_version}#{", candidate set #{report.candidate_set}" if report.candidate_set}",
+      "- Stack: #{report.stack_words} #{report.sigmaos_version}#{", candidate set #{report.candidate_set}" if report.candidate_set}",
       "- Kernel: #{report.kernel}#{", linux-aurora #{report.aurora_version}" if report.aurora_version}"
     ]
   end
@@ -143,7 +143,7 @@ class IssueDraft
 
   def self.report_lines(heading, reports, url_for)
     shown = reports.first(MAX_REPORTS)
-    [ "", "#{heading}:", *shown.map { |report| "- #{url_for.call(report)} (#{report.stack_words} #{report.omarchy_version}, #{report.created_at.utc.strftime("%Y-%m-%d")})" },
+    [ "", "#{heading}:", *shown.map { |report| "- #{url_for.call(report)} (#{report.stack_words} #{report.sigmaos_version}, #{report.created_at.utc.strftime("%Y-%m-%d")})" },
       ("- and #{reports.size - shown.size} more" if reports.size > shown.size) ]
   end
 

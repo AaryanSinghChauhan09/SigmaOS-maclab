@@ -5,7 +5,7 @@
 #
 # X-Real-IP rather than X-Forwarded-For: Railway's edge overwrites a
 # client-sent X-Real-IP (fixed in August 2024; checked against
-# omarchy-m-testing.org in September 2026: uploads each claiming a different
+# sigmaos-m-testing.org in September 2026: uploads each claiming a different
 # X-Real-IP still shared one limit), while Railway staff disagree on whether
 # it strips or appends to a client-sent X-Forwarded-For. With Railway's CDN
 # enabled X-Real-IP becomes the CDN's address, so keep the CDN off for /api.

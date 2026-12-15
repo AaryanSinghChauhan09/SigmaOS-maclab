@@ -149,11 +149,11 @@ func stops(t *testing.T, edit func(*JoinFacts), want ...string) {
 }
 
 // Row 1 of the pre-check table: an Apple Silicon Mac on Linux, and the
-// system is Omarchy.
+// system is SigmaOS.
 func TestJoinStopsUnlessTheMacIsAppleSiliconOnLinuxRunningOmarchy(t *testing.T) {
-	stops(t, func(f *JoinFacts) { f.OS = "darwin" }, "not Linux", "Omarchy on Apple Silicon Macs")
+	stops(t, func(f *JoinFacts) { f.OS = "darwin" }, "not Linux", "SigmaOS on Apple Silicon Macs")
 	stops(t, func(f *JoinFacts) { f.Compatible = []string{"qemu,virt"} }, "not an Apple Silicon Mac")
-	stops(t, func(f *JoinFacts) { f.NotOmarchy = "no Omarchy package is installed" }, "not Omarchy", "no Omarchy package is installed")
+	stops(t, func(f *JoinFacts) { f.NotOmarchy = "no SigmaOS package is installed" }, "not SigmaOS", "no SigmaOS package is installed")
 }
 
 // Row 2: run as yourself, with sudo.
@@ -528,10 +528,10 @@ func TestAnInterruptedJoinRunsAgainWithTheSameKey(t *testing.T) {
 	}
 }
 
-// How the Join command tells that a system is Omarchy: by the packages
+// How the Join command tells that a system is SigmaOS: by the packages
 // pacman's own records list as installed, and for an install made from a
-// checkout, by Omarchy's omarchy-version in that checkout. It is
-// omarchy-m-test's rule, read from files: nothing is run.
+// checkout, by SigmaOS's sigmaos-version in that checkout. It is
+// sigmaos-m-test's rule, read from files: nothing is run.
 func TestHowASystemIsRecognisedAsOmarchy(t *testing.T) {
 	system := func(pkgs []string, files ...string) (root, home string) {
 		root = t.TempDir()
@@ -551,13 +551,13 @@ func TestHowASystemIsRecognisedAsOmarchy(t *testing.T) {
 		files []string
 		is    bool
 	}{
-		"a converged image":             {pkgs: []string{"omarchy-4.0.0.alpha.quattro.r1790420202.g1937418f520b-1.362376005140001", "omarchy-mac-0.1.0-5.362376005140001", "linux-aurora-7.1.12.aurora2-10"}, is: true},
-		"omarchy-mac alone":             {pkgs: []string{"omarchy-mac-0.1.0-5"}, is: true},
-		"the mx-mac fork":               {pkgs: []string{"omarchy-dev-3.2.0-1"}, is: true},
-		"a legacy install, its keyring": {pkgs: []string{"omarchy-mac-keyring-20260101-1"}, is: true},
-		"a legacy checkout":             {pkgs: []string{"linux-asahi-6.12-1"}, files: []string{"home/pat/.local/share/omarchy/bin/omarchy-version"}, is: true},
+		"a converged image":             {pkgs: []string{"sigmaos-4.0.0.alpha.quattro.r1790420202.g1937418f520b-1.362376005140001", "sigmaos-mac-0.1.0-5.362376005140001", "linux-aurora-7.1.12.aurora2-10"}, is: true},
+		"sigmaos-mac alone":             {pkgs: []string{"sigmaos-mac-0.1.0-5"}, is: true},
+		"the mx-mac fork":               {pkgs: []string{"sigmaos-dev-3.2.0-1"}, is: true},
+		"a legacy install, its keyring": {pkgs: []string{"sigmaos-mac-keyring-20260101-1"}, is: true},
+		"a legacy checkout":             {pkgs: []string{"linux-asahi-6.12-1"}, files: []string{"home/pat/.local/share/sigmaos/bin/sigmaos-version"}, is: true},
 		"Arch Linux ARM with Asahi":     {pkgs: []string{"linux-asahi-6.12-1", "mesa-1:26.2.3-1"}},
-		"a package that only sounds so": {pkgs: []string{"omarchy-mac-boot-20260926-1", "omarchy-wallpapers-1-1"}},
+		"a package that only sounds so": {pkgs: []string{"sigmaos-mac-boot-20260926-1", "sigmaos-wallpapers-1-1"}},
 		"no pacman at all":              {},
 	} {
 		root, home := system(c.pkgs, c.files...)
@@ -565,7 +565,7 @@ func TestHowASystemIsRecognisedAsOmarchy(t *testing.T) {
 			os.RemoveAll(filepath.Join(root, "var"))
 		}
 		if why := notOmarchy(root, home); (why == "") != c.is {
-			t.Errorf("%s: recognised as Omarchy %v (%q), want %v", name, why == "", why, c.is)
+			t.Errorf("%s: recognised as SigmaOS %v (%q), want %v", name, why == "", why, c.is)
 		}
 	}
 }

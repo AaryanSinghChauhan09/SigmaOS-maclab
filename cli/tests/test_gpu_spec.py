@@ -10,13 +10,13 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from omarchy_m_test import bundled, gpu_spec, hwread, packages
-from omarchy_m_test.host import HARDWARE_SNAPSHOT, CommandResult
+from sigmaos_m_test import bundled, gpu_spec, hwread, packages
+from sigmaos_m_test.host import HARDWARE_SNAPSHOT, CommandResult
 from tests.schema_validator import errors
 from tests.test_core_checks import M2_MAX, answer, results, run
 from tests.test_seam_a import SCHEMA
 
-TEMP = "/tmp/omarchy-m-test-vulkan.AbC123"
+TEMP = "/tmp/sigmaos-m-test-vulkan.AbC123"
 ALL_14 = {name: True for name in gpu_spec.required_for((1, 4))}
 GOOD_LIMITS = {**gpu_spec.GL46_MIN}
 
@@ -105,7 +105,7 @@ class VulkanCollectTest(unittest.TestCase):
         self.assertEqual(self.vulkan(older)["devices"][0]["conformance"], "1.4.1 patch 2")
 
     def test_the_conformance_version_survives_the_recording_scrubber(self):
-        from omarchy_m_test.privacy import Scrubber
+        from sigmaos_m_test.privacy import Scrubber
 
         self.assertNotIn("<ip>", Scrubber().scrub(json.dumps(self.vulkan(profile()))))
 

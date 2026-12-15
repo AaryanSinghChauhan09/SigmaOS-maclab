@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-Parent spec: maralcbr/omarchy-m-testing#1
+Parent spec: maralcbr/sigmaos-m-testing#1
 
 - [x] Speaker tone plays only when speaker protection is active; volume capped at 30% and restored
 - [x] Microphone capture shows signal; headphone jack detection prompt

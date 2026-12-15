@@ -602,7 +602,7 @@ func (s *Server) digestIfDue(ctx context.Context) bool {
 // last good Restore drill.
 func (s *Server) postWeeklyDigest(ctx context.Context, day time.Time) {
 	var b strings.Builder
-	b.WriteString("Omarchy Mac Lab, weekly digest, " + day.In(brisbane).Format("Mon 2 Jan") + "\n")
+	b.WriteString("SigmaOS Mac Lab, weekly digest, " + day.In(brisbane).Format("Mon 2 Jan") + "\n")
 	switch ask := s.cfg.Watch.Updates; {
 	case ask == nil:
 		b.WriteString("Pending updates: not looked at on this machine\n")

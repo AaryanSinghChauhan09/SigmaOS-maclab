@@ -1,10 +1,10 @@
-<% content_for :title, "Omarchy on Apple Silicon" %>
+<% content_for :title, "SigmaOS on Apple Silicon" %>
 <% content_for :head do %><%= javascript_include_tag "model_results", defer: true %><% end %>
 <section class="hero">
-  <%= image_tag "omarchy-logo.svg", alt: "Omarchy", class: "hero-logo", width: 96, height: 96 %>
+  <%= image_tag "sigmaos-logo.svg", alt: "SigmaOS", class: "hero-logo", width: 96, height: 96 %>
   <div>
-    <h1>omarchy-m-testing</h1>
-    <p class="tagline">What works on each Apple Silicon Mac under Omarchy, tested on real machines.</p>
+    <h1>sigmaos-m-testing</h1>
+    <p class="tagline">What works on each Apple Silicon Mac under SigmaOS, tested on real machines.</p>
   </div>
 </section>
 
@@ -12,7 +12,7 @@
 
 <%= card "compatibility matrix" do %>
   <% if @matrix.empty? %>
-    <p class="dim">No reports yet. Run <code>omarchy-m-test</code> on your Mac to add the first.</p>
+    <p class="dim">No reports yet. Run <code>sigmaos-m-test</code> on your Mac to add the first.</p>
   <% else %>
     <p class="matrix-note">Latest results by model. Expand a row to see its builds, or <%= link_to "filter and compare results", matrix_path %>.</p>
     <%= render "shared/matrix", rows: @matrix.rows, features: @matrix.features, history: @history %>

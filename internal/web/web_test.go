@@ -83,7 +83,7 @@ func TestRow1IsTheSameForEveryViewer(t *testing.T) {
 		row = signIn.ReplaceAllString(row, "")
 		if first == "" {
 			first = row
-			if got, want := labels(row), "omarchy  mac lab, Matrix, Models, Features, Kernel gaps, Aurora, Benchmarks, Candidates, Reports, Data, Install"; got != want {
+			if got, want := labels(row), "sigmaos  mac lab, Matrix, Models, Features, Kernel gaps, Aurora, Benchmarks, Candidates, Reports, Data, Install"; got != want {
 				t.Errorf("row 1 is %q, want %q", got, want)
 			}
 		}
@@ -204,7 +204,7 @@ func TestATextShowsItsDateAndIsTheShippedFile(t *testing.T) {
 
 func TestPreviewPutsTheBannerOnPublicPagesOnly(t *testing.T) {
 	s := site(t, "")
-	banner := `The live site is <a href="https://omarchy-m-testing.org">omarchy-m-testing.org</a>.`
+	banner := `The live site is <a href="https://sigmaos-m-testing.org">sigmaos-m-testing.org</a>.`
 	for _, c := range []struct {
 		preview, public, want bool
 	}{{true, true, true}, {true, false, false}, {false, true, false}} {

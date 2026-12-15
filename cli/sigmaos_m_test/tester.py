@@ -1,15 +1,15 @@
-"""Mac sign-in: `omarchy-m-test --sign-in`, once per Mac, or when a run offers it.
+"""Mac sign-in: `sigmaos-m-test --sign-in`, once per Mac, or when a run offers it.
 
 GitHub's device flow, with only the OAuth app's client ID (no secret ever
 ships in the tool): GitHub gives a short code, the person enters it at
 github.com/login/device, and the CLI polls until GitHub hands it a token.
-The CLI then sends Omarchy Mac Lab that token in a sign-in signed with this
+The CLI then sends SigmaOS Mac Lab that token in a sign-in signed with this
 Mac's machine key (signing.py, namespace NAMESPACE). The lab asks GitHub whose
 token it is, checks this app issued it, ties that GitHub account to the
 machine key and revokes the token. The token is never written anywhere.
 
 From then on every report this Mac signs is published as a Verified run
-while its person is a member of the Omarchy M team, and as a Community run
+while its person is a member of the SigmaOS M team, and as a Community run
 otherwise: the lab decides at each upload; nothing else changes in a run.
 A first sign-in makes the lab know the person and gives nothing more.
 
@@ -49,13 +49,13 @@ from .host import Host, HttpResponse, NetworkError
 from .session import state_dir
 from .signing import sign_document
 
-# Omarchy Mac Lab's OAuth app (the client id the old site had), device flow enabled.
+# SigmaOS Mac Lab's OAuth app (the client id the old site had), device flow enabled.
 GITHUB_CLIENT_ID = "Ov23liyct9clXDWu2d42"
 DEVICE_CODE_URL = "https://github.com/login/device/code"
 TOKEN_URL = "https://github.com/login/oauth/access_token"
 DEVICE_GRANT = "urn:ietf:params:oauth:grant-type:device_code"
 BINDING_PATH = "/api/v1/tester_bindings"
-NAMESPACE = "omarchy-m-test-tester"
+NAMESPACE = "sigmaos-m-test-tester"
 BINDING_VERSION = 1
 # --status, --sign-out: {"request_version", "request": "status"|"sign-out", "requested_at": seconds, "signature"}.
 REQUEST_PATH = "/api/v1/tester_requests"
@@ -63,9 +63,9 @@ REQUEST_VERSION = 1
 STATUS, SIGN_OUT = "status", "sign-out"
 # Where this Mac remembers the sign-in, or that the offer was answered: {"link_version", "login", "tester"} or
 # {"link_version", "declined": true}. In the state directory, next to the machine key.
-LINK_NAME = "omarchy-m-test/tester.json"
+LINK_NAME = "sigmaos-m-test/tester.json"
 LINK_VERSION = 1
-OFFER_QUESTION = "Sign in with GitHub? Runs from Omarchy M team members' Macs are published as Verified."
+OFFER_QUESTION = "Sign in with GitHub? Runs from SigmaOS M team members' Macs are published as Verified."
 BLOCKED = f"This GitHub account is blocked from {LAB_NAME}."
 DARK = f"{LAB_NAME} cannot be reached right now"
 COMMUNITY_RUN = "this run is published as a Community run"
@@ -263,7 +263,7 @@ def signed_in_line(login: str, verified: bool) -> str:
     """What a sign-in means for this Mac's runs, as --sign-in, --status and the offer say it."""
     if verified:
         return f"Signed in as @{login}. This Mac's runs are published as Verified runs."
-    return f"Signed in as @{login}. This Mac's runs are published as Community runs; Verified runs come from Macs of the Omarchy M team."
+    return f"Signed in as @{login}. This Mac's runs are published as Community runs; Verified runs come from Macs of the SigmaOS M team."
 
 
 def _bound_line(bound: dict) -> str:
@@ -289,7 +289,7 @@ def sign_in(host: Host, site: str) -> int:
         if str(failed) == BLOCKED:
             host.show(BLOCKED)
             return EXIT_FAILED
-        host.show(f"Sign-in failed: {_reason(failed)}. Nothing changed; run omarchy-m-test --sign-in to try again.")
+        host.show(f"Sign-in failed: {_reason(failed)}. Nothing changed; run sigmaos-m-test --sign-in to try again.")
         return EXIT_FAILED
     except KeyboardInterrupt:
         host.show("\nSign-in cancelled. Nothing changed.")
@@ -312,27 +312,27 @@ def offer(host: Host, say: Callable[[str], None], confirm: Callable[[str], bool]
         return
     if not confirm(OFFER_QUESTION):
         _remember(host, declined=True)
-        say(f"Not signing in: {COMMUNITY_RUN}. omarchy-m-test --sign-in signs this Mac in any time.")
+        say(f"Not signing in: {COMMUNITY_RUN}. sigmaos-m-test --sign-in signs this Mac in any time.")
         return
     waiting = f"Waiting up to {OFFER_WAIT_SECONDS // 60} minutes; press any key to skip and run without signing in."
     try:
         bound = _sign_in(host, site, say, waiting, Countdown(host))
     except SignInSkipped:
         _remember(host, declined=True)
-        say(f"Skipped signing in: {COMMUNITY_RUN}. omarchy-m-test --sign-in signs this Mac in any time.")
+        say(f"Skipped signing in: {COMMUNITY_RUN}. sigmaos-m-test --sign-in signs this Mac in any time.")
         return
     except SignInFailed as failed:
         _remember(host, declined=True)
         if str(failed) == BLOCKED:
             say(f"{BLOCKED} {COMMUNITY_RUN[0].upper()}{COMMUNITY_RUN[1:]}.")
         else:
-            say(f"Couldn't sign in ({_reason(failed)}): {COMMUNITY_RUN}. omarchy-m-test --sign-in tries again any time.")
+            say(f"Couldn't sign in ({_reason(failed)}): {COMMUNITY_RUN}. sigmaos-m-test --sign-in tries again any time.")
         return
     say(_bound_line(bound))
 
 
 def status(host: Host, site: str) -> int:
-    """omarchy-m-test --status: whose handle this Mac is signed in as, as the lab knows it."""
+    """sigmaos-m-test --status: whose handle this Mac is signed in as, as the lab knows it."""
     try:
         known = _request(host, site, STATUS)
     except SignInFailed as failed:
@@ -348,12 +348,12 @@ def status(host: Host, site: str) -> int:
     else:
         if isinstance((read_link(host) or {}).get("login"), str):
             _forget(host)  # ended at the lab (its person, a Maintainer, or another sign-out): the next run offers the sign-in again
-        host.show("Not signed in: this Mac's runs are published as Community runs. omarchy-m-test --sign-in signs this Mac in with GitHub.")
+        host.show("Not signed in: this Mac's runs are published as Community runs. sigmaos-m-test --sign-in signs this Mac in with GitHub.")
     return EXIT_OK
 
 
 def sign_out(host: Host, site: str) -> int:
-    """omarchy-m-test --sign-out: end this Mac's sign-in at the lab and forget it here.
+    """sigmaos-m-test --sign-out: end this Mac's sign-in at the lab and forget it here.
     The sign-out names the sign-in it ends (the status says which), so a copy of it can't end a later one."""
     try:
         known = _request(host, site, STATUS)
@@ -365,7 +365,7 @@ def sign_out(host: Host, site: str) -> int:
             raise SignInFailed(f"{LAB_NAME}'s answer didn't say which sign-in to end")
         answer = _request(host, site, SIGN_OUT, sign_in=known["sign_in"])
     except SignInFailed as failed:
-        host.show(f"Sign-out failed: {_reason(failed)}. Nothing changed; run omarchy-m-test --sign-out to try again.")
+        host.show(f"Sign-out failed: {_reason(failed)}. Nothing changed; run sigmaos-m-test --sign-out to try again.")
         return EXIT_FAILED
     _forget(host)
     login = answer.get("signed_out") or known["login"]

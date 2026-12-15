@@ -74,7 +74,7 @@ func TestStatusShowsAnOlderAgentAndOneLineWhenTheLabRunsANewerRelease(t *testing
 	was := version
 	t.Cleanup(func() { version = was })
 	version = "v0.2.0"
-	newer := "Omarchy Mac Lab runs a newer release, v0.3.0. Update lab: curl -fsSL " + c.URL + "/install/lab | bash\n"
+	newer := "SigmaOS Mac Lab runs a newer release, v0.3.0. Update lab: curl -fsSL " + c.URL + "/install/lab | bash\n"
 
 	out, err := printed(t, c, "status")
 	if err != nil {

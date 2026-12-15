@@ -1,4 +1,4 @@
-"""Automatic checks omarchy-mac's scripts don't cover: first-boot hardware setup,
+"""Automatic checks sigmaos-mac's scripts don't cover: first-boot hardware setup,
 the hardware packages, disk encryption, GPU driver and APIs, battery and CPU
 frequency scaling. All read-only and none needs root.
 """
@@ -10,17 +10,17 @@ import re
 from .host import Host
 from .system import HARDWARE_REQUIREMENTS, System
 
-FIRST_BOOT_JOURNAL = ["journalctl", "--unit=omarchy-provision-hardware.service", "--output=short-iso", "--no-pager"]
-# Converged images: omarchy-provision-hardware.service is disabled by design and omarchy-mac-first-boot runs
-# the deferred hardware setup itself; this drop-in (omarchy-mac) orders the unit after it.
-MAC_FIRST_BOOT_DROPIN = "/usr/lib/systemd/system/omarchy-provision-hardware.service.d/20-mac-first-boot.conf"
-MAC_FIRST_BOOT_JOURNAL = ["journalctl", "--unit=omarchy-mac-first-boot.service", "--output=short-iso", "--no-pager"]
-MAC_FIRST_BOOT_PENDING = "/var/lib/omarchy/mac-first-boot/pending"
-# The hardware steps still queued (omarchy-provision-hardware drains it; its unit runs only while it exists).
-IMAGE_QUEUE = "/var/lib/omarchy/image/deferred-steps"
+FIRST_BOOT_JOURNAL = ["journalctl", "--unit=sigmaos-provision-hardware.service", "--output=short-iso", "--no-pager"]
+# Converged images: sigmaos-provision-hardware.service is disabled by design and sigmaos-mac-first-boot runs
+# the deferred hardware setup itself; this drop-in (sigmaos-mac) orders the unit after it.
+MAC_FIRST_BOOT_DROPIN = "/usr/lib/systemd/system/sigmaos-provision-hardware.service.d/20-mac-first-boot.conf"
+MAC_FIRST_BOOT_JOURNAL = ["journalctl", "--unit=sigmaos-mac-first-boot.service", "--output=short-iso", "--no-pager"]
+MAC_FIRST_BOOT_PENDING = "/var/lib/sigmaos/mac-first-boot/pending"
+# The hardware steps still queued (sigmaos-provision-hardware drains it; its unit runs only while it exists).
+IMAGE_QUEUE = "/var/lib/sigmaos/image/deferred-steps"
 MAC_FIRST_BOOT_INCOMPLETE = "Some hardware setup could not finish yet"
-_MAC_FIRST_BOOT_LINE = re.compile(r"(systemd\[1\]: .*(Omarchy first boot|omarchy-mac-first-boot)|omarchy-mac-first-boot\[\d+\]: )")
-MAC_FIRST_BOOT_DONE = ("Finished Omarchy first boot", "omarchy-mac-first-boot.service: Deactivated successfully")
+_MAC_FIRST_BOOT_LINE = re.compile(r"(systemd\[1\]: .*(SigmaOS first boot|sigmaos-mac-first-boot)|sigmaos-mac-first-boot\[\d+\]: )")
+MAC_FIRST_BOOT_DONE = ("Finished SigmaOS first boot", "sigmaos-mac-first-boot.service: Deactivated successfully")
 ASAHI_GPU_DRIVER = "/sys/bus/platform/drivers/asahi"
 # Aurora's 7.3 kernels register the GPU driver under other names: the module's own name for the
 # M1 and M2 (aurora), and one platform driver per generation from the M3 on (aurora-g15 for the
@@ -70,16 +70,16 @@ def encryption(system: System) -> dict:
 
 
 def first_boot_setup(host: Host) -> dict:
-    """omarchy-mac's deferred first-boot hardware setup, from its journal across boots."""
+    """sigmaos-mac's deferred first-boot hardware setup, from its journal across boots."""
     journal = host.run(FIRST_BOOT_JOURNAL)
-    lines = [line for line in journal.stdout.splitlines() if "omarchy-provision-hardware" in line]
+    lines = [line for line in journal.stdout.splitlines() if "sigmaos-provision-hardware" in line]
     if not lines:
         if any(hint in journal.stdout + journal.stderr for hint in JOURNAL_DENIED):
             return _result("setup.first-boot-hardware", "skip", ["can't read the system journal as this user"])
         converged = _mac_first_boot(host)
         if converged is not None:
             return converged
-        return _result("setup.first-boot-hardware", "skip", ["omarchy-provision-hardware.service never ran: this install has no deferred first-boot hardware setup"])
+        return _result("setup.first-boot-hardware", "skip", ["sigmaos-provision-hardware.service never ran: this install has no deferred first-boot hardware setup"])
     failed = [i for i, line in enumerate(lines) if any(mark in line for mark in FIRST_BOOT_FAILED)]
     done = [i for i, line in enumerate(lines) if FIRST_BOOT_DONE in line]
     if failed:
@@ -104,15 +104,15 @@ def _exists(host: Host, path: str) -> bool:
 
 
 def _mac_first_boot(host: Host) -> dict | None:
-    """A converged image's first boot (omarchy-mac-first-boot), which runs the deferred hardware setup; None if not one."""
+    """A converged image's first boot (sigmaos-mac-first-boot), which runs the deferred hardware setup; None if not one."""
     if not _exists(host, MAC_FIRST_BOOT_DROPIN):
         return None
     check = "setup.first-boot-hardware"
     lines = [line for line in host.run(MAC_FIRST_BOOT_JOURNAL).stdout.splitlines() if _MAC_FIRST_BOOT_LINE.search(line)]
-    evidence = ["omarchy-provision-hardware.service is disabled on this image by design: "
-                "omarchy-mac-first-boot runs the deferred hardware setup (20-mac-first-boot.conf)"]
+    evidence = ["sigmaos-provision-hardware.service is disabled on this image by design: "
+                "sigmaos-mac-first-boot runs the deferred hardware setup (20-mac-first-boot.conf)"]
     queued = [step.strip() for step in (_read(host, IMAGE_QUEUE) or "").splitlines() if step.strip()]
-    failed = [line for line in lines if any(mark in line for mark in FIRST_BOOT_FAILED) or "Failed to start Omarchy first boot" in line]
+    failed = [line for line in lines if any(mark in line for mark in FIRST_BOOT_FAILED) or "Failed to start SigmaOS first boot" in line]
     done = [line for line in lines if any(mark in line for mark in MAC_FIRST_BOOT_DONE)]
     if failed:
         later = [line for line in done if lines.index(line) > lines.index(failed[-1])]
@@ -121,7 +121,7 @@ def _mac_first_boot(host: Host) -> dict | None:
         return _result(check, "skip", [*evidence, f"first boot hasn't finished yet ({MAC_FIRST_BOOT_PENDING} is still there)", *lines[-3:]])
     if not done:
         return _result(check, "skip", [*evidence, "first boot is done, but its journal no longer shows how it went"])
-    said = [line for line in lines if "omarchy-mac-first-boot[" in line][-2:]
+    said = [line for line in lines if "sigmaos-mac-first-boot[" in line][-2:]
     incomplete = [line for line in lines if MAC_FIRST_BOOT_INCOMPLETE in line]
     if not queued and _read(host, IMAGE_QUEUE) is None and _exists(host, IMAGE_QUEUE):
         return _result(check, "skip", [*evidence, done[-1], f"{IMAGE_QUEUE} is there but can't be read, so what's still queued isn't known"])

@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-Parent spec: maralcbr/omarchy-m-testing#1
+Parent spec: maralcbr/sigmaos-m-testing#1
 
 - [x] Human check type with yes/no/skip and optional note, recorded in the report
 - [x] Detection of SSH sessions and missing local seat; disruptive sections skipped with a clear reason

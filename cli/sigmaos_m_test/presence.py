@@ -13,7 +13,7 @@ logind is asked about the run's own session:
 `loginctl show-session ID --property=Remote --property=Seat --property=Active`
 with ID XDG_SESSION_ID, else (or if logind no longer knows it) "auto": the
 caller's session, or, for a process outside any session such as a terminal
-Omarchy's uwsm started as a systemd user unit, the user's graphical session.
+SigmaOS's uwsm started as a systemd user unit, the user's graphical session.
 The helpers that make disruptive changes (changes.py) check this again
 themselves, so a section that forgot to say it's disruptive still can't cut
 an SSH connection.

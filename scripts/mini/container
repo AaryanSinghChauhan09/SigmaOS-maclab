@@ -12,7 +12,7 @@
 #
 #   launchctl asuser <uid> sudo -n -u USER /usr/local/bin/container ...
 #
-# watch is what the LaunchDaemon org.omarchy-mac.lab.container runs at boot
+# watch is what the LaunchDaemon org.sigmaos-mac.lab.container runs at boot
 # and every minute after: it starts the server when it is not running, and
 # tells "Agents" one line for each change: found stopped, started again,
 # could not be started, running again. It says nothing at boot, and never

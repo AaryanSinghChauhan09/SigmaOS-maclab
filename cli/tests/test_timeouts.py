@@ -22,8 +22,8 @@ import types
 import unittest
 from unittest import mock
 
-from omarchy_m_test import audio, bundled, host as host_module, scripts
-from omarchy_m_test.host import RealHost, non_interactive, timeout_for
+from sigmaos_m_test import audio, bundled, host as host_module, scripts
+from sigmaos_m_test.host import RealHost, non_interactive, timeout_for
 from tests.live_mac import live_recording
 from tests.test_audio_display import run
 from tests.test_interactive import check
@@ -119,7 +119,7 @@ class BundledScriptTimeoutTest(_Scratch):
         with open(shim, "w", encoding="utf-8") as f:
             f.write(host_module._shim("pactl", 20, "pactl"))
         os.chmod(shim, 0o755)
-        env = {**os.environ, "OMARCHY_M_TEST_PATH": self.dir + os.pathsep + os.environ.get("PATH", "")}
+        env = {**os.environ, "SIGMAOS_M_TEST_PATH": self.dir + os.pathsep + os.environ.get("PATH", "")}
         proc = subprocess.Popen(["sh", "-c", f'exec "$0" info {host_module.SHIM_FD}>&1 >/dev/null 2>&1', shim],
                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env)
         self.addCleanup(proc.stdout.close)

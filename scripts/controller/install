@@ -4,7 +4,7 @@
 # Run from the unpacked lab-controller-darwin-arm64.tar.gz. Copies oobd and
 # the reset tool to /usr/local/lab-controller, makes the controller's token
 # (root's alone) and its own TLS certificate, and installs and starts the
-# LaunchDaemon org.omarchy-mac.lab.controller, which answers labd over HTTPS
+# LaunchDaemon org.sigmaos-mac.lab.controller, which answers labd over HTTPS
 # on that one address with the token. ADDRESS is this Mac's tailnet or LAN
 # address; 0.0.0.0 and :: are refused. With no --listen, the tailnet's
 # address (tailscale ip -4).
@@ -22,7 +22,7 @@ root=""
 listen=""
 rids="0,1,2"
 dry=0
-LABEL="org.omarchy-mac.lab.controller"
+LABEL="org.sigmaos-mac.lab.controller"
 PORT=7780
 
 die() { echo "install: $*" >&2; exit 1; }

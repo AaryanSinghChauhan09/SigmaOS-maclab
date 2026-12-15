@@ -12,10 +12,10 @@ import types
 import unittest
 from unittest import mock
 
-from omarchy_m_test import external_display as display, host as host_module, monitor_rules, ports
-from omarchy_m_test.host import MONITOR_INTENT, Bounded, bounded_read
-from omarchy_m_test.privacy import Scrubber
-from omarchy_m_test.recording import RECORDED_SOURCES, RecordedHost, RecordingHost, RecordingMiss
+from sigmaos_m_test import external_display as display, host as host_module, monitor_rules, ports
+from sigmaos_m_test.host import MONITOR_INTENT, Bounded, bounded_read
+from sigmaos_m_test.privacy import Scrubber
+from sigmaos_m_test.recording import RECORDED_SOURCES, RecordedHost, RecordingHost, RecordingMiss
 from tests.desktop import command
 from tests.test_audio_display import run as run_section
 from tests.live_mac import live_recording
@@ -60,7 +60,7 @@ def fixture(monitors=None, preferred=None, config=DEFAULT) -> dict:
     ]}
 
 
-STOCK = os.path.join(os.path.dirname(__file__), "fixtures", "omarchy-hypr")  # Omarchy's current helpers, as shipped
+STOCK = os.path.join(os.path.dirname(__file__), "fixtures", "sigmaos-hypr")  # SigmaOS's current helpers, as shipped
 
 
 def stock(name: str) -> str:
@@ -69,9 +69,9 @@ def stock(name: str) -> str:
 
 
 HELPER_OPTIONAL, HELPER_ALL, HELPER_PATHS = stock("require_optional"), stock("require_all"), stock("paths")
-BOOTSTRAP_LUA = 'dofile((os.getenv("OMARCHY_PATH") or "/usr/share/omarchy") .. "/default/hypr/bootstrap.lua")\n'
+BOOTSTRAP_LUA = 'dofile((os.getenv("SIGMAOS_PATH") or "/usr/share/sigmaos") .. "/default/hypr/bootstrap.lua")\n'
 LUA = f"{HOME}/.config/hypr/hyprland.lua"
-OMARCHY = "/usr/share/omarchy"
+OMARCHY = "/usr/share/sigmaos"
 
 
 class NativeHost(RecordedHost):
@@ -90,8 +90,8 @@ class NativeHost(RecordedHost):
 
 
 def lua(rec: dict, files: dict[str, str], main: str | None = None) -> dict:
-    """Lua configuration: main is ~/.config/hypr/hyprland.lua, after Omarchy's bootstrap line unless it has its own;
-    files are other paths (relative to $HOME). Omarchy's stock bootstrap is installed."""
+    """Lua configuration: main is ~/.config/hypr/hyprland.lua, after SigmaOS's bootstrap line unless it has its own;
+    files are other paths (relative to $HOME). SigmaOS's stock bootstrap is installed."""
     rec["files"][CONFIG] = None
     rec["files"].setdefault(f"{OMARCHY}/default/hypr/bootstrap.lua", {"text": stock("bootstrap")})
     if main is not None:
@@ -310,7 +310,7 @@ class MonitorIntentTest(unittest.TestCase):
     def test_omarchy_lua_bootstrap_and_a_static_preferred_rule_are_read_without_execution(self):
         rec = lua(fixture(), {}, BOOTSTRAP_LUA + 'require("hypr.monitors")\n')
         rec["files"][f"{HOME}/.config/hypr/monitors.lua"] = {
-            "text": '-- hl.monitor { output="USB-1", mode="2560x1440" }\nhl.monitor { output="", mode="preferred", scale=omarchy_monitor_scale }\n'}
+            "text": '-- hl.monitor { output="USB-1", mode="2560x1440" }\nhl.monitor { output="", mode="preferred", scale=sigmaos_monitor_scale }\n'}
         result, _ = run(rec)
         self.assertEqual(result["status"], "pass")
 
@@ -565,7 +565,7 @@ class LiteralLuaRulesTest(unittest.TestCase):
                      'local _ = wide or require("hypr.modes")\n',
                      'for _, m in ipairs(list) do require("hypr.modes") end\n',
                      OPTIONAL + 'require_optional.module("hypr.modes")\n',
-                     'require_optional.module("hypr.keys")\n',  # not bound to Omarchy's helper here
+                     'require_optional.module("hypr.keys")\n',  # not bound to SigmaOS's helper here
                      'dofile("/home/tester/.config/hypr/modes.lua")\n',
                      'package.path = somewhere .. package.path\n'):
             with self.subTest(main=main):
@@ -580,25 +580,25 @@ class LiteralLuaRulesTest(unittest.TestCase):
         rec = lua(self.lower(), {".config/hypr/keys.lua": 'hl.bind("SUPER", "Q", "killactive")\n',
                                  f"{OMARCHY}/default/hypr/require_optional.lua": HELPER_OPTIONAL},
                   DEFAULT_LUA + OPTIONAL + 'if _G.bindings ~= false then\n  require("hypr.keys")\nend\n'
-                  + 'require_optional.module("omarchy.current.theme.hyprland")\n')
+                  + 'require_optional.module("sigmaos.current.theme.hyprland")\n')
         self.assertEqual(run(rec)[0]["status"], "fail")
 
     def test_omarchy_loaders_resolve_statically(self):
-        state = f"{HOME}/.local/state/omarchy/toggles/hypr"
+        state = f"{HOME}/.local/state/sigmaos/toggles/hypr"
         files = {
-            f"{OMARCHY}/default/hypr/omarchy.lua": 'local require_optional = require("default.hypr.require_optional")\nrequire("default.hypr.toggles")\n'
-                                                   'require_optional.module("omarchy.current.theme.hyprland")\n',
+            f"{OMARCHY}/default/hypr/sigmaos.lua": 'local require_optional = require("default.hypr.require_optional")\nrequire("default.hypr.toggles")\n'
+                                                   'require_optional.module("sigmaos.current.theme.hyprland")\n',
             f"{OMARCHY}/default/hypr/require_optional.lua": HELPER_OPTIONAL,
             f"{OMARCHY}/default/hypr/require_all.lua": HELPER_ALL,
             f"{OMARCHY}/default/hypr/paths.lua": HELPER_PATHS,
             f"{OMARCHY}/default/hypr/toggles.lua": 'local paths = require("default.hypr.paths")\nlocal require_all = require("default.hypr.require_all")\n'
-                                                   'local toggles_dir = paths.state_home .. "/omarchy/toggles/hypr"\n'
+                                                   'local toggles_dir = paths.state_home .. "/sigmaos/toggles/hypr"\n'
                                                    'package.path = toggles_dir .. "/?.lua;" .. package.path\n'
                                                    'require_all.files(toggles_dir, nil, { reload = true, exclude = { ["legacy"] = true } })\n',
             f"{state}/flags.lua": "hl.config({ general = { gaps_in = 0 } })\n",
             f"{state}/legacy.lua": 'hl.monitor { output="USB-1", mode="2560x1440" }\n',
         }
-        main = BOOTSTRAP_LUA + 'require("default.hypr.omarchy")\nrequire("hypr.monitors")\n'
+        main = BOOTSTRAP_LUA + 'require("default.hypr.sigmaos")\nrequire("hypr.monitors")\n'
         rec = lua(self.lower(), {**files, ".config/hypr/monitors.lua": 'hl.monitor { output="", mode="preferred", scale=s }\n'}, main)
         rec["dirs"][state] = ["flags.lua", "legacy.lua", "notes.txt"]
         result, _ = run(rec)
@@ -612,11 +612,11 @@ class LiteralLuaRulesTest(unittest.TestCase):
         self.assert_unknown(rec)
 
     def test_a_conditional_theme_with_monitor_rules_is_unknown(self):
-        rec = lua(self.lower(), {".config/omarchy/current/theme/hyprland.lua": 'hl.monitor { output="USB-1", mode="preferred" }\n'},
-                  DEFAULT_LUA + OPTIONAL + 'require_optional.module("omarchy.current.theme.hyprland")\n')
+        rec = lua(self.lower(), {".config/sigmaos/current/theme/hyprland.lua": 'hl.monitor { output="USB-1", mode="preferred" }\n'},
+                  DEFAULT_LUA + OPTIONAL + 'require_optional.module("sigmaos.current.theme.hyprland")\n')
         rec["files"][f"{OMARCHY}/default/hypr/require_optional.lua"] = {"text": HELPER_OPTIONAL}
         self.assert_unknown(rec)
-        rec["files"].pop(f"{HOME}/.config/omarchy/current/theme/hyprland.lua")
+        rec["files"].pop(f"{HOME}/.config/sigmaos/current/theme/hyprland.lua")
         self.assertEqual(run(rec)[0]["status"], "fail")  # a missing optional theme is harmless
 
     def test_a_statement_that_branches_across_lines_is_conditional(self):
@@ -835,10 +835,10 @@ class LiteralLuaRulesTest(unittest.TestCase):
             with self.subTest(config=config):
                 result, _ = run(self.lower_conf(config))
                 self.assertEqual(result["status"], "skip")
-        # Omarchy's own: a noerror directive, ## in a comment line, a glob over a missing directory
+        # SigmaOS's own: a noerror directive, ## in a comment line, a glob over a missing directory
         rec = self.lower_conf("# hyprlang noerror true\n# type # as ## here\n" + DEFAULT
-                              + f"source = {HOME}/.local/state/omarchy/toggles/hypr/*.conf\n# hyprlang noerror false\n")
-        rec["dirs"][f"{HOME}/.local/state/omarchy/toggles/hypr"] = None
+                              + f"source = {HOME}/.local/state/sigmaos/toggles/hypr/*.conf\n# hyprlang noerror false\n")
+        rec["dirs"][f"{HOME}/.local/state/sigmaos/toggles/hypr"] = None
         self.assertEqual(run(rec)[0]["status"], "fail")
         # quoted text naming monitorv2 in another key is just text
         result, _ = run(self.lower_conf(DEFAULT + 'exec = echo "monitorv2 { output = USB-1 mode = 2560x1440 }"\n'))

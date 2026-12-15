@@ -9,11 +9,11 @@ derives the start threshold from it (charging restarts at 75% under an 80%
 limit); the SMC takes only 80 or 100. Writing it needs root:
 `sudo -n sh -c SET_SCRIPT sh 80`.
 
-Saved limit (power.charge-limit-kept, omarchy-mac's integration): omarchy-mac's
-`omarchy battery charge limit` (omarchy-battery-charge-limit) shows the limit,
+Saved limit (power.charge-limit-kept, sigmaos-mac's integration): sigmaos-mac's
+`sigmaos battery charge limit` (sigmaos-battery-charge-limit) shows the limit,
 sets 80 and saves it to /etc/udev/macsmc-battery.conf, and 100 clears it; its
-udev rule (94-omarchy-mac-battery-charge-limit.rules) runs
-/usr/lib/omarchy-mac/battery-charge-limit-restore as the battery appears at
+udev rule (94-sigmaos-mac-battery-charge-limit.rules) runs
+/usr/lib/sigmaos-mac/battery-charge-limit-restore as the battery appears at
 boot, to put the saved limit back. It passes when the command, the rule and
 the helper are installed, the command reads the limit sysfs has, and both
 settings stick, with 80 saved for the next boot. Nothing is rebooted, so the
@@ -83,9 +83,9 @@ END = f"{SMC_BATTERY}/charge_control_end_threshold"
 START = f"{SMC_BATTERY}/charge_control_start_threshold"
 SAVED = "/etc/udev/macsmc-battery.conf"
 SAVED_KEY = "CHARGE_CONTROL_END_THRESHOLD"
-COMMAND = "omarchy-battery-charge-limit"
-RULE = "/usr/lib/udev/rules.d/94-omarchy-mac-battery-charge-limit.rules"
-HELPER = "/usr/lib/omarchy-mac/battery-charge-limit-restore"
+COMMAND = "sigmaos-battery-charge-limit"
+RULE = "/usr/lib/udev/rules.d/94-sigmaos-mac-battery-charge-limit.rules"
+HELPER = "/usr/lib/sigmaos-mac/battery-charge-limit-restore"
 LIMIT, FULL = 80, 100
 RESTARTS_AT = {LIMIT: 75, FULL: 100}  # the start threshold the driver derives from each end threshold
 NO_SAVED = "none"
@@ -144,7 +144,7 @@ DRAIN_WARNING = (
     "Battery drain while asleep (optional, about ten minutes): when you answer y, close the lid (the run waits up to "
     f"{sleep.CLOSE_SECONDS} s for it), leave it closed for ten minutes (a timer helps), then open it; keep the charger out. "
     "The run waits here with the lid closed and carries on once it opens. "
-    "If it doesn't carry on after the lid opens, run omarchy-m-test again: it resumes here."
+    "If it doesn't carry on after the lid opens, run sigmaos-m-test again: it resumes here."
 )
 DRAIN_QUESTION = "Measure the battery drain over ten minutes asleep now?"
 DRAIN_SKIPPED = "Battery drain while asleep: skipped ({why})."
@@ -245,9 +245,9 @@ def command_argv(limit: int) -> list[str]:
 
 
 def charge_limit(ctx: Context, battery: str) -> tuple[dict, dict]:
-    """Set and clear the charge limit through sysfs and through omarchy-mac's command, then put it back."""
-    omarchy = ctx.system is None or ctx.system.is_omarchy
-    kept_skip = None if omarchy else f"reference run on {ctx.system.distro}: Omarchy integration isn't checked"  # type: ignore[union-attr]
+    """Set and clear the charge limit through sysfs and through sigmaos-mac's command, then put it back."""
+    sigmaos = ctx.system is None or ctx.system.is_sigmaos
+    kept_skip = None if sigmaos else f"reference run on {ctx.system.distro}: SigmaOS integration isn't checked"  # type: ignore[union-attr]
     if battery != SMC_BATTERY_NAME:
         why = f"skipped: the battery isn't the Apple SMC's ({SMC_BATTERY_NAME})"
         return _result(CHARGE_LIMIT, "skip", [why]), _result(CHARGE_LIMIT_KEPT, "skip", [why])
@@ -311,12 +311,12 @@ def _why(done) -> str:
 
 
 def _installed(ctx: Context, end: int) -> tuple[list[str], list[str], bool]:
-    """What of omarchy-mac's charge limit is installed: (evidence, problems, whether all of it is)."""
+    """What of sigmaos-mac's charge limit is installed: (evidence, problems, whether all of it is)."""
     evidence, problems = [], []
     status = ctx.host.run([COMMAND])
     command = status.returncode != 127
     if not command:
-        problems.append(f"{COMMAND} isn't installed (omarchy-mac's `omarchy battery charge limit`)")
+        problems.append(f"{COMMAND} isn't installed (sigmaos-mac's `sigmaos battery charge limit`)")
     else:
         shown = re.search(r"Charge limit: (\d+)%", status.stdout)
         if status.returncode != 0 or shown is None:
@@ -327,23 +327,23 @@ def _installed(ctx: Context, end: int) -> tuple[list[str], list[str], bool]:
             evidence.append(f"`{COMMAND}` shows {shown.group(1)}%, as the SMC has")
     rule, helper = _exists(ctx, RULE), _exists(ctx, HELPER)
     if rule and helper:
-        evidence.append("omarchy-mac's udev rule and helper that restore a saved limit at boot are installed")
+        evidence.append("sigmaos-mac's udev rule and helper that restore a saved limit at boot are installed")
     else:
         missing = [path for path, there in ((RULE, rule), (HELPER, helper)) if not there]
-        problems.append(f"nothing of omarchy-mac's restores a saved limit at boot ({', '.join(missing)} missing)")
+        problems.append(f"nothing of sigmaos-mac's restores a saved limit at boot ({', '.join(missing)} missing)")
     return evidence, problems, command and rule and helper
 
 
 def _through_command(ctx: Context) -> tuple[list[str], list[str]]:
-    """Set 80 and clear it with omarchy-mac's command: each has to stick, and 80 has to be saved. (evidence, problems)"""
+    """Set 80 and clear it with sigmaos-mac's command: each has to stick, and 80 has to be saved. (evidence, problems)"""
     evidence, problems = [], []
     for limit in (LIMIT, FULL):
         done = ctx.host.run(command_argv(limit))
         if done.returncode != 0:
-            problems.append(f"`omarchy battery charge limit {limit}` failed ({_why(done)})")
+            problems.append(f"`sigmaos battery charge limit {limit}` failed ({_why(done)})")
             continue
         end, start = _limits(ctx)
-        line = f"`omarchy battery charge limit {limit}`: the SMC reads back {_describe(end, start)}"
+        line = f"`sigmaos battery charge limit {limit}`: the SMC reads back {_describe(end, start)}"
         if end != limit:
             problems.append(f"{limit}% didn't stick")
         if limit == LIMIT:

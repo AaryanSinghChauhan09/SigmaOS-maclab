@@ -149,10 +149,10 @@ module ApplicationHelper
     parts = [ link_to(build.label, reports_path(build: build.words), class: "build-id", title: build.words) ]
     parts << link_to("set page", candidate_path(build.candidate_set)) if long && build.candidate_set && CandidateSet.names.include?(build.candidate_set)
     parts << "runtime #{build.id}" if long && build.candidate_set
-    parts << tag.span(safe_join([ "set ", candidate_link(build.set) ]), title: "matched by its omarchy package") if build.matched_set
+    parts << tag.span(safe_join([ "set ", candidate_link(build.set) ]), title: "matched by its sigmaos package") if build.matched_set
     if long
       parts << "linux-aurora #{build.kernel}" if build.kernel
-      parts << "omarchy-mac-boot #{build.boot}" if build.boot
+      parts << "sigmaos-mac-boot #{build.boot}" if build.boot
       parts << "built #{build.built}" if build.built
       parts << "tester #{report.tool_version}" if report.tool_version
     end

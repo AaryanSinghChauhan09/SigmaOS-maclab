@@ -15,7 +15,7 @@ from the recording:
   the lid watch, the system log, the links,      the Sleep section's lid steps (sleep.py), as the
   Hyprland's monitors, logind, the boot id       fixtures below give them
   macsmc-battery's status and charge limit,      the Power section (power.py): the SMC's thresholds,
-  the saved limit, omarchy-mac's command,        asahi-scripts saving every change to the saved file
+  the saved limit, sigmaos-mac's command,        asahi-scripts saving every change to the saved file
   the idle samples and battery readings          as its path unit does, and the fixtures below
 
 Tests assert on the model's state at the end (was everything put back?) and
@@ -31,9 +31,9 @@ import os
 from dataclasses import dataclass, field
 from typing import Any
 
-from omarchy_m_test import changes, network, power, sleep, system
-from omarchy_m_test.host import CommandResult
-from omarchy_m_test.recording import RecordedHost
+from sigmaos_m_test import changes, network, power, sleep, system
+from sigmaos_m_test.host import CommandResult
+from sigmaos_m_test.recording import RecordedHost
 from tests.desktop import command, recording, with_home
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -49,7 +49,7 @@ RECONNECT = changes.reconnect_argv(CONNECTION)
 WATCH = network.watch_argv(changes.WifiLink(WLAN, CONNECTION, 5240))
 
 # What the join watch prints after a driver reload (hundredths of a second since the driver loaded).
-# A good first join, as omarchy-mac's check saw it with the fix on the M2 Max
+# A good first join, as sigmaos-mac's check saw it with the fix on the M2 Max
 # (operations/asahi-brcmfmac-6ghz-73/logs/after-auto.txt: 5240 MHz, an address 2.6 s after the reload;
 # the association time isn't in that log and is reconstructed).
 GOOD_JOIN = "up 212\naddress 260\nfreq 5240\nconnection same\n"
@@ -116,7 +116,7 @@ GOOD_CLAMSHELL_WATCH = watch(
 GOOD_CLAMSHELL_JOURNAL = journal(("lid-closed", CLAMSHELL_AT + 3.6), ("lid-opened", CLAMSHELL_AT + 14.6))
 BEFORE_CLAMSHELL = links(CLAMSHELL_AT)
 
-# The recorded lid-sleep failure: the M2 Max on 2026-09-26 (omarchy-mac issue 77, the corpus's lid.log) with a
+# The recorded lid-sleep failure: the M2 Max on 2026-09-26 (sigmaos-mac issue 77, the corpus's lid.log) with a
 # USB-C display (DRM connector USB-2) and Thunderbolt networking to another Mac. Hyprland turned eDP-1 off and
 # kept USB-2 on, but logind wasn't Docked (it doesn't count connector type USB) and suspended: PM: suspend entry
 # (s2idle) at 10:54:03.84, awake again when the lid opened at 10:54:35; thunderbolt0 stayed down after resume

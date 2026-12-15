@@ -14,15 +14,15 @@ import os
 import re
 import unittest
 
-from omarchy_m_test import privacy
-from omarchy_m_test.app import main
-from omarchy_m_test.recording import ENDED, RECORDED_SOURCES, RecordedHost, RecordingHost
+from sigmaos_m_test import privacy
+from sigmaos_m_test.app import main
+from sigmaos_m_test.recording import ENDED, RECORDED_SOURCES, RecordedHost, RecordingHost
 from tests.corpus import MACHINES, forbidden, raw_host, raw_recording, seeded_recording_path
 from tests.schema_validator import errors
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCHEMA_DIR = os.path.join(os.path.dirname(os.path.dirname(HERE)), "schema")
-REPORT_FILE = "omarchy-m-test-report.json"
+REPORT_FILE = "sigmaos-m-test-report.json"
 RECORDING_FILE = "m.json"
 ENTER = ""
 
@@ -73,7 +73,7 @@ DEVICE_SERIALS = {
     ("lsusb", "-v", "-s", "1:2"): ("  iSerial                 3 201405280001\n", ("201405280001",)),
     ("boltctl", "list"): (" ● OWC Thunderbolt 3 Dock\n   ├─ uuid:          d6010000-0082-8718-a3c4-8c2b4e3f5a91\n"
                           '   └─ "unique_id": "0082871a3c48c2b4"\n', ("d6010000-0082-8718-a3c4-8c2b4e3f5a91", "0082871a3c48c2b4")),
-    ("bluetoothctl", "devices"): ("Device 7C:C1:80:12:34:56 AirPods Pro\nController F0:C0:7B:98:E6:D4 omarchy [default]\n",
+    ("bluetoothctl", "devices"): ("Device 7C:C1:80:12:34:56 AirPods Pro\nController F0:C0:7B:98:E6:D4 sigmaos [default]\n",
                                   ("7C:C1:80:12:34:56", "F0:C0:7B:98:E6:D4")),
     ("pw-dump",): ('    "node.name": "bluez_output.7C_C1_80_12_34_56.1",\n    "api.bluez5.path": "/org/bluez/hci0/dev_7C_C1_80_12_34_56",\n',
                    ("7C_C1_80_12_34_56",)),
@@ -190,7 +190,7 @@ class RecordModeTest(unittest.TestCase):
                 saved = json.loads(recorded.written[RECORDING_FILE])
                 if "HOME" in saved.get("env", {}):
                     # Record mode never checkpoints; a replay does, and finds no earlier run's checkpoint.
-                    saved["files"][f"{saved['env']['HOME']}/.local/state/omarchy-m-test/checkpoint.json"] = None
+                    saved["files"][f"{saved['env']['HOME']}/.local/state/sigmaos-m-test/checkpoint.json"] = None
                 replay = RecordedHost(saved, answers=[ENTER, ENDED])
                 status = main(["--dry-run"], replay)
 
@@ -215,7 +215,7 @@ class RecordModeTest(unittest.TestCase):
         kernel = outputs[("journalctl", "--dmesg", "--boot=0", "--no-pager")]
         self.assertIn("kernel: Machine model: Apple MacBook Pro (16-inch, M2 Max, 2023)", kernel)
         self.assertIn("brcmfmac", kernel)
-        first_boot = outputs[("journalctl", "--unit=omarchy-provision-hardware.service", "--output=short-iso", "--no-pager")]
+        first_boot = outputs[("journalctl", "--unit=sigmaos-provision-hardware.service", "--output=short-iso", "--no-pager")]
         self.assertIn("Deferred hardware step failed: install/hardware/vulkan.sh", first_boot)
         wifi = outputs[("journalctl", "--boot=0", "--unit=NetworkManager.service", "--unit=iwd.service", "--output=short-precise", "--no-pager")]
         self.assertIn("Activation: starting connection '<ssid>'", wifi)

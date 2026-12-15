@@ -14,7 +14,7 @@ import (
 
 // The prefilled GitHub issue a Maintainer opens from a failure or a gap,
 // translated from the old site's issue_prefill_test.rb: on omacom/linux
-// (Asahi hardware, Aurora additions) or omacom/omarchy-mac (Omarchy
+// (Asahi hardware, Aurora additions) or omacom/omarchy-mac (SigmaOS
 // integration). The lab only builds the link; it never calls GitHub.
 
 // issuesLab is a lab with a Maintainer signed in and reports the test stores.
@@ -92,8 +92,8 @@ func TestAFailingChecksIssueGoesToItsLayersProjectWithTheReportTheMacAndTheEvide
 		t.Errorf("the issue: %s %q", repo, title)
 	}
 	for _, want := range []string{"Report: " + labAddress + "/reports/" + id, "Apple MacBook Pro (16-inch, M2 Max, 2023), M2 Max (t6021, board j416c)",
-		"- Kernel: 7.1.12-2-2-ARCH, linux-aurora 7.1.12.aurora2-2", "- Expected: aurora supported, omarchy supported",
-		"```text\n2026-09-26T08:37:37+10:00 <hostname> omarchy-provision-hardware", "- Feature: First-boot hardware setup (`first-boot-hardware-setup`), Omarchy integration layer",
+		"- Kernel: 7.1.12-2-2-ARCH, linux-aurora 7.1.12.aurora2-2", "- Expected: aurora supported, sigmaos supported",
+		"```text\n2026-09-26T08:37:37+10:00 <hostname> sigmaos-provision-hardware", "- Feature: First-boot hardware setup (`first-boot-hardware-setup`), SigmaOS integration layer",
 		"- Stack: converged 4.0.0-alpha", "From " + labHost + ", feature catalogue v"} {
 		if !strings.Contains(body, want) {
 			t.Errorf("the body lacks %q:\n%s", want, body)

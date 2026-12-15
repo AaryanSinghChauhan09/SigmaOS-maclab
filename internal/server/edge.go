@@ -5,7 +5,7 @@ package server
 // and the headers every answer carries.
 //
 //   - Config.PublicURL is the Lab address, the one URL people and Macs use,
-//     such as https://lab.omarchy-mac.org. Every link labd builds names it,
+//     such as https://lab.sigmaos-mac.org. Every link labd builds names it,
 //     whichever listener a request came in on. Its path, if it has one, is
 //     labd's prefix: labd serves everything under it, and a request outside
 //     it gets 404. Without a Lab address labd is a lab under development: it
@@ -145,7 +145,7 @@ func ParsePublicURL(raw string) (*url.URL, error) {
 func ParseAlias(raw string) (string, error) {
 	h := strings.TrimSuffix(strings.ToLower(strings.TrimSpace(raw)), ".")
 	if !reHostName.MatchString(h) || !strings.Contains(h, ".") {
-		return "", fmt.Errorf("--alias %q: give a host name alone, such as maclab.omarchy.org", raw)
+		return "", fmt.Errorf("--alias %q: give a host name alone, such as maclab.sigmaos.org", raw)
 	}
 	return h, nil
 }
@@ -272,14 +272,14 @@ func (s *Server) edge(h http.Handler) http.Handler {
 			case name == otherName:
 				hdr.Set("Content-Security-Policy", "sandbox; default-src 'none'")
 				if lab := s.labAddress(); lab != "" {
-					httpErr(w, http.StatusMisdirectedRequest, "refused: Omarchy Mac Lab is at %s and does not answer as %s", lab, hostName(r.Host))
+					httpErr(w, http.StatusMisdirectedRequest, "refused: SigmaOS Mac Lab is at %s and does not answer as %s", lab, hostName(r.Host))
 				} else {
 					httpErr(w, http.StatusMisdirectedRequest, "refused: this labd was given no Lab address (--public-url), so it serves nothing through the tunnel's socket")
 				}
 				return
 			case name == aliasName && api:
 				hdr.Set("Content-Security-Policy", "sandbox; default-src 'none'")
-				httpErr(w, http.StatusMisdirectedRequest, "Omarchy Mac Lab is at %s: use that address", s.labAddress())
+				httpErr(w, http.StatusMisdirectedRequest, "SigmaOS Mac Lab is at %s: use that address", s.labAddress())
 				return
 			case name == aliasName:
 				to := s.cfg.PublicURL.Scheme + "://" + s.cfg.PublicURL.Host + r.URL.EscapedPath()

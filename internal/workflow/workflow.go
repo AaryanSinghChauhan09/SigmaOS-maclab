@@ -884,7 +884,7 @@ func matchSubmitted(want, got api.JobSpec) error {
 	}
 	for i, t := range want.Tests {
 		actual := got.Tests[i]
-		if t.Builtin == "omarchy-m-test" {
+		if t.Builtin == "sigmaos-m-test" {
 			t.GUI = true
 			if t.TimeoutSec == 0 {
 				t.TimeoutSec = 900
@@ -896,11 +896,11 @@ func matchSubmitted(want, got api.JobSpec) error {
 	}
 	if len(got.Tests) > len(want.Tests) {
 		extra := got.Tests[len(want.Tests)]
-		if !reflect.DeepEqual(extra, api.TestSpec{Name: "omarchy-m-test", Builtin: "omarchy-m-test", GUI: true, TimeoutSec: 900}) {
+		if !reflect.DeepEqual(extra, api.TestSpec{Name: "sigmaos-m-test", Builtin: "sigmaos-m-test", GUI: true, TimeoutSec: 900}) {
 			return errors.New("unexpected server-added test")
 		}
 		for _, t := range want.Tests {
-			if t.Builtin == "omarchy-m-test" {
+			if t.Builtin == "sigmaos-m-test" {
 				return errors.New("duplicate OMT")
 			}
 		}

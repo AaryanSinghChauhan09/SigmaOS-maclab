@@ -14,11 +14,11 @@ import json
 import re
 import unittest
 
-from omarchy_m_test import sleep
-from omarchy_m_test.app import main
-from omarchy_m_test.recording import ENDED, EOF
-from omarchy_m_test.safety import refusal
-from omarchy_m_test.host import LONG_RUNNING, CommandResult
+from sigmaos_m_test import sleep
+from sigmaos_m_test.app import main
+from sigmaos_m_test.recording import ENDED, EOF
+from sigmaos_m_test.safety import refusal
+from sigmaos_m_test.host import LONG_RUNNING, CommandResult
 from tests.desktop import CHECKPOINT, TERMINAL, omarchy_desktop
 from tests.live_mac import (
     AWAKE_AGAIN, BEFORE_CLAMSHELL, BEFORE_FAILED_CLAMSHELL, BEFORE_SUSPEND, CATALOGUE_PATH, CLAMSHELL_AT, FAILED_AFTER,
@@ -161,7 +161,7 @@ class SuspendTest(unittest.TestCase):
         rec = live_recording()
         catalogue = json.loads(rec["files"][CATALOGUE_PATH]["text"])
         clamshell = next(f for f in catalogue["features"] if f["id"] == "clamshell")
-        clamshell["models"]["j416c"] = {"omarchy": {"status": "absent"}}
+        clamshell["models"]["j416c"] = {"sigmaos": {"status": "absent"}}
         rec["files"][CATALOGUE_PATH] = {"text": json.dumps(catalogue)}
 
         host = sleep_run([], rec=rec)
@@ -183,7 +183,7 @@ class ClamshellTest(unittest.TestCase):
         host, result = self.clamshell(recorded_failure())
 
         self.assertEqual((result["kind"], result["status"], result["classification"]["outcome"]), ("automatic", "fail", "fails"))
-        self.assertEqual((result["classification"]["feature"], result["classification"]["layer"]), ("clamshell", "omarchy"))
+        self.assertEqual((result["classification"]["feature"], result["classification"]["layer"]), ("clamshell", "sigmaos"))
         self.assertEqual(result["evidence"], [
             "before: eDP-1 on, USB-2 on",
             "logind: Docked=no, HandleLidSwitch=suspend, HandleLidSwitchDocked=ignore",
@@ -303,7 +303,7 @@ class ClamshellTest(unittest.TestCase):
 # -- at the terminal: the lid wait's countdown, and the wait after waking up ---------------------
 
 def at_the_terminal(answers, state: MacState) -> LiveMac:
-    """The Sleep section at an Omarchy terminal: gum confirms (0 yes, 1 no) after the disclaimer and the picker."""
+    """The Sleep section at an SigmaOS terminal: gum confirms (0 yes, 1 no) after the disclaimer and the picker."""
     host = LiveMac(omarchy_desktop(live_recording()), state=state, terminal_size=TERMINAL,
                    answers=[ENTER, CommandResult(0, "Sleep\n", ""), *(CommandResult(code, "", "") for code in answers), ENDED])
     main(ARGS, host, sections=(SECTIONS["sleep"],))
@@ -444,7 +444,7 @@ class CheckpointTest(unittest.TestCase):
     def stopped(self, answers, state: MacState) -> str:
         first = Stopped(live_recording(), state=state, answers=[ENTER, *answers])
         self.assertEqual(main(ARGS, first, sections=(SECTIONS["sleep"],)), 130)
-        self.assertIn("Run omarchy-m-test again to resume", first.output)
+        self.assertIn("Run sigmaos-m-test again to resume", first.output)
         saved = json.loads(first.written[CHECKPOINT])
         self.assertIn("step", saved["shared"]["progress"]["sleep"])
         return first.written[CHECKPOINT]

@@ -7,15 +7,15 @@ import (
 )
 
 // Build is the build a run is on, derived from what its report records, the
-// way omarchy-m-test derives it (cli/omarchy_m_test/system.py, build_words):
+// way sigmaos-m-test derives it (cli/sigmaos_m_test/system.py, build_words):
 //
-//	ID       the Omarchy runtime's commit (7 characters, from the omarchy
+//	ID       the SigmaOS runtime's commit (7 characters, from the sigmaos
 //	         package's ".g<commit>") and its build stamp (the pkgrel suffix the
 //	         candidate-set lane gives every package of one build, "-1.2026092602"),
 //	         e.g. "f60e1ba.2026092602"; a release package's own version when it
 //	         has neither
 //	Kernel   the linux-aurora version, less the build's stamp
-//	Boot     the omarchy-mac-boot version, less the build's stamp
+//	Boot     the sigmaos-mac-boot version, less the build's stamp
 //
 // An image that names its candidate set is labelled by the set, with the
 // runtime build, when the image was built and its package set digest after
@@ -30,13 +30,13 @@ type Build struct {
 	Image       []ImageFact
 	ToolVersion string
 
-	omarchy string
+	sigmaos string
 }
 
 // ImageFact is one line of an image's record.
 type ImageFact struct{ Key, Value string }
 
-var runtimePackages = []string{"omarchy", "omarchy-settings", "omarchy-dev"}
+var runtimePackages = []string{"sigmaos", "sigmaos-settings", "sigmaos-dev"}
 
 // imageKeys are system.image's keys in the order the CLI reads them.
 var imageKeys = []string{"format", "platform", "candidate_set", "candidate_source_commit", "builder_commit", "builder_tree_clean",
@@ -116,14 +116,14 @@ func NewBuild(packages map[string]string, candidateSet string, image []ImageFact
 		}
 		return image[i].Key < image[j].Key
 	})
-	b := &Build{CandidateSet: candidateSet, Image: image, ToolVersion: toolVersion, omarchy: packages["omarchy"]}
+	b := &Build{CandidateSet: candidateSet, Image: image, ToolVersion: toolVersion, sigmaos: packages["sigmaos"]}
 	for _, name := range runtimePackages {
 		if version := packages[name]; version != "" {
 			b.Commit = first(commitOf(version), 7)
 			break
 		}
 	}
-	versioned := append(append([]string(nil), runtimePackages...), "omarchy-mac")
+	versioned := append(append([]string(nil), runtimePackages...), "sigmaos-mac")
 	for _, name := range versioned {
 		if found := reStamp.FindStringSubmatch(packages[name]); found != nil {
 			b.Stamp = found[1]
@@ -143,7 +143,7 @@ func NewBuild(packages map[string]string, candidateSet string, image []ImageFact
 			}
 		}
 	}
-	b.Kernel, b.Boot = b.unstamped(packages["linux-aurora"]), b.unstamped(packages["omarchy-mac-boot"])
+	b.Kernel, b.Boot = b.unstamped(packages["linux-aurora"]), b.unstamped(packages["sigmaos-mac-boot"])
 	return b
 }
 
@@ -175,9 +175,9 @@ func (b *Build) Label() string {
 func (b *Build) Built() string { return b.fact("built") }
 
 // Words is "f60e1ba.2026092602 (linux-aurora 7.1.12.aurora2-11,
-// omarchy-mac-boot 20260926-1)", or on an image naming its set
+// sigmaos-mac-boot 20260926-1)", or on an image naming its set
 // "apple-test-f22c43fb7903-20260928 (runtime f22c43f.…, linux-aurora …,
-// omarchy-mac-boot …, built …)": the CLI shows the same. It is also what two
+// sigmaos-mac-boot …, built …)": the CLI shows the same. It is also what two
 // runs share when they're on the same build.
 func (b *Build) Words() string {
 	var extras []string
@@ -188,7 +188,7 @@ func (b *Build) Words() string {
 		extras = append(extras, "linux-aurora "+b.Kernel)
 	}
 	if b.Boot != "" {
-		extras = append(extras, "omarchy-mac-boot "+b.Boot)
+		extras = append(extras, "sigmaos-mac-boot "+b.Boot)
 	}
 	if built := b.Built(); built != "" {
 		extras = append(extras, "built "+built)
@@ -221,14 +221,14 @@ func (b *Build) ImageWords() string {
 	return strings.Join(parts, ", ")
 }
 
-// MatchedSet is the known candidate set built with this omarchy package,
+// MatchedSet is the known candidate set built with this sigmaos package,
 // when the image doesn't name its set: matched, shown, but never counted
 // towards the set's promotion.
 func (b *Build) MatchedSet() string {
 	if b.CandidateSet != "" {
 		return ""
 	}
-	return knownSetFor(b.omarchy)
+	return knownSetFor(b.sigmaos)
 }
 
 // Set is the candidate set the build is on, named by its image or matched by its packages.

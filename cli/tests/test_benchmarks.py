@@ -25,9 +25,9 @@ import os
 import sys
 import unittest
 
-from omarchy_m_test import engines, benchmarks
-from omarchy_m_test.app import main
-from omarchy_m_test.sections import APPLE
+from sigmaos_m_test import engines, benchmarks
+from sigmaos_m_test.app import main
+from sigmaos_m_test.sections import APPLE
 from tests.desktop import command, recording
 from tests.live_mac import CATALOGUE_PATH, LiveMac, MacState, live_recording
 from tests.schema_validator import errors
@@ -35,15 +35,15 @@ from tests.schema_validator import errors
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCHEMA_DIR = os.path.join(os.path.dirname(os.path.dirname(HERE)), "schema")
 GOLDEN = os.path.join(SCHEMA_DIR, "golden", "benchmarks", "m2-max-converged.json")
-REPORT_FILE = "omarchy-m-test-report.json"
+REPORT_FILE = "sigmaos-m-test-report.json"
 ENTER = ""
 ARGS = ["--dry-run", "--catalogue", CATALOGUE_PATH]
 BENCHMARKS = tuple(section for section in APPLE if section.id == "benchmarks")
 TOOLS = {"glmark2", "vkmark", "ffmpeg"}
 RUNTIME = "/run/user/1000"
 
-TEMP = "/tmp/omarchy-m-test-bench.K3v9Qm2x"
-MAKE_TEMP = ["mktemp", "-d", "/tmp/omarchy-m-test-bench.XXXXXXXX"]
+TEMP = "/tmp/sigmaos-m-test-bench.K3v9Qm2x"
+MAKE_TEMP = ["mktemp", "-d", "/tmp/sigmaos-m-test-bench.XXXXXXXX"]
 REMOVE_TEMP = ["rm", "-rf", "--", TEMP]
 
 with open(os.path.join(SCHEMA_DIR, "report-v1.schema.json"), encoding="utf-8") as f:

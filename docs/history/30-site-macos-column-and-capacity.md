@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-Parent spec: maralcbr/omarchy-m-testing#63
+Parent spec: maralcbr/sigmaos-m-testing#63
 
 - [x] Benchmark page gains a macOS column from `catalogue/macos-reference/`, with the conditions shown; GL and Vulkan show none
 - [x] `benchmark.storage` rows split by model, stack and capacity; "no macOS reference at this capacity" when it doesn't match

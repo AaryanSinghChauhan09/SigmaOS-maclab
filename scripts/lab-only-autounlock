@@ -1,5 +1,5 @@
 #!/bin/bash
-# lab-only-autounlock: let a lab-only Omarchy Mac with an encrypted root boot without the disk
+# lab-only-autounlock: let a lab-only SigmaOS Mac with an encrypted root boot without the disk
 # passphrase, so lab-agent can reboot it unattended. For Lab-owned Macs, fresh lab-only installs
 # with nothing personal on them, and a lab-only install a Volunteer lends the lab with their
 # explicit agreement. See docs/encrypted-macs.md.
@@ -22,7 +22,7 @@
 # had the Mac while it was enabled may have kept: the volume key never changes.
 #
 # The volume is the one rd.luks.name= or rd.luks.uuid= on this boot's command line names. In the
-# boot where an Omarchy Mac encrypts its root in place there is none: then it is /'s volume in
+# boot where an SigmaOS Mac encrypts its root in place there is none: then it is /'s volume in
 # /etc/crypttab, which the command line the next boot gets must name with rd.luks.name=.
 set -euo pipefail
 export LC_ALL=C
@@ -30,7 +30,7 @@ export LC_ALL=C
 PROG=lab-only-autounlock
 DROPIN=/etc/mkinitcpio.conf.d/99-lab-only-autounlock.conf
 KEYDIR=/etc/cryptsetup-keys.d
-STATE=/boot/omarchy/encrypt.state # Omarchy Mac: the owner's and recovery key slots
+STATE=/boot/sigmaos/encrypt.state # SigmaOS Mac: the owner's and recovery key slots
 LIMINE=/etc/default/limine
 GRUB=/etc/default/grub
 CRYPTTAB=/etc/crypttab.initramfs
@@ -142,8 +142,8 @@ crypttab_devices() {
 
 # Sets UUID, VOLUME and VOLUME_FROM (cmdline or crypttab): the LUKS volume / is on, as the systemd
 # initramfs unlocks it. Normally from the one rd.luks.name= or rd.luks.uuid= this boot had. The
-# boot in which an Omarchy Mac encrypts its root in place has none: the initramfs opened the new
-# volume itself, with the command line from before. omarchy-mac-encrypt has then written
+# boot in which an SigmaOS Mac encrypts its root in place has none: the initramfs opened the new
+# volume itself, with the command line from before. sigmaos-mac-encrypt has then written
 # /etc/crypttab and put rd.luks.name=<uuid>=root in the command line the next boot gets. So
 # without rd.luks.* this boot, the volume comes from crypttab, and CMDFILE's command line, where
 # the key's rd.luks.key= goes, must name the same volume: the initramfs reads only rd.luks.*,
@@ -189,16 +189,16 @@ check_layout() {
 	grep -qx sd-encrypt <<<"$hooks" || die "the initramfs has no sd-encrypt hook"
 	! grep -qx encrypt <<<"$hooks" || die "the initramfs uses the busybox encrypt hook, which reads neither rd.luks.key nor $KEYDIR"
 
-	# Where the kernel command line comes from. On an Omarchy Mac (the omarchy-mac tools are
-	# there), omarchy-mac-limine-cmdline derives Limine's KERNEL_CMDLINE from GRUB_CMDLINE_LINUX in
+	# Where the kernel command line comes from. On an SigmaOS Mac (the sigmaos-mac tools are
+	# there), sigmaos-mac-limine-cmdline derives Limine's KERNEL_CMDLINE from GRUB_CMDLINE_LINUX in
 	# /etc/default/grub at every rebuild: an edit to /etc/default/limine never reaches limine.conf.
 	[[ -r $LIMINE ]] || die "no $LIMINE: this handles Limine with UKIs only"
-	if command -v omarchy-mac-limine-cmdline >/dev/null || command -v omarchy-mac-boot-update >/dev/null; then
-		command -v omarchy-mac-limine-cmdline >/dev/null && command -v omarchy-mac-boot-update >/dev/null ||
-			die "this looks like an Omarchy Mac, but omarchy-mac-limine-cmdline or omarchy-mac-boot-update is missing; not guessing where the kernel command line comes from"
-		[[ -f $GRUB ]] || die "this is an Omarchy Mac, but there is no $GRUB: omarchy-mac-limine-cmdline takes the kernel command line from GRUB_CMDLINE_LINUX there, and an edit to $LIMINE wouldn't reach limine.conf. Put GRUB_CMDLINE_LINUX back (see omarchy-mac-limine-cmdline), then run this again"
-		omarchy-mac-limine-active || die "this Mac doesn't boot Limine (omarchy-mac-limine-active); this handles Limine with UKIs only"
-		MODE=omarchy-mac CMDFILE=$GRUB CMDLINE_RE='^GRUB_CMDLINE_LINUX=' REBUILD=omarchy-mac-boot-update
+	if command -v sigmaos-mac-limine-cmdline >/dev/null || command -v sigmaos-mac-boot-update >/dev/null; then
+		command -v sigmaos-mac-limine-cmdline >/dev/null && command -v sigmaos-mac-boot-update >/dev/null ||
+			die "this looks like an SigmaOS Mac, but sigmaos-mac-limine-cmdline or sigmaos-mac-boot-update is missing; not guessing where the kernel command line comes from"
+		[[ -f $GRUB ]] || die "this is an SigmaOS Mac, but there is no $GRUB: sigmaos-mac-limine-cmdline takes the kernel command line from GRUB_CMDLINE_LINUX there, and an edit to $LIMINE wouldn't reach limine.conf. Put GRUB_CMDLINE_LINUX back (see sigmaos-mac-limine-cmdline), then run this again"
+		sigmaos-mac-limine-active || die "this Mac doesn't boot Limine (sigmaos-mac-limine-active); this handles Limine with UKIs only"
+		MODE=sigmaos-mac CMDFILE=$GRUB CMDLINE_RE='^GRUB_CMDLINE_LINUX=' REBUILD=sigmaos-mac-boot-update
 	else
 		command -v limine-update >/dev/null || die "no limine-update to rebuild the boot images"
 		grep -qE '^KERNEL_CMDLINE\[default\]\+?=' "$LIMINE" || die "$LIMINE has no KERNEL_CMDLINE[default] line to add rd.luks.key to"
@@ -526,7 +526,7 @@ refuse_menu() {
 	menu_refusals "$(menu_report pre)"
 	(( ${#REFUSALS[@]} )) || return 0
 	for r in "${REFUSALS[@]:1}"; do printf '%s: also NOT UNATTENDED: %s\n' "$PROG" "$r" >&2; done
-	die "${REFUSALS[0]}. $REBUILD rebuilds only ${UKI_NAME}_*.efi in $ESP/EFI/Linux and their entries, so enable can't fix this: remove that entry from $LIMINE_CONF (or rebuild its image with $KEY in its initramfs and $TOKEN on its cmdline), and keep default_entry on the Omarchy entry; then run enable again. Nothing changed"
+	die "${REFUSALS[0]}. $REBUILD rebuilds only ${UKI_NAME}_*.efi in $ESP/EFI/Linux and their entries, so enable can't fix this: remove that entry from $LIMINE_CONF (or rebuild its image with $KEY in its initramfs and $TOKEN on its cmdline), and keep default_entry on the SigmaOS entry; then run enable again. Nothing changed"
 }
 
 all_images_keyed() {
@@ -579,7 +579,7 @@ check_cmdfile() {
 	if [[ $1 == add ]] && cmdfile_has_token; then return 0; fi
 	if [[ $1 == remove ]] && ! cmdfile_has_token; then return 0; fi
 	lines=$(grep -E "$CMDLINE_RE" "$CMDFILE" || true)
-	if [[ $1 == add && -z $lines && $MODE != omarchy-mac ]]; then
+	if [[ $1 == add && -z $lines && $MODE != sigmaos-mac ]]; then
 		die "$CMDFILE has no command line to add to; nothing changed"
 	fi
 	if [[ -n $lines ]] && grep -vE '^[^"]*="[^"]*"[[:space:]]*$' <<<"$lines" >/dev/null; then
@@ -689,7 +689,7 @@ edit_cmdline() {
 	if [[ $1 == add ]] && cmdfile_has_token; then return 0; fi
 	if [[ $1 == remove ]] && ! cmdfile_has_token; then return 0; fi
 	if [[ $1 == add ]] && ! grep -qE "$CMDLINE_RE" "$CMDFILE"; then
-		[[ $MODE == omarchy-mac ]] || die "$CMDFILE has no command line to add to"
+		[[ $MODE == sigmaos-mac ]] || die "$CMDFILE has no command line to add to"
 	fi
 	if grep -E "$CMDLINE_RE" "$CMDFILE" | grep -vE '^[^"]*="[^"]*"[[:space:]]*$' >/dev/null; then
 		die "$CMDFILE has a command line that isn't one plain double-quoted value; $1 \"$TOKEN\" there by hand"
@@ -697,7 +697,7 @@ edit_cmdline() {
 	backup "$CMDFILE"
 	tmp=$(mktemp "$CMDFILE.XXXXXX")
 	# Through the environment, not awk -v, which would eat the backslashes in the regex.
-	RE=$CMDLINE_RE TOK=$TOKEN OP=$1 MAC=$([[ $MODE == omarchy-mac ]] && echo 1 || true) awk '
+	RE=$CMDLINE_RE TOK=$TOKEN OP=$1 MAC=$([[ $MODE == sigmaos-mac ]] && echo 1 || true) awk '
 		BEGIN { re = ENVIRON["RE"]; tok = ENVIRON["TOK"]; op = ENVIRON["OP"]; mac = ENVIRON["MAC"] }
 		NR == FNR { if ($0 ~ re) last = FNR; next }
 		$0 ~ re && (op == "add" ? FNR == last : index($0, tok) > 0) {

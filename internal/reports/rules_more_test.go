@@ -22,7 +22,7 @@ func TestARefusalIsAnsweredAsTheOldSiteAnsweredIt(t *testing.T) {
 	_, refusal := upload(t, put(golden(t, "m2-max-image2"), "made.up", "checks", 0, "id"))
 
 	body, _ := json.Marshal(refusal)
-	want := `{"error":"The report has checks this site doesn't know (feature catalogue v19). Update omarchy-m-test (curl -fsSL http://www.example.com/install | bash) and run it again.","details":["unknown check id made.up"]}`
+	want := `{"error":"The report has checks this site doesn't know (feature catalogue v19). Update sigmaos-m-test (curl -fsSL http://www.example.com/install | bash) and run it again.","details":["unknown check id made.up"]}`
 	if string(body) != want {
 		t.Errorf("answer %s\nwant   %s", body, want)
 	}
@@ -33,7 +33,7 @@ func TestAReportInAnOutdatedSchemaIsRefusedWithAnUpgradeMessage(t *testing.T) {
 		judged, refusal := upload(t, put(golden(t, "m2-max-image2"), bigInteger(t, version), "schema_version"))
 
 		refused(t, refusal, judged, 422, "This report uses report schema v"+version+", which is outdated: the site accepts v1. "+
-			"Update omarchy-m-test (curl -fsSL http://www.example.com/install | bash) and run it again.", "schema_version "+version+" is older than 1")
+			"Update sigmaos-m-test (curl -fsSL http://www.example.com/install | bash) and run it again.", "schema_version "+version+" is older than 1")
 	}
 }
 
@@ -143,7 +143,7 @@ func TestTheCatalogue(t *testing.T) {
 	for _, feature := range c.TestedFeatures() {
 		id, _ := feature.Get("id")
 		layer, _ := feature.Get("layer")
-		at := map[string]int{"asahi": 0, "aurora": 1, "omarchy": 2}[layer.(string)]
+		at := map[string]int{"asahi": 0, "aurora": 1, "sigmaos": 2}[layer.(string)]
 		if at < last || len(c.ChecksFor(id.(string))) == 0 {
 			t.Errorf("%s is out of place among the tested features", id)
 		}

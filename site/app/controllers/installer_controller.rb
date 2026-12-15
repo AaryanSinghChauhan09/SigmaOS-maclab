@@ -1,4 +1,4 @@
-# Serves the one-line installer (curl -fsSL https://omarchy-m-testing.org/install | bash)
+# Serves the one-line installer (curl -fsSL https://sigmaos-m-testing.org/install | bash)
 # from ../installer/install.sh, or INSTALLER_PATH when the site is deployed
 # without the rest of the repo. Not ApplicationController: curl isn't a browser.
 class InstallerController < ActionController::Base

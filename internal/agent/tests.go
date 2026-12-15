@@ -100,7 +100,7 @@ func (l *Linux) RunTest(ctx context.Context, job string, t api.TestSpec, fetch F
 	defer cancel()
 
 	// Where the lab is and the release key this lab-agent pins: the
-	// omarchy-m-test builtin installs the test tool from the lab's install
+	// sigmaos-m-test builtin installs the test tool from the lab's install
 	// line.
 	lab := []string{"MACLAB_SERVER=" + l.Server, "MACLAB_RELEASE_KEY=" + cmp.Or(l.ReleaseKey, ReleaseKey)}
 	env := append(os.Environ(), "MACLAB_OUT="+outDir, "MACLAB_JOB="+job, "MACLAB_TEST="+t.Name)

@@ -60,7 +60,7 @@ func parityGate(t *testing.T, env ...string) (said string, status int, calls []s
 // tables Rails has just made: before it, nothing the gate starts can reach
 // the database and make the three tables again from the committed SQL.
 func TestTheParityGateReadsRailsTablesBeforeAnythingMakesThemAgain(t *testing.T) {
-	said, status, calls := parityGate(t, "LAB_TEST_POSTGRES=postgres://localhost/omarchy_m_testing_test", "LAB_TEST_POSTGRES_SCHEMA=rails")
+	said, status, calls := parityGate(t, "LAB_TEST_POSTGRES=postgres://localhost/sigmaos_m_testing_test", "LAB_TEST_POSTGRES_SCHEMA=rails")
 	if status != 0 || !strings.Contains(said, "parity gate: GREEN") {
 		t.Fatalf("with everything passing: exit %d\n%s", status, said)
 	}
@@ -101,7 +101,7 @@ func TestTheParityGateSaysWhichDatabaseToName(t *testing.T) {
 	if status != 2 || !strings.Contains(said, "NOT JUDGED") {
 		t.Fatalf("with no database named: exit %d\n%s", status, said)
 	}
-	if !strings.Contains(said, "LAB_TEST_POSTGRES naming the database Rails prepared (omarchy_m_testing_test") {
+	if !strings.Contains(said, "LAB_TEST_POSTGRES naming the database Rails prepared (sigmaos_m_testing_test") {
 		t.Errorf("the gate does not say which database to name:\n%s", said)
 	}
 	for _, call := range calls {

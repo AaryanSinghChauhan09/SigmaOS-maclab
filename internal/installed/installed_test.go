@@ -37,14 +37,14 @@ func fixture(t *testing.T) (*Manifest, map[string]string, *InstallerEntry, func(
 	m.Kernel.Release, m.Kernel.VmlinuzSHA256 = krel, vml
 	m.Kernel.PayloadManifest, m.Kernel.PayloadManifestSHA256, m.Kernel.PayloadCount = "payload/x", SHA256([]byte(payload)), 4
 	m.Kernel.RegeneratedOnMac = []string{"modules.dep"}
-	m.M1n1.BinSHA256, m.M1n1.Version = m1n1, "v1.6.1-omarchy.aurora12"
+	m.M1n1.BinSHA256, m.M1n1.Version = m1n1, "v1.6.1-sigmaos.aurora12"
 	if err := m.Validate([]byte(payload)); err != nil {
 		t.Fatal(err)
 	}
 	pl, _ := ParsePayload([]byte(payload))
-	path := "boot():/EFI/Linux/omarchy_linux-aurora.efi#" + ukiB2
+	path := "boot():/EFI/Linux/sigmaos_linux-aurora.efi#" + ukiB2
 	lines := []string{"  //linux-aurora", "  protocol: efi", "  path: " + path, "  cmdline: " + strings.Join(installerTokens, " ")}
-	entry := Entry{Found: true, Name: "Omarchy / linux-aurora", Protocol: "efi", Path: path,
+	entry := Entry{Found: true, Name: "SigmaOS / linux-aurora", Protocol: "efi", Path: path,
 		CmdlineTokens: installerTokens, EntryLines: lines, EntrySHA256: EntryDigest(lines), UKISHA256: uki, UKIBlake2b: ukiB2,
 		UKISections: map[string]Section{".linux": {SHA256: vml}, ".initrd": {SHA256: ird}, ".cmdline": {SHA256: "c"}, ".uname": {SHA256: "u", Text: krel}}}
 	e := &InstallerEntry{Schema: "maclab.installer-entry/1", Device: "mac", Release: "12.0", Entry: entry}
@@ -56,7 +56,7 @@ func fixture(t *testing.T) (*Manifest, map[string]string, *InstallerEntry, func(
 			"installer_entry": entry,
 			"boot_bin": map[string]any{"sha256": boot, "parts": map[string]any{"m1n1_sha256": m1n1, "dtb_shas": []string{dtb1, dtb2}, "dtb_count": 2,
 				"board_dtb_sha256": dtb1, "board_dtb_count": 1, "uboot_gz_sha256": ubt, "trailer": ""}},
-			"dt": map[string]any{"board": "apple,a", "live_stage2_version": "v1.6.1-omarchy.aurora12"}}
+			"dt": map[string]any{"board": "apple,a", "live_stage2_version": "v1.6.1-sigmaos.aurora12"}}
 	}
 	return m, pl, e, obs
 }
@@ -103,7 +103,7 @@ func TestCompareBeforeIgnoresRunningKernel(t *testing.T) {
 	_, _, _, obs := fixture(t)
 	o := obs(PhaseBefore, "j1", "old", "root=UUID=x rw asahi.m3_backend=runtime")
 	o["running"].(map[string]any)["uname_r"] = "7.1.12-labf08d2b6f-049a"
-	o["dt"].(map[string]any)["live_stage2_version"] = "v1.6.1-omarchy.aurora7"
+	o["dt"].(map[string]any)["live_stage2_version"] = "v1.6.1-sigmaos.aurora7"
 	if id := compare(t, PhaseBefore, o, nil); id.Verdict != "MATCH" {
 		t.Fatalf("before on the old kernel: %s %v", id.Verdict, id.Mismatches)
 	}

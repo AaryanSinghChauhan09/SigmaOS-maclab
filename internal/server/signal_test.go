@@ -106,7 +106,7 @@ func (f *fakeSignalCLI) requests() []rpcRequest {
 
 func TestTheSenderAsksSignalCLIForItsAccountAndSendsToTheGroup(t *testing.T) {
 	f := newFakeSignalCLI(t)
-	text := "ada made the Lab token \"läptop 💻\", which never expires.\nMacs: https://lab.omarchy-mac.org/macs"
+	text := "ada made the Lab token \"läptop 💻\", which never expires.\nMacs: https://lab.sigmaos-mac.org/macs"
 	if err := NewSignalSender(f.socket).Send(context.Background(), testLabGroup, text); err != nil {
 		t.Fatal(err)
 	}

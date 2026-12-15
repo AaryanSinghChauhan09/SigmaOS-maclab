@@ -63,7 +63,7 @@ device-differences.md}. Contract: CONTRACT.md. This file wins where they differ.
   keep default; record default must stay byte-identical through install.
 
 ### install (phases; each phase = one bounded pacman transaction)
-- Phase order: every candidate except the boot package (omarchy-mac-boot) first, then the boot package alone.
+- Phase order: every candidate except the boot package (sigmaos-mac-boot) first, then the boot package alone.
 - Before phase N: ESP free >= reserve + PEAK; db.lck absent; writers still masked.
 - Local-only config: exact preamble + leading [options] block of /etc/pacman.conf, no repo sections/Includes,
   SigLevel unchanged. `pacman --config C -U --print --print-format 'BT2\t%n\t%v\t%l' -- FILES` must list exactly
@@ -83,7 +83,7 @@ device-differences.md}. Contract: CONTRACT.md. This file wins where they differ.
   the transaction (e.g. M3 Eryk UKI), services the transaction enabled/started (diff vs capture).
 
 ### rollback (only on the known-good kernel, untagged boot, writers masked)
-- Stop units the transaction started that were not active at capture (e.g. omarchy-mac-efi-vars.service).
+- Stop units the transaction started that were not active at capture (e.g. sigmaos-mac-efi-vars.service).
 - Remove our .keep-local-kernel marker (receipt match). If the running kernel tree is now unowned and an
   original archive will own it again: rename it to /usr/lib/modules/.bt2-hold-<run8>-<krel> (no copy).
 - Phase order reversed: boot package first (`pacman -R` if absent at capture, else -U original), then the rest

@@ -16,7 +16,7 @@ import (
 )
 
 // Translated from the old site's tests of what its pages count:
-// site/test/models/matrix_cell_test.rb, omarchy_release_test.rb, and the
+// site/test/models/matrix_cell_test.rb, sigmaos_release_test.rb, and the
 // counting behind matrix_test.rb, model_results_test.rb, mac_lineup_test.rb,
 // filters_test.rb, build_identity_test.rb, answered_by_default_test.rb and
 // regressions_test.rb. The pages themselves are internal/server's to test.
@@ -357,7 +357,7 @@ func (s summaries) upload(outcome, kernel, release, machine, stack string) *Repo
 	doc := goldenWith(s.t, "m2-max-image2", "display.backlight", outcome)
 	at(doc, "machine").(*Object).set("kernel", kernel)
 	at(doc, "system").(*Object).set("stack", stack)
-	setPackage(s.t, doc, "omarchy", release)
+	setPackage(s.t, doc, "sigmaos", release)
 	setPackage(s.t, doc, "linux-aurora", kernel)
 	return s.add(doc, machine)
 }
@@ -559,7 +559,7 @@ func TestAFailureIsARegressionOnlyAfterAVerifiedPassOnTheSameModelAndStack(t *te
 
 	s = newShelf(t)
 	pass := s.add(golden(t, "m2-max-image2"), "verified:t")
-	failing = s.add(setPackage(t, fails(), "omarchy", "4.1.0-1"), "a")
+	failing = s.add(setPackage(t, fails(), "sigmaos", "4.1.0-1"), "a")
 	p = s.published()
 	if state(p, failing) != "regression" || p.Run(failing.PublicID).RegressedFrom("gpu").PublicID != pass.PublicID {
 		t.Errorf("after a Verified pass, on another version: %q", state(p, failing))
@@ -630,7 +630,7 @@ func TestTwoMachinesAgreeingOnARegressionColourTheCell(t *testing.T) {
 	s := newShelf(t)
 	s.add(golden(t, "m2-max-image2"), "verified:t")
 	for _, machine := range []string{"a", "b"} {
-		s.add(setPackage(t, goldenWith(t, "m2-max-image2", "gpu.driver", "fails", "gpu.vulkan", "fails"), "omarchy", "4.1.0-1"), machine)
+		s.add(setPackage(t, goldenWith(t, "m2-max-image2", "gpu.driver", "fails", "gpu.vulkan", "fails"), "sigmaos", "4.1.0-1"), machine)
 	}
 	m := s.published().Matrix(ByRelease, nil)
 	gpu := rowOf(t, m, m2, "converged", "4.1.0").Cell("gpu")
@@ -844,8 +844,8 @@ func TestTheMatrixHasARowPerBuildFiltersToOneAndCanMergeAReleasesBuilds(t *testi
 	}
 	sort.Strings(m2Builds)
 	// The M2 Max's runtime with a kernel installed by hand is its own row.
-	if want := []string{"1937418.362376005140001 (linux-aurora 7.1.12.aurora2-10, omarchy-mac-boot 20260926-1)",
-		"1937418.362376005140001 (linux-aurora 7.1.12.aurora2-10.90, omarchy-mac-boot 20260926-1)"}; !reflect.DeepEqual(m2Builds, want) {
+	if want := []string{"1937418.362376005140001 (linux-aurora 7.1.12.aurora2-10, sigmaos-mac-boot 20260926-1)",
+		"1937418.362376005140001 (linux-aurora 7.1.12.aurora2-10.90, sigmaos-mac-boot 20260926-1)"}; !reflect.DeepEqual(m2Builds, want) {
 		t.Errorf("the M2 Max's builds: %q", m2Builds)
 	}
 	if rows := m.RowsForBoard("j613"); len(rows) != 1 || rows[0].Configuration.BuildID != m3Build {
@@ -890,7 +890,7 @@ func TestARunOnAnImageNamingItsSetIsLabelledByTheSet(t *testing.T) {
 	s.add(imageRun(t, nil), "a")
 	p := s.published()
 	build := p.Runs()[0].Build()
-	words := set + " (runtime 1937418.362376005140001, linux-aurora 7.1.12.aurora2-10, omarchy-mac-boot 20260926-1, built 2026-09-28T03:04:05Z, package set abababababab)"
+	words := set + " (runtime 1937418.362376005140001, linux-aurora 7.1.12.aurora2-10, sigmaos-mac-boot 20260926-1, built 2026-09-28T03:04:05Z, package set abababababab)"
 	if build.Words() != words || build.Label() != set || build.SetSource() != "image" || !p.NamesSet(set) {
 		t.Errorf("words %q, label %q, source %q", build.Words(), build.Label(), build.SetSource())
 	}

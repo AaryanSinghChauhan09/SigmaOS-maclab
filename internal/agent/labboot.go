@@ -199,7 +199,7 @@ const (
 // again, and five starts in a second fail it on start-limit-hit.
 func labBootDeadlineUnit() string {
 	return `[Unit]
-Description=Omarchy Mac Lab: reboot a Lab boot that misses its deadline
+Description=SigmaOS Mac Lab: reboot a Lab boot that misses its deadline
 DefaultDependencies=no
 After=local-fs.target
 Conflicts=shutdown.target

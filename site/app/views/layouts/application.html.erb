@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title><%= [content_for(:title), "omarchy-m-testing"].compact.join(" · ") %></title>
+    <title><%= [content_for(:title), "sigmaos-m-testing"].compact.join(" · ") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="What works on each Apple Silicon Mac under Omarchy, tested by omarchy-m-test.">
+    <meta name="description" content="What works on each Apple Silicon Mac under SigmaOS, tested by sigmaos-m-test.">
     <meta name="theme-color" content="#1a1b26">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="omarchy-m-testing">
+    <meta name="application-name" content="sigmaos-m-testing">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -26,8 +26,8 @@
   <body>
     <header class="site-header">
       <a class="brand" href="<%= root_path %>">
-        <%= image_tag "omarchy-logo.svg", alt: "", class: "brand-logo", width: 24, height: 24 %>
-        <span class="brand-name">omarchy<span class="brand-suffix">-m-testing</span></span>
+        <%= image_tag "sigmaos-logo.svg", alt: "", class: "brand-logo", width: 24, height: 24 %>
+        <span class="brand-name">sigmaos<span class="brand-suffix">-m-testing</span></span>
       </a>
       <nav class="site-nav" aria-label="Site">
         <%= nav_link "Matrix", matrix_path %>
@@ -55,9 +55,9 @@
     <footer class="site-footer">
       <p>
         Published data: <a href="<%= data_path %>">CC0</a>.
-        <a href="https://github.com/maralcbr/omarchy-m-testing">Source</a>.
+        <a href="https://github.com/maralcbr/sigmaos-m-testing">Source</a>.
       </p>
-      <p class="dim">The Omarchy name and logo belong to the Omarchy project and are used with permission. JetBrains Mono is under the SIL Open Font License.</p>
+      <p class="dim">The SigmaOS name and logo belong to the SigmaOS project and are used with permission. JetBrains Mono is under the SIL Open Font License.</p>
     </footer>
   </body>
 </html>

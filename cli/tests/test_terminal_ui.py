@@ -1,6 +1,6 @@
 """Seam A: the terminal UI, the section list and skipping.
 
-A run at a terminal (the recorded host is given one) looks like Omarchy: the
+A run at a terminal (the recorded host is given one) looks like SigmaOS: the
 installed logo in the theme's green, plain bold section titles over a rule, gum
 prompts, the live feed. Off a terminal it is plain text.
 """
@@ -12,11 +12,11 @@ import os
 import re
 import unittest
 
-from omarchy_m_test.app import main
-from omarchy_m_test.host import CommandResult, HttpResponse, Terminal
-from omarchy_m_test.recording import ENDED, INTERRUPT
-from omarchy_m_test.sections import APPLE
-from omarchy_m_test.ui import BOLD, FEED_PREFIX, RESET, RULE, Progress, Ui, progress_of
+from sigmaos_m_test.app import main
+from sigmaos_m_test.host import CommandResult, HttpResponse, Terminal
+from sigmaos_m_test.recording import ENDED, INTERRUPT
+from sigmaos_m_test.sections import APPLE
+from sigmaos_m_test.ui import BOLD, FEED_PREFIX, RESET, RULE, Progress, Ui, progress_of
 from tests.desktop import (
     ACCENT_RGB, FEED_SECTIONS, GUM_UNANSWERED, OFFERED_OVER_SSH, TITLES, UNANSWERED, UNANSWERED_AT_A_TERMINAL, GREEN_RGB, GREY_RGB, LOGO, TERMINAL, TOKYO_GREEN_RGB,
     bare_desktop, command, host, omarchy_desktop, recording,
@@ -25,7 +25,7 @@ from tests.schema_validator import errors
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCHEMA_DIR = os.path.join(os.path.dirname(os.path.dirname(HERE)), "schema")
-REPORT_FILE = "omarchy-m-test-report.json"
+REPORT_FILE = "sigmaos-m-test-report.json"
 ENTER = ""
 ALL_KEPT = CommandResult(0, TITLES, "")
 UPLOAD_NO = CommandResult(1, "", "")
@@ -67,13 +67,13 @@ class ProgressTest(unittest.TestCase):
 
 
 class OmarchyLookTest(unittest.TestCase):
-    def run_omarchy(self, env=None, answers=(ENTER, ALL_KEPT, *GUM_UNANSWERED, UPLOAD_NO), **kwargs):
+    def run_sigmaos(self, env=None, answers=(ENTER, ALL_KEPT, *GUM_UNANSWERED, UPLOAD_NO), **kwargs):
         mac = host(omarchy_desktop(recording(), env), answers=answers, terminal=TERMINAL, **kwargs)
         status = main([], mac)
         return status, mac
 
     def test_the_logo_is_the_installed_one_centred_in_the_themes_green_after_a_cleared_screen(self):
-        status, mac = self.run_omarchy()
+        status, mac = self.run_sigmaos()
 
         self.assertEqual(status, 0)
         first = mac.transcript[0][1]
@@ -84,7 +84,7 @@ class OmarchyLookTest(unittest.TestCase):
         self.assertIn(" " * left + LOGO.splitlines()[1], logo_event)
 
     def test_section_titles_are_plain_bold_text_in_the_themes_accent_over_a_rule(self):
-        status, mac = self.run_omarchy()
+        status, mac = self.run_sigmaos()
 
         left = " " * ((TERMINAL.width - max(len(line) for line in LOGO.splitlines())) // 2)
         shows = [e[1] for e in mac.transcript if e[0] == "show"]
@@ -95,7 +95,7 @@ class OmarchyLookTest(unittest.TestCase):
         self.assertFalse(any(argv[:1] == ["omarchy-ascii"] for argv in mac.commands_run))
 
     def test_each_section_starts_with_where_the_run_is_and_the_bar_stays_under_the_live_feed(self):
-        status, mac = self.run_omarchy()
+        status, mac = self.run_sigmaos()
 
         self.assertEqual(status, 0)
         plain = [re.sub(r"\033\[[0-9;?]*[A-Za-z]", "", e[1]) for e in mac.transcript if e[0] == "show"]
@@ -114,7 +114,7 @@ class OmarchyLookTest(unittest.TestCase):
         self.assertIn(ACCENT_RGB, frames[-1].rsplit("\n", 1)[-1])
 
     def test_long_lines_wrap_inside_the_text_column_under_their_own_start(self):
-        status, mac = self.run_omarchy()
+        status, mac = self.run_sigmaos()
 
         left = (TERMINAL.width - max(len(line) for line in LOGO.splitlines())) // 2
         text = [e[1] for e in mac.transcript if e[0] == "show" and "Checks that need root" in e[1]][0]
@@ -133,7 +133,7 @@ class OmarchyLookTest(unittest.TestCase):
             self.assertLess(len(line), TERMINAL.width)
 
     def test_prompts_are_gum_with_omarchys_installer_styling(self):
-        status, mac = self.run_omarchy()
+        status, mac = self.run_sigmaos()
 
         prompts = [argv for argv, _ in ttys(mac)]
         choose, confirm = prompts[0], prompts[-1]
@@ -146,7 +146,7 @@ class OmarchyLookTest(unittest.TestCase):
         self.assertIn("--no-limit", choose)
         self.assertEqual(choose[choose.index("--selected") + 1], "*")
         self.assertEqual(choose[-len(OFFERED_OVER_SSH):], OFFERED_OVER_SSH)
-        self.assertEqual(confirm[:3], ["gum", "confirm", "Upload this report to https://lab.omarchy-mac.org? [Y/n]"])
+        self.assertEqual(confirm[:3], ["gum", "confirm", "Upload this report to https://lab.sigmaos-mac.org? [Y/n]"])
         self.assertNotIn("--default=false", confirm)
         self.assertIn("Not uploaded", mac.output)
         self.assertEqual(mac.written, {REPORT_FILE: GOLDEN})
@@ -169,7 +169,7 @@ class OmarchyLookTest(unittest.TestCase):
         self.assertTrue(seen["confirm"]["GUM_CONFIRM_PADDING"].startswith("0 0 0 "))
 
     def test_ctrl_c_in_a_gum_prompt_interrupts_the_run(self):
-        status, mac = self.run_omarchy(answers=[ENTER, CommandResult(130, "", "")])
+        status, mac = self.run_sigmaos(answers=[ENTER, CommandResult(130, "", "")])
 
         self.assertEqual(status, 130)
         self.assertIn("Interrupted", mac.output)
@@ -177,7 +177,7 @@ class OmarchyLookTest(unittest.TestCase):
 
     def test_the_report_is_the_same_as_off_a_terminal(self):
         created = HttpResponse(201, json.dumps({"report_url": "https://x/r/1", "deletion_url": "https://x/r/1/d"}))
-        status, mac = self.run_omarchy(answers=[ENTER, ALL_KEPT, *GUM_UNANSWERED, CommandResult(0, "", "")], responses=[created])
+        status, mac = self.run_sigmaos(answers=[ENTER, ALL_KEPT, *GUM_UNANSWERED, CommandResult(0, "", "")], responses=[created])
 
         self.assertEqual(status, 0)
         self.assertEqual(mac.posts[0].body, mac.written[REPORT_FILE])
@@ -251,8 +251,8 @@ class LiveFeedTest(unittest.TestCase):
         frames = [e[1] for e in mac.transcript if e[0] == "show" and "  → " in e[1]]
         self.assertTrue(frames)
         self.assertTrue(any("  → $ uname -r" in f for f in frames))
-        last = next(f for f in reversed(frames) if "  → $ journalctl --unit=omarchy-provision-hardware.service" in f)
-        self.assertIn("omarchy-provision-hardware", last.split("$ journalctl")[1])  # the command's own output
+        last = next(f for f in reversed(frames) if "  → $ journalctl --unit=sigmaos-provision-hardware.service" in f)
+        self.assertIn("sigmaos-provision-hardware", last.split("$ journalctl")[1])  # the command's own output
         # Long lines wrap inside the feed under a two-space hang, never past the terminal's edge.
         rows = [re.sub(r"\033\[[0-9;]*[A-Za-z]|\r", "", row) for row in frames[-1].split("\n")]
         self.assertTrue(any(row.lstrip().startswith("→   ") for row in rows), rows)

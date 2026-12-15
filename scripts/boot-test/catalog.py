@@ -34,7 +34,7 @@ def profile_shape(p):
  need(len(o['package_versions'])<=64 and len(o['absent_packages'])<=64 and len(set(o['absent_packages']))==len(o['absent_packages']) and all(type(n) is str and re.fullmatch('[A-Za-z0-9@_.+-]{1,128}',n) and type(v) is str and 0<len(v)<=200 for n,v in o['package_versions'].items()) and all(type(n) is str and re.fullmatch('[A-Za-z0-9@_.+-]{1,128}',n) for n in o['absent_packages']),'bounded explicit package presence policy')
  c=p['compiler'];pin_shape(c['source']);need(c['call'] in ('compile_oneshot','compile_device') and type(c['closure']) is list and len(c['closure'])<=512,'finite reviewed compiler')
  for pin in c['closure']:pin_shape(pin,64*1024**2)
- r=p['restore'];need(type(r['phase_order']) is list and r['phase_order'] and len(r['phase_order'])<=256 and len(set(r['phase_order']))==len(r['phase_order']) and r['final_kernel']==o['kernel'] and type(r['required_status']) is str and r['required_status'] and type(r['boot_package_must_be_absent']) is bool,'explicit final restoration contract');need(not r['boot_package_must_be_absent'] or 'omarchy-mac-boot' in o['absent_packages'],'boot package absent restore policy mismatch')
+ r=p['restore'];need(type(r['phase_order']) is list and r['phase_order'] and len(r['phase_order'])<=256 and len(set(r['phase_order']))==len(r['phase_order']) and r['final_kernel']==o['kernel'] and type(r['required_status']) is str and r['required_status'] and type(r['boot_package_must_be_absent']) is bool,'explicit final restoration contract');need(not r['boot_package_must_be_absent'] or 'sigmaos-mac-boot' in o['absent_packages'],'boot package absent restore policy mismatch')
  return p
 
 def load(catalog_pin,profile_id,device,execution=False):

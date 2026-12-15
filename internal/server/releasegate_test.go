@@ -304,7 +304,7 @@ func TestGateFlaky(t *testing.T) {
 }
 
 // Only plain runs open the gate: the known-good cmdline, the tests every job
-// on the Mac runs, and no omarchy-m-test allowances. A changed cmdline boots
+// on the Mac runs, and no sigmaos-m-test allowances. A changed cmdline boots
 // something a release doesn't, so that run counts neither way; a run that
 // tested less still fails the kernel when it failed.
 func TestGatePlainRuns(t *testing.T) {
@@ -316,7 +316,7 @@ func TestGatePlainRuns(t *testing.T) {
 		"m2air pass",         // e: plain
 		"m2pro pass",         // f: a verbose boot from the known-good cmdline is plain
 		"m3air pass",         // g: boot-health didn't run
-		"m3pro pass",         // h: omarchy-m-test didn't run, and every m3pro job runs it
+		"m3pro pass",         // h: sigmaos-m-test didn't run, and every m3pro job runs it
 		"m3pro pass",         // i: it did
 		"m2max pass",         // j: --cmdline-base default
 	)
@@ -347,7 +347,7 @@ func TestGatePlainRuns(t *testing.T) {
 		"m2":     {`jm2air-d: custom cmdline: --cmdline-strip "asahi.* apple_dcp.*"`},
 		"m2-pro": {`jm2max-j: custom cmdline: --cmdline-base "default"`},
 		"m3":     {"jm3air-g: tested less than a plain run: boot-health didn't run"},
-		"m3-pro": {"jm3pro-h: tested less than a plain run: omarchy-m-test didn't run"},
+		"m3-pro": {"jm3pro-h: tested less than a plain run: sigmaos-m-test didn't run"},
 	}
 	if !maps.EqualFunc(notCounted, wantNot, slices.Equal) {
 		t.Errorf("not counted %q,\nwant %q", notCounted, wantNot)
@@ -356,7 +356,7 @@ func TestGatePlainRuns(t *testing.T) {
 		t.Errorf("m1-pro: the failure with --omt-allow must count: %+v", run)
 	}
 	if run := r.Families[5].Runs[0]; run.Job != "jm3pro-i" {
-		t.Errorf("m3-pro: the run with omarchy-m-test decides: %+v", run)
+		t.Errorf("m3-pro: the run with sigmaos-m-test decides: %+v", run)
 	}
 	for _, s := range []string{"m1 untested (2 runs not counted)", "m3 untested (1 run not counted)"} {
 		if !strings.Contains(r.Summary, s) {
@@ -372,7 +372,7 @@ func TestGatePlainRuns(t *testing.T) {
 func TestGateRunnerFailures(t *testing.T) {
 	jobs := gateJobs("m1air tests_failed", "m1air pass", "m2air tests_failed", "m2air pass", "m3air tests_failed", "m3air pass",
 		"m1pro tests_failed", "m1pro pass", "m2pro tests_failed", "m2pro pass")
-	cant := api.TestResult{Name: omtTest, ExitCode: 126, Tail: "bash: /var/lib/maclab/jobs/j/test-omarchy-m-test.sh: Permission denied"}
+	cant := api.TestResult{Name: omtTest, ExitCode: 126, Tail: "bash: /var/lib/maclab/jobs/j/test-sigmaos-m-test.sh: Permission denied"}
 	jobs[0].Result.Tests = append(jobs[0].Result.Tests, cant)
 	jobs[2].Result.Tests = append(jobs[2].Result.Tests, cant, api.TestResult{Name: "gui-smoke", ExitCode: 1})
 	jobs[4].Result.Tests = append(jobs[4].Result.Tests, api.TestResult{Name: "gui-terminal", ExitCode: 127,
@@ -390,7 +390,7 @@ func TestGateRunnerFailures(t *testing.T) {
 		t.Fatalf("families %v, want %v", got, want)
 	}
 	nc := r.Families[0].NotCounted
-	if len(nc) != 1 || nc[0].Job != "jm1air-a" || nc[0].NotCounted != "test omarchy-m-test couldn't run (exit 126: bash couldn't open its script: Permission denied)" {
+	if len(nc) != 1 || nc[0].Job != "jm1air-a" || nc[0].NotCounted != "test sigmaos-m-test couldn't run (exit 126: bash couldn't open its script: Permission denied)" {
 		t.Fatalf("m1 not counted %+v", nc)
 	}
 }
@@ -405,8 +405,8 @@ func TestScriptUnopened(t *testing.T) {
 		tail string
 		want string
 	}{
-		{"omarchy-m-test", 126, "bash: " + dir + "test-omarchy-m-test.sh: Permission denied", "Permission denied"},
-		{"omt", 126, "bash: " + dir + "test-omt.sh: Permission denied\n", "Permission denied"}, // omarchy-m-test under another name
+		{"sigmaos-m-test", 126, "bash: " + dir + "test-sigmaos-m-test.sh: Permission denied", "Permission denied"},
+		{"omt", 126, "bash: " + dir + "test-omt.sh: Permission denied\n", "Permission denied"}, // sigmaos-m-test under another name
 		{"gui-smoke", 127, "bash: " + dir + "test-gui-smoke.sh: No such file or directory", "No such file or directory"},
 		{"gui-smoke", 126, "runuser: warning: cannot change directory to /home/sim\nbash: " + dir + "test-gui-smoke.sh: Permission denied", "Permission denied"},
 		// the test ran
@@ -431,7 +431,7 @@ func TestScriptUnopened(t *testing.T) {
 	}
 }
 
-// On a Mac that runs omarchy-m-test, a pass counts only once its run was
+// On a Mac that runs sigmaos-m-test, a pass counts only once its run was
 // compared with a known-good run: with no reference, nothing it found could
 // have regressed. A job from before labd recorded the reference job has it
 // in compared_to.
@@ -441,20 +441,20 @@ func TestGateNeedsOMTReference(t *testing.T) {
 		j.Spec.Tests = []api.TestSpec{omtSpec()}
 		j.Result.Tests = append(j.Result.Tests, api.TestResult{Name: omtTest, Passed: true})
 	}
-	none := "no known-good run of omarchy-m-test on this Mac yet (lab baseline makes one)"
+	none := "no known-good run of sigmaos-m-test on this Mac yet (lab baseline makes one)"
 	jobs[0].Result.OMT = &api.OMTResult{ComparedTo: none} // the newest m1air run: no reference
 	jobs[1].Result.OMT = &api.OMTResult{ComparedTo: "known-good run jbase on 7.1.12-good", BaselineJob: "jbase"}
 	jobs[2].Result.OMT = &api.OMTResult{ComparedTo: none}
 	jobs[3].Result.OMT = &api.OMTResult{ComparedTo: "known-good run jbase on 7.1.12-good"} // from before baseline_job
 	jobs[4].Result.OMT = nil
-	jobs[5].Result.OMT = &api.OMTResult{ComparedTo: none} // m1pro doesn't run omarchy-m-test
+	jobs[5].Result.OMT = &api.OMTResult{ComparedTo: none} // m1pro doesn't run sigmaos-m-test
 	omt := map[string]bool{"m1air": true, "m2air": true, "m3air": true, "m3pro": true}
 	r := rollUp(api.GateKernel{SHA256: "k"}, gateFleet(), jobs, familyIDs(), gateOpts{omt: omt})
 	want := map[string]string{"m1": "pass", "m1-pro": "pass", "m2": "untested", "m2-pro": "untested", "m3": "pass", "m3-pro": "untested"}
 	if got := gateResults(r); !maps.Equal(got, want) {
 		t.Fatalf("families %v, want %v", got, want)
 	}
-	noRef := "no OMT reference: omarchy-m-test had no known-good run on %s to compare with (lab baseline makes one)"
+	noRef := "no OMT reference: sigmaos-m-test had no known-good run on %s to compare with (lab baseline makes one)"
 	for _, c := range []struct {
 		fam  int
 		job  string
@@ -470,7 +470,7 @@ func TestGateNeedsOMTReference(t *testing.T) {
 	}
 }
 
-// omarchy-m-test is known by its builtin, whatever the job named it.
+// sigmaos-m-test is known by its builtin, whatever the job named it.
 func TestGateRenamedOMT(t *testing.T) {
 	jobs := gateJobs("m1air pass", "m2air pass", "m3air pass")
 	for _, j := range jobs[:2] {
@@ -478,7 +478,7 @@ func TestGateRenamedOMT(t *testing.T) {
 		j.Result.Tests = append(j.Result.Tests, api.TestResult{Name: "omt", Passed: true})
 		j.Result.OMT = &api.OMTResult{BaselineJob: "jbase"}
 	}
-	// a test named omarchy-m-test that isn't the builtin doesn't count for it
+	// a test named sigmaos-m-test that isn't the builtin doesn't count for it
 	jobs[1].Spec.Tests = append(jobs[1].Spec.Tests, api.TestSpec{Name: "boot-check", Builtin: "boot-health"})
 	jobs[1].Result.Tests = []api.TestResult{{Name: "boot-check", Passed: true}, {Name: "omt", Passed: true}}
 	jobs[2].Spec.Tests = []api.TestSpec{{Name: omtTest, Script: strings.Repeat("a", 64)}}
@@ -489,7 +489,7 @@ func TestGateRenamedOMT(t *testing.T) {
 	if got := gateResults(r); got["m1"] != "pass" || got["m2"] != "pass" || got["m3"] != "untested" {
 		t.Fatalf("families %v: %s", got, r.Summary)
 	}
-	if nc := r.Families[4].NotCounted; len(nc) != 1 || nc[0].NotCounted != "tested less than a plain run: omarchy-m-test didn't run" {
+	if nc := r.Families[4].NotCounted; len(nc) != 1 || nc[0].NotCounted != "tested less than a plain run: sigmaos-m-test didn't run" {
 		t.Fatalf("m3 not counted %+v", nc)
 	}
 }
@@ -501,8 +501,8 @@ func TestGateDeviceAtSubmit(t *testing.T) {
 	jobs := gateJobs(
 		"m1air pass",       // a: submitted when m1air was an M2 (the name went to another Mac since)
 		"m1mini pass",      // b: submitted when m1mini was a volunteer's
-		"m2air pass",       // c: submitted when m2air ran omarchy-m-test, which it didn't
-		"m3air pass",       // d: submitted before m3air ran omarchy-m-test, which it does now
+		"m2air pass",       // c: submitted when m2air ran sigmaos-m-test, which it didn't
+		"m3air pass",       // d: submitted before m3air ran sigmaos-m-test, which it does now
 		"m2pro pass",       // e: from before jobs recorded their Mac: m2pro as it is now
 		"m3pro pass",       // f: submitted when m3pro's family wasn't known
 		"old-m3 pass",      // g: a forgotten Mac, recorded as an M3 Pro
@@ -539,7 +539,7 @@ func TestGateDeviceAtSubmit(t *testing.T) {
 	}
 	wantNot := map[string][]string{
 		"m1":     {"jm1mini-b: a volunteer's Mac"},
-		"m2":     {"jm2air-c: tested less than a plain run: omarchy-m-test didn't run"},
+		"m2":     {"jm2air-c: tested less than a plain run: sigmaos-m-test didn't run"},
 		"m3-pro": {"jold-m3-g: device gone: labd no longer has old-m3 (lab forget)"},
 	}
 	if !maps.EqualFunc(notCounted, wantNot, slices.Equal) {
@@ -652,12 +652,12 @@ func TestGateRetryLink(t *testing.T) {
 // Volunteers' Macs run agents the lab doesn't control: the gate lists their
 // runs apart and counts them only when asked.
 func TestGateVolunteers(t *testing.T) {
-	fleet := append(gateFleet(), gateDev("naeem-omarchy", "t6031"), gateDev("visitor-air", "t8103"), gateDev("visitor-m4", "t8132"))
+	fleet := append(gateFleet(), gateDev("naeem-sigmaos", "t6031"), gateDev("visitor-air", "t8103"), gateDev("visitor-m4", "t8132"))
 	for i := range fleet[len(fleet)-3:] {
 		fleet[len(fleet)-3+i].Volunteer = true
 	}
 	jobs := gateJobs(
-		"naeem-omarchy pass", // m3-pro's only result
+		"naeem-sigmaos pass", // m3-pro's only result
 		"visitor-air panicked",
 		"visitor-air pass",
 		"m1air pass",
@@ -666,7 +666,7 @@ func TestGateVolunteers(t *testing.T) {
 	if got := gateResults(r); got["m1"] != "pass" || got["m3-pro"] != "untested" {
 		t.Fatalf("families %v", got)
 	}
-	if !slices.Equal(r.Volunteers, []string{"naeem-omarchy", "visitor-air", "visitor-m4"}) || r.VolunteersCounted ||
+	if !slices.Equal(r.Volunteers, []string{"naeem-sigmaos", "visitor-air", "visitor-m4"}) || r.VolunteersCounted ||
 		!slices.Contains(r.Unclassified, "visitor-m4") {
 		t.Fatalf("volunteers %v (counted %v), unclassified %v", r.Volunteers, r.VolunteersCounted, r.Unclassified)
 	}
@@ -679,14 +679,14 @@ func TestGateVolunteers(t *testing.T) {
 			t.Errorf("volunteer run %+v", run)
 		}
 	}
-	if m1.NotCounted[0].Result != api.GateFlaky || len(m3pro.NotCounted) != 1 || m3pro.NotCounted[0].Device != "naeem-omarchy" {
+	if m1.NotCounted[0].Result != api.GateFlaky || len(m3pro.NotCounted) != 1 || m3pro.NotCounted[0].Device != "naeem-sigmaos" {
 		t.Errorf("m1 not counted %+v, m3-pro %+v", m1.NotCounted, m3pro.NotCounted)
 	}
 	if r.Result != api.GateFail || r.Summary != "gate shut: m3-pro untested (1 run not counted)" {
 		t.Errorf("%s: %s", r.Result, r.Summary)
 	}
 	b, _ := json.Marshal(r)
-	for _, s := range []string{`"not_counted":[{"device":"naeem-omarchy"`, `"volunteer":true,"not_counted":"a volunteer's Mac"`, `"volunteers":["naeem-omarchy"`} {
+	for _, s := range []string{`"not_counted":[{"device":"naeem-sigmaos"`, `"volunteer":true,"not_counted":"a volunteer's Mac"`, `"volunteers":["naeem-sigmaos"`} {
 		if !strings.Contains(string(b), s) {
 			t.Errorf("record lacks %s: %s", s, b)
 		}
@@ -799,7 +799,7 @@ func TestGateEndpoint(t *testing.T) {
 	}
 
 	// What the Mac is now doesn't change how the job is judged: it became a
-	// volunteer's and started running omarchy-m-test since.
+	// volunteer's and started running sigmaos-m-test since.
 	set(func(d *api.Device) { d.Volunteer = true })
 	l.s.cfg.OMT = true
 	if r := gate("/api/gate/"+k[:12]+"?families=m1", 200); r.Result != api.GatePass || len(r.Families[0].NotCounted) != 0 || !slices.Equal(r.Volunteers, []string{l.name}) {
@@ -811,7 +811,7 @@ func TestGateEndpoint(t *testing.T) {
 	gate("/api/gate/"+k[:12]+"?volunteers=maybe", 400)
 	set(func(d *api.Device) { d.Volunteer = false })
 
-	// Now its jobs run omarchy-m-test, and a pass with nothing to compare it
+	// Now its jobs run sigmaos-m-test, and a pass with nothing to compare it
 	// with doesn't count.
 	set(m1)
 	noRef := l.run(api.JobSpec{Kernel: k})
@@ -821,7 +821,7 @@ func TestGateEndpoint(t *testing.T) {
 	}
 	r = gate("/api/gate/"+k[:12]+"?families=m1", 200)
 	if nc := r.Families[0].NotCounted; r.Result != api.GatePass || len(nc) != 1 || nc[0].Job != noRef.ID || !strings.HasPrefix(nc[0].NotCounted, "no OMT reference: ") {
-		t.Fatalf("a pass with no omarchy-m-test reference: %+v", r)
+		t.Fatalf("a pass with no sigmaos-m-test reference: %+v", r)
 	}
 	// Excluding the pass that counted leaves none.
 	r = gate("/api/gate/"+k[:12]+"?families=m1&exclude="+first.ID, 200)

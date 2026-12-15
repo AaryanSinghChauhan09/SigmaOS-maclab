@@ -6,7 +6,7 @@
 # Which runs:
 #   build     a build (Build#matches?: its runtime id, label or words)
 #   set       the candidate set the build is on (Build#set)
-#   release   the Omarchy release (Report#omarchy_version, "4.0.0", "4.0.0-dev")
+#   release   the SigmaOS release (Report#sigmaos_version, "4.0.0", "4.0.0-dev")
 #   kernel    the running kernel release (Report#kernel, uname -r)
 #   stack     the stack (CompatibilityMatrix::STACKS)
 #   model     a Mac model, by board ("j416c")
@@ -14,7 +14,7 @@
 #   chip      a chip ("M1 Pro")
 #   soc       an SoC ("t6000")
 #   runs      "tester" (tester runs only) or "community"
-#   tool      the omarchy-m-test version that ran it ("0.1.8")
+#   tool      the sigmaos-m-test version that ran it ("0.1.8")
 #   from, to  uploaded on or after, on or before a day (YYYY-MM-DD, UTC)
 #
 # Which results:
@@ -82,7 +82,7 @@ class ReportFilter
       case key
       when "build" then report.build&.matches?(value)
       when "set" then report.build&.set == value
-      when "release" then report.omarchy_version == value
+      when "release" then report.sigmaos_version == value
       when "kernel" then report.kernel == value
       when "stack" then report.stack == value
       when "model" then report.board == value

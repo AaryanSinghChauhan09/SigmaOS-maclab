@@ -11,8 +11,8 @@ var (
 
 // How every file of a Lab release is signed (release/lib.sh).
 const (
-	ReleaseSigner    = "release@omarchy-m-testing.org"
-	ReleaseNamespace = "omarchy-m-test-release"
+	ReleaseSigner    = "release@sigmaos-m-testing.org"
+	ReleaseNamespace = "sigmaos-m-test-release"
 )
 
 // ReleaseSigners is the pinned release key as an allowed_signers file for

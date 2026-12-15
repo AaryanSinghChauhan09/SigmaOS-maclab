@@ -1,7 +1,7 @@
 // Package githubtest is a stand-in for the part of GitHub labd talks to: the
 // OAuth web flow that signs a browser in (authorize, the code for a token),
 // GET /user, GET /users/{handle}, which says whose a handle is, and what a
-// Mac sign-in needs: the device flow omarchy-m-test runs (a code to type,
+// Mac sign-in needs: the device flow sigmaos-m-test runs (a code to type,
 // then the token), and the app's own check and revocation of a token. Tests
 // sign people in against it, and tools/fake-github serves it on a loopback
 // port for a labd under development. It knows the accounts it was given and
@@ -43,7 +43,7 @@ type device struct {
 	user     int64
 }
 
-// DeviceGrant is the grant type omarchy-m-test polls for its token with.
+// DeviceGrant is the grant type sigmaos-m-test polls for its token with.
 const DeviceGrant = "urn:ietf:params:oauth:grant-type:device_code"
 
 // Server is the fake. Its web and API addresses are the same.

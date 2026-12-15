@@ -1,21 +1,21 @@
-# Omarchy Mac Lab
+# SigmaOS Mac Lab
 
-The lab that tests Omarchy on real Apple Silicon Macs and publishes what it finds: one platform that replaces maclab and omarchy-m-testing.
+The lab that tests SigmaOS on real Apple Silicon Macs and publishes what it finds: one platform that replaces maclab and sigmaos-m-testing.
 
 ## Language
 
 ### People
 
-**Omarchy M team**:
-The people in the Signal group "Omarchy M+ - M4, M5 and M6".
+**SigmaOS M team**:
+The people in the Signal group "SigmaOS M+ - M4, M5 and M6".
 _Avoid_: Core team, staff, insiders
 
 **Lab group**:
-The Signal group "Omarchy Mac Lab", where the lab tells members of the Omarchy M team who want it about Leases, about Requests to lend, about Macs joining, leaving or changing what they allow and, once a day, the state of every Mac.
+The Signal group "SigmaOS Mac Lab", where the lab tells members of the SigmaOS M team who want it about Leases, about Requests to lend, about Macs joining, leaving or changing what they allow and, once a day, the state of every Mac.
 _Avoid_: MacLab chat, Agents (the owner's group for the lab's operations alerts)
 
 **Maintainer**:
-A person who administers the lab: its Macs, its jobs, its published results and its people. Every Maintainer belongs to the Omarchy M team.
+A person who administers the lab: its Macs, its jobs, its published results and its people. Every Maintainer belongs to the SigmaOS M team.
 _Avoid_: Operator, owner
 
 **Admin**:
@@ -23,19 +23,19 @@ A Maintainer who may also add and remove Maintainers.
 _Avoid_: Owner, superuser, root
 
 **Volunteer**:
-A person who lends their own Omarchy Mac, a Test machine, to the lab from wherever it lives; a Maintainer who lends theirs is its Volunteer like anyone else. Every Volunteer is either an M team volunteer or an External volunteer.
+A person who lends their own SigmaOS Mac, a Test machine, to the lab from wherever it lives; a Maintainer who lends theirs is its Volunteer like anyone else. Every Volunteer is either an M team volunteer or an External volunteer.
 _Avoid_: Contributor, donor, tester
 
 **M team volunteer**:
-A Volunteer who belongs to the Omarchy M team.
+A Volunteer who belongs to the SigmaOS M team.
 _Avoid_: Internal volunteer, team tester
 
 **External volunteer**:
-A Volunteer who does not belong to the Omarchy M team.
+A Volunteer who does not belong to the SigmaOS M team.
 _Avoid_: Community volunteer, outsider, guest
 
 **Request to lend**:
-A person outside the Omarchy M team asking the Maintainers to let them lend Macs. It is answered once, for the person, not for each Mac.
+A person outside the SigmaOS M team asking the Maintainers to let them lend Macs. It is answered once, for the person, not for each Mac.
 _Avoid_: Application, sign-up, join request (Join is what a Mac does)
 
 **Invite**:
@@ -45,7 +45,7 @@ _Avoid_: Linked login, invitation link
 ### Results
 
 **Verified run**:
-A published test report from a Mac that was signed in as a member of the Omarchy M team when it was uploaded.
+A published test report from a Mac that was signed in as a member of the SigmaOS M team when it was uploaded.
 _Avoid_: Tester run, trusted run, official run
 
 **Community run**:
@@ -61,15 +61,15 @@ Said of a Published report a Maintainer has taken off the public site; it can be
 _Avoid_: Withdrawn, unpublished
 
 **Qualification**:
-The fleet-wide verdict on one Release, qualified or not qualified, reached by running the Release as installed on Macs and recorded by a named member of the Omarchy M team. Once recorded, only a Maintainer changes or revokes it, and a revoked verdict stays on the Release's history.
+The fleet-wide verdict on one Release, qualified or not qualified, reached by running the Release as installed on Macs and recorded by a named member of the SigmaOS M team. Once recorded, only a Maintainer changes or revokes it, and a revoked verdict stays on the Release's history.
 _Avoid_: Certification, sign-off
 
 **Release**:
-A kernel package together with what the Omarchy installer puts on a Mac, versioned as one unit.
+A kernel package together with what the SigmaOS installer puts on a Mac, versioned as one unit.
 _Avoid_: Build, version, candidate set, Lab release (the lab's own software)
 
 **Candidate set**:
-The name an Omarchy image carries for the packages it was built from; published reports are grouped by it. It is not a Release, though a Release's packages may match a set's.
+The name an SigmaOS image carries for the packages it was built from; published reports are grouped by it. It is not a Release, though a Release's packages may match a set's.
 _Avoid_: Release, candidate
 
 **Known-good run**:
@@ -81,7 +81,7 @@ A Mac's latest accepted Known-good run, which later runs on that Mac are compare
 _Avoid_: Baseline (the first run that sets a Mac's Reference and Known-good kernel)
 
 **Installed run**:
-A run of a Release as the Omarchy installer installs it on a Mac. It is never published.
+A run of a Release as the SigmaOS installer installs it on a Mac. It is never published.
 _Avoid_: Install test, release run
 
 **Promotion**:
@@ -91,7 +91,7 @@ _Avoid_: Ready for promotion (said of a candidate set fit to ship), release (as 
 ### Machines
 
 **Lease**:
-A Maintainer or a member of the Omarchy M team holding one Mac for themselves until it runs out or they release it: nobody else runs anything on it. A person may hold several at once.
+A Maintainer or a member of the SigmaOS M team holding one Mac for themselves until it runs out or they release it: nobody else runs anything on it. A person may hold several at once.
 _Avoid_: Reservation, lock, booking
 
 **Access level**:
@@ -135,7 +135,7 @@ A Mac the Maintainers keep for the lab, with no Volunteer.
 _Avoid_: Lab Mac, test Mac, house Mac
 
 **Test machine**:
-A Mac with nothing on it, in Omarchy or in macOS, that its Volunteer cannot afford to lose or to have read. It is the only kind of Mac a Volunteer lends.
+A Mac with nothing on it, in SigmaOS or in macOS, that its Volunteer cannot afford to lose or to have read. It is the only kind of Mac a Volunteer lends.
 _Avoid_: Spare Mac, test Mac, daily driver (what it is not)
 
 **Hard reset**:
@@ -185,12 +185,12 @@ A planned restart of the lab server, started by the owner, that applies updates;
 _Avoid_: Patch window, upgrade, downtime
 
 **Lab release**:
-One numbered, signed set of the lab's own software: its two commands and its server. It is never called a Release, which is Omarchy's.
+One numbered, signed set of the lab's own software: its two commands and its server. It is never called a Release, which is SigmaOS's.
 _Avoid_: Release, build, version
 
 **Release candidate**:
 A Lab release made to be tested, which nobody is offered when they install or update.
-_Avoid_: Candidate set (the name an Omarchy image carries), beta, pre-release
+_Avoid_: Candidate set (the name an SigmaOS image carries), beta, pre-release
 
 **Deploy**:
 Putting one Lab release on the lab server, started by the owner. The lab's services restart; the server does not.
@@ -273,5 +273,5 @@ _Avoid_: Signed off, accepted (said of a Mac), done
 ### Origins
 
 **maclab**:
-Chris Kearney's lab software, which the Omarchy Mac Lab's code began as and no longer follows.
+Chris Kearney's lab software, which the SigmaOS Mac Lab's code began as and no longer follows.
 _Avoid_: Upstream, the original, the old lab

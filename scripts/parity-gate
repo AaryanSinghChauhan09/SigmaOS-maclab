@@ -16,7 +16,7 @@
 #    Postgres Rails made and from the committed SQL that takes over once
 #    site/ is gone. Needs the import (internal/oldsite), Postgres, Ruby, and
 #    LAB_TEST_POSTGRES naming the database Rails prepared: the test database
-#    of site/config/database.yml, omarchy_m_testing_test. Rails makes the
+#    of site/config/database.yml, sigmaos_m_testing_test. Rails makes the
 #    three tables anew and they are read first; only then does anything make
 #    them again from the committed SQL.
 # 5. installer/test.sh, and release/smoke.sh against a labd started here.
@@ -106,7 +106,7 @@ else
     run "Rails: its three tables made anew in its test database" in_dir site env RAILS_ENV=test bin/rails db:schema:load
     run "the import reads the three tables from the Postgres Rails made" env LAB_TEST_POSTGRES_SCHEMA=rails go test -count=1 -run "$real" ./internal/oldsite/pg
   else
-    not_run "the import reads the three tables from the Postgres Rails made" "needs Postgres running, Ruby $want_ruby and LAB_TEST_POSTGRES naming the database Rails prepared (omarchy_m_testing_test, the test database of site/config/database.yml)"
+    not_run "the import reads the three tables from the Postgres Rails made" "needs Postgres running, Ruby $want_ruby and LAB_TEST_POSTGRES naming the database Rails prepared (sigmaos_m_testing_test, the test database of site/config/database.yml)"
   fi
   run "the import's own tests, with no Postgres" away env -u LAB_TEST_POSTGRES -u LAB_TEST_POSTGRES_SCHEMA go test -count=1 -skip "$real" ./internal/oldsite/...
   if (( postgres )) && [[ -n ${LAB_TEST_POSTGRES:-} ]]; then

@@ -7,7 +7,7 @@
                          catalogue knows (every one has a Neural Engine), a wedged
                          engine or a power error fails; nonzero cumulative counters
                          are only said. An unknown board with no node skips.
-  benchmark.ane          runs omarchy-ane-smoke, only if it's already installed: it
+  benchmark.ane          runs sigmaos-ane-smoke, only if it's already installed: it
                          is never a temporary package while its packaging settles.
                          Its errors fail. The score is its runs a second.
   benchmark.h264-encode  ffmpeg encoding the decode benchmarks' test source through
@@ -32,7 +32,7 @@ from .session import Context
 ANE, ANE_BENCHMARK, ENCODE = "engines.ane", "benchmark.ane", "benchmark.h264-encode"
 CHECK_IDS = (ANE, ANE_BENCHMARK, ENCODE)
 NOT_READ = "not read in this run (it predates this check)"
-SMOKE = ["omarchy-ane-smoke"]
+SMOKE = ["sigmaos-ane-smoke"]
 SUITE = 1
 ENOENT = -2
 ENCODE_ARGV = ["ffmpeg", "-nostdin", "-hide_banner", "-benchmark", "-f", "lavfi", "-i", CLIP_SOURCE, "-t", str(CLIP_SECONDS),
@@ -90,15 +90,15 @@ def _benchmark(ctx: Context, found: dict) -> dict:
         return _skip(ANE_BENCHMARK, "no Neural Engine device")
     done = ctx.host.run(SMOKE)
     if done.returncode == NOT_INSTALLED:
-        return _skip(ANE_BENCHMARK, "omarchy-ane-smoke isn't installed, and it isn't installed just for this run")
+        return _skip(ANE_BENCHMARK, "sigmaos-ane-smoke isn't installed, and it isn't installed just for this run")
     try:
         smoke = json.loads(done.stdout)
     except ValueError:
         smoke = None
     if not isinstance(smoke, dict):
-        return _result(ANE_BENCHMARK, "fail", [f"omarchy-ane-smoke gave no result (exit {done.returncode}: {_last_line(done.stderr)})"])
+        return _result(ANE_BENCHMARK, "fail", [f"sigmaos-ane-smoke gave no result (exit {done.returncode}: {_last_line(done.stderr)})"])
     if smoke.get("available") is False:
-        return _skip(ANE_BENCHMARK, "omarchy-ane-smoke says it can't run here")
+        return _skip(ANE_BENCHMARK, "sigmaos-ane-smoke says it can't run here")
     name = smoke.get("name") or smoke.get("model")
     shown = name if isinstance(name, str) and _NAME.fullmatch(name) else "unnamed workload"
     median = smoke.get("median_ms", smoke.get("p50_ms"))
@@ -108,7 +108,7 @@ def _benchmark(ctx: Context, found: dict) -> dict:
     if not isinstance(median, (int, float)) or isinstance(median, bool) or median <= 0:
         return _result(ANE_BENCHMARK, "fail", [f"{shown}: no median time in its result"])
     evidence = [f"{shown}: median {median} ms a run, no errors", *_versus(ctx, smoke, median)]
-    return {**_result(ANE_BENCHMARK, "pass", evidence), "score": {"value": round(1000 / median), "unit": "ops", "tool": "omarchy-ane-smoke", "suite": SUITE}}
+    return {**_result(ANE_BENCHMARK, "pass", evidence), "score": {"value": round(1000 / median), "unit": "ops", "tool": "sigmaos-ane-smoke", "suite": SUITE}}
 
 
 def _versus(ctx: Context, smoke: dict, median: float) -> list[str]:

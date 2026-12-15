@@ -154,7 +154,7 @@ func TestEveryTestBinaryThatCanReachAHomeHasItsOwn(t *testing.T) {
 	}
 }
 
-// scripts/ci-local starts the tests, labd and omarchy-m-test with an empty
+// scripts/ci-local starts the tests, labd and sigmaos-m-test with an empty
 // folder for a home (its away).
 func TestTheLocalRunStartsItsProgramsAwayFromHome(t *testing.T) {
 	b, err := os.ReadFile(filepath.Join(root(t), "scripts", "ci-local"))

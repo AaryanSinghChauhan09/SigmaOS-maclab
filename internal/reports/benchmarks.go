@@ -9,7 +9,7 @@ import (
 )
 
 // Benchmark scores from the published reports (the score of a passed
-// benchmark.* check), compared per Mac model, Omarchy stack/version and build.
+// benchmark.* check), compared per Mac model, SigmaOS stack/version and build.
 //
 // Scores are compared only within one benchmark: the same check id, suite
 // (the CLI's fixed scenes, clip and settings) and unit. Each machine counts
@@ -24,7 +24,7 @@ var benchmarkNames = map[string][2]string{
 	"benchmark.hevc-decode": {"HEVC decode", "ffmpeg, VA-API hardware decode of a 1080p clip"},
 	"benchmark.h264-encode": {"H.264 encode", "ffmpeg, hardware encode of a 1080p test source"},
 	"benchmark.storage":     {"Storage", "fio, sequential read of a 1 GiB file with direct I/O; compared within one SSD capacity"},
-	"benchmark.ane":         {"Neural Engine", "omarchy-ane-smoke, runs of its small test program"},
+	"benchmark.ane":         {"Neural Engine", "sigmaos-ane-smoke, runs of its small test program"},
 }
 
 var unitWords = map[string]string{"points": "points", "fps": "frames/s", "MBps": "MB/s", "ops": "runs/s"}

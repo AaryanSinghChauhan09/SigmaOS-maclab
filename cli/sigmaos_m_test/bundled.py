@@ -1,11 +1,11 @@
 """Files that ship with the tool itself, never anything on the machine.
 
 The feature catalogue sits next to the package in a release
-(omarchy_m_test/catalogue.json) and at catalogue/catalogue.json in the
+(sigmaos_m_test/catalogue.json) and at catalogue/catalogue.json in the
 repository; Asahi's reference kernel config likewise
-(omarchy_m_test/asahi-kernel/ and catalogue/asahi-kernel/). omarchy-mac's check scripts are vendored under
-omarchy_m_test/vendor/omarchy-mac/ (see ORIGIN there), and the tool's own
-on-screen video check script under omarchy_m_test/testcard/; the real host runs
+(sigmaos_m_test/asahi-kernel/ and catalogue/asahi-kernel/). sigmaos-mac's check scripts are vendored under
+sigmaos_m_test/vendor/sigmaos-mac/ (see ORIGIN there), and the tool's own
+on-screen video check script under sigmaos_m_test/testcard/; the real host runs
 them by name (Host.run_bundled). This is the only module besides the hosts that
 touches files (scripts/check_boundary.py allows it), and only these paths.
 """
@@ -30,7 +30,7 @@ MACOS_REFERENCE_DIRS = (
 )
 
 
-VENDOR = os.path.join(_PACKAGE, "vendor", "omarchy-mac")
+VENDOR = os.path.join(_PACKAGE, "vendor", "sigmaos-mac")
 TESTCARD = os.path.join(_PACKAGE, "testcard")
 # Bundled script name -> its file.
 SCRIPTS = {
@@ -47,7 +47,7 @@ def script_path(name: str) -> str:
     """Where a bundled script is; FileNotFoundError if the tool was installed without it."""
     path = SCRIPTS[name]
     if not os.path.isfile(path):
-        raise FileNotFoundError(f"{name} isn't installed next to omarchy-m-test")
+        raise FileNotFoundError(f"{name} isn't installed next to sigmaos-m-test")
     return path
 
 
@@ -57,7 +57,7 @@ def catalogue_text() -> bytes:
         if os.path.isfile(path):
             with open(path, "rb") as f:
                 return f.read()
-    raise FileNotFoundError("the feature catalogue isn't installed next to omarchy-m-test")
+    raise FileNotFoundError("the feature catalogue isn't installed next to sigmaos-m-test")
 
 
 def macos_reference_text(board: str) -> bytes:
@@ -86,4 +86,4 @@ def asahi_kernel_config() -> tuple[bytes, bytes]:
                 with open(path, "rb") as f:
                     texts.append(f.read())
             return texts[0], texts[1]
-    raise FileNotFoundError("Asahi's reference kernel config isn't installed next to omarchy-m-test")
+    raise FileNotFoundError("Asahi's reference kernel config isn't installed next to sigmaos-m-test")

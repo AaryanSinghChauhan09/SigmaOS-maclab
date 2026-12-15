@@ -1,4 +1,4 @@
-# The site's side of the GitHub OAuth app (omarchy-m-testing, owned by the
+# The site's side of the GitHub OAuth app (sigmaos-m-testing, owned by the
 # site's owner): GITHUB_CLIENT_ID and the secret GITHUB_CLIENT_SECRET.
 #
 # - Admin sign-in: the web flow (authorize_url, then exchange_code and user).
@@ -64,7 +64,7 @@ module Github
       uri = URI(url)
       request = { post: Net::HTTP::Post, get: Net::HTTP::Get, delete: Net::HTTP::Delete }.fetch(method).new(uri)
       request["Accept"] = "application/json"
-      request["User-Agent"] = "omarchy-m-testing.org"
+      request["User-Agent"] = "sigmaos-m-testing.org"
       request["X-GitHub-Api-Version"] = "2022-11-28" if uri.host == URI(API).host
       request["Authorization"] = "Bearer #{bearer}" if bearer
       request.basic_auth(Github.client_id, Github.client_secret) if app

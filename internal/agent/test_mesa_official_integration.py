@@ -20,7 +20,7 @@ if Path(reviewed.GL).exists() and Path(reviewed.VK).exists():
 class Integration(unittest.TestCase):
  def fixture(self,d):
     for name in list(sys.modules):
-        if name=='omarchy_m_test' or name.startswith('omarchy_m_test.'):del sys.modules[name]
+        if name=='sigmaos_m_test' or name.startswith('sigmaos_m_test.'):del sys.modules[name]
     local=Path(d)/'fixture-archive.tar.gz';local.write_bytes(ARCHIVE.read_bytes())
     with mock.patch.object(reviewed,'ARCHIVE',local):plan,manifest,out,env,pins,vulkan,loader=reviewed.fixture(d)
     out=Path(out);prefix=Path(manifest['prefix']);plan['job']=manifest['job']='j1026-112233-abcd'
@@ -54,15 +54,15 @@ class Integration(unittest.TestCase):
             full=a.load_pinned(manifest['prefix']);paths=a.layout_paths(bound);paths['logs'].mkdir(mode=0o700)
             paths['payload_root'].mkdir(mode=0o755)
             with tarfile.open(ARCHIVE) as t:t.extractall(paths['payload_root'],filter='data')
-            payload=paths['payload_root']/'omarchy-m-test'
+            payload=paths['payload_root']/'sigmaos-m-test'
             gpu,schema,bundled=a.load_report_modules(payload)
             impl=a.regular_identity(bound['staged']['vulkan']);loaderpath=next(iter(bound['system_graphics_pins']));ld=a.regular_identity(loaderpath)
             bound['staged_identity']={'vulkan':impl};bound['graphics_before']=bound['system_graphics_pins']
-            key=Path(plan['signing_state_home'])/'omarchy-m-test/machine-key';key.unlink();key.with_name('machine-key.pub').unlink()
+            key=Path(plan['signing_state_home'])/'sigmaos-m-test/machine-key';key.unlink();key.with_name('machine-key.pub').unlink()
             # Ephemeral HOST fixture identity only. Production has no keygen.
             subprocess.run(['ssh-keygen','-q','-t','ed25519','-N','','-f',str(key)],check=True)
             public=' '.join(key.with_name('machine-key.pub').read_text().split()[:2]);plan['signing_public_sha256']=integration.digest(key.with_name('machine-key.pub').read_bytes());plan['official_identity']['signing'].update(public_sha256=plan['signing_public_sha256'],files=[a.file_metadata(key.parent,'directory'),a.file_metadata(key,'regular'),a.file_metadata(key.with_name('machine-key.pub'),'regular')]);bound['public_identity']=public
-            doc=reviewed.document(gpu,plan,impl['sha256'],ld['sha256']);doc.update(document_type='gpu-benchmark',schema_version=1,suite=1,tool={'name':'omarchy-m-test','version':'1.0.0'},stack={'packages':[],'firmware':{}});doc['machine'].update(model='Apple MacBook Air',chip='M1')
+            doc=reviewed.document(gpu,plan,impl['sha256'],ld['sha256']);doc.update(document_type='gpu-benchmark',schema_version=1,suite=1,tool={'name':'sigmaos-m-test','version':'1.0.0'},stack={'packages':[],'firmware':{}});doc['machine'].update(model='Apple MacBook Air',chip='M1')
             for item in doc['controls']:item['phase']='measured'
             for case in doc['cases']:case['reason']='completed'
             if mutation=='board':doc['machine']['board']='j293'
@@ -125,7 +125,7 @@ class Integration(unittest.TestCase):
         self.assertEqual(full.s.KERNEL,p['kernel'])
         for f in (full.validate,full.validate_report,full.s.protected_state):
             with self.assertRaises(integration.Refuse):f({})
-        argv=a.launch_argv(full,bound,Path(m['prefix'])/'official/payload/omarchy-m-test',Path(out)/'r',Path(out)/'o',Path(out)/'e')
+        argv=a.launch_argv(full,bound,Path(m['prefix'])/'official/payload/sigmaos-m-test',Path(out)/'r',Path(out)/'o',Path(out)/'e')
         self.assertIn('--property=User=1001',argv);self.assertIn('--property=Group=1001',argv);self.assertNotIn('XDG_STATE_HOME=/home/chrisk/.local/state',argv);self.assertIn('XDG_STATE_HOME='+p['signing_state_home'],argv);self.assertFalse(any('7.2.11-6-1-ARCH' in x for x in argv))
  def test_active_typed_identity_rejects_old6_old_m1_board_and_wrong_gui(self):
     with tempfile.TemporaryDirectory() as d:

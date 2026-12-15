@@ -7,13 +7,13 @@ import (
 	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
-// skipsOnScreenChecks is whether the omarchy-m-test spec of a job tells the
+// skipsOnScreenChecks is whether the sigmaos-m-test spec of a job tells the
 // Mac to leave out the checks that need the screen visible. It reads the spec
 // as JSON ("skip_on_screen") so the test compiles before the field exists.
 func skipsOnScreenChecks(t *testing.T, j *api.Job) bool {
 	t.Helper()
 	for _, ts := range j.Spec.Tests {
-		if ts.Builtin != "omarchy-m-test" {
+		if ts.Builtin != "sigmaos-m-test" {
 			continue
 		}
 		b, _ := json.Marshal(ts)
@@ -24,7 +24,7 @@ func skipsOnScreenChecks(t *testing.T, j *api.Job) bool {
 		v, _ := m["skip_on_screen"].(bool)
 		return v
 	}
-	t.Fatalf("job %s ran no omarchy-m-test: %+v", j.ID, j.Spec.Tests)
+	t.Fatalf("job %s ran no sigmaos-m-test: %+v", j.ID, j.Spec.Tests)
 	return false
 }
 

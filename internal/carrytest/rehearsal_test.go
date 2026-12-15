@@ -24,7 +24,7 @@ func machineIDKey() []byte {
 	return pbkdf2.Key([]byte("the old site's secret, made up"), []byte("report machine id from key"), 1000, 64, sha256.New)
 }
 
-const oldLink = "https://omarchy-m-testing.org/reports/" + oldsitetest.Verified + "/deletion?token=" + oldsitetest.VerifiedToken
+const oldLink = "https://sigmaos-m-testing.org/reports/" + oldsitetest.Verified + "/deletion?token=" + oldsitetest.VerifiedToken
 
 // rehearsal is a mini with a stand-in for GitHub and a dump of a made-up
 // old site where the lab account reads it.
@@ -179,7 +179,7 @@ func TestTheRehearsalStopsAtTheFirstCheckThatFails(t *testing.T) {
 	if out, code := m.run(hex.EncodeToString(machineIDKey())+"\n", "rehearsal-import", "key"); code != 0 {
 		t.Fatalf("the key: exit %d, %s", code, out)
 	}
-	wrong := "https://omarchy-m-testing.org/reports/" + oldsitetest.Verified + "/deletion?token=not-the-token"
+	wrong := "https://sigmaos-m-testing.org/reports/" + oldsitetest.Verified + "/deletion?token=not-the-token"
 	out, code := m.run(wrong+"\n", "rehearsal-import", "run", "--public-key", public, "--dump", dump)
 	if code == 0 || strings.Contains(out, "three checks passed") || strings.Contains(out, "---- rehearsal import") {
 		t.Errorf("with a link that deletes nothing: exit %d\n%s", code, out)
@@ -282,7 +282,7 @@ func TestAnOpeningStartedWhileTheImportEmptiesTheReportsIsRefused(t *testing.T) 
 }
 
 // cutoverLock is the mini's lock for the opening and the import.
-const cutoverLock = "var/run/org.omarchy-mac.lab.cutover"
+const cutoverLock = "var/run/org.sigmaos-mac.lab.cutover"
 
 // A lock held by a process that runs refuses the opening and the import
 // before either changes anything; a lock whose process is gone is taken.
@@ -416,7 +416,7 @@ func TestAFailedImportTakesAwayTheDaysEarlierPass(t *testing.T) {
 	if out, code := m.run(oldLink+"\n", "rehearsal-import", "run", "--public-key", public, "--dumped", dump); code != 0 || !exists(mark) {
 		t.Fatalf("the first import: exit %d, %s", code, out)
 	}
-	wrong := "https://omarchy-m-testing.org/reports/" + strings.Repeat("0", 32) + "/deletion?token=not-the-one"
+	wrong := "https://sigmaos-m-testing.org/reports/" + strings.Repeat("0", 32) + "/deletion?token=not-the-one"
 	if out, code := m.run(wrong+"\n", "rehearsal-import", "run", "--public-key", public, "--dumped", dump); code == 0 || !strings.Contains(out, "the third check failed") {
 		t.Fatalf("the second import, with a deletion link that is not the old site's: exit %d, %s", code, out)
 	}

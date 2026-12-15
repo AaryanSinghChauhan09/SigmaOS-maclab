@@ -106,7 +106,7 @@ func (it SetItem) Check() error {
 	return nil
 }
 
-// stackExact and stackPrefix name the packages of the Omarchy Mac stack that
+// stackExact and stackPrefix name the packages of the SigmaOS Mac stack that
 // lab-agent reports and lab set capture records: the kernel and its headers,
 // m1n1, U-Boot, Mesa and Vulkan, the AVD video decoder, libfprint, and the
 // Asahi firmware.

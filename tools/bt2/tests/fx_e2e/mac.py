@@ -102,10 +102,10 @@ class Mac:
         self.wr('/etc/pacman.conf', fxp.PACMAN_CONF, mtime=MTIME - 900)
         self.wr('/etc/pacman.d/mirrorlist', b'Server = https://example.invalid/$arch/$repo\n')
         self.wr('/etc/pacman.d/hooks/90-local.hook', b'[Trigger]\nOperation = Upgrade\n', mtime=MTIME - 800)
-        self.wr('/etc/default/limine', b'TARGET_OS_NAME="Omarchy"\nENABLE_UKI=yes\n', mtime=MTIME - 700)
+        self.wr('/etc/default/limine', b'TARGET_OS_NAME="SigmaOS"\nENABLE_UKI=yes\n', mtime=MTIME - 700)
         self.wr('/etc/limine-entry-tool.conf', b'# limine-entry-tool\n', mtime=MTIME - 600)
         self.wr('/etc/mkinitcpio.conf', b'HOOKS=(base udev autodetect)\n', mtime=MTIME - 500)
-        self.wr('/etc/mkinitcpio.conf.d/90-omarchy-mac.conf', b'MODULES+=(apple-dcp)\n', mtime=MTIME - 400)
+        self.wr('/etc/mkinitcpio.conf.d/90-sigmaos-mac.conf', b'MODULES+=(apple-dcp)\n', mtime=MTIME - 400)
         self.wr('/etc/mkinitcpio.d/linux-aurora.preset', b"PRESETS=('default')\n", mtime=MTIME - 300)
         self.wr('/var/lib/pacman/local/ALPM_DB_VERSION', b'9\n')
         self.wr('/var/lib/maclab/known-good.json', b'{"kernel": "%s"}\n' % krel.encode())
@@ -230,7 +230,7 @@ class Mac:
                'candidates': cands, 'originals': originals,
                'artifact_shas': {x['file']: x['sha256'] for x in cands + originals if x.get('file')},
                'writer_units': p['writer_units'], 'etc_capture': p['etc_capture'], 'parkable': p['parkable'],
-               'boot_package': 'omarchy-mac-boot', 'allow_bootbin_change': False,
+               'boot_package': 'sigmaos-mac-boot', 'allow_bootbin_change': False,
                'expected_bootbin_sha256': sha(rd(self.R(ESP + '/m1n1/boot.bin'))),
                'expected_kernel': K7, 'release': 'bt2-%s-%s' % (self.device, self.run_id[-8:]),
                'recovery_mode': 'network-only', 'test_root_free': 10 << 30}
@@ -330,7 +330,7 @@ class Mac:
         /maclab-<job> stanza with the installer's path inside the maclab block, LoaderEntryOneShot, ubootefi.var
         persisted. The Mac boots the candidate, the tests run, labd's restore reboots to the default entry
         (known-good), and the agent cleans up its block (the job dir and ubootefi.var stay: agent-owned)."""
-        path = installer_path or 'boot():/EFI/Linux/omarchy_linux-aurora.efi'
+        path = installer_path or 'boot():/EFI/Linux/sigmaos_linux-aurora.efi'
         cmd = 'root=UUID=4f4d5801-524f-4f54-8000-000000000001 rw rootflags=subvol=@ quiet maclab.job=%s panic=10' \
             % job_id
         jd = ESP + '/maclab/' + job_id
@@ -439,7 +439,7 @@ def menu(default, branding, block, stanzas):
 def boot_files(update_m1n1, tag, extra=None):
     f = {'usr/bin/update-m1n1': ('f', 0o755, b'#!/bin/sh\n# update-m1n1 %s\n' % tag.encode()),
          'etc/default/update-m1n1': update_m1n1,
-         'usr/lib/systemd/system/omarchy-mac-efi-vars.service': b'[Service]\nType=oneshot\n# %s\n' % tag.encode(),
+         'usr/lib/systemd/system/sigmaos-mac-efi-vars.service': b'[Service]\nType=oneshot\n# %s\n' % tag.encode(),
          'usr/share/libalpm/hooks/95-m1n1-install.hook': b'[Trigger]\nTarget = usr/lib/modules/*/dtbs/*\n'}
     f.update(extra or {})
     return f
@@ -456,7 +456,7 @@ BOOT_STATES = {'limine-snapper-sync.service': 'running', 'snapper-cleanup.timer'
 
 def m1_mac(name='m1'):
     """M1-like: package-owned running kernel 7.2.11-6-1-ARCH, default = limine-entry-tool auto entry
-    Omarchy/linux-aurora -> EFI/Linux/omarchy_linux-aurora.efi, boot package installed (newer candidate), locally
+    SigmaOS/linux-aurora -> EFI/Linux/sigmaos_linux-aurora.efi, boot package installed (newer candidate), locally
     edited backup= file (.pacnew round trip), SF parkable UKI + stanza, ESP free tight so parking is needed."""
     mid = '1acdf795c0ffee000000000000000001'
     mac = Mac(name, 'm1', 'apple,j293', K6, mid)
@@ -468,8 +468,8 @@ def m1_mac(name='m1'):
         fxp.make_pkg(cache, 'mesa-aurora', fxp.MESA_OLD, {'usr/lib/libgallium-26.3.0-devel.so': b'gallium 147a',
                                                           'usr/lib/libEGL_mesa.so.0.0.0': b'egl 147a'}),
         fxp.make_pkg(cache, 'vulkan-aurora', fxp.MESA_OLD, {'usr/lib/libvulkan_asahi.so': b'vk 147a'}),
-        fxp.make_pkg(cache, 'omarchy-mac-boot', '20261010-1', boot_files(b'M1N1_UPDATE=1\n', 'old', {
-            'etc/systemd/system/omarchy-vendor-firmware.service': b'[Unit]\nDescription=vendor fw (old)\n'}),
+        fxp.make_pkg(cache, 'sigmaos-mac-boot', '20261010-1', boot_files(b'M1N1_UPDATE=1\n', 'old', {
+            'etc/systemd/system/sigmaos-vendor-firmware.service': b'[Unit]\nDescription=vendor fw (old)\n'}),
             backup=['etc/default/update-m1n1']),
     ]
     cand = [
@@ -479,10 +479,10 @@ def m1_mac(name='m1'):
                                                           'usr/lib/libEGL_mesa.so.0.0.0': b'egl 7c86',
                                                           'usr/lib/libdril_dri.so': b'dril 7c86'}),
         fxp.make_pkg(cache, 'vulkan-aurora', fxp.MESA_NEW, {'usr/lib/libvulkan_asahi.so': b'vk 7c86'}),
-        fxp.make_pkg(cache, 'omarchy-mac-boot', '20261026-1',
+        fxp.make_pkg(cache, 'sigmaos-mac-boot', '20261026-1',
                      boot_files(b'M1N1_UPDATE=1\nDTB_OVERLAYS=auto\n', 'new',
-                                {'usr/share/omarchy-mac-boot/dtb-overlays/README': b'overlays\n',
-                                 'etc/systemd/system/omarchy-vendor-firmware.service':
+                                {'usr/share/sigmaos-mac-boot/dtb-overlays/README': b'overlays\n',
+                                 'etc/systemd/system/sigmaos-vendor-firmware.service':
                                      b'[Unit]\nDescription=vendor fw (package)\n'}),
                      backup=['etc/default/update-m1n1']),
     ]
@@ -493,15 +493,15 @@ def m1_mac(name='m1'):
     uki = fakebin.build_uki(K6, rd(mac.R('/usr/lib/modules/%s/vmlinuz' % K6)))
     sf = blob('sf-uki-177-182', 200 * 1024)
     mac.uki, mac.sf = uki, sf
-    mac.esp(menu('Omarchy/linux-aurora', 'Omarchy Bootloader',
-                 auto_block('Omarchy', mid, [('linux-aurora', K6, 'EFI/Linux/omarchy_linux-aurora.efi', uki)]),
+    mac.esp(menu('SigmaOS/linux-aurora', 'SigmaOS Bootloader',
+                 auto_block('SigmaOS', mid, [('linux-aurora', K6, 'EFI/Linux/sigmaos_linux-aurora.efi', uki)]),
                  [('SiliconForest - kernel 177+182', 'EFI/Linux/siliconforest-normal-205f5e8b20fc.efi', sf, None,
                    'Local 177+182 M1 kernel; previous boot entries retained')]),
-            {'EFI/Linux/omarchy_linux-aurora.efi': uki, 'EFI/Linux/siliconforest-normal-205f5e8b20fc.efi': sf,
+            {'EFI/Linux/sigmaos_linux-aurora.efi': uki, 'EFI/Linux/siliconforest-normal-205f5e8b20fc.efi': sf,
              'EFI/BOOT/BOOTAA64.EFI': blob('limine-efi', 20000),
              'm1n1/boot.bin': b'm1n1 stage2 + dtbs + u-boot (54fa)', 'm1n1/boot.bin.old': b'm1n1 older (fc1d)',
              'm1n1/boot.bin.pre-omacom-50fb': blob('pre-omacom', 90 * 1024),
-             '%s/limine_history/omarchy_linux-aurora.efi_sha256_%s' % (mid, sha(uki)): uki,
+             '%s/limine_history/sigmaos_linux-aurora.efi_sha256_%s' % (mid, sha(uki)): uki,
              'ubootefi.var': blob('ubootvar', 8192), 'maclab/agent.marker': b'lab agent\n',
              'loader/random-seed': blob('seed', 32)})
     mac.systemd(WRITER_UNITS, BOOT_STATES)
@@ -530,12 +530,12 @@ def m3_mac(name='m3'):
     cand = [
         fxp.make_pkg(cache, 'linux-aurora', '7.2.11.aurora7-1', fxp.kernel_files(K7, 'seven', b'DTB-j516s-v1')),
         fxp.make_pkg(cache, 'mesa-aurora', fxp.MESA_NEW, {'usr/lib/libgallium-26.3.0-devel.so': b'gallium 7c86'}),
-        fxp.make_pkg(cache, 'omarchy-mac-boot', '20261026-1', boot_files(
+        fxp.make_pkg(cache, 'sigmaos-mac-boot', '20261026-1', boot_files(
             b'M1N1_UPDATE=1 # package default\n', 'new',
-            {'etc/systemd/system/omarchy-vendor-firmware.service': b'[Unit]\nDescription=vendor fw (package)\n',
-             'etc/initcpio/install/omarchy-vendorfw': ('f', 0o755, b'#!/bin/bash\n# packaged\n'),
-             'usr/bin/omarchy-vendorfw.sh': ('f', 0o755, b'#!/bin/sh\n# vendor firmware loader\n'),
-             'usr/lib/systemd/system/omarchy-vendorfw.service': b'[Service]\nExecStart=/usr/bin/omarchy-vendorfw.sh\n'}),
+            {'etc/systemd/system/sigmaos-vendor-firmware.service': b'[Unit]\nDescription=vendor fw (package)\n',
+             'etc/initcpio/install/sigmaos-vendorfw': ('f', 0o755, b'#!/bin/bash\n# packaged\n'),
+             'usr/bin/sigmaos-vendorfw.sh': ('f', 0o755, b'#!/bin/sh\n# vendor firmware loader\n'),
+             'usr/lib/systemd/system/sigmaos-vendorfw.service': b'[Service]\nExecStart=/usr/bin/sigmaos-vendorfw.sh\n'}),
             backup=['etc/default/update-m1n1']),
     ]
     mac.install_baseline(base + orig)
@@ -547,10 +547,10 @@ def m3_mac(name='m3'):
     mac.wr(m + '/.keep-local-kernel', b'')
     os.symlink('/home/chrisk/src/linux', mac.R(m + '/build'))
     mac.wr('/etc/m1n1.conf', b'chosen.asahi,t6030-gpu=1\n', mtime=MTIME - 3000)
-    mac.wr('/etc/initcpio/install/omarchy-vendorfw', b'#!/bin/bash\n# legacy unowned\n', mtime=MTIME - 3500)
+    mac.wr('/etc/initcpio/install/sigmaos-vendorfw', b'#!/bin/bash\n# legacy unowned\n', mtime=MTIME - 3500)
     # unowned files at boot-package paths (the real M3 has 5)
     mac.wr('/etc/default/update-m1n1', b'M1N1 local M3 config (unowned)\n', 0o644, MTIME - 5000)
-    mac.wr('/etc/systemd/system/omarchy-vendor-firmware.service', b'[Unit]\nDescription=local vendor fw\n',
+    mac.wr('/etc/systemd/system/sigmaos-vendor-firmware.service', b'[Unit]\nDescription=local vendor fw\n',
            0o640, MTIME - 7000)
     stock = fakebin.build_uki(K6, rd(mac.R('/usr/lib/modules/%s/vmlinuz' % K6)))
     custom = b'CUSTOM-UKI-7876' * 64
@@ -558,17 +558,17 @@ def m3_mac(name='m3'):
     mac.uki = custom
     mac.esp(menu('Omacom Edge - aurora6 M3 GPU', 'SiliconForest Linux',
                  auto_block('SiliconForest Linux', mid,
-                            [('linux-aurora', K6, 'EFI/Linux/omarchy_linux-aurora.efi', stock)]),
+                            [('linux-aurora', K6, 'EFI/Linux/sigmaos_linux-aurora.efi', stock)]),
                  [('Omacom Edge - aurora6 M3 GPU', 'EFI/Linux/omacom-aurora6-m3.efi', custom,
                    'root=UUID=4f4d5801 rw rootflags=subvol=@ video=HDMI-A-1:1920x1080@60', 'custom lab kernel 7876'),
                   ('SiliconForest - kernel 177+182+187', 'EFI/Linux/siliconforest-mixtape-77648eb77168.efi', mix,
                    None, None),
                   ('GRUB (M3 bring-up kernels)', 'EFI/grub/grubaa64.efi', None, None, None)]),
-            {'EFI/Linux/omarchy_linux-aurora.efi': stock, 'EFI/Linux/omacom-aurora6-m3.efi': custom,
+            {'EFI/Linux/sigmaos_linux-aurora.efi': stock, 'EFI/Linux/omacom-aurora6-m3.efi': custom,
              'EFI/Linux/siliconforest-mixtape-77648eb77168.efi': mix, 'EFI/grub/grubaa64.efi': blob('grub', 30000),
              'EFI/BOOT/BOOTAA64.EFI': blob('limine-efi', 20000), 'm1n1/boot.bin': b'm1n1 + m1n1.conf trailer (e29f)',
              'ubootefi.var': blob('ubootvar-m3', 8192), 'maclab/agent.marker': b'lab agent\n'})
     mac.systemd(WRITER_UNITS, BOOT_STATES)
-    mac.configure(cand, orig + [{'name': 'omarchy-mac-boot', 'version': None}], test_esp_free=400 * MiB)
+    mac.configure(cand, orig + [{'name': 'sigmaos-mac-boot', 'version': None}], test_esp_free=400 * MiB)
     mac.cand_pkgs, mac.orig_pkgs = cand, orig
     return mac

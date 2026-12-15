@@ -1,6 +1,6 @@
-"""Seam A: the Power section, with scripted answers: the charge limit, omarchy-mac's saved limit, idle power, drain asleep.
+"""Seam A: the Power section, with scripted answers: the charge limit, sigmaos-mac's saved limit, idle power, drain asleep.
 
-The whole CLI runs against the recorded M2 Max (image 2, with omarchy-mac's
+The whole CLI runs against the recorded M2 Max (image 2, with sigmaos-mac's
 charge limit command, rule and helper), only the Power section.
 tests/live_mac.py models the SMC's thresholds, the saved file (with
 asahi-scripts' path unit saving every change to it, as image 2 showed:
@@ -12,11 +12,11 @@ from __future__ import annotations
 import json
 import unittest
 
-from omarchy_m_test import power, sleep
-from omarchy_m_test.app import main
-from omarchy_m_test.recording import ENDED
-from omarchy_m_test.safety import refusal
-from omarchy_m_test.host import CommandResult
+from sigmaos_m_test import power, sleep
+from sigmaos_m_test.app import main
+from sigmaos_m_test.recording import ENDED
+from sigmaos_m_test.safety import refusal
+from sigmaos_m_test.host import CommandResult
 from tests.desktop import CHECKPOINT, TERMINAL, omarchy_desktop, recording
 from tests.live_mac import (
     AFTER_DRAIN, BEFORE_DRAIN, DRAIN_AT, GOOD_DRAIN_JOURNAL, GOOD_DRAIN_WATCH, LiveMac, MacState, journal, live_recording,
@@ -62,7 +62,7 @@ class ChargeLimitTest(unittest.TestCase):
             "cleared to 100%: the SMC reads back 100% (charging restarts at 100%)",
             "put back to 100% afterwards",
         ])
-        # sysfs 80 and 100, omarchy-mac's command 80 and 100, then the original limit and saved file (none) back.
+        # sysfs 80 and 100, sigmaos-mac's command 80 and 100, then the original limit and saved file (none) back.
         self.assertEqual(root_commands(host), [
             power.set_argv(80), power.set_argv(100), power.command_argv(80), power.command_argv(100), power.restore_argv(100, None),
         ])
@@ -74,13 +74,13 @@ class ChargeLimitTest(unittest.TestCase):
 
         kept = check(host, power.CHARGE_LIMIT_KEPT)
         self.assertEqual((kept["status"], kept["classification"]["outcome"]), ("pass", "works"))
-        self.assertEqual((kept["classification"]["feature"], kept["classification"]["layer"]), ("battery-charge-limit", "omarchy"))
+        self.assertEqual((kept["classification"]["feature"], kept["classification"]["layer"]), ("battery-charge-limit", "sigmaos"))
         self.assertEqual(kept["evidence"], [
-            "`omarchy-battery-charge-limit` shows 100%, as the SMC has",
-            "omarchy-mac's udev rule and helper that restore a saved limit at boot are installed",
+            "`sigmaos-battery-charge-limit` shows 100%, as the SMC has",
+            "sigmaos-mac's udev rule and helper that restore a saved limit at boot are installed",
             "nothing saved in /etc/udev/macsmc-battery.conf",
-            "`omarchy battery charge limit 80`: the SMC reads back 80% (charging restarts at 75%), 80% saved for the next boot",
-            "`omarchy battery charge limit 100`: the SMC reads back 100% (charging restarts at 100%)",
+            "`sigmaos battery charge limit 80`: the SMC reads back 80% (charging restarts at 75%), 80% saved for the next boot",
+            "`sigmaos battery charge limit 100`: the SMC reads back 100% (charging restarts at 100%)",
             "the saved limit put back as it was (no /etc/udev/macsmc-battery.conf)",
         ])
 
@@ -125,7 +125,7 @@ class ChargeLimitTest(unittest.TestCase):
         self.assertEqual((kernel["status"], kernel["classification"]["outcome"]), ("skip", "not-tested"))
         self.assertEqual(kernel["evidence"][-1], "skipped: setting the charge limit needs sudo, and it wasn't given")
         self.assertEqual(kept["status"], "skip")
-        self.assertIn("`omarchy-battery-charge-limit` shows 100%, as the SMC has", kept["evidence"])
+        self.assertIn("`sigmaos-battery-charge-limit` shows 100%, as the SMC has", kept["evidence"])
 
     def test_without_omarchy_macs_command_the_kept_check_fails_and_the_kernel_one_still_runs(self):
         rec = live_recording(base=recording("m1-pro-mx-mac"))
@@ -133,10 +133,10 @@ class ChargeLimitTest(unittest.TestCase):
 
         kept = check(host, power.CHARGE_LIMIT_KEPT)
         self.assertEqual(kept["status"], "fail")
-        self.assertIn("omarchy-battery-charge-limit isn't installed (omarchy-mac's `omarchy battery charge limit`)", kept["evidence"])
-        self.assertIn("nothing of omarchy-mac's restores a saved limit at boot "
-                      "(/usr/lib/udev/rules.d/94-omarchy-mac-battery-charge-limit.rules, "
-                      "/usr/lib/omarchy-mac/battery-charge-limit-restore missing)", kept["evidence"])
+        self.assertIn("sigmaos-battery-charge-limit isn't installed (sigmaos-mac's `sigmaos battery charge limit`)", kept["evidence"])
+        self.assertIn("nothing of sigmaos-mac's restores a saved limit at boot "
+                      "(/usr/lib/udev/rules.d/94-sigmaos-mac-battery-charge-limit.rules, "
+                      "/usr/lib/sigmaos-mac/battery-charge-limit-restore missing)", kept["evidence"])
         self.assertEqual(check(host, power.CHARGE_LIMIT)["status"], "pass")
         self.assertNotIn(power.command_argv(80), host.commands_run)
 
@@ -450,7 +450,7 @@ class BatteryPrivacyTest(unittest.TestCase):
         self.assertEqual(check(host, power.SLEEP_DRAIN)["status"], "pass")
 
     def test_a_power_supply_uevent_is_scrubbed_of_the_batterys_serial_date_and_cycle_count(self):
-        from omarchy_m_test.privacy import Scrubber
+        from sigmaos_m_test.privacy import Scrubber
 
         scrubbed = Scrubber().scrub(
             "POWER_SUPPLY_NAME=macsmc-battery\nPOWER_SUPPLY_SERIAL_NUMBER=D8612345ABCX\nPOWER_SUPPLY_MANUFACTURE_YEAR=2023\n"

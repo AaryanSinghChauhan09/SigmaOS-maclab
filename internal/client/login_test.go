@@ -85,7 +85,7 @@ func TestLoginIsKeptInItsOwnFileAndClientJSONIsNeverReadOrWritten(t *testing.T) 
 	if err := os.WriteFile(filepath.Join(dir, "client.json"), theirs, 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := Load(); err == nil || !strings.HasPrefix(err.Error(), "Not logged in to Omarchy Mac Lab") || !strings.Contains(err.Error(), LabAddress+"/me") {
+	if _, err := Load(); err == nil || !strings.HasPrefix(err.Error(), "Not logged in to SigmaOS Mac Lab") || !strings.Contains(err.Error(), LabAddress+"/me") {
 		t.Fatalf("with a login for another lab only, lab says %v", err)
 	}
 
@@ -97,7 +97,7 @@ func TestLoginIsKeptInItsOwnFileAndClientJSONIsNeverReadOrWritten(t *testing.T) 
 	if who.Handle != "ada" || who.LabRelease != "v0.3.0" {
 		t.Fatalf("logged in as %+v", who)
 	}
-	if filepath.Base(LoginPath()) != "omarchy-mac-lab.json" || filepath.Base(dir) != "maclab" {
+	if filepath.Base(LoginPath()) != "sigmaos-mac-lab.json" || filepath.Base(dir) != "maclab" {
 		t.Fatalf("the login is kept at %s", LoginPath())
 	}
 	st, err := os.Stat(LoginPath())
@@ -126,9 +126,9 @@ func TestLoginIsKeptInItsOwnFileAndClientJSONIsNeverReadOrWritten(t *testing.T) 
 // A login the lab does not take stores nothing, and leaves an earlier login
 // as it was. What the lab said is what the person reads, alone.
 func TestALoginTheLabRefusesStoresNothing(t *testing.T) {
-	const blocked = "This GitHub account is blocked from Omarchy Mac Lab."
-	const expired = `this Lab token, "laptop" of @ada, expired on 2026-11-01 after 30 days unused: renew it on your own page, https://lab.omarchy-mac.org/me`
-	const alias = "Omarchy Mac Lab is at https://lab.omarchy-mac.org: use that address"
+	const blocked = "This GitHub account is blocked from SigmaOS Mac Lab."
+	const expired = `this Lab token, "laptop" of @ada, expired on 2026-11-01 after 30 days unused: renew it on your own page, https://lab.sigmaos-mac.org/me`
+	const alias = "SigmaOS Mac Lab is at https://lab.sigmaos-mac.org: use that address"
 	for _, c := range []struct {
 		what   string
 		status int
@@ -166,10 +166,10 @@ func TestALoginTheLabRefusesStoresNothing(t *testing.T) {
 		t.Fatalf("a refused login changed the saved one: %s", after)
 	}
 
-	// A server that answers, but not as Omarchy Mac Lab does, is no login.
+	// A server that answers, but not as SigmaOS Mac Lab does, is no login.
 	home(t)
 	other := newFakeLab(t, func(w http.ResponseWriter, r *http.Request) { io.WriteString(w, `{"trusted":true,"role":"admin"}`) })
-	if _, err := Login(context.Background(), other.URL, "lab_good", "", false); err == nil || !strings.Contains(err.Error(), "Omarchy Mac Lab") {
+	if _, err := Login(context.Background(), other.URL, "lab_good", "", false); err == nil || !strings.Contains(err.Error(), "SigmaOS Mac Lab") {
 		t.Fatalf("a login at a server that names nobody: %v", err)
 	}
 	if _, err := os.Stat(LoginPath()); !errors.Is(err, os.ErrNotExist) {
@@ -257,7 +257,7 @@ func TestMACLABURLAloneNamingAnotherAddressIsRefused(t *testing.T) {
 
 	home(t)
 	t.Setenv("MACLAB_URL", "https://lab.example.org")
-	if _, err := Load(); err == nil || !strings.HasPrefix(err.Error(), "Not logged in to Omarchy Mac Lab") {
+	if _, err := Load(); err == nil || !strings.HasPrefix(err.Error(), "Not logged in to SigmaOS Mac Lab") {
 		t.Errorf("MACLAB_URL alone with no login: %v", err)
 	}
 
@@ -318,7 +318,7 @@ func TestEveryCallNamesItself(t *testing.T) {
 }
 
 const edgePage = `<!DOCTYPE html>
-<html><head><title>lab.omarchy-mac.org | 530: Origin DNS error</title></head>
+<html><head><title>lab.sigmaos-mac.org | 530: Origin DNS error</title></head>
 <body><h1>Error 1033</h1><p>Cloudflare Tunnel error</p></body></html>`
 
 // While the lab is Dark its edge answers with a page. lab says the lab
@@ -360,19 +360,19 @@ func TestAnEdgeErrorPageIsNeverPrinted(t *testing.T) {
 			}
 		}
 	}
-	check("Omarchy Mac Lab cannot be reached right now (HTTP 530, ray 8f2c4d1e2a3b4c5d-BNE). No reset is possible until it returns.")
-	if _, err := c.Devices(ctx); err == nil || err.Error() != "Omarchy Mac Lab cannot be reached right now (HTTP 530, ray 8f2c4d1e2a3b4c5d-BNE). No reset is possible until it returns." {
+	check("SigmaOS Mac Lab cannot be reached right now (HTTP 530, ray 8f2c4d1e2a3b4c5d-BNE). No reset is possible until it returns.")
+	if _, err := c.Devices(ctx); err == nil || err.Error() != "SigmaOS Mac Lab cannot be reached right now (HTTP 530, ray 8f2c4d1e2a3b4c5d-BNE). No reset is possible until it returns." {
 		t.Errorf("lab status says %q", err)
 	}
-	if _, err := Login(ctx, lab.URL, "lab_good", "", false); err == nil || !strings.HasPrefix(err.Error(), "Omarchy Mac Lab cannot be reached right now") {
+	if _, err := Login(ctx, lab.URL, "lab_good", "", false); err == nil || !strings.HasPrefix(err.Error(), "SigmaOS Mac Lab cannot be reached right now") {
 		t.Errorf("lab login says %q", err)
 	}
 	status = 403 // an edge challenge
-	check("Omarchy Mac Lab cannot be reached right now (HTTP 403, ray 8f2c4d1e2a3b4c5d-BNE). No reset is possible until it returns.")
+	check("SigmaOS Mac Lab cannot be reached right now (HTTP 403, ray 8f2c4d1e2a3b4c5d-BNE). No reset is possible until it returns.")
 	status, kind = 530, "text/plain" // the edge's page under another type
-	check("Omarchy Mac Lab cannot be reached right now (HTTP 530, ray 8f2c4d1e2a3b4c5d-BNE).")
+	check("SigmaOS Mac Lab cannot be reached right now (HTTP 530, ray 8f2c4d1e2a3b4c5d-BNE).")
 	status, kind = 502, ""
-	check("Omarchy Mac Lab cannot be reached right now (HTTP 502, ray 8f2c4d1e2a3b4c5d-BNE).")
+	check("SigmaOS Mac Lab cannot be reached right now (HTTP 502, ray 8f2c4d1e2a3b4c5d-BNE).")
 }
 
 // What labd itself says in refusing is read as it is.

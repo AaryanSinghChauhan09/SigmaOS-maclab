@@ -16,7 +16,7 @@ from .host import Host
 from .machine import NotAppleSilicon, identify
 
 SUITE=1
-NAMESPACE='omarchy-m-test-gpu-benchmark'
+NAMESPACE='sigmaos-m-test-gpu-benchmark'
 WORKLOADS=('raster','texture','compute','copy','submit-single','submit-batched','bo-lifetime')
 OPERATIONS={'raster':256,'texture':64,'compute':64,'copy':32,'submit-single':128,'submit-batched':128,'bo-lifetime':32}
 QUERIES={'raster':16,'texture':16,'compute':8,'copy':32,'submit-single':128,'submit-batched':4,'bo-lifetime':32}
@@ -245,7 +245,7 @@ def cli(args,host:Host):
             if any(not integer_document(doc) or gpu_schema.errors(schema,doc) for doc in docs):raise ValueError('invalid document')
             result=compare(*docs)
         except (OSError,ValueError,KeyError,TypeError):host.show('Cannot compare: incomplete, malformed or incompatible benchmark documents.');return 4
-        output='omarchy-m-test-gpu-comparison.json' if args.output=='omarchy-m-test-report.json' else args.output
+        output='sigmaos-m-test-gpu-comparison.json' if args.output=='sigmaos-m-test-report.json' else args.output
         host.write_file(output,json.dumps(result,indent=2)+'\n',private=True);host.show('Comparison saved locally; no upload.');return 0
     if not 5<=args.benchmark_repetitions<=31 or not 1<=args.benchmark_block<=1024 or not 0<=args.benchmark_seed<2**31:
         host.show('Benchmark repetitions must be 5–31; block 1–1024; seed 0–2147483647. Nothing ran.');return 4
@@ -262,7 +262,7 @@ def cli(args,host:Host):
     signed,why=signing.sign_document(host,document,NAMESPACE)
     if gpu_schema.errors(schema,signed):
         host.show('Benchmark result failed its privacy/schema boundary; no document was written or uploaded.');return 4
-    output='omarchy-m-test-gpu-benchmark.json' if args.output=='omarchy-m-test-report.json' else args.output
+    output='sigmaos-m-test-gpu-benchmark.json' if args.output=='sigmaos-m-test-report.json' else args.output
     host.write_file(output,json.dumps(signed,indent=2,ensure_ascii=False)+'\n',private=True)
     host.show('GPU benchmark saved locally. No upload. '+('Signed with the machine key.' if not why else 'Machine signature unavailable.'))
     for case in document['cases']:

@@ -5,13 +5,13 @@ Status: proposal. Only part of what it relies on is verified on hardware, with a
 
 ## Why
 
-A job of Omarchy Mac Lab today boots a test kernel next to the known-good one, in the same install. Three kinds of
+A job of SigmaOS Mac Lab today boots a test kernel next to the known-good one, in the same install. Three kinds of
 change can't be tested that way:
 
 - **Device trees.** m1n1 on the ESP hands the kernel its device tree, so a kernel that needs new
   bindings boots with the old ones (see [Kernel artifacts](../README.md#kernel-artifacts)).
 - **The boot chain itself:** m1n1 stage 2, U-Boot, Limine, and the initramfs hooks.
-- **Whole package sets and installs:** an Omarchy update, a fresh install, first-boot setup.
+- **Whole package sets and installs:** an SigmaOS update, a fresh install, first-boot setup.
 
 ## The idea
 
@@ -45,18 +45,18 @@ selection is spent.
 
 - **Installing B needs a person.** The Asahi installer's second step runs in macOS recovery (hold the
   power button, choose the volume, enter the password for `bputil` and `kmutil`). It can't be
-  scripted. The Omarchy Mac installer refuses to install alongside an existing Omarchy install, so B
+  scripted. The SigmaOS Mac installer refuses to install alongside an existing SigmaOS install, so B
   (or A) comes from the upstream Asahi installer.
-- **Fixed UUIDs.** Every Omarchy image uses the same filesystem UUIDs (root `4f4d5801-524f-...0001`,
+- **Fixed UUIDs.** Every SigmaOS image uses the same filesystem UUIDs (root `4f4d5801-524f-...0001`,
   `/boot` `4f4d5801-424f-...0001`, ESP `4F4D-5801`). fstab mounts `/`, `/boot` and `/boot/efi` by
-  them, and the command line has `root=UUID=`. Two Omarchy installs on one disk can mount each other's
+  them, and the command line has `root=UUID=`. Two SigmaOS installs on one disk can mount each other's
   partitions, so a kernel, initramfs or Limine update on B could land on A. Either A is a minimal
-  non-Omarchy install with random UUIDs, or each image written to B gets new UUIDs (and a matching
+  non-SigmaOS install with random UUIDs, or each image written to B gets new UUIDs (and a matching
   fstab and command line) as it is written.
 - **Picking B.** `asahi-bless --set-boot NAME` takes the first volume with that name; with two
-  installs called Omarchy, pass B's index from `asahi-bless --list-volumes` instead, or write the
+  installs called SigmaOS, pass B's index from `asahi-bless --list-volumes` instead, or write the
   variable with `asahi-nvram`.
-- **Re-imaging B from A.** The Omarchy image (an ESP tree, `boot.img`, `root.img`) can be written onto
+- **Re-imaging B from A.** The SigmaOS image (an ESP tree, `boot.img`, `root.img`) can be written onto
   B's existing partitions, keeping B's ESP PARTUUID, which B's stage 1 is bound to, and the vendor
   firmware on its ESP. Not yet tried.
 - **Watchdog coverage.** B boots with `watchdog.open_timeout=N`, and something has to open
@@ -74,5 +74,5 @@ selection is spent.
 2. From A, `asahi-bless --next --set-boot <B's index> -y` and reboot: B boots once, and a reboot from
    B lands on A.
 3. Panic B, then hang B before anything opens the watchdog: both land on A by themselves.
-4. Re-image B from A with an Omarchy image, with new UUIDs; boot it once.
+4. Re-image B from A with an SigmaOS image, with new UUIDs; boot it once.
 5. Wire it into lab-agent as a third boot backend next to GRUB and Limine.

@@ -14,7 +14,7 @@ class SiteTest < ActionDispatch::IntegrationTest
   test "the installer pins the same release key as the release workflow and README" do
     key = Rails.root.join("..", "release", "allowed_signers").read.strip
     assert_includes InstallerController.path.read, "local allowed_signer='#{key}'"
-    assert_includes Rails.root.join("..", "docs", "omarchy-m-test.md").read, key.split.last(2).join(" ")
+    assert_includes Rails.root.join("..", "docs", "sigmaos-m-test.md").read, key.split.last(2).join(" ")
   end
 
   test "the home page shows the install command" do
@@ -25,15 +25,15 @@ class SiteTest < ActionDispatch::IntegrationTest
   end
 
   test "www redirects to the apex keeping path and query" do
-    host! "www.omarchy-m-testing.org"
+    host! "www.sigmaos-m-testing.org"
     get "/reports/abc/deletion?token=t"
 
     assert_response :moved_permanently
-    assert_redirected_to "http://omarchy-m-testing.org/reports/abc/deletion?token=t"
+    assert_redirected_to "http://sigmaos-m-testing.org/reports/abc/deletion?token=t"
   end
 
   test "the apex itself is not redirected" do
-    host! "omarchy-m-testing.org"
+    host! "sigmaos-m-testing.org"
     get "/install"
 
     assert_response :success

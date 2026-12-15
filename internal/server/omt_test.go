@@ -16,7 +16,7 @@ import (
 
 // nodesReport is a report whose hardware.drivers check fails with these
 // compatibles' nodes unclaimed, as compatible, count pairs; a count of 0
-// leaves it out, as omarchy-m-test before it counted nodes did.
+// leaves it out, as sigmaos-m-test before it counted nodes did.
 func nodesReport(t *testing.T, pairs ...any) omtReport {
 	t.Helper()
 	var inv, ev []string

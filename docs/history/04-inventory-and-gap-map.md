@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-Parent spec: maralcbr/omarchy-m-testing#1
+Parent spec: maralcbr/sigmaos-m-testing#1
 
 - [x] Inventory records only node type, status and driver-bound, never property values
 - [x] Firmware-load failures and probe errors captured as scrubbed evidence

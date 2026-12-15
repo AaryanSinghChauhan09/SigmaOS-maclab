@@ -119,7 +119,7 @@ func TestAnUploadClaimingToBeTheLabsIsCountedAndTreatedAsAnyones(t *testing.T) {
 		query := url.Values{"lab_job": {"j1"}, "job": {"j1"}, "lab": {"1"}, "asked_handle": {"ada"}}
 		r := httptest.NewRequest("POST", site+"/api/v1/reports?"+query.Encode(), bytes.NewReader(sent(t, run(t, n), machine)))
 		r.Header.Set("Content-Type", "application/json")
-		for _, name := range []string{"X-Lab-Job", "X-Lab", "X-Omarchy-Mac-Lab-Job", "Lab-Job"} {
+		for _, name := range []string{"X-Lab-Job", "X-Lab", "X-SigmaOS-Mac-Lab-Job", "Lab-Job"} {
 			r.Header.Set(name, "j1")
 		}
 		r.Header.Set("User-Agent", "labd")

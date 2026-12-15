@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-Parent spec: maralcbr/omarchy-m-testing#63
+Parent spec: maralcbr/sigmaos-m-testing#63
 
 - [x] `thermal.sensors`: hwmon channels (label, unit), thermal zones with trip points and governors, cooling devices; fails when no die temperature is readable
 - [x] `thermal.fans`: speed, target and limits; fails on a board with fans and none readable, skips on a fanless board

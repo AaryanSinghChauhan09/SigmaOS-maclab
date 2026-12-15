@@ -26,7 +26,7 @@ which mode (s2idle) and for how long. No suspend in the time the lid was
 closed fails, unless an external display was on (the Mac is meant to stay
 awake then) or logind is set not to suspend on the lid: those are skipped.
 
-Clamshell (sleep.clamshell, Omarchy's integration), with an external display
+Clamshell (sleep.clamshell, SigmaOS's integration), with an external display
 on: it passes when the Mac didn't suspend, the built-in screen was off and
 an external display on while the lid was closed, and the built-in screen
 came back once it opened. The recorded failure (M2 Max, 2026-09-26) is a
@@ -182,7 +182,7 @@ SUSPEND_WARNING = (
     "Sleep: unplug any external display first. When you answer y, close the lid (the run waits up to "
     f"{CLOSE_SECONDS} s for it), count to ten, and open it again: the Mac should go to sleep and wake up. "
     f"After it wakes up the run waits up to {RECOVERY_SECONDS} s for Wi-Fi and Thunderbolt to come back. "
-    "If it doesn't carry on after the lid opens, run omarchy-m-test again: it resumes here."
+    "If it doesn't carry on after the lid opens, run sigmaos-m-test again: it resumes here."
 )
 SUSPEND_QUESTION = "Close the lid to put the Mac to sleep now?"
 CLAMSHELL_CONNECT = (
@@ -456,8 +456,8 @@ def _suspend(ctx: Context, progress: dict, results: dict) -> None:
 
 def _clamshell(ctx: Context, progress: dict, results: dict) -> None:
     system = ctx.system
-    if system is not None and not system.is_omarchy:
-        results[CLAMSHELL] = _result(CLAMSHELL, "skip", [f"skipped: reference run on {system.distro}: Omarchy integration isn't checked"])
+    if system is not None and not system.is_sigmaos:
+        results[CLAMSHELL] = _result(CLAMSHELL, "skip", [f"skipped: reference run on {system.distro}: SigmaOS integration isn't checked"])
         return
     ui = _ui(ctx)
     if not ui.confirm(CLAMSHELL_CONNECT):

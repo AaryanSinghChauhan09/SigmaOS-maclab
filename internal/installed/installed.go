@@ -649,7 +649,7 @@ type OMTCompare struct {
 	Verdict     string       `json:"verdict"` // NO_REGRESSION or REGRESSION
 }
 
-// ReportStatus reads an omarchy-m-test report's checks (id -> status) and tool/kernel.
+// ReportStatus reads an sigmaos-m-test report's checks (id -> status) and tool/kernel.
 func ReportStatus(report []byte) (status map[string]string, tool, kernel string, err error) {
 	var r struct {
 		Tool struct {

@@ -40,7 +40,7 @@ func TestTheDailySummaryGoesAt0800Brisbane(t *testing.T) {
 	summaries := func() []string {
 		var out []string
 		for _, s := range sig.lines() {
-			if s.group == testLabGroup && strings.HasPrefix(s.text, "Omarchy Mac Lab, ") {
+			if s.group == testLabGroup && strings.HasPrefix(s.text, "SigmaOS Mac Lab, ") {
 				out = append(out, s.text)
 			}
 		}
@@ -73,7 +73,7 @@ func TestTheDailySummaryGoesAt0800Brisbane(t *testing.T) {
 	if at := clock.Now().In(brisbane).Format("15:04"); at != "08:00" {
 		t.Errorf("the summary went at %s Brisbane, want 08:00", at)
 	}
-	want := "Omarchy Mac Lab, " + day.In(brisbane).Format("Mon 2 Jan") + "\nsim-mac (Configuration unknown): leased by ada until " + day.In(brisbane).Format("Mon") + " 11:58 AEST\nRequests to lend waiting: 0"
+	want := "SigmaOS Mac Lab, " + day.In(brisbane).Format("Mon 2 Jan") + "\nsim-mac (Configuration unknown): leased by ada until " + day.In(brisbane).Format("Mon") + " 11:58 AEST\nRequests to lend waiting: 0"
 	if got := summaries()[0]; got != want {
 		t.Errorf("the summary is\n%s\nwant\n%s", got, want)
 	}
@@ -89,7 +89,7 @@ func TestTheDailySummaryGoesAt0800Brisbane(t *testing.T) {
 		t.Fatalf("%d summaries in one day: %q", len(got), got)
 	}
 	at0800(2)
-	if got := summaries()[1]; !strings.HasPrefix(got, "Omarchy Mac Lab, "+day.AddDate(0, 0, 1).In(brisbane).Format("Mon 2 Jan")+"\nsim-mac (Configuration unknown): ") {
+	if got := summaries()[1]; !strings.HasPrefix(got, "SigmaOS Mac Lab, "+day.AddDate(0, 0, 1).In(brisbane).Format("Mon 2 Jan")+"\nsim-mac (Configuration unknown): ") {
 		t.Errorf("the next day's summary is\n%s", got)
 	}
 }

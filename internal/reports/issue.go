@@ -11,7 +11,7 @@ import (
 // which a Maintainer opens and files by hand: the lab never writes to
 // GitHub. The target is the project that owns the finding's layer: Asahi
 // hardware and Aurora additions go to the Aurora kernel (omacom/linux),
-// Omarchy integration to omacom/omarchy-mac. The body links the reports
+// SigmaOS integration to omacom/omarchy-mac. The body links the reports
 // behind the finding and, for a single check, its evidence, cut short so the
 // link stays within what GitHub takes.
 type IssueDraft struct {
@@ -26,9 +26,9 @@ const (
 	issueMaxEvidenceLines = 20
 )
 
-var issueRepos = map[string]string{"asahi": kernelRepo, "aurora": kernelRepo, "omarchy": "omacom/omarchy-mac"}
+var issueRepos = map[string]string{"asahi": kernelRepo, "aurora": kernelRepo, "sigmaos": "AaryanSinghChauhan09/SigmaOS-mac"}
 
-var issueOutcomes = []string{"fails", "not-in-aurora", "not-in-asahi", "not-in-omarchy", "unknown-hardware"}
+var issueOutcomes = []string{"fails", "not-in-aurora", "not-in-asahi", "not-in-sigmaos", "unknown-hardware"}
 
 // Issues drafts issues for the published runs' findings. from names the lab
 // in each body's last line; urlFor gives a report's link.

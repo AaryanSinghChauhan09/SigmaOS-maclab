@@ -272,7 +272,7 @@ func TestAMissingToolIsSaidAndTheRunGoesOn(t *testing.T) {
 }
 
 // An artifact that is not what labd pinned is not used, and the Mac still
-// goes back to Omarchy.
+// goes back to SigmaOS.
 func TestAnArtifactNotMatchingItsSHA256IsRefused(t *testing.T) {
 	run := &api.MacOSRun{ID: "mos-4", Mac: "m2-max", Tier: api.TierDefault, State: api.MacOSRunning}
 	lab := newFakeLab(t, run, map[string][]byte{"web-benchmarks": webBundle(t)})

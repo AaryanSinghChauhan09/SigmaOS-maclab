@@ -21,14 +21,14 @@ var goneFromGuides = []string{
 // What a guide names only to say it is retired.
 var retiredInGuides = []string{"lab forget", "lab shell", "lab console", "lab serial", "lab recovery-mode", "./volunteer", "serial-assisted"}
 
-// The guides speak of Omarchy Mac Lab at the Lab address, and of nothing
+// The guides speak of SigmaOS Mac Lab at the Lab address, and of nothing
 // the lab no longer has.
 func TestTheGuidesNameTheLabAddressAndOmarchyMacLab(t *testing.T) {
 	top := root(t)
 	for _, name := range guides {
 		text := read(t, top, name)
-		if !strings.Contains(text, "Omarchy Mac Lab") {
-			t.Errorf("%s does not name Omarchy Mac Lab", name)
+		if !strings.Contains(text, "SigmaOS Mac Lab") {
+			t.Errorf("%s does not name SigmaOS Mac Lab", name)
 		}
 		for _, gone := range goneFromGuides {
 			if strings.Contains(text, gone) {
@@ -41,7 +41,7 @@ func TestTheGuidesNameTheLabAddressAndOmarchyMacLab(t *testing.T) {
 					continue
 				}
 				around := strings.Join(strings.Split(text, "\n")[max(0, i-2):min(i+3, strings.Count(text, "\n")+1)], " ")
-				if !strings.Contains(around, "retired") && !strings.Contains(around, "not part of Omarchy Mac Lab") && !strings.Contains(around, "refuse") {
+				if !strings.Contains(around, "retired") && !strings.Contains(around, "not part of SigmaOS Mac Lab") && !strings.Contains(around, "refuse") {
 					t.Errorf("%s:%d names %q without saying it is gone: %s", name, i+1, word, strings.TrimSpace(line))
 				}
 			}
@@ -49,8 +49,8 @@ func TestTheGuidesNameTheLabAddressAndOmarchyMacLab(t *testing.T) {
 	}
 	for _, name := range []string{"README.md", "docs/https.md"} {
 		text := read(t, top, name)
-		for _, want := range []string{"https://lab.omarchy-mac.org", "curl -fsSL https://lab.omarchy-mac.org/install/lab | bash", "lab login https://lab.omarchy-mac.org"} {
-			if name == "docs/https.md" && want != "https://lab.omarchy-mac.org" {
+		for _, want := range []string{"https://lab.sigmaos-mac.org", "curl -fsSL https://lab.sigmaos-mac.org/install/lab | bash", "lab login https://lab.sigmaos-mac.org"} {
+			if name == "docs/https.md" && want != "https://lab.sigmaos-mac.org" {
 				continue
 			}
 			if !strings.Contains(text, want) {

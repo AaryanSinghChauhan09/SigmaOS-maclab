@@ -1,6 +1,6 @@
 package server
 
-// Mac sign-in: `omarchy-m-test --sign-in` ties a Mac's Machine key to a
+// Mac sign-in: `sigmaos-m-test --sign-in` ties a Mac's Machine key to a
 // person, and that Mac's reports are stamped with the person from then on.
 // The sign-ins live in reports.db and internal/reports answers the tool;
 // here is what labd.db adds: GitHub's word on a device-flow token, who is
@@ -61,7 +61,7 @@ func (p macSignInPeople) Blocked(accountID int64) bool {
 
 func (p macSignInPeople) OnMTeam(accountID int64) bool { return p.s.onMTeam(accountID) }
 
-// onMTeam reports whether the person with that account id is on the Omarchy
+// onMTeam reports whether the person with that account id is on the SigmaOS
 // M team at this moment: what makes a run of their Mac a Verified run.
 func (s *Server) onMTeam(accountID int64) bool {
 	p, err := s.person(accountID)
@@ -82,7 +82,7 @@ func (s *Server) hMacRequest(w http.ResponseWriter, r *http.Request) {
 func (s *Server) macSignIn(w http.ResponseWriter, r *http.Request, answer func() error) {
 	switch {
 	case s.Preview():
-		refuseJSON(w, http.StatusForbidden, "Omarchy Mac Lab is not open yet and signs no Mac in. Until it opens, "+oldSite+" is the live site: sign in there.")
+		refuseJSON(w, http.StatusForbidden, "SigmaOS Mac Lab is not open yet and signs no Mac in. Until it opens, "+oldSite+" is the live site: sign in there.")
 	case s.macSignIns == nil:
 		refuseJSON(w, http.StatusServiceUnavailable, "This lab signs no Mac in yet: it was given no machine-id key.")
 	default:

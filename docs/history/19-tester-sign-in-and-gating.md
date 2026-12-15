@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent (needs the owner's OK to create the GitHub OAuth app)
 
-Parent spec: maralcbr/omarchy-m-testing#1
+Parent spec: maralcbr/sigmaos-m-testing#1
 
 - [x] GitHub device-flow sign-in in the CLI using only the OAuth app's client ID; the site binds the handle to the machine key
 - [x] Admin sign-in with GitHub replaces the admin token; admin manages the tester allowlist

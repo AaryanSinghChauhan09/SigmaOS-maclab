@@ -1,17 +1,17 @@
 """The feature catalogue (catalogue/catalogue.json) and result classification.
 
 The catalogue says, per feature and chip generation, what each layer
-expects: Asahi's published state, Aurora's and Omarchy's. A check result is
+expects: Asahi's published state, Aurora's and SigmaOS's. A check result is
 explained against it: Aurora's expected state first, then Asahi's.
 
 Outcomes:
   works             the check passed
-  fails             it failed where Aurora (and Omarchy, for integration
+  fails             it failed where Aurora (and SigmaOS, for integration
                     features) expects it to work; the site upgrades this to a
                     regression only against a verified earlier pass
   not-in-aurora     Asahi supports it, or it's an Aurora addition, and Aurora doesn't yet
   not-in-asahi      Asahi doesn't support it yet, so neither does Aurora
-  not-in-omarchy    the kernel supports it but Omarchy's integration doesn't yet
+  not-in-sigmaos    the kernel supports it but SigmaOS's integration doesn't yet
   not-applicable    this Mac doesn't have the hardware
   unknown-hardware  the chip, or this feature on it, isn't in the catalogue
   not-tested        skipped; a missing human answer is never a failure
@@ -29,23 +29,23 @@ import fnmatch
 import json
 from dataclasses import dataclass
 
-LAYERS = ("asahi", "aurora", "omarchy")
+LAYERS = ("asahi", "aurora", "sigmaos")
 STATUSES = {
     "asahi": {"upstream", "linux-asahi", "yes", "wip", "tba", "no", "out-of-tree", "see-notes", "absent"},
     "aurora": {"supported", "asahi", "unsupported", "unknown", "absent"},
-    "omarchy": {"supported", "unsupported", "absent"},
+    "sigmaos": {"supported", "unsupported", "absent"},
 }
 ASAHI_SUPPORTED = {"upstream", "linux-asahi", "yes"}
 # Per-board hardware facts; null is "not confirmed", which checks treat as unknown.
 HARDWARE_FACTS = ("fans", "notch", "camera", "lid", "battery")
 OUTCOMES = (
-    "works", "fails", "not-in-aurora", "not-in-asahi", "not-in-omarchy",
+    "works", "fails", "not-in-aurora", "not-in-asahi", "not-in-sigmaos",
     "not-applicable", "unknown-hardware", "not-tested",
 )
 # Failures the catalogue expects on this Mac: support that isn't there yet
 # (GAP), or hardware the Mac doesn't have (N/A). The report keeps the check's
 # "fail" status; only what the human sees, and the site, say it this way.
-EXPECTED_GAPS = ("not-in-aurora", "not-in-asahi", "not-in-omarchy")
+EXPECTED_GAPS = ("not-in-aurora", "not-in-asahi", "not-in-sigmaos")
 
 
 def status_label(status: str, outcome: str) -> str:
@@ -146,22 +146,22 @@ def _outcome(status: str, layer: str, states: dict | None) -> str:
 
     asahi = states.get("asahi", {}).get("status", "unlisted")
     aurora = states.get("aurora", {}).get("status", "unknown")
-    omarchy = states.get("omarchy", {}).get("status")
+    sigmaos = states.get("sigmaos", {}).get("status")
     if absent:
         return "not-applicable"
-    omarchy_missing = layer == "omarchy" and omarchy != "supported"
+    sigmaos_missing = layer == "sigmaos" and sigmaos != "supported"
 
-    # Aurora first: does the kernel Omarchy runs expect this to work?
+    # Aurora first: does the kernel SigmaOS runs expect this to work?
     if aurora == "supported" or (aurora == "asahi" and asahi in ASAHI_SUPPORTED):
-        return "not-in-omarchy" if omarchy_missing else "fails"
+        return "not-in-sigmaos" if sigmaos_missing else "fails"
     # An Aurora addition Aurora doesn't claim here is Aurora's to add, whatever Asahi's state.
     if layer == "aurora":
         return "not-in-aurora"
     # Then Asahi: Aurora lacks something Asahi has, or Asahi doesn't have it either.
     if asahi in ASAHI_SUPPORTED:
         return "not-in-aurora"
-    if asahi == "unlisted":  # an Omarchy feature with no Asahi dependency
-        return "not-in-omarchy" if omarchy_missing else "not-in-aurora"
+    if asahi == "unlisted":  # a SigmaOS feature with no Asahi dependency
+        return "not-in-sigmaos" if sigmaos_missing else "not-in-aurora"
     return "not-in-asahi"
 
 
@@ -187,7 +187,7 @@ def _check_states(where: str, states: object, layer: str) -> None:
         _require(isinstance(state, dict) and state.get("status") in STATUSES[name],
                  f"{where}.{name}: status must be one of {sorted(STATUSES[name])}")
     if layer == "asahi":
-        _require("omarchy" not in states, f"{where}: Asahi features carry no Omarchy state")
+        _require("sigmaos" not in states, f"{where}: Asahi features carry no SigmaOS state")
 
 
 def _check(data: object) -> None:
@@ -219,8 +219,8 @@ def _check(data: object) -> None:
             _check_states(f"{where}.{chip}", states, feature["layer"])
             if feature["layer"] == "asahi":
                 _require("asahi" in states, f"{where}.{chip}: an Asahi feature needs its Asahi state")
-            if feature["layer"] == "omarchy":
-                _require("omarchy" in states, f"{where}.{chip}: an Omarchy feature needs its Omarchy state")
+            if feature["layer"] == "sigmaos":
+                _require("sigmaos" in states, f"{where}.{chip}: a SigmaOS feature needs its SigmaOS state")
         for board, states in feature.get("models", {}).items():
             _check_states(f"{where}.models.{board}", states, feature["layer"])
     for feature in features:

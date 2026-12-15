@@ -6,7 +6,7 @@ import (
 	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
-// installedStack is the installed version of each package of the Omarchy
+// installedStack is the installed version of each package of the SigmaOS
 // Mac stack, from pacman -Q; nil where pacman cannot be asked.
 func installedStack() map[string]string {
 	out, err := toolOutput("pacman", "-Q")

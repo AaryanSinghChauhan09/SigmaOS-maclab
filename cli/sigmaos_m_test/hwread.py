@@ -271,14 +271,14 @@ def _storage(host: Host) -> dict:
 
 # -- GPU spec checks: vulkaninfo's device profile and glprobe's limits, cut to what the checks compare. ------
 
-VULKAN_TEMP = "/tmp/omarchy-m-test-vulkan.XXXXXXXX"
+VULKAN_TEMP = "/tmp/sigmaos-m-test-vulkan.XXXXXXXX"
 VULKAN_PROFILE = 'cd "$1" && exec vulkaninfo --json="$2"'
 MAX_VULKAN_DEVICES = 4
 VULKAN_CONFORMANCE = ("VkPhysicalDeviceVulkan12Properties", "VkPhysicalDeviceDriverProperties", "VkPhysicalDeviceDriverPropertiesKHR")
 _API_VERSION = re.compile(r"[0-9]{1,3}\.[0-9]{1,4}(\.[0-9]{1,6})?")
 _CONFORMANCE = re.compile(r"[0-9]{1,3}(\.[0-9]{1,4}){2,3}")
 _GL_VERSION = re.compile(r"[A-Za-z0-9 ._()-]{1,80}")
-_TEMP_DIR = re.compile(r"/tmp/omarchy-m-test-vulkan\.[A-Za-z0-9]+")
+_TEMP_DIR = re.compile(r"/tmp/sigmaos-m-test-vulkan\.[A-Za-z0-9]+")
 
 
 def _api_version(value: object) -> str | None:

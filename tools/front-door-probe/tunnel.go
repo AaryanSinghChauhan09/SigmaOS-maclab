@@ -67,7 +67,7 @@ func page(w http.ResponseWriter, status int, ray, what string) {
 func (t *standIn) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	n := t.n.Add(1)
 	ray := newRay()
-	if t.faults["challenge"] && strings.Contains(r.UserAgent(), "omarchy-m-test") {
+	if t.faults["challenge"] && strings.Contains(r.UserAgent(), "sigmaos-m-test") {
 		w.Header().Set("CF-Mitigated", "challenge")
 		page(w, http.StatusForbidden, ray, "Just a moment...")
 		return

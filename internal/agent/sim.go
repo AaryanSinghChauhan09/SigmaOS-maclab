@@ -24,7 +24,7 @@ import (
 
 // Sim is a pretend Mac. A kernel artifact for it is a text file such as
 // "krel=7.1-test behavior=panic"; behaviors are ok, omt-regress (boots, but
-// Wi-Fi fails in omarchy-m-test), panic (at boot),
+// Wi-Fi fails in sigmaos-m-test), panic (at boot),
 // hang (at boot), silent (hang with no serial output), crash-in-test,
 // reboot-in-test (reboots with no kernel message), hang-in-test (goes silent
 // for HangFor, then a watchdog resets it, again with no kernel message),
@@ -73,7 +73,7 @@ type Sim struct {
 	Boots        int
 	InstalledObs func(phase, job, bootID, kernel, cmdline string) []byte
 	// Tests may stand in fixture files: OMTReport replaces the synthetic
-	// omarchy-m-test report, TestFiles adds files a test leaves in its output
+	// sigmaos-m-test report, TestFiles adds files a test leaves in its output
 	// directory, and DmesgErrors replaces the collected kernel error lines.
 	OMTReport   func(kernel string) []byte
 	TestFiles   func(test, kernel string) map[string][]byte
@@ -493,7 +493,7 @@ func (s *Sim) BootOnce(entry string) error {
 }
 
 // Install is the Release's installer: its kernel becomes a package and the
-// default a plain reboot boots, as on a Mac the Omarchy installer ran on.
+// default a plain reboot boots, as on a Mac the SigmaOS installer ran on.
 func (s *Sim) Install(ctx context.Context, job string, a api.InstallArgs, fetch Fetcher) error {
 	s.mu.Lock()
 	hook := s.installHook
@@ -881,7 +881,7 @@ func (s *Sim) RunTest(ctx context.Context, job string, t api.TestSpec, fetch Fet
 	if t.Builtin == "mesa-provider" {
 		return s.simMesaProvider(job, t)
 	}
-	if t.Builtin == "omarchy-m-test" {
+	if t.Builtin == "sigmaos-m-test" {
 		return s.omtReport(t, outDir, b)
 	}
 	s.mu.Lock()
@@ -1068,7 +1068,7 @@ func (s *Sim) Exec(ctx context.Context, a api.ExecArgs) api.ExecResult {
 	return api.ExecResult{Stdout: "sim ran: " + a.Command + "\n", Seconds: took, Via: "agent"}
 }
 
-// omtReport writes a small omarchy-m-test report like the real tool's.
+// omtReport writes a small sigmaos-m-test report like the real tool's.
 func (s *Sim) omtReport(t api.TestSpec, outDir, behavior string) api.TestResult {
 	s.mu.Lock()
 	// a candidate boot's kernel is a package of the candidate
@@ -1101,7 +1101,7 @@ func (s *Sim) omtReport(t api.TestSpec, outDir, behavior string) api.TestResult 
 	if t.SkipOnScreen {
 		onScreen = ""
 	}
-	report := fmt.Sprintf(`{"schema_version":1,"tool":{"name":"omarchy-m-test","version":"0.1.10"},"consent_version":6,"catalogue_version":11,
+	report := fmt.Sprintf(`{"schema_version":1,"tool":{"name":"sigmaos-m-test","version":"0.1.10"},"consent_version":6,"catalogue_version":11,
 "inventory":{"unclaimed":%s},"machine":{"model":"Sim Mac","board":"j000","soc":"t0000","chip":"M0","arch":"aarch64","kernel":%q},"system":{"stack":"converged"},
 "checks":[{"id":"boot.kernel-package","kind":"automatic","status":%q,"evidence":["kernel package"],"classification":{"outcome":"works"}},
 {"id":"hardware.drivers","kind":"automatic","status":%q,"evidence":["nodes"],"classification":{"outcome":"works"}},
@@ -1112,7 +1112,7 @@ func (s *Sim) omtReport(t api.TestSpec, outDir, behavior string) api.TestResult 
 		report = string(s.OMTReport(kernel))
 	}
 	os.WriteFile(filepath.Join(outDir, "omt-report.json"), []byte(report), 0o644)
-	return api.TestResult{Name: t.Name, Passed: true, Seconds: 0.01, Tail: "omarchy-m-test 0.1.10 on " + kernel}
+	return api.TestResult{Name: t.Name, Passed: true, Seconds: 0.01, Tail: "sigmaos-m-test 0.1.10 on " + kernel}
 }
 
 func (s *Sim) RecordKnownGood(kernel string) error {
@@ -1173,7 +1173,7 @@ func (s *Sim) Home() (configPath, work string) {
 	return filepath.Join(s.WorkDir, "agent.json"), s.WorkDir
 }
 
-// JoinFacts are those of a Mac every pre-check passes, an Omarchy MacBook
+// JoinFacts are those of a Mac every pre-check passes, an SigmaOS MacBook
 // whose owner ran the Join command with sudo, with the enrollment and the
 // interrupted setup its work directory holds. SetJoinFacts changes them.
 func (s *Sim) JoinFacts(token string) JoinFacts {

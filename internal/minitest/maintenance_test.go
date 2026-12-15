@@ -15,7 +15,7 @@ import (
 	"time"
 )
 
-const maintenanceLabel = "org.omarchy-mac.lab.maintenance"
+const maintenanceLabel = "org.sigmaos-mac.lab.maintenance"
 
 // What plays the parts of macOS a Maintenance run touches.
 const softwareupdateStub = `#!/bin/bash

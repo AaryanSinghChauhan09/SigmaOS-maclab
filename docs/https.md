@@ -1,6 +1,6 @@
 # How the lab is reached
 
-Omarchy Mac Lab answers at one address, **https://lab.omarchy-mac.org**, the Lab address. The public results, the site,
+SigmaOS Mac Lab answers at one address, **https://lab.sigmaos-mac.org**, the Lab address. The public results, the site,
 `lab` and its MCP server, the Macs' agents, uploads and downloads all cross it. This guide says what that path is, what it
 allows, and what each program does to fit inside it.
 
@@ -23,8 +23,8 @@ labd serves no TLS and listens on its own machine only.
 |---|---|
 | `--listen 127.0.0.1:7770` | The loopback port, for callers on the mini: the Builder, break-glass, the mini's own scripts. An address beyond the machine is refused at start |
 | `--socket PATH` | The tunnel's Unix socket, which `cloudflared` dials. It is made for the account labd runs as alone, and it is the only place the edge's `CF-Connecting-IP` is believed. Needs `--public-url` |
-| `--public-url https://lab.omarchy-mac.org` | The Lab address. Every link labd builds names it |
-| `--alias maclab.omarchy.org` | The Alias, the one other name the tunnel carries |
+| `--public-url https://lab.sigmaos-mac.org` | The Lab address. Every link labd builds names it |
+| `--alias maclab.sigmaos.org` | The Alias, the one other name the tunnel carries |
 | `--preview` | The lab is in Preview: answering at the Lab address, closed, before it opens. Every answer tells crawlers not to index it |
 
 `GET /healthz` answers 200 `ok` with no credentials.
@@ -33,12 +33,12 @@ labd serves no TLS and listens on its own machine only.
 
 - Through the socket labd knows exactly two names. The Lab address is served. Any third name gets 421 with a line naming
   the Lab address.
-- **The Alias**, `maclab.omarchy.org`: a page request, `/install` included, gets a 308 to the same path and query at the Lab
-  address. Anything under `/api/` is refused: `Omarchy Mac Lab is at https://lab.omarchy-mac.org: use that address`. No
+- **The Alias**, `maclab.sigmaos.org`: a page request, `/install` included, gets a 308 to the same path and query at the Lab
+  address. Anything under `/api/` is refused: `SigmaOS Mac Lab is at https://lab.sigmaos-mac.org: use that address`. No
   cookie is set, no credential is read, no sign-in starts, and the lab never prints the Alias. `lab login` at the Alias
   fails plainly and stores nothing.
 - At the loopback port labd answers to `localhost` or a loopback address. To ask through the socket by hand, name the Lab
-  address: `curl --unix-socket PATH http://lab.omarchy-mac.org/healthz`.
+  address: `curl --unix-socket PATH http://lab.sigmaos-mac.org/healthz`.
 - A request under `/api/` sent as early data (`Early-Data: 1`) gets 425, so nothing that changes the lab is replayed.
 
 ## Long calls
@@ -82,10 +82,10 @@ Nothing stays silent through the tunnel.
 
 | client | names itself | plain http or a private CA, for development only |
 |---|---|---|
-| `lab`, `lab mcp` | `User-Agent: lab/<release>`. A `lab` that does not name itself is refused: "This `lab` was not built for Omarchy Mac Lab", with the install line. One older than the lab's minimum release is refused in one line with the install line | `lab login <url> --allow-plain-http`, `--ca-file F` (both saved with the login), or `MACLAB_ALLOW_PLAIN_HTTP=1`, `MACLAB_CA_FILE` |
+| `lab`, `lab mcp` | `User-Agent: lab/<release>`. A `lab` that does not name itself is refused: "This `lab` was not built for SigmaOS Mac Lab", with the install line. One older than the lab's minimum release is refused in one line with the install line | `lab login <url> --allow-plain-http`, `--ca-file F` (both saved with the login), or `MACLAB_ALLOW_PLAIN_HTTP=1`, `MACLAB_CA_FILE` |
 | `lab-agent` | its own number and the Lab release it came from, at every check-in | `setup … --allow-plain-http`, `--ca-file F` (kept in `agent.json`) |
 | `lab-builder` | by its builder token | `--allow-plain-http`, `--ca-file F` |
-| `omarchy-m-test` | `User-Agent`, with its release | `--site` names another address |
+| `sigmaos-m-test` | `User-Agent`, with its release | `--site` names another address |
 
 Every client:
 
@@ -107,7 +107,7 @@ read `lab exec` in its silent form, which only the loopback port gives: they run
 
 - The person who lends a Mac makes its **Join command** on "Lend a Mac", signed in; a Maintainer runs `lab enroll <name>`
   for a Lab-owned Mac. Either is one line, good for one Mac, once, for 1 hour.
-- The line is `curl -fsSL https://lab.omarchy-mac.org/join | LAB_JOIN=enr_… bash`. It holds a one-time enrollment
+- The line is `curl -fsSL https://lab.sigmaos-mac.org/join | LAB_JOIN=enr_… bash`. It holds a one-time enrollment
   token, `enr_…`, in the environment of the person's own shell, readable by them and root only. The script takes it
   out of the environment before it starts anything; then the token travels only in an `Authorization` header, never
   in an address, and is in no process's arguments: curl reads that header on stdin (`-H @-`), and setup reads the
@@ -116,7 +116,7 @@ read `lab exec` in its silent form, which only the loopback port gives: they run
   release. Its body is one function called on its last line, so a download cut short runs nothing. It downloads
   lab-agent and its signature from the lab, checks the sha256 and then the signature against the release key written
   into it (`ssh-keygen -Y verify`), before anything runs as root, and runs
-  `sudo lab-agent setup --server https://lab.omarchy-mac.org --token-stdin`; setup and sudo ask on the terminal, so
+  `sudo lab-agent setup --server https://lab.sigmaos-mac.org --token-stdin`; setup and sudo ask on the terminal, so
   they work under `curl | bash`. A lab with no signed agent makes no Join command.
 - `lab-agent setup` runs its pre-checks, then shows the terms and needs a typed `yes` on the terminal before it changes
   anything or tells the lab anything about the Mac. Without a terminal it stops, unless `--accept-terms <sha256>` names
@@ -147,9 +147,9 @@ with `move`.
 When Cloudflare, the tunnel or the home link is gone, the lab is Dark for everyone, Maintainers included. There is no
 second way in.
 
-- `lab` says "Omarchy Mac Lab cannot be reached right now." and that no reset is possible until it returns.
-- `omarchy-m-test` still runs in full on any Mac. Only the upload waits: "Your report is saved at `<path>`." and "Upload it
-  later: omarchy-m-test --upload `<path>`".
+- `lab` says "SigmaOS Mac Lab cannot be reached right now." and that no reset is possible until it returns.
+- `sigmaos-m-test` still runs in full on any Mac. Only the upload waits: "Your report is saved at `<path>`." and "Upload it
+  later: sigmaos-m-test --upload `<path>`".
 - The Macs' agents keep retrying and report when the lab returns. A Lab boot comes back to the Known-good kernel by
   itself, lab or no lab.
 - A visitor gets a stale copy of a public page for up to a day, or the edge's own error page.

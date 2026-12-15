@@ -2,7 +2,7 @@
 
 Notch bar (human): on a Mac with a notch, is the bar's every icon clear of
 the camera cutout? The catalogue says which Macs have one; the others skip
-it. Omarchy integration, so a reference run doesn't ask.
+it. SigmaOS integration, so a reference run doesn't ask.
 
 Brightness steps (human): the built-in panel's backlight (apple-panel-bl,
 else the first backlight brightnessctl lists) is stepped three times, a
@@ -23,7 +23,7 @@ Keyboard light (human): with the ambient light sensor
 light (brightnessctl's kbd_backlight) both there, the human covers the
 camera and notch, where the sensor is, and says whether the keyboard light
 came on. The sensor and the keys are read before and while covered, as
-evidence. Omarchy integration (its light loop), so a reference run doesn't
+evidence. SigmaOS integration (its light loop), so a reference run doesn't
 ask.
 """
 
@@ -92,8 +92,8 @@ def _why(result) -> str:
 
 
 def _reference(ctx: Context) -> str | None:
-    if ctx.system is not None and not ctx.system.is_omarchy:
-        return f"reference run on {ctx.system.distro}: Omarchy integration isn't checked"
+    if ctx.system is not None and not ctx.system.is_sigmaos:
+        return f"reference run on {ctx.system.distro}: SigmaOS integration isn't checked"
     return None
 
 

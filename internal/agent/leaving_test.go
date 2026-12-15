@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-const leavingUserLimine = "timeout: 5\n\n/Omarchy\n    protocol: efi\n    path: boot():/EFI/Linux/omarchy.efi\n\n/Omarchy snapshot 12\n    protocol: efi\n    path: boot():/EFI/Linux/snap12.efi\n"
+const leavingUserLimine = "timeout: 5\n\n/SigmaOS\n    protocol: efi\n    path: boot():/EFI/Linux/sigmaos.efi\n\n/SigmaOS snapshot 12\n    protocol: efi\n    path: boot():/EFI/Linux/snap12.efi\n"
 
 // leavingLimineMac is a temp-dir Mac that booted Limine: the user's entries,
 // the lab's marked block with two staged jobs, and the lab's files.

@@ -12,9 +12,9 @@ import json
 import os
 import unittest
 
-from omarchy_m_test.app import main
-from omarchy_m_test.recording import ENDED, EOF, INTERRUPT, RecordedHost
-from omarchy_m_test.session import Section
+from sigmaos_m_test.app import main
+from sigmaos_m_test.recording import ENDED, EOF, INTERRUPT, RecordedHost
+from sigmaos_m_test.session import Section
 from tests.corpus import MACHINES, forbidden, raw_recording
 from tests.desktop import (
     BENCHMARK_OFFER, CHECKPOINT, HUMAN_QUESTIONS, LISTEN, MUTE, OPENGL_OFFERED, SECTIONS, UNANSWERED, UNMUTE, VOLUME_BACK, VOLUME_DOWN,
@@ -23,7 +23,7 @@ from tests.desktop import (
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GOLDEN = os.path.join(os.path.dirname(os.path.dirname(HERE)), "schema", "golden", "m2-max-image2.json")
-REPORT_FILE = "omarchy-m-test-report.json"
+REPORT_FILE = "sigmaos-m-test-report.json"
 ENTER = ""
 RESUME = "Resume where it stopped? [Y/n] "
 

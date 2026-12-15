@@ -495,7 +495,7 @@ func TestTheCheckNamesWhatIsNotAsTheSetUpLeavesIt(t *testing.T) {
 			return fact("tailnet", `{"BackendState":"Running","Self":{"HostName":"marcelos-mac-mini","DNSName":"marcelos-mac-mini.tail0000.ts.net.","TailscaleIPs":["100.64.0.7"],"Tags":null},"Peer":{}}`)
 		}, "FAIL  the node is not tagged tag:lab"},
 		{"the old node is still there", 1, func() func() {
-			return fact("tailnet", `{"BackendState":"Running","Self":{"HostName":"marcelos-mac-mini","DNSName":"marcelos-mac-mini-1.tail0000.ts.net.","TailscaleIPs":["100.64.0.7"],"Tags":["tag:lab"]},"Peer":{"nodekey:aa":{"HostName":"omarchy-gpu","DNSName":"omarchy-gpu.tail0000.ts.net."},"nodekey:bb":{"HostName":"marcelos-mac-mini","DNSName":"marcelos-mac-mini.tail0000.ts.net."}}}`)
+			return fact("tailnet", `{"BackendState":"Running","Self":{"HostName":"marcelos-mac-mini","DNSName":"marcelos-mac-mini-1.tail0000.ts.net.","TailscaleIPs":["100.64.0.7"],"Tags":["tag:lab"]},"Peer":{"nodekey:aa":{"HostName":"sigmaos-gpu","DNSName":"omarchy-gpu.tail0000.ts.net."},"nodekey:bb":{"HostName":"marcelos-mac-mini","DNSName":"marcelos-mac-mini.tail0000.ts.net."}}}`)
 		}, "FAIL  another node has this machine's name (marcelos-mac-mini.tail0000.ts.net)"},
 		{"the mini is off the tailnet", 2, func() func() {
 			return fact("tailnet", `{"BackendState":"NeedsLogin","Self":{"HostName":"marcelos-mac-mini","Tags":null},"Peer":null}`)

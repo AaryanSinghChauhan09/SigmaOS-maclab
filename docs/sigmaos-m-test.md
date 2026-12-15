@@ -1,30 +1,30 @@
-# omarchy-m-test
+# sigmaos-m-test
 
-This page came with omarchy-m-testing and still describes it as it ran at omarchy-m-testing.org.
+This page came with sigmaos-m-testing and still describes it as it ran at sigmaos-m-testing.org.
 
-Test every hardware feature of your Apple Silicon Mac under Omarchy, and share the results at [omarchy-m-testing.org](https://omarchy-m-testing.org).
+Test every hardware feature of your Apple Silicon Mac under SigmaOS, and share the results at [sigmaos-m-testing.org](https://sigmaos-m-testing.org).
 
 ## Install
 
-On an Apple Silicon Mac running Omarchy (or another Linux):
+On an Apple Silicon Mac running SigmaOS (or another Linux):
 
-    curl -fsSL https://omarchy-m-testing.org/install | bash
+    curl -fsSL https://sigmaos-m-testing.org/install | bash
 
-The installer downloads the latest tagged release, checks its signature and installs `omarchy-m-test` under `~/.local/share/omarchy-m-test`, linked from `~/.local/bin`. Run it again to upgrade. It needs `curl`, `tar`, `python3` and `ssh-keygen` (OpenSSH), all on a stock Omarchy install. The tool tells you before each run when a newer release exists.
+The installer downloads the latest tagged release, checks its signature and installs `sigmaos-m-test` under `~/.local/share/sigmaos-m-test`, linked from `~/.local/bin`. Run it again to upgrade. It needs `curl`, `tar`, `python3` and `ssh-keygen` (OpenSSH), all on a stock SigmaOS install. The tool tells you before each run when a newer release exists.
 
 Releases are signed with this key (`release/allowed_signers`, also pinned in `installer/install.sh`):
 
-    release@omarchy-m-testing.org namespaces="omarchy-m-test-release" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKHA9ywzf4hxAd5Ohzw8tRg5i2lxHAxp2mDV0PWi5o0u
+    release@sigmaos-m-testing.org namespaces="sigmaos-m-test-release" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKHA9ywzf4hxAd5Ohzw8tRg5i2lxHAxp2mDV0PWi5o0u
 
 To check a download by hand:
 
-    ssh-keygen -Y verify -f release/allowed_signers -I release@omarchy-m-testing.org \
-      -n omarchy-m-test-release -s omarchy-m-test.tar.gz.sig < omarchy-m-test.tar.gz
+    ssh-keygen -Y verify -f release/allowed_signers -I release@sigmaos-m-testing.org \
+      -n sigmaos-m-test-release -s sigmaos-m-test.tar.gz.sig < sigmaos-m-test.tar.gz
 
 ## Layout
 
-- `cli/`: the `omarchy-m-test` command.
-- `site/`: the omarchy-m-testing.org site and API.
+- `cli/`: the `sigmaos-m-test` command.
+- `site/`: the sigmaos-m-testing.org site and API.
 - `schema/`: the versioned report schema and the golden reports both are tested against.
 - `installer/`: the one-line installer the site serves at `/install`, and its test.
 - `release/`: the release build and the release signing public key.
@@ -32,8 +32,8 @@ To check a download by hand:
 
 ## Releasing and deploying
 
-- **CLI**: bump `TOOL_VERSION` in `cli/omarchy_m_test/__init__.py`, merge, then push a tag `v<version>` on `main`. `.github/workflows/release.yml` builds `omarchy-m-test.tar.gz` (`release/build.sh`), signs it with the `RELEASE_SIGNING_KEY` Actions secret and publishes it with its `.sig` and a `VERSION` file as the latest GitHub release.
-- **Site**: Railway (project `omarchy-m-testing`, service `site` plus Postgres) deploys every push to `main` from `site/Dockerfile`, running `bin/rails db:prepare` first (settings in `site/README.md`). Secrets (`SECRET_KEY_BASE`) live in Railway variables only.
+- **CLI**: bump `TOOL_VERSION` in `cli/sigmaos_m_test/__init__.py`, merge, then push a tag `v<version>` on `main`. `.github/workflows/release.yml` builds `sigmaos-m-test.tar.gz` (`release/build.sh`), signs it with the `RELEASE_SIGNING_KEY` Actions secret and publishes it with its `.sig` and a `VERSION` file as the latest GitHub release.
+- **Site**: Railway (project `sigmaos-m-testing`, service `site` plus Postgres) deploys every push to `main` from `site/Dockerfile`, running `bin/rails db:prepare` first (settings in `site/README.md`). Secrets (`SECRET_KEY_BASE`) live in Railway variables only.
 - **Smoke test** against production: `release/smoke.sh` (install, `--dry-run`, upload a golden report, delete it).
 
 The spec is in this repo's issues.

@@ -187,7 +187,7 @@ func TestSubmitToForgottenMac(t *testing.T) {
 }
 
 // A forgotten Mac's jobs stay, its known-good kernel doesn't: `lab publish`
-// of one of its omarchy-m-test reports is refused, not a crashed handler.
+// of one of its sigmaos-m-test reports is refused, not a crashed handler.
 func TestPublishForgottenMacsReport(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()

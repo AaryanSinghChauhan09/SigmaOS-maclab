@@ -98,12 +98,12 @@ def build_cohort(root, kept_in_store=True, m1n1_candidate=False):
     cands = [make_pkg(cand, 'linux-aurora', '7.2.11.aurora7-1', kernel_files(KREL7, b'IMAGE7')),
              make_pkg(cand, 'mesa-aurora', '1:26.3.0_devel.7c-1', mesa_files('7c'), MESA_LINKS),
              make_pkg(cand, 'vulkan-aurora', '1:26.3.0_devel.7c-1', {'usr/lib/libvulkan_asahi.so': b'vk-7c'}),
-             make_pkg(cand, 'omarchy-mac-boot', '20261026-1', {'usr/share/libalpm/hooks/95-x.hook': b'hook-26'})]
+             make_pkg(cand, 'sigmaos-mac-boot', '20261026-1', {'usr/share/libalpm/hooks/95-x.hook': b'hook-26'})]
     originals = {'linux-aurora': '7.2.11.aurora6-1', 'mesa-aurora': '1:26.3.0_devel.147a-1',
-                 'vulkan-aurora': '1:26.3.0_devel.147a-1', 'omarchy-mac-boot': '20261010-1'}
+                 'vulkan-aurora': '1:26.3.0_devel.147a-1', 'sigmaos-mac-boot': '20261010-1'}
     ofiles = {'linux-aurora': kernel_files(KREL6, b'IMAGE6'), 'mesa-aurora': mesa_files('147a'),
               'vulkan-aurora': {'usr/lib/libvulkan_asahi.so': b'vk-147a'},
-              'omarchy-mac-boot': {'usr/share/libalpm/hooks/95-x.hook': b'hook-10'}}
+              'sigmaos-mac-boot': {'usr/share/libalpm/hooks/95-x.hook': b'hook-10'}}
     orig_paths = {}
     for n, v in originals.items():
         orig_paths[n] = to_store(store, make_pkg(tmp, n, v, ofiles[n]))

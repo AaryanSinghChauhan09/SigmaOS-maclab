@@ -1,9 +1,9 @@
-"""omarchy-mac's own check scripts, wrapped: their PASS/FAIL/SKIP lines become results.
+"""sigmaos-mac's own check scripts, wrapped: their PASS/FAIL/SKIP lines become results.
 
-The scripts are vendored unmodified (vendor/omarchy-mac/, see ORIGIN there)
+The scripts are vendored unmodified (vendor/sigmaos-mac/, see ORIGIN there)
 and run through Host.run_bundled:
 
-  mac-check                          every Omarchy stack and reference runs
+  mac-check                          every SigmaOS stack and reference runs
   apple-audio-check.sh --no-sound    the converged image only (plays and records nothing)
   apple-display-check.sh --read-only the converged image only (changes no brightness)
 
@@ -64,19 +64,19 @@ DISPLAY_CHECK = {
     "the ALS keyboard loop runs": "input.auto-keyboard-light",
 }
 
-# The automatic keyboard light (omarchy-brightness-keyboard-auto and its user unit) came with the omarchy-mac line;
-# Omarchy doesn't ship it yet. Without the tool, apple-display-check fails both lines that call it: the light sensor
+# The automatic keyboard light (sigmaos-brightness-keyboard-auto and its user unit) came with the sigmaos-mac line;
+# SigmaOS doesn't ship it yet. Without the tool, apple-display-check fails both lines that call it: the light sensor
 # is then judged by its lux reading alone. The loop is left as the script reports it, with the tool's absence noted
 # in its evidence. With the tool installed, both lines are judged as the script reports them.
-KEYBOARD_AUTO = "omarchy-brightness-keyboard-auto"
+KEYBOARD_AUTO = "sigmaos-brightness-keyboard-auto"
 KEYBOARD_AUTO_AVAILABLE = "ALS and keyboard LED are available"
 KEYBOARD_AUTO_LOOP = "the ALS keyboard loop runs"
 KEYBOARD_AUTO_COMMAND = ["sh", "-c", f"command -v {KEYBOARD_AUTO}"]
 KEYBOARD_AUTO_UNIT = ["systemctl", "--user", "show", f"{KEYBOARD_AUTO}.service", "--property=LoadState", "--value"]
-KEYBOARD_AUTO_MISSING = f"{KEYBOARD_AUTO} isn't installed: Omarchy doesn't ship the automatic keyboard light yet"
+KEYBOARD_AUTO_MISSING = f"{KEYBOARD_AUTO} isn't installed: SigmaOS doesn't ship the automatic keyboard light yet"
 
 # Lab-only auto-unlock (scripts/lab-only-autounlock, docs/encrypted-macs.md) adds one key slot for a key file
-# the initramfs carries, which omarchy-apple-silicon-boot-check counts as the throwaway provisioning slot. It is
+# the initramfs carries, which sigmaos-apple-silicon-boot-check counts as the throwaway provisioning slot. It is
 # on when its mkinitcpio drop-in carries /etc/cryptsetup-keys.d/<volume>.key and this boot's command line gave
 # the volume that key: rd.luks.name=<uuid>=<volume> and rd.luks.key=<uuid>=<that key>. That the key file really
 # opens the extra slot goes unchecked: that takes `cryptsetup open --test-passphrase`, and the tool runs cryptsetup
@@ -86,7 +86,7 @@ AUTOUNLOCK_DROPIN = "/etc/mkinitcpio.conf.d/99-lab-only-autounlock.conf"
 AUTOUNLOCK_KEY = re.compile(r"FILES\+=\((/etc/cryptsetup-keys\.d/([A-Za-z0-9_-]+)\.key)\)")
 CMDLINE = "/proc/cmdline"
 AUTOUNLOCK_PRESENT = "lab-only auto-unlock key slot present (scripts/lab-only-autounlock)"
-AUTOUNLOCK_UNVERIFIED = ("the extra key slot wasn't verified as the lab's auto-unlock key: omarchy-m-test never opens"
+AUTOUNLOCK_UNVERIFIED = ("the extra key slot wasn't verified as the lab's auto-unlock key: sigmaos-m-test never opens"
                          " the disk with a key, so only the drop-in and this boot's rd.luks.key= say it is")
 
 _MAC_CHECK_LINE = re.compile(r"^(PASS|FAIL|WARN|SKIP|INFO)\s+(\S+)\s+(.*?)\s*$")
@@ -245,7 +245,7 @@ def mac_check(host: Host) -> ScriptResults:
 def _manual_check(host: Host, system: System, name: str, args: list[str], pattern: re.Pattern, mapping: dict[str, str],
                   adjust=None) -> list[dict]:
     if system.stack != "converged":
-        why = f"{name} checks the converged image's omarchy-mac integration; not run on {system.describe()}"
+        why = f"{name} checks the converged image's sigmaos-mac integration; not run on {system.describe()}"
         return [_result(check_id, "skip", [why]) for check_id in mapping.values()]
     run = host.run_bundled(name, args)
     found: dict[str, list[tuple[str, str]]] = {}

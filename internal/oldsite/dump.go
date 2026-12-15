@@ -18,7 +18,7 @@ import (
 
 // A dump is one file of JSON lines:
 //
-//	{"dump":"omarchy-m-testing.org","version":1,"taken_at":"2026-11-15T01:02:03Z"}
+//	{"dump":"sigmaos-m-testing.org","version":1,"taken_at":"2026-11-15T01:02:03Z"}
 //	{"table":"testers","row":{...}}            every tester, by id
 //	{"table":"tester_bindings","row":{...}}    every tester_binding, by id
 //	{"table":"reports","row":{...}}            every report, by id
@@ -31,7 +31,7 @@ import (
 // is not read.
 
 const (
-	dumpName    = "omarchy-m-testing.org"
+	dumpName    = "sigmaos-m-testing.org"
 	dumpVersion = 1
 )
 

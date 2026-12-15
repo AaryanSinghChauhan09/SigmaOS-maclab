@@ -1,7 +1,7 @@
 package server
 
 // labd tells two Signal groups what happens, a line for each event: the Lab
-// group (Signal group "Omarchy Mac Lab") and the owner's group "Agents".
+// group (Signal group "SigmaOS Mac Lab") and the owner's group "Agents".
 // Every line is recorded in labd.db first and then handed to the lab's
 // sender. Recording never waits for Signal, and a send that fails holds
 // nothing up. A line goes at most once: one that may have left is not sent

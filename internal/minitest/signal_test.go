@@ -18,7 +18,7 @@ import (
 )
 
 const (
-	signalLabel = "org.omarchy-mac.lab.signal-cli"
+	signalLabel = "org.sigmaos-mac.lab.signal-cli"
 	signalPlist = "Library/LaunchDaemons/" + signalLabel + ".plist"
 	signalCLI   = "usr/local/lab/tools/current/signal-cli/bin/signal-cli"
 	signalData  = "var/lab/secrets/signal-cli"
@@ -182,7 +182,7 @@ const signalStub = `#!/bin/bash
 echo "signal-cli $*" >> "$STUB_LOG"
 case " $* " in
   *" receive "*) echo "Envelope from: +61491570157 Body: the launch code is tangerine" ;;
-  *" listGroups "*) echo "Id: ` + groupID + ` Name: Omarchy Mac Lab  Active: true Blocked: false" ;;
+  *" listGroups "*) echo "Id: ` + groupID + ` Name: SigmaOS Mac Lab  Active: true Blocked: false" ;;
 esac
 `
 
@@ -248,7 +248,7 @@ func TestTheOwnerRegistersTheSenderAndGivesLabdItsGroups(t *testing.T) {
 		"launchctl bootout system/" + signalLabel,
 		"signal-cli --data-dir " + data + " -a +61491570156 register --captcha signalcaptcha://signal-hcaptcha.abc.registration.def",
 		"signal-cli --data-dir " + data + " -a +61491570156 verify 123456",
-		"signal-cli --data-dir " + data + " -a +61491570156 updateProfile --given-name Omarchy Mac Lab",
+		"signal-cli --data-dir " + data + " -a +61491570156 updateProfile --given-name SigmaOS Mac Lab",
 		"launchctl bootstrap system " + m.path(signalPlist),
 	} {
 		i := strings.Index(calls, want)
@@ -263,7 +263,7 @@ func TestTheOwnerRegistersTheSenderAndGivesLabdItsGroups(t *testing.T) {
 
 	// The groups are listed; what members wrote is fetched and not shown.
 	out, code = m.signal("", "groups")
-	if code != 0 || !strings.Contains(out, "Id: "+groupID+" Name: Omarchy Mac Lab") {
+	if code != 0 || !strings.Contains(out, "Id: "+groupID+" Name: SigmaOS Mac Lab") {
 		t.Fatalf("groups: exit %d\n%s", code, out)
 	}
 	if strings.Contains(out, "tangerine") || strings.Contains(out, "+61491570157") {
@@ -449,7 +449,7 @@ func TestTheOwnerLinksTheSenderToHisOwnNumber(t *testing.T) {
 	var order []int
 	for _, want := range []string{
 		"launchctl bootout system/" + signalLabel,
-		"as-lab " + m.path(signalCLI) + " --data-dir " + data + " link -n Omarchy Mac Lab",
+		"as-lab " + m.path(signalCLI) + " --data-dir " + data + " link -n SigmaOS Mac Lab",
 		"as-lab " + labd + " qr\n",
 		"launchctl bootstrap system " + m.path(signalPlist),
 	} {

@@ -8,12 +8,12 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from omarchy_m_test import bundled, catalogue, hwread, packages, privacy, storage
-from omarchy_m_test.host import HARDWARE_SNAPSHOT, CommandResult
-from omarchy_m_test.machine import Machine
-from omarchy_m_test.recording import RecordedHost
-from omarchy_m_test.safety import refusal
-from omarchy_m_test.session import Changes, Context
+from sigmaos_m_test import bundled, catalogue, hwread, packages, privacy, storage
+from sigmaos_m_test.host import HARDWARE_SNAPSHOT, CommandResult
+from sigmaos_m_test.machine import Machine
+from sigmaos_m_test.recording import RecordedHost
+from sigmaos_m_test.safety import refusal
+from sigmaos_m_test.session import Changes, Context
 from tests.schema_validator import errors
 from tests.test_core_checks import M2_MAX, answer, results, run
 from tests.test_seam_a import SCHEMA
@@ -37,8 +37,8 @@ FIO_OUT = json.dumps({"jobs": [
     {"jobname": "write", "write": {"bw_bytes": 2_500_000_000}, "read": {"bw_bytes": 0}},
     {"jobname": "read", "read": {"bw_bytes": 3_100_000_000, "iops": 2956}, "write": {"bw_bytes": 0}},
     {"jobname": "random1", "read": {"iops": 18000.4}}, {"jobname": "random32", "read": {"iops": 240000.6}},
-], "global options": {"filename": "/home/tester/.cache/omarchy-m-test/storage-benchmark.tmp"}})
-CACHE = "/home/tester/.cache/omarchy-m-test"
+], "global options": {"filename": "/home/tester/.cache/sigmaos-m-test/storage-benchmark.tmp"}})
+CACHE = "/home/tester/.cache/sigmaos-m-test"
 PRIVATE = f"{CACHE}/bench.AbC123xy"
 PATH = f"{PRIVATE}/{storage.FILE_NAME}"
 
@@ -307,7 +307,7 @@ class BenchmarkTest(unittest.TestCase):
     def test_the_cache_directory_comes_from_xdg_first(self):
         mac = RecordedHost({"recording_version": 1, "commands": [], "env": {"XDG_CACHE_HOME": "/cache", "HOME": "/home/tester"}})
 
-        self.assertEqual(storage.directory(context(mac)), "/cache/omarchy-m-test")
+        self.assertEqual(storage.directory(context(mac)), "/cache/sigmaos-m-test")
 
 
 
@@ -327,29 +327,29 @@ class HealthPackageTest(unittest.TestCase):
 
 class ScrubbedPathTest(unittest.TestCase):
     def test_the_tools_own_cache_path_survives_for_replay_without_the_user(self):
-        found = privacy.Scrubber().scrub("--filename=/home/sam/.cache/omarchy-m-test/bench.AbCd1234/benchmark.tmp")
+        found = privacy.Scrubber().scrub("--filename=/home/sam/.cache/sigmaos-m-test/bench.AbCd1234/benchmark.tmp")
 
-        self.assertEqual(found, "--filename=<home>/.cache/omarchy-m-test/bench.AbCd1234/benchmark.tmp")
+        self.assertEqual(found, "--filename=<home>/.cache/sigmaos-m-test/bench.AbCd1234/benchmark.tmp")
 
     def test_anything_else_under_home_is_still_hidden(self):
-        for path in ("/home/sam/.cache/other/x", "/home/sam/.cache/omarchy-m-test/a$b", "/home/sam/.cache/omarchy-m-test/client-secret.txt",
-                     "/home/sam/.cache/omarchy-m-test/../../Documents/client-secret.txt", "/home/sam/.cache/omarchy-m-test/bench.AbCd1234/../../secret",
-                     "/home/sam/.cache/omarchy-m-test/bench.short", "/home/sam/.cache/omarchy-m-test/bench.AbCd1234/secret.tmp"):
+        for path in ("/home/sam/.cache/other/x", "/home/sam/.cache/sigmaos-m-test/a$b", "/home/sam/.cache/sigmaos-m-test/client-secret.txt",
+                     "/home/sam/.cache/sigmaos-m-test/../../Documents/client-secret.txt", "/home/sam/.cache/sigmaos-m-test/bench.AbCd1234/../../secret",
+                     "/home/sam/.cache/sigmaos-m-test/bench.short", "/home/sam/.cache/sigmaos-m-test/bench.AbCd1234/secret.tmp"):
             self.assertEqual(privacy.Scrubber().scrub(path), "<home>", path)
 
     def test_punctuation_inside_a_home_path_hides_what_follows_it(self):
         for path in ("/home/sam/x,secret", "/home/sam/x;secret", "/home/sam/x:secret", "/home/sam/report(final).txt", "/home/sam/a[1]b", "/home/sam/{a}b",
                      "/home/sam/a<b>c", "/home/sam,secret", "/Users/sam/x,secret", "/var/home/sam/x,secret", "/root/x,secret", "~/x,secret",
-                     "/home/sam/.cache/omarchy-m-test,secret", "/home/sam/.cache/omarchy-m-test/bench.AbCd1234,secret",
-                     "/home/sam/.cache/omarchy-m-test/bench.AbCd1234/benchmark.tmp:secret"):
+                     "/home/sam/.cache/sigmaos-m-test,secret", "/home/sam/.cache/sigmaos-m-test/bench.AbCd1234,secret",
+                     "/home/sam/.cache/sigmaos-m-test/bench.AbCd1234/benchmark.tmp:secret"):
             self.assertEqual(privacy.Scrubber().scrub(path), "<home>", path)
 
     def test_punctuation_around_a_home_path_stays(self):
         for line, scrubbed in (("open(/home/sam/x): denied", "open(<home>): denied"), ("/home/sam/x: No such file", "<home>: No such file"),
                                ("/home/sam/a, /home/sam/b", "<home>, <home>"), ('{"path":"/home/sam/x","mode":"r"}', '{"path":"<home>","mode":"r"}'),
                                ("[/root/x]", "[<home>]"), ("(~/x),", "(<home>),"), ("see /home/sam/x;", "see <home>;"),
-                               ("--filename=/home/sam/.cache/omarchy-m-test/bench.AbCd1234/benchmark.tmp: done",
-                                "--filename=<home>/.cache/omarchy-m-test/bench.AbCd1234/benchmark.tmp: done")):
+                               ("--filename=/home/sam/.cache/sigmaos-m-test/bench.AbCd1234/benchmark.tmp: done",
+                                "--filename=<home>/.cache/sigmaos-m-test/bench.AbCd1234/benchmark.tmp: done")):
             self.assertEqual(privacy.Scrubber().scrub(line), scrubbed, line)
 
 

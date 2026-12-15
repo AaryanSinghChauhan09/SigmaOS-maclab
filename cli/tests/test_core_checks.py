@@ -13,14 +13,14 @@ import json
 import os
 import unittest
 
-from omarchy_m_test import hardware
-from omarchy_m_test.app import main
-from omarchy_m_test.consent import ACCEPT_PROMPT
-from omarchy_m_test.recording import ENDED, RecordedHost
-from omarchy_m_test.host import CommandResult
-from omarchy_m_test.packages import install_command
-from omarchy_m_test.safety import refusal
-from omarchy_m_test.sections import APPLE
+from sigmaos_m_test import hardware
+from sigmaos_m_test.app import main
+from sigmaos_m_test.consent import ACCEPT_PROMPT
+from sigmaos_m_test.recording import ENDED, RecordedHost
+from sigmaos_m_test.host import CommandResult
+from sigmaos_m_test.packages import install_command
+from sigmaos_m_test.safety import refusal
+from sigmaos_m_test.sections import APPLE
 from tests.desktop import recording
 from tests.live_mac import LiveMac, MacState, live_recording
 from tests.schema_validator import errors
@@ -32,7 +32,7 @@ SECTIONS_BY_ID = {section.id: section for section in APPLE}
 
 MAC_CHECK = ["bundled:mac-check"]
 PACKAGES = next(c["argv"] for c in M2_MAX["commands"] if c["argv"][:2] == ["pacman", "-Q"])
-FIRST_BOOT = ["journalctl", "--unit=omarchy-provision-hardware.service", "--output=short-iso", "--no-pager"]
+FIRST_BOOT = ["journalctl", "--unit=sigmaos-provision-hardware.service", "--output=short-iso", "--no-pager"]
 FEDORA = 'NAME="Fedora Linux Asahi Remix"\nID=fedora\nVARIANT_ID=asahi\n'
 
 
@@ -73,10 +73,10 @@ def m2_before_the_rerun() -> dict:
 
 
 def reference(rec: dict) -> dict:
-    """The same Mac running a reference distro: no pacman, no Omarchy."""
+    """The same Mac running a reference distro: no pacman, no SigmaOS."""
     rec = copy.deepcopy(rec)
     answer(rec, PACKAGES, 127, stderr="pacman: command not found\n")
-    answer(rec, ["omarchy-version"], 127, stderr="omarchy-version: command not found\n")
+    answer(rec, ["sigmaos-version"], 127, stderr="sigmaos-version: command not found\n")
     rec["files"]["/etc/os-release"] = {"text": FEDORA}
     return rec
 
@@ -90,10 +90,10 @@ class GoldenRunsTest(unittest.TestCase):
         self.assertEqual(errors(SCHEMA, report), [])
         system = report["system"]
         self.assertEqual((system["stack"], system["distro"], system["boot_loader"], system["encryption"]),
-                         ("converged", "omarchy", "limine", "on"))
-        self.assertIn({"name": "omarchy-mac", "version": "0.1.0-5.361571887310001"}, system["packages"])
+                         ("converged", "sigmaos", "limine", "on"))
+        self.assertIn({"name": "sigmaos-mac", "version": "0.1.0-5.361571887310001"}, system["packages"])
         self.assertNotIn("candidate_set", system)  # image 2's target record names no set
-        self.assertIn("(Omarchy, converged image)", mac.output)
+        self.assertIn("(SigmaOS, converged image)", mac.output)
 
     def test_every_hardware_area_is_checked(self):
         _, _, report = run(M2_MAX)
@@ -112,7 +112,7 @@ class GoldenRunsTest(unittest.TestCase):
         setup = results(report)["setup.first-boot-hardware"]
         self.assertEqual(setup["status"], "fail")
         self.assertEqual(setup["classification"]["outcome"], "fails")
-        self.assertEqual(setup["classification"]["layer"], "omarchy")
+        self.assertEqual(setup["classification"]["layer"], "sigmaos")
         self.assertIn("Deferred hardware step failed: install/hardware/vulkan.sh", setup["evidence"][0])
         # The journal line on its own line, as the journal has it: the scrubber only finds a hostname there.
         self.assertEqual(setup["evidence"][-2], "a later run completed:")
@@ -154,7 +154,7 @@ class GoldenRunsTest(unittest.TestCase):
         # No deferred first-boot setup, no encryption: not tested, never failed.
         self.assertEqual(found["setup.first-boot-hardware"]["classification"]["outcome"], "not-tested")
         self.assertEqual(found["boot.encryption"]["classification"]["outcome"], "not-tested")
-        # omarchy-mac's audio and display scripts target the converged image.
+        # sigmaos-mac's audio and display scripts target the converged image.
         self.assertNotIn(["bundled:apple-audio-check", "--no-sound"], mac.commands_run)
         self.assertEqual(found["audio.microphone-mapping"]["status"], "skip")
         self.assertIn("converged image", found["audio.microphone-mapping"]["evidence"][0])
@@ -164,7 +164,7 @@ class MissingPackagesTest(unittest.TestCase):
     def test_aurora_mesa_and_vulkan_builds_count(self):
         """Aurora images ship mesa-aurora, vulkan-aurora, aurora-audio and alsa-ucm-conf-aurora in place of the Asahi builds."""
         from types import SimpleNamespace
-        from omarchy_m_test import hardware
+        from sigmaos_m_test import hardware
         system = SimpleNamespace(has_pacman=True, packages={
             "mesa-aurora": "1:26.3.0", "vulkan-aurora": "1:26.3.0", "aurora-audio": "4.1.aurora3-2",
             "speakersafetyd": "2.0.1-1", "alsa-ucm-conf-aurora": "10.aurora2-1"})
@@ -256,13 +256,13 @@ class RootChecksTest(unittest.TestCase):
 
     def test_when_mac_check_cant_run_its_checks_are_skipped_with_the_reason(self):
         rec = copy.deepcopy(M2_MAX)
-        answer(rec, MAC_CHECK, 127, stderr="mac-check isn't installed next to omarchy-m-test\n")
+        answer(rec, MAC_CHECK, 127, stderr="mac-check isn't installed next to sigmaos-m-test\n")
 
         _, _, report = run(rec)
 
         found = results(report)
         self.assertEqual(found["network.wifi"]["status"], "skip")
-        self.assertEqual(found["network.wifi"]["evidence"], ["mac-check didn't run: mac-check isn't installed next to omarchy-m-test"])
+        self.assertEqual(found["network.wifi"]["evidence"], ["mac-check didn't run: mac-check isn't installed next to sigmaos-m-test"])
         self.assertEqual(report["system"]["boot_loader"], "unknown")
         self.assertEqual(found["gpu.driver"]["status"], "pass")
 
@@ -292,7 +292,7 @@ class LabAutoUnlockTest(unittest.TestCase):
         self.assertEqual(chain["status"], "skip")
         self.assertEqual(chain["evidence"][1:], [
             "lab-only auto-unlock key slot present (scripts/lab-only-autounlock): it is the extra key slot",
-            "the extra key slot wasn't verified as the lab's auto-unlock key: omarchy-m-test never opens the disk with a key,"
+            "the extra key slot wasn't verified as the lab's auto-unlock key: sigmaos-m-test never opens the disk with a key,"
             " so only the drop-in and this boot's rd.luks.key= say it is",
             "the boot check stops there, so the rest of the boot chain wasn't checked",
         ])
@@ -331,12 +331,12 @@ class LabAutoUnlockTest(unittest.TestCase):
 
 
 class KeyboardAutoTest(unittest.TestCase):
-    """The MacBook Air M3 in lab job j1116-131205-2bb9: Omarchy 4.5 ships no omarchy-brightness-keyboard-auto."""
+    """The MacBook Air M3 in lab job j1116-131205-2bb9: SigmaOS 4.5 ships no sigmaos-brightness-keyboard-auto."""
 
     DISPLAY_CHECK = ["bundled:apple-display-check", "--read-only"]
-    COMMAND = ["sh", "-c", "command -v omarchy-brightness-keyboard-auto"]
-    UNIT = ["systemctl", "--user", "show", "omarchy-brightness-keyboard-auto.service", "--property=LoadState", "--value"]
-    MISSING = "omarchy-brightness-keyboard-auto isn't installed: Omarchy doesn't ship the automatic keyboard light yet"
+    COMMAND = ["sh", "-c", "command -v sigmaos-brightness-keyboard-auto"]
+    UNIT = ["systemctl", "--user", "show", "sigmaos-brightness-keyboard-auto.service", "--property=LoadState", "--value"]
+    MISSING = "sigmaos-brightness-keyboard-auto isn't installed: SigmaOS doesn't ship the automatic keyboard light yet"
 
     def display_check(self, lux="ok", available="FAIL", loop="FAIL", command=False, unit=False) -> tuple[RecordedHost, dict]:
         """The display check's ALS lines as the current script prints them, on a Mac with or without the tool's command and unit."""
@@ -345,7 +345,7 @@ class KeyboardAutoTest(unittest.TestCase):
                f"{loop} - the ALS keyboard loop runs"]
         edit_lines(rec, self.DISPLAY_CHECK, lambda lines: [new for l in lines if "the ALS keyboard loop runs" not in l
                                                            for new in (als if "ALS and keyboard LED" in l else [l])])
-        answer(rec, self.COMMAND, *((0, "/usr/bin/omarchy-brightness-keyboard-auto\n") if command else (1, "")))
+        answer(rec, self.COMMAND, *((0, "/usr/bin/sigmaos-brightness-keyboard-auto\n") if command else (1, "")))
         answer(rec, self.UNIT, 0, "loaded\n" if unit else "not-found\n")
 
         _, mac, report = run(rec)
@@ -422,13 +422,13 @@ class ScriptFailureTest(unittest.TestCase):
 
     def test_when_the_audio_or_display_script_cant_run_their_checks_are_skipped(self):
         rec = copy.deepcopy(M2_MAX)
-        answer(rec, ["bundled:apple-audio-check", "--no-sound"], 127, stderr="apple-audio-check isn't installed next to omarchy-m-test\n")
+        answer(rec, ["bundled:apple-audio-check", "--no-sound"], 127, stderr="apple-audio-check isn't installed next to sigmaos-m-test\n")
         answer(rec, ["bundled:apple-display-check", "--read-only"], 124, stderr="apple-display-check: timed out after 300s\n")
 
         _, _, report = run(rec)
 
         found = results(report)
-        self.assertEqual(found["audio.speaker-dsp"]["evidence"], ["apple-audio-check didn't run: apple-audio-check isn't installed next to omarchy-m-test"])
+        self.assertEqual(found["audio.speaker-dsp"]["evidence"], ["apple-audio-check didn't run: apple-audio-check isn't installed next to sigmaos-m-test"])
         self.assertEqual(found["display.notch-strip"]["evidence"], ["apple-display-check didn't run: apple-display-check: timed out after 300s"])
         self.assertEqual({found[i]["status"] for i in ("audio.speaker-dsp", "display.notch-strip", "input.ambient-light")}, {"skip"})
 
@@ -436,18 +436,18 @@ class ScriptFailureTest(unittest.TestCase):
 class StackDetectionTest(unittest.TestCase):
     def test_a_checkout_without_omarchy_packages_is_legacy_omarchy_mac(self):
         rec = copy.deepcopy(M1_PRO)
-        edit_lines(rec, PACKAGES, lambda lines: [line for line in lines if not line.startswith("omarchy")])
-        answer(rec, ["omarchy-version"], 0, stdout="3.1.1\n")
+        edit_lines(rec, PACKAGES, lambda lines: [line for line in lines if not line.startswith("sigmaos")])
+        answer(rec, ["sigmaos-version"], 0, stdout="3.1.1\n")
 
         _, mac, report = run(rec)
 
-        self.assertEqual(report["system"]["stack"], "legacy-omarchy-mac")
-        self.assertIn("(Omarchy, legacy omarchy-mac)", mac.output)
+        self.assertEqual(report["system"]["stack"], "legacy-sigmaos-mac")
+        self.assertIn("(SigmaOS, legacy sigmaos-mac)", mac.output)
         self.assertEqual(errors(SCHEMA, report), [])
 
     def test_omacoms_own_omarchy_dev_beside_omarchy_mac_is_still_converged(self):
         rec = copy.deepcopy(M2_MAX)
-        edit_lines(rec, PACKAGES, lambda lines: [line.replace("omarchy ", "omarchy-dev ", 1) if line.startswith("omarchy ") else line for line in lines])
+        edit_lines(rec, PACKAGES, lambda lines: [line.replace("sigmaos ", "sigmaos-dev ", 1) if line.startswith("sigmaos ") else line for line in lines])
 
         _, mac, report = run(rec)
 
@@ -462,11 +462,11 @@ class StackDetectionTest(unittest.TestCase):
         self.assertIn("(reference run on fedora)", mac.output)
         found = results(report)
         for check in report["checks"]:
-            if check["classification"]["layer"] == "omarchy":
+            if check["classification"]["layer"] == "sigmaos":
                 self.assertEqual(check["status"], "skip", check["id"])
                 # The recorded run is over SSH, so the Sleep section isn't run at all and says why.
                 why = "skipped: running over SSH, where it could cut the connection" if check["id"].startswith("sleep.") else \
-                    "reference run on fedora: Omarchy integration isn't checked"
+                    "reference run on fedora: SigmaOS integration isn't checked"
                 self.assertEqual(check["evidence"], [why])
         self.assertEqual(found["network.wifi"]["classification"]["outcome"], "works")
         self.assertEqual(found["cpu.frequency-scaling"]["classification"]["outcome"], "works")
@@ -475,9 +475,9 @@ class StackDetectionTest(unittest.TestCase):
 
 
 class CandidateSetTest(unittest.TestCase):
-    TARGET = "/var/lib/omarchy/image/target"
-    BOOTED = "/var/lib/omarchy/image/target.booted"
-    SEAL = "/var/lib/omarchy/factory-sealed"
+    TARGET = "/var/lib/sigmaos/image/target"
+    BOOTED = "/var/lib/sigmaos/image/target.booted"
+    SEAL = "/var/lib/sigmaos/factory-sealed"
     SET = "apple-test-1937418f520b-20260926"
 
     def candidate(self, target: str | None = None, booted: str | None = None, seal: str | None = None) -> dict:
@@ -687,38 +687,38 @@ class OpenGlToolTest(unittest.TestCase):
 
 def converged_m2() -> dict:
     rec = json.loads(read(os.path.join(RECORDINGS, "m2-max-converged.json")))
-    rec["files"][f"{rec['env']['HOME']}/.local/state/omarchy-m-test/checkpoint.json"] = None
+    rec["files"][f"{rec['env']['HOME']}/.local/state/sigmaos-m-test/checkpoint.json"] = None
     return rec
 
 
 class ConvergedFirstBootTest(unittest.TestCase):
-    """The converged image runs the deferred hardware setup from omarchy-mac-first-boot, not its own unit."""
+    """The converged image runs the deferred hardware setup from sigmaos-mac-first-boot, not its own unit."""
 
     def test_the_converged_m2s_first_boot_passes(self):
         _, _, report = run(converged_m2())
 
         setup = results(report)["setup.first-boot-hardware"]
         self.assertEqual(setup["status"], "pass")
-        self.assertIn("omarchy-mac-first-boot runs the deferred hardware setup", setup["evidence"][0])
-        self.assertIn("Finished Omarchy first boot", setup["evidence"][-2])
-        self.assertEqual(setup["evidence"][-1], "nothing left queued (/var/lib/omarchy/image/deferred-steps is gone)")
+        self.assertIn("sigmaos-mac-first-boot runs the deferred hardware setup", setup["evidence"][0])
+        self.assertIn("Finished SigmaOS first boot", setup["evidence"][-2])
+        self.assertEqual(setup["evidence"][-1], "nothing left queued (/var/lib/sigmaos/image/deferred-steps is gone)")
 
     def test_first_boot_done_with_steps_still_queued_fails(self):
-        """omarchy-mac-first-boot finishes (exit 0) when a step needs the network, leaving it queued for the unit."""
+        """sigmaos-mac-first-boot finishes (exit 0) when a step needs the network, leaving it queued for the unit."""
         rec = converged_m2()
-        rec["files"]["/var/lib/omarchy/image/deferred-steps"] = {"text": "install/hardware/vulkan.sh\n"}
-        edit_lines(rec, ["journalctl", "--unit=omarchy-mac-first-boot.service", "--output=short-iso", "--no-pager"], lambda lines: [
+        rec["files"]["/var/lib/sigmaos/image/deferred-steps"] = {"text": "install/hardware/vulkan.sh\n"}
+        edit_lines(rec, ["journalctl", "--unit=sigmaos-mac-first-boot.service", "--output=short-iso", "--no-pager"], lambda lines: [
             *lines[:2], lines[1].replace("Creating this Mac's package keyring...", "Some hardware setup could not finish yet "
-                                         "(see /var/log/omarchy/mac-first-boot.log and /var/log/omarchy-install.log); it is retried after first boot."),
+                                         "(see /var/log/sigmaos/mac-first-boot.log and /var/log/omarchy-install.log); it is retried after first boot."),
             *lines[2:]])
         setup = results(run(rec)[2])["setup.first-boot-hardware"]
         self.assertEqual(setup["status"], "fail")
         self.assertIn("Some hardware setup could not finish yet", setup["evidence"][1])
-        self.assertEqual(setup["evidence"][-1], "still queued in /var/lib/omarchy/image/deferred-steps: install/hardware/vulkan.sh")
+        self.assertEqual(setup["evidence"][-1], "still queued in /var/lib/sigmaos/image/deferred-steps: install/hardware/vulkan.sh")
 
     def test_an_old_hostname_in_first_boot_lines_is_still_scrubbed(self):
         rec = converged_m2()
-        edit_lines(rec, ["journalctl", "--unit=omarchy-mac-first-boot.service", "--output=short-iso", "--no-pager"], lambda lines: [
+        edit_lines(rec, ["journalctl", "--unit=sigmaos-mac-first-boot.service", "--output=short-iso", "--no-pager"], lambda lines: [
             line.replace(" <hostname> ", " old-personal-host ").replace("Deactivated successfully.", "Failed with result 'exit-code'.")
             for line in lines])
         report = run(rec)[2]
@@ -727,9 +727,9 @@ class ConvergedFirstBootTest(unittest.TestCase):
     def test_a_first_boot_still_pending_or_failed_says_so(self):
         base = converged_m2()
         pending = copy.deepcopy(base)
-        pending["files"]["/var/lib/omarchy/mac-first-boot/pending"] = {"text": ""}
+        pending["files"]["/var/lib/sigmaos/mac-first-boot/pending"] = {"text": ""}
         failed = copy.deepcopy(base)
-        edit_lines(failed, ["journalctl", "--unit=omarchy-mac-first-boot.service", "--output=short-iso", "--no-pager"], lambda lines: [
+        edit_lines(failed, ["journalctl", "--unit=sigmaos-mac-first-boot.service", "--output=short-iso", "--no-pager"], lambda lines: [
             line.replace("Deactivated successfully.", "Failed with result 'exit-code'.") for line in lines if "Finished" not in line])
         for rec, status, said in ((pending, "skip", "first boot hasn't finished yet"), (failed, "fail", "Failed with result")):
             with self.subTest(status=status):
@@ -739,7 +739,7 @@ class ConvergedFirstBootTest(unittest.TestCase):
 
     def test_an_install_without_either_never_ran_it(self):
         setup = results(run(M1_PRO)[2])["setup.first-boot-hardware"]
-        self.assertEqual(setup["evidence"], ["omarchy-provision-hardware.service never ran: this install has no deferred first-boot hardware setup"])
+        self.assertEqual(setup["evidence"], ["sigmaos-provision-hardware.service never ran: this install has no deferred first-boot hardware setup"])
 
 
 class PowerAndCpuTest(unittest.TestCase):

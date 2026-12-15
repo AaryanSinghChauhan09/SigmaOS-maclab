@@ -18,7 +18,7 @@ import (
 	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/client"
 )
 
-const mcpInstructions = `Omarchy Mac Lab: boot kernels on real Apple Silicon Macs running Omarchy and run tests on them.
+const mcpInstructions = `SigmaOS Mac Lab: boot kernels on real Apple Silicon Macs running SigmaOS and run tests on them.
 Each tool is the lab command of its name: lab_status is "lab status", lab_installed_verdict is "lab installed verdict". You act as the person whose Lab token lab is logged in with, and the lab records what you do under their name.
 Flow: lab_status -> lab_lease -> lab_run with source=<GitHub URL> (or a kernel artifact path) -> lab_wait until done -> read lab_job and lab_logs.
 Each job stages the kernel beside the known-good one, boots it exactly once, runs the tests, collects logs, and puts the Mac back on its known-good kernel.
@@ -37,7 +37,7 @@ func serveMCP(ctx context.Context) error {
 // newMCP is the server `lab mcp` runs: one tool for each command that asks
 // the lab something, named after it.
 func newMCP(c *client.Client) *mcp.Server {
-	s := mcp.NewServer(&mcp.Implementation{Name: "omarchy-mac-lab", Version: strings.TrimPrefix(version, "v")}, &mcp.ServerOptions{Instructions: mcpInstructions})
+	s := mcp.NewServer(&mcp.Implementation{Name: "sigmaos-mac-lab", Version: strings.TrimPrefix(version, "v")}, &mcp.ServerOptions{Instructions: mcpInstructions})
 	who := "mcp:" + holder()
 
 	text := func(v any) *mcp.CallToolResult {
@@ -192,8 +192,8 @@ func newMCP(c *client.Client) *mcp.Server {
 		GUIScripts        []string      `json:"gui_scripts,omitempty" jsonschema:"local paths of shell scripts to run in the Wayland session"`
 		BootTimeoutSec    int           `json:"boot_timeout_sec,omitempty"`
 		ScriptTimeoutSec  int           `json:"script_timeout_sec,omitempty" jsonschema:"time each script test may run (default 300, at most 14400), e.g. 5400 for a hands-on session that waits for a person"`
-		OMTAllow          []string      `json:"omt_allow,omitempty" jsonschema:"omarchy-m-test checks this kernel is expected to fail; hardware.drivers:<compatible> allows one unbound node"`
-		Publish           bool          `json:"publish,omitempty" jsonschema:"publish the run's omarchy-m-test report on the lab, as asked by you; only a Known-good run qualifies, never a test kernel"`
+		OMTAllow          []string      `json:"omt_allow,omitempty" jsonschema:"sigmaos-m-test checks this kernel is expected to fail; hardware.drivers:<compatible> allows one unbound node"`
+		Publish           bool          `json:"publish,omitempty" jsonschema:"publish the run's sigmaos-m-test report on the lab, as asked by you; only a Known-good run qualifies, never a test kernel"`
 		WaitSec           int           `json:"wait_sec,omitempty" jsonschema:"wait up to this long for the result (max 900); 0 returns once queued"`
 	}
 	mcp.AddTool(s, &mcp.Tool{Name: "lab_run", Description: "Boot a kernel on a Mac once and run tests. Give source (a GitHub URL) to build it first, or a kernel artifact. Returns the job; use lab_wait for the result. An M team member needs their own Lease on the Mac first (lab_lease), and an Installed run is refused on a Volunteer's Mac."},
@@ -249,7 +249,7 @@ func newMCP(c *client.Client) *mcp.Server {
 			return submitAndWait(ctx, c, spec, a.WaitSec, text)
 		})
 
-	mcp.AddTool(s, &mcp.Tool{Name: "lab_publish", Description: "Publish a finished job's omarchy-m-test report on the lab: a Maintainer any job's, an M team member their own job's. Only a Known-good run on a packaged kernel qualifies; a test-kernel run is refused because it would be filed under the wrong kernel, and an Installed run is never published. A repeat answers Already uploaded with the report's link."},
+	mcp.AddTool(s, &mcp.Tool{Name: "lab_publish", Description: "Publish a finished job's sigmaos-m-test report on the lab: a Maintainer any job's, an M team member their own job's. Only a Known-good run on a packaged kernel qualifies; a test-kernel run is refused because it would be filed under the wrong kernel, and an Installed run is never published. A repeat answers Already uploaded with the report's link."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, a struct {
 			JobID string `json:"job_id"`
 		}) (*mcp.CallToolResult, any, error) {
@@ -334,7 +334,7 @@ func newMCP(c *client.Client) *mcp.Server {
 		Volunteers bool     `json:"volunteers,omitempty" jsonschema:"count Volunteers' Macs too; by default their runs are listed under not_counted"`
 		Exclude    []string `json:"exclude,omitempty" jsonschema:"job ids of this kernel to set aside for this report only, e.g. a failure the lab caused (an access point outage reads as crashed_or_hung); the report lists them in excluded, and in not_counted marked excluded. Nothing is kept: lab_exclude sets a job aside for every report"`
 	}
-	mcp.AddTool(s, &mcp.Tool{Name: "lab_gate", Description: "Release gate: whether a kernel passed on real hardware for every required chip family, from each Mac's plain runs on it: the known-good cmdline, at least the tests every job on that Mac runs, no omt_allow, and, where the Mac runs omarchy-m-test, a comparison with its known-good run (a pass with no OMT reference is not counted). Each job is judged by its Mac as it was when the job was submitted (chip family, volunteer, omarchy-m-test); a Mac the lab no longer has (lab remove) is listed as device gone, not counted. A run with a changed cmdline counts neither way; one that tested less counts only if it failed. Canceled, infra_error and crash-test runs, and tests_failed runs whose failed tests never started (bash couldn't open the test script: exit 126 Permission denied or 127 No such file or directory for test-<name>.sh), say nothing; a test that ran and exited 126 or 127 itself is a failure. A job canceled after its kernel had already failed keeps that failure as its outcome. A Mac fails if it failed, passes if it passed, and is flaky (not a pass) if it did both, so a retry's pass doesn't hide a failure (retry_of links a retry to the job it retries); a Mac that couldn't stage the kernel counts only when it has neither. A family's result is one of pass, fail, flaky, stage_failed or untested: fail if any Mac failed, flaky if any is flaky, pass if one passed, stage_failed if its only results are Macs that couldn't stage the kernel (each such run gives the job's reason; run it again once that's fixed), and untested if none has a result. Anything checking results for \"fail\" must treat \"flaky\" as not passing too. Runs that don't count are in each family's not_counted with the reason (and the report's not_counted when no family is known); volunteers' Macs are there too unless volunteers is set, and excluded jobs, marked excluded. Jobs set aside with lab_exclude are excluded in every report: exclusions lists them with who set each aside, why and when, and their not_counted runs carry the same as exclusion. result is pass only when every required family passed."},
+	mcp.AddTool(s, &mcp.Tool{Name: "lab_gate", Description: "Release gate: whether a kernel passed on real hardware for every required chip family, from each Mac's plain runs on it: the known-good cmdline, at least the tests every job on that Mac runs, no omt_allow, and, where the Mac runs sigmaos-m-test, a comparison with its known-good run (a pass with no OMT reference is not counted). Each job is judged by its Mac as it was when the job was submitted (chip family, volunteer, sigmaos-m-test); a Mac the lab no longer has (lab remove) is listed as device gone, not counted. A run with a changed cmdline counts neither way; one that tested less counts only if it failed. Canceled, infra_error and crash-test runs, and tests_failed runs whose failed tests never started (bash couldn't open the test script: exit 126 Permission denied or 127 No such file or directory for test-<name>.sh), say nothing; a test that ran and exited 126 or 127 itself is a failure. A job canceled after its kernel had already failed keeps that failure as its outcome. A Mac fails if it failed, passes if it passed, and is flaky (not a pass) if it did both, so a retry's pass doesn't hide a failure (retry_of links a retry to the job it retries); a Mac that couldn't stage the kernel counts only when it has neither. A family's result is one of pass, fail, flaky, stage_failed or untested: fail if any Mac failed, flaky if any is flaky, pass if one passed, stage_failed if its only results are Macs that couldn't stage the kernel (each such run gives the job's reason; run it again once that's fixed), and untested if none has a result. Anything checking results for \"fail\" must treat \"flaky\" as not passing too. Runs that don't count are in each family's not_counted with the reason (and the report's not_counted when no family is known); volunteers' Macs are there too unless volunteers is set, and excluded jobs, marked excluded. Jobs set aside with lab_exclude are excluded in every report: exclusions lists them with who set each aside, why and when, and their not_counted runs carry the same as exclusion. result is pass only when every required family passed."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, a gateArg) (*mcp.CallToolResult, any, error) {
 			r, err := c.Gate(ctx, a.Kernel, a.Families, a.Volunteers, a.Exclude)
 			return text(r), nil, err
@@ -570,7 +570,7 @@ func newMCP(c *client.Client) *mcp.Server {
 			res, err := c.AgentUpdate(ctx, a.Device)
 			return text(res), nil, err
 		})
-	mcp.AddTool(s, &mcp.Tool{Name: "lab_version", Description: "The Lab release this lab came from, and the one Omarchy Mac Lab runs."},
+	mcp.AddTool(s, &mcp.Tool{Name: "lab_version", Description: "The Lab release this lab came from, and the one SigmaOS Mac Lab runs."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, _ none) (*mcp.CallToolResult, any, error) {
 			who, err := c.WhoAmI(ctx)
 			if err != nil {
@@ -764,7 +764,7 @@ func newMCP(c *client.Client) *mcp.Server {
 		Tier   string `json:"tier,omitempty" jsonschema:"default or extended"`
 		Hands  bool   `json:"hands,omitempty" jsonschema:"pause on B for a person until lab_compare_done"`
 	}
-	mcp.AddTool(s, &mcp.Tool{Name: "lab_compare", Description: "Queue a Compare (Maintainers): on one Mac, A (the known-good system or a set) and B (a set, as a Candidate boot) run the same pinned benchmarks and omarchy-m-test unattended; the report says per benchmark better, worse or no change against the Mac's noise. Answers the job; follow it with lab_wait, read it with lab_compare_show."},
+	mcp.AddTool(s, &mcp.Tool{Name: "lab_compare", Description: "Queue a Compare (Maintainers): on one Mac, A (the known-good system or a set) and B (a set, as a Candidate boot) run the same pinned benchmarks and sigmaos-m-test unattended; the report says per benchmark better, worse or no change against the Mac's noise. Answers the job; follow it with lab_wait, read it with lab_compare_show."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, a compareArg) (*mcp.CallToolResult, any, error) {
 			j, err := c.Compare(ctx, api.CompareRequest{Mac: a.Mac, Before: a.Before, After: a.After, MacOS: a.MacOS, Tier: a.Tier, Hands: a.Hands})
 			return text(j), nil, err
@@ -784,7 +784,7 @@ func newMCP(c *client.Client) *mcp.Server {
 			}
 			return text(j.Result.Compare), nil, nil
 		})
-	mcp.AddTool(s, &mcp.Tool{Name: "lab_compare_show", Description: "A Compare's report: each side's boot and facts, each benchmark's A, B (and macOS) values, change and verdict, and omarchy-m-test's regressed and fixed checks."},
+	mcp.AddTool(s, &mcp.Tool{Name: "lab_compare_show", Description: "A Compare's report: each side's boot and facts, each benchmark's A, B (and macOS) values, change and verdict, and sigmaos-m-test's regressed and fixed checks."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, a compareJobArg) (*mcp.CallToolResult, any, error) {
 			j, err := c.Job(ctx, a.Job)
 			if err != nil {

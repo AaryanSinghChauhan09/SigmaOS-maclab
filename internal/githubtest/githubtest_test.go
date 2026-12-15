@@ -45,7 +45,7 @@ func appToken(t *testing.T, base, method, id, secret, token string) (int, map[st
 	return res.StatusCode, body
 }
 
-// The device flow as omarchy-m-test runs it: a code to type, pending until a
+// The device flow as sigmaos-m-test runs it: a code to type, pending until a
 // person approves it at /login/device, then a token, once. The app then
 // learns whose the token is with its own id and secret, and revokes it.
 func TestTheDeviceFlowGivesATokenTheAppCanNameAndRevoke(t *testing.T) {

@@ -84,7 +84,7 @@ func installedLabWith(t *testing.T, c labConfig, tamper func(phase string, o map
 	m.Kernel.Release, m.Kernel.VmlinuzSHA256 = tKrel, tVml
 	m.Kernel.PayloadManifest, m.Kernel.PayloadManifestSHA256, m.Kernel.PayloadCount = "payload/linux-aurora.files.sha256", installed.SHA256([]byte(payload)), 4
 	m.Kernel.RegeneratedOnMac = []string{"modules.dep"}
-	m.M1n1.BinSHA256, m.M1n1.Version = tM1n1, "v1.6.1-omarchy.sim"
+	m.M1n1.BinSHA256, m.M1n1.Version = tM1n1, "v1.6.1-sigmaos.sim"
 	mb, _ := json.MarshalIndent(m, "", "  ")
 	resp, body := l.post("/api/installed/9.9/manifest", map[string]any{"manifest": l.artifact(string(mb)), "payload": l.artifact(payload), "approved_by": []string{"boss", "dave"}})
 	if resp.StatusCode != 200 {
@@ -96,9 +96,9 @@ func installedLabWith(t *testing.T, c labConfig, tamper func(phase string, o map
 	}
 
 	tokens := []string{"root=UUID=sim", "rw", "quiet", "splash"}
-	path := "boot():/EFI/Linux/omarchy_linux-aurora.efi#" + tB2
+	path := "boot():/EFI/Linux/sigmaos_linux-aurora.efi#" + tB2
 	lines := []string{"  //linux-aurora", "  protocol: efi", "  path: " + path, "  cmdline: root=UUID=sim rw quiet splash"}
-	entry := installed.Entry{Found: true, Name: "Omarchy / linux-aurora", Protocol: "efi", Path: path,
+	entry := installed.Entry{Found: true, Name: "SigmaOS / linux-aurora", Protocol: "efi", Path: path,
 		Cmdline: strings.Join(tokens, " "), CmdlineTokens: tokens, EntryLines: lines, EntrySHA256: installed.EntryDigest(lines), UKISHA256: tUKI, UKIBlake2b: tB2,
 		UKISections: map[string]installed.Section{".linux": {SHA256: tVml}, ".initrd": {SHA256: tIrd}, ".cmdline": {SHA256: "cc", Text: strings.Join(tokens, " ")}, ".uname": {SHA256: "uu", Text: tKrel}}}
 	eb, _ := json.MarshalIndent(installed.InstallerEntry{Schema: "maclab.installer-entry/1", Device: "sim-mac", Release: "9.9", Entry: entry}, "", "  ")
@@ -109,9 +109,9 @@ func installedLabWith(t *testing.T, c labConfig, tamper func(phase string, o map
 	l.sim.PackagedKernels = []string{tKrel}
 	l.sim.DefaultKernel = tKrel // the installer has run: a plain reboot comes up on it
 	l.sim.InstalledObs = func(phase, job, bootID, kernel, cmdline string) []byte {
-		stage2 := "v1.6.1-omarchy.sim"
+		stage2 := "v1.6.1-sigmaos.sim"
 		if phase == installed.PhaseBefore {
-			stage2 = "v1.6.1-omarchy.old"
+			stage2 = "v1.6.1-sigmaos.old"
 		}
 		o := map[string]any{"schema": "maclab.installed-observed/1", "phase": phase, "device": "sim-mac", "job": job,
 			"running":  map[string]any{"boot_id": bootID, "uname_r": kernel, "proc_cmdline": cmdline},
@@ -258,7 +258,7 @@ func TestInstalledJob(t *testing.T) {
 	}
 	os.WriteFile(filepath.Join(fd, "omt-compare.json"), orig, 0o444)
 	unchanged("changed frozen copy")
-	// the job's omarchy-m-test report changed after the run: a pass turned into a fail
+	// the job's sigmaos-m-test report changed after the run: a pass turned into a fail
 	rp := filepath.Join(l.s.jobDir(j.ID), omtFile)
 	rep, _ := os.ReadFile(rp)
 	var rec2 map[string]any

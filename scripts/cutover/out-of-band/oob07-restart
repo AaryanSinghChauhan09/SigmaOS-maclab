@@ -28,7 +28,7 @@ if (( ${#REST[@]} )); then
   [[ ${REST[0]} == --lab-back && ${#REST[@]} == 2 && ${REST[1]} =~ ^[1-9][0-9]*$ ]] || fail "an option it does not take: ${REST[0]}. Nothing was done."
   lab_back="${REST[1]}"
 fi
-COLD="Restart the mini from cold: on the mini, sudo shutdown -r now. When it is up, do the Unlock (FileVault's password at the mini, or from outside the house through omarchy-gpu). Touch no cable and no test Mac."
+COLD="Restart the mini from cold: on the mini, sudo shutdown -r now. When it is up, do the Unlock (FileVault's password at the mini, or from outside the house through sigmaos-gpu). Touch no cable and no test Mac."
 PLANNED="Restart the mini as a Maintenance run does: on the mini, sudo fdesetup authrestart. It needs no Unlock. Touch no cable and no test Mac."
 LABD="Restart labd alone, as a Deploy does: on the mini, sudo launchctl kickstart -k system/$LABD_LABEL. Touch no cable and no test Mac."
 

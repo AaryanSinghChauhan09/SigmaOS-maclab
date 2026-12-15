@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-Parent spec: maralcbr/omarchy-m-testing#1
+Parent spec: maralcbr/sigmaos-m-testing#1
 
 - [x] First-join test runs only with a rejoin path and never over a Wi-Fi SSH session; restores the original connection
 - [x] Result records join time and whether traffic (an address) arrived on the first join

@@ -333,7 +333,7 @@ func hasParam(cmdline, name string) bool {
 var reStockCmdline = regexp.MustCompile(`(?m)^\s*KERNEL_CMDLINE\[default\]=(["'])(.*)["']\s*$`)
 
 // stockCmdline is the distro's default cmdline for a kernel with no entry of
-// its own: KERNEL_CMDLINE[default] in /etc/default/limine on Omarchy.
+// its own: KERNEL_CMDLINE[default] in /etc/default/limine on SigmaOS.
 func stockCmdline() (string, error) {
 	b, err := os.ReadFile("/etc/default/limine")
 	if err != nil {

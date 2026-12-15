@@ -39,7 +39,7 @@ func fakeStartLab(t *testing.T, code int) (*Config, *int) {
 }
 
 func TestBootMacOSOnceBlessesTheMacOSVolumeForTheNextBootOnly(t *testing.T) {
-	bless, calls := fakeBless(t, "1) Macintosh HD\n*2) Omarchy\n")
+	bless, calls := fakeBless(t, "1) Macintosh HD\n*2) SigmaOS\n")
 	cfg, asked := fakeStartLab(t, 200)
 	rebooted := 0
 	err := BootMacOSOnce(context.Background(), cfg, MacOSBoot{Bless: bless, Reboot: func() error { rebooted++; return nil }, Log: t.Logf})
@@ -56,7 +56,7 @@ func TestBootMacOSOnceBlessesTheMacOSVolumeForTheNextBootOnly(t *testing.T) {
 }
 
 func TestBootMacOSOnceChangesNothingWithoutAQueuedRun(t *testing.T) {
-	bless, calls := fakeBless(t, "1) Macintosh HD\n*2) Omarchy\n")
+	bless, calls := fakeBless(t, "1) Macintosh HD\n*2) SigmaOS\n")
 	cfg, _ := fakeStartLab(t, 409)
 	rebooted := 0
 	err := BootMacOSOnce(context.Background(), cfg, MacOSBoot{Bless: bless, Reboot: func() error { rebooted++; return nil }, Log: t.Logf})
@@ -71,9 +71,9 @@ func TestBootMacOSOnceChangesNothingWithoutAQueuedRun(t *testing.T) {
 
 func TestBootMacOSOnceRefusesWhenItCannotTellMacOS(t *testing.T) {
 	for _, list := range []string{
-		"*1) Omarchy\n", // no macOS
-		"1) Macintosh HD\n2) macOS Test\n*3) Omarchy\n", // two
-		"*1) Macintosh HD\n2) Omarchy\n",                // the default is not Linux
+		"*1) SigmaOS\n", // no macOS
+		"1) Macintosh HD\n2) macOS Test\n*3) SigmaOS\n", // two
+		"*1) Macintosh HD\n2) SigmaOS\n",                // the default is not Linux
 	} {
 		bless, calls := fakeBless(t, list)
 		cfg, asked := fakeStartLab(t, 200)
@@ -87,7 +87,7 @@ func TestBootMacOSOnceRefusesWhenItCannotTellMacOS(t *testing.T) {
 		}
 	}
 	// Named, one of two is taken.
-	bless, calls := fakeBless(t, "1) Macintosh HD\n2) macOS Test\n*3) Omarchy\n")
+	bless, calls := fakeBless(t, "1) Macintosh HD\n2) macOS Test\n*3) SigmaOS\n")
 	cfg, _ := fakeStartLab(t, 200)
 	if err := BootMacOSOnce(context.Background(), cfg, MacOSBoot{Bless: bless, Volume: "macOS Test", Reboot: func() error { return nil }, Log: t.Logf}); err != nil {
 		t.Fatal(err)
@@ -98,8 +98,8 @@ func TestBootMacOSOnceRefusesWhenItCannotTellMacOS(t *testing.T) {
 }
 
 func TestMacOSVolumesAreReadFromTheList(t *testing.T) {
-	v := parseVolumes("1) Macintosh HD\n*2) Omarchy\n\nsomething else\n")
-	if len(v) != 2 || v[0] != (blessVolume{Index: "1", Name: "Macintosh HD"}) || v[1] != (blessVolume{Index: "2", Name: "Omarchy", Default: true}) {
+	v := parseVolumes("1) Macintosh HD\n*2) SigmaOS\n\nsomething else\n")
+	if len(v) != 2 || v[0] != (blessVolume{Index: "1", Name: "Macintosh HD"}) || v[1] != (blessVolume{Index: "2", Name: "SigmaOS", Default: true}) {
 		t.Errorf("%+v", v)
 	}
 }

@@ -99,7 +99,7 @@ title() {
     22) echo "The import fills an emptied reports.db; its three checks pass" ;;
     23) echo "The OAuth app moves to the Lab address and the lab switches to it" ;;
     24) echo "The owner signs in and marks the $M_TEAM M team members on People" ;;
-    24a) echo "/terms and /privacy are live; privacy@omarchy-mac.org has had its test message" ;;
+    24a) echo "/terms and /privacy are live; privacy@sigmaos-mac.org has had its test message" ;;
     25) echo "The lab opens. Point of no return" ;;
     26) echo "$VERSION's three files become the old repository's last release" ;;
     27) echo "One line in the M team's Signal group" ;;
@@ -284,7 +284,7 @@ EOF
     23)
       cat <<EOF
   1. Click, on GitHub: Settings > Developer settings > OAuth Apps > the old site's app (client id $CLIENT_ID).
-     Application name: Omarchy Mac Lab. Homepage URL: https://$LAB_HOST
+     Application name: SigmaOS Mac Lab. Homepage URL: https://$LAB_HOST
      Authorization callback URL: https://$LAB_HOST/auth/github/callback
      Update application. Then "Generate a new client secret", and copy it.
   2. Give the lab the app. Type, and paste the client id and the new secret at the prompts (not shown; an empty answer keeps the Admins):
@@ -303,9 +303,9 @@ EOF
     24a)
       cat <<EOF
   the script checks: $ADDRESS/terms and /privacy answer, and the home page's footer links to both.
-  Yours: privacy@omarchy-mac.org exists and one test message has arrived. Type, with your mailbox:
+  Yours: privacy@sigmaos-mac.org exists and one test message has arrived. Type, with your mailbox:
        scripts/cloud/zone-settings.sh --check --forward-to <MAILBOX>$t
-  Send one message to privacy@omarchy-mac.org from another account and see it arrive.
+  Send one message to privacy@sigmaos-mac.org from another account and see it arrive.
   Then: $0 --run --done 24a
 EOF
       ;;
@@ -332,15 +332,15 @@ EOF
     26)
       cat <<EOF
   Type:
-       gh release download v$VERSION --repo $NEW_REPO --dir /tmp/lab-$VERSION --pattern omarchy-m-test.tar.gz --pattern omarchy-m-test.tar.gz.sig --pattern VERSION
-       gh release create v$VERSION --repo $OLD_REPO --title "$VERSION" --notes "The last release here. Omarchy Mac Lab is at https://$LAB_HOST and https://github.com/$NEW_REPO" /tmp/lab-$VERSION/omarchy-m-test.tar.gz /tmp/lab-$VERSION/omarchy-m-test.tar.gz.sig /tmp/lab-$VERSION/VERSION
+       gh release download v$VERSION --repo $NEW_REPO --dir /tmp/lab-$VERSION --pattern sigmaos-m-test.tar.gz --pattern sigmaos-m-test.tar.gz.sig --pattern VERSION
+       gh release create v$VERSION --repo $OLD_REPO --title "$VERSION" --notes "The last release here. SigmaOS Mac Lab is at https://$LAB_HOST and https://github.com/$NEW_REPO" /tmp/lab-$VERSION/sigmaos-m-test.tar.gz /tmp/lab-$VERSION/sigmaos-m-test.tar.gz.sig /tmp/lab-$VERSION/VERSION
   Then: $0 --run --done 26
 EOF
       ;;
     27)
       cat <<EOF
   Send, in the M team's Signal group, this one line:
-       $OLD_NAME moved to $LAB_HOST today. Old links still work. Update omarchy-m-test when it asks.
+       $OLD_NAME moved to $LAB_HOST today. Old links still work. Update sigmaos-m-test when it asks.
   Then: $0 --run --done 27
 EOF
       ;;
@@ -366,7 +366,7 @@ EOF
     30)
       cat <<EOF
   In a clone of $OLD_REPO, on main: add the MIT LICENSE; put this line at the top of README.md:
-       This project moved: Omarchy Mac Lab is at https://$LAB_HOST, its source at https://github.com/$NEW_REPO.
+       This project moved: SigmaOS Mac Lab is at https://$LAB_HOST, its source at https://github.com/$NEW_REPO.
   Commit and push. Then type:
        gh repo edit $OLD_REPO --description "Moved to https://github.com/$NEW_REPO (https://$LAB_HOST)" --homepage https://$LAB_HOST
        gh secret delete RELEASE_SIGNING_KEY --repo $OLD_REPO
@@ -381,8 +381,8 @@ EOF
        sudo launchctl bootout system /Library/LaunchDaemons/<file>.plist && sudo rm /Library/LaunchDaemons/<file>.plist
   2. Delete the standing Cloudflare token from the Keychain (Keychain Access > login > the item > Delete).
      The copy in Bitwarden stays, for emergencies, with no expiry.
-  3. At Porkbun: make an API key without "purchase", limited to omarchy-mac.org; put it in
-     ~/.config/omarchy-mac-lab/porkbun.keys (API key, then secret key, chmod 600) in place of the "full" key;
+  3. At Porkbun: make an API key without "purchase", limited to sigmaos-mac.org; put it in
+     ~/.config/sigmaos-mac-lab/porkbun.keys (API key, then secret key, chmod 600) in place of the "full" key;
      delete the "full" key. Drop the dead CLOUDFLARE_KEY line where it is kept.
   Then: $0 --run --done 31
 EOF

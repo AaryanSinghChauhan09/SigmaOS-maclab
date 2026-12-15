@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-Parent spec: maralcbr/omarchy-m-testing#63
+Parent spec: maralcbr/sigmaos-m-testing#63
 
 - [x] Board list covering M1 through the current M-series families and the A18 Pro MacBook Neo, with sources cited in `catalogue.sources`
 - [x] Hardware facts per board: fans, notch, camera, lid, battery

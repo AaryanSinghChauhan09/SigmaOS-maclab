@@ -1,6 +1,6 @@
 """Seam A: which build a run is on, the image's own build record, and the M3's GPU gaps.
 
-The build is derived from what the report already records (the Omarchy
+The build is derived from what the report already records (the SigmaOS
 runtime's commit and build stamp, the Aurora kernel and boot package), the
 same way the site derives it: schema/golden/production/builds.json holds the
 answer for every production report (reports.json, the site's public export),
@@ -15,10 +15,10 @@ import json
 import os
 import unittest
 
-from omarchy_m_test import hardware
-from omarchy_m_test.app import main
-from omarchy_m_test.recording import ENDED, RecordedHost
-from omarchy_m_test.system import IMAGE_KEYS
+from sigmaos_m_test import hardware
+from sigmaos_m_test.app import main
+from sigmaos_m_test.recording import ENDED, RecordedHost
+from sigmaos_m_test.system import IMAGE_KEYS
 from tests.schema_validator import errors
 from tests.test_seam_a import ENTER, RECORDINGS, REPORT_FILE, SCHEMA, SCHEMA_DIR, read
 
@@ -27,8 +27,8 @@ GOLDEN_BUILDS = json.loads(read(os.path.join(SCHEMA_DIR, "golden", "production",
 BUILDS = GOLDEN_BUILDS["builds"]
 M2_MAX = json.loads(read(os.path.join(RECORDINGS, "m2-max-image2.json")))
 SAVED = "/reports/saved.json"
-TARGET = "/var/lib/omarchy/image/target"
-BOOTED = "/var/lib/omarchy/image/target.booted"
+TARGET = "/var/lib/sigmaos/image/target"
+BOOTED = "/var/lib/sigmaos/image/target.booted"
 M3 = "xHGd4Toq7io8CSHYYFhTjZBD"  # the MacBook Air M3 (t8122), installed outside the official installer
 
 
@@ -63,7 +63,7 @@ class ProductionBuildsTest(unittest.TestCase):
 
     def test_the_builds_tell_apart_what_the_release_number_doesnt(self):
         # Every one of these reports is "4.0.0" by its release number.
-        self.assertEqual(BUILDS[M3]["words"], "f60e1ba.2026092602 (linux-aurora 7.1.12.aurora2-11, omarchy-mac-boot 20260926-1)")
+        self.assertEqual(BUILDS[M3]["words"], "f60e1ba.2026092602 (linux-aurora 7.1.12.aurora2-11, sigmaos-mac-boot 20260926-1)")
         self.assertEqual(sorted({build["build"] for build in BUILDS.values()}), [
             "0052582.362956774610001", "1937418.362376005140001", "99ace40.361571887310001", "f60e1ba.2026092602",
         ])
@@ -97,9 +97,9 @@ class RunShowsItsBuildTest(unittest.TestCase):
     def test_the_run_names_its_build_before_the_checks_and_with_the_report(self):
         mac, _ = run(M2_MAX)
 
-        words = "99ace40.361571887310001 (linux-aurora 7.1.12.aurora2-2, omarchy-mac-boot 20260925-3)"
+        words = "99ace40.361571887310001 (linux-aurora 7.1.12.aurora2-2, sigmaos-mac-boot 20260925-3)"
         self.assertIn(f"Build: {words}.", mac.output)
-        self.assertIn(f"Build tested: {words}; omarchy-m-test ", mac.output)
+        self.assertIn(f"Build tested: {words}; sigmaos-m-test ", mac.output)
         self.assertLess(mac.output.index(f"Build: {words}"), mac.output.index("Build tested:"))
 
 
@@ -136,7 +136,7 @@ class ImageRecordTest(unittest.TestCase):
         })
         # The set names the build first; the runtime build and when the image was built follow.
         self.assertIn("Build: apple-test-f22c43fb7903-20260928 (runtime 99ace40.361571887310001, linux-aurora 7.1.12.aurora2-2, "
-                      "omarchy-mac-boot 20260925-3, built 2026-09-28T03:04:05Z, package set abababababab).", mac.output)
+                      "sigmaos-mac-boot 20260925-3, built 2026-09-28T03:04:05Z, package set abababababab).", mac.output)
 
     def test_other_keys_and_values_of_the_wrong_shape_are_left_out(self):
         record = (

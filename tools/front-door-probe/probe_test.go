@@ -127,7 +127,7 @@ func TestTheStandInNamesTheCallerAsTheEdgeDoes(t *testing.T) {
 	if resp, _, _ := get(t, standInFor(t, socket, time.Minute, "public-cache").URL+"/who"); resp.Header.Get("Cache-Control") != "public, max-age=60" {
 		t.Errorf("with the fault the policy is %q", resp.Header.Get("Cache-Control"))
 	}
-	resp, body, _ = get(t, standInFor(t, socket, time.Minute, "challenge").URL+"/who", "User-Agent", "omarchy-m-test/0.2.0")
+	resp, body, _ = get(t, standInFor(t, socket, time.Minute, "challenge").URL+"/who", "User-Agent", "sigmaos-m-test/0.2.0")
 	if resp.StatusCode != 403 || resp.Header.Get("CF-Mitigated") != "challenge" || !strings.Contains(body, "<html>") {
 		t.Errorf("with the fault the Python tool got %d %q", resp.StatusCode, body)
 	}

@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-Parent spec: maralcbr/omarchy-m-testing#63
+Parent spec: maralcbr/sigmaos-m-testing#63
 
 - [x] `devices_deferred` read through the host via `sudo -n` (skipped without it) and recorded
 - [x] Each unbound node in `hardware.drivers` evidence and the `inventory` block carries its deferral reason, scrubbed by the privacy allowlist

@@ -280,7 +280,7 @@ weeks:
 
 Week 3 replaces the chaos module with real hypotheses: the agent gets
 `lab_run`, the target is `display.backlight` on the M3 Max, and the judge is
-`omarchy-m-test`'s own check.
+`sigmaos-m-test`'s own check.
 
 ## Running it
 

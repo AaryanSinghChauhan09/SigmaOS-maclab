@@ -41,7 +41,7 @@ SCHEMA = 1
 WALL = 1800
 HASH_LIMIT = 512 * 1024 ** 2
 SYSTEM_VULKAN = '/usr/lib/libvulkan_asahi.so'
-KEY_RELATIVE = 'omarchy-m-test/machine-key.pub'
+KEY_RELATIVE = 'sigmaos-m-test/machine-key.pub'
 WORKLOADS = ('raster', 'texture', 'compute', 'copy', 'submit-single', 'submit-batched', 'bo-lifetime')
 PROTOCOL = {'warmups': 2, 'repetitions': 7, 'order_seed': 42, 'declared_boot_block': 1,
             'api_scope': 'native-vulkan-1.2-offscreen', 'upload': 'never'}
@@ -326,7 +326,7 @@ def recheck_official_identity(plan, prefix):
     identity = official_shape(plan)
     state = signing_state_path(plan, prefix)
     signing_ancestors(state, Path(plan['gui_home']), plan['gui_uid'])
-    directory = state / 'omarchy-m-test'
+    directory = state / 'sigmaos-m-test'
     private = directory / 'machine-key'
     public = directory / 'machine-key.pub'
     live = [file_metadata(directory, 'directory'), file_metadata(private, 'regular'), file_metadata(public, 'regular')]
@@ -595,7 +595,7 @@ def unit_plan(bound):
     return {'prefix': '/var/tmp/sf-official-gpu-full-' + token, 'gui_uid': bound['plan']['gui_uid'], 'gui_gid': bound['plan']['gui_gid']}
 
 def benchmark_argv(payload, report):
-    return ['/usr/bin/python3', '-B', str(Path(payload) / 'bin' / 'omarchy-m-test'), '--gpu-benchmark', '--accept-gpu-risk',
+    return ['/usr/bin/python3', '-B', str(Path(payload) / 'bin' / 'sigmaos-m-test'), '--gpu-benchmark', '--accept-gpu-risk',
             '--benchmark-seed', '42', '--benchmark-block', '1', '--benchmark-repetitions', '7', '--output', str(report)]
 
 def launch_argv(supervisor, bound, payload, report, stdout_path, stderr_path):
@@ -1060,12 +1060,12 @@ def unpack_payload(data, root):
     for current, dirs, files in os.walk(root):
         os.chmod(current, 0o755)
         os.chown(current, 0, 0)
-    return root / 'omarchy-m-test'
+    return root / 'sigmaos-m-test'
 
 def load_report_modules(payload):
     import sys
     sys.path.insert(0, str(payload))
-    from omarchy_m_test import bundled, gpu_benchmark, gpu_schema
+    from sigmaos_m_test import bundled, gpu_benchmark, gpu_schema
     return gpu_benchmark, gpu_schema, bundled
 
 def official_order_from_seen(seen):
@@ -1073,7 +1073,7 @@ def official_order_from_seen(seen):
 
 def observe_until_exit(supervisor, bound, payload, plan, state, invocation, cursor, logs, archive_bytes):
     """Sample helpers at the qualified 20ms cadence. Manager calls stay slower."""
-    expected = (payload / 'omarchy_m_test' / 'gpu_native' / 'bin' / 'gpu-benchmark-vulkan').resolve()
+    expected = (payload / 'sigmaos_m_test' / 'gpu_native' / 'bin' / 'gpu-benchmark-vulkan').resolve()
     seen = {}
     completions = []
     identity_cache = {}

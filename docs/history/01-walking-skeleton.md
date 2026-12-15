@@ -1,12 +1,12 @@
 # 01: Walking skeleton: one check end to end
 
-**What to build:** A user on an Apple Silicon Mac runs `omarchy-m-test`, sees the disclaimer, presses Enter, and one automatic check runs (Mac model, chip and kernel). The CLI writes a report, shows it, and on confirmation uploads it to a locally running site, which stores it and shows it on a report page. On a non-Apple machine the CLI refuses to run. This is the thinnest complete path through CLI, report schema, upload API, storage and a page, with the test seams in place.
+**What to build:** A user on an Apple Silicon Mac runs `sigmaos-m-test`, sees the disclaimer, presses Enter, and one automatic check runs (Mac model, chip and kernel). The CLI writes a report, shows it, and on confirmation uploads it to a locally running site, which stores it and shows it on a report page. On a non-Apple machine the CLI refuses to run. This is the thinnest complete path through CLI, report schema, upload API, storage and a page, with the test seams in place.
 
 **Blocked by:** None (can start immediately)
 
 **Status:** ready-for-agent
 
-Parent spec: maralcbr/omarchy-m-testing#1
+Parent spec: maralcbr/sigmaos-m-testing#1
 
 - [x] CLI in Python 3 using only the standard library; every machine/human interaction goes through a single host boundary (run command, read file, list directory, prompt)
 - [x] Disclaimer screen: Enter accepts, anything else exits without running; consent version recorded in the report

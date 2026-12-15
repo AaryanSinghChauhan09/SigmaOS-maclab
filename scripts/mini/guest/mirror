@@ -14,10 +14,10 @@ trap 'report; rm -rf "$work"' EXIT
 work="$(mktemp -d "${TMPDIR:-/tmp}/lab-mirror.XXXXXX")"
 
 WHAT="the repository"
-if [[ -d $MIRROR_DIR/omarchy-maclab.git ]]; then
-  git -C "$MIRROR_DIR/omarchy-maclab.git" remote update --prune >/dev/null
+if [[ -d $MIRROR_DIR/sigmaos-maclab.git ]]; then
+  git -C "$MIRROR_DIR/sigmaos-maclab.git" remote update --prune >/dev/null
 else
-  git clone --quiet --mirror "$REPOSITORY_URL" "$MIRROR_DIR/omarchy-maclab.git"
+  git clone --quiet --mirror "$REPOSITORY_URL" "$MIRROR_DIR/sigmaos-maclab.git"
 fi
 
 WHAT="the list of Lab releases"

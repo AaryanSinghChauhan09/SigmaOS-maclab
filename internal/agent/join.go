@@ -200,15 +200,15 @@ func resuming(workDir, token string) bool {
 	return json.Unmarshal(b, &a) == nil && a.TokenSHA256 == hex.EncodeToString(h[:]) && len(a.Key) >= 32
 }
 
-// omarchyPackages are the packages one of which an Omarchy system has
-// installed: omarchy or omarchy-mac on a converged image, omarchy-dev on the
-// omarchy-mx-mac fork, omarchy-mac-keyring on a legacy omarchy-mac install.
-var omarchyPackages = []string{"omarchy", "omarchy-mac", "omarchy-dev", "omarchy-mac-keyring"}
+// sigmaosPackages are the packages one of which an SigmaOS system has
+// installed: sigmaos or sigmaos-mac on a converged image, sigmaos-dev on the
+// sigmaos-mx-mac fork, sigmaos-mac-keyring on a legacy sigmaos-mac install.
+var sigmaosPackages = []string{"sigmaos", "sigmaos-mac", "sigmaos-dev", "sigmaos-mac-keyring"}
 
-// notOmarchy says why the system under root is not Omarchy, "" when it is.
-// The rule is omarchy-m-test's (cli/omarchy_m_test/system.py, detect): one
-// of omarchyPackages is installed, or, for a legacy install made from a
-// checkout, Omarchy's own omarchy-version is there. The test tool asks
+// notOmarchy says why the system under root is not SigmaOS, "" when it is.
+// The rule is sigmaos-m-test's (cli/sigmaos_m_test/system.py, detect): one
+// of sigmaosPackages is installed, or, for a legacy install made from a
+// checkout, SigmaOS's own sigmaos-version is there. The test tool asks
 // pacman and the PATH; the Join command reads the same facts from files,
 // pacman's records of installed packages (one folder each, named
 // <package>-<version>-<release>) and the checkout in the home of whoever ran
@@ -218,23 +218,23 @@ func notOmarchy(root, home string) string {
 	ents, err := os.ReadDir(local)
 	for _, e := range ents {
 		f := strings.Split(e.Name(), "-")
-		if e.IsDir() && len(f) > 2 && slices.Contains(omarchyPackages, strings.Join(f[:len(f)-2], "-")) {
+		if e.IsDir() && len(f) > 2 && slices.Contains(sigmaosPackages, strings.Join(f[:len(f)-2], "-")) {
 			return ""
 		}
 	}
-	checkouts := []string{filepath.Join(root, "usr/share/omarchy")}
+	checkouts := []string{filepath.Join(root, "usr/share/sigmaos")}
 	if home != "" {
-		checkouts = append(checkouts, filepath.Join(home, ".local/share/omarchy"))
+		checkouts = append(checkouts, filepath.Join(home, ".local/share/sigmaos"))
 	}
 	for _, c := range checkouts {
-		if st, err := os.Stat(filepath.Join(c, "bin/omarchy-version")); err == nil && st.Mode().IsRegular() {
+		if st, err := os.Stat(filepath.Join(c, "bin/sigmaos-version")); err == nil && st.Mode().IsRegular() {
 			return ""
 		}
 	}
 	if err != nil {
-		return "it has no pacman records of installed packages, and no Omarchy checkout"
+		return "it has no pacman records of installed packages, and no SigmaOS checkout"
 	}
-	return "none of the packages " + strings.Join(omarchyPackages, ", ") + " is installed, and there is no Omarchy checkout"
+	return "none of the packages " + strings.Join(sigmaosPackages, ", ") + " is installed, and there is no SigmaOS checkout"
 }
 
 // sameLab is whether two addresses name one lab.
@@ -259,10 +259,10 @@ type prechecked struct {
 
 // precheck judges a Mac before the terms are shown, before the Join
 // command's token is used and before anything changes. The first two rows
-// stop alone: on a system that is not Omarchy on a Mac, or without root, the
+// stop alone: on a system that is not SigmaOS on a Mac, or without root, the
 // rest was not read or means nothing.
 func precheck(f JoinFacts, server string) prechecked {
-	const tests = ": the lab tests Omarchy on Apple Silicon Macs"
+	const tests = ": the lab tests SigmaOS on Apple Silicon Macs"
 	apple := slices.ContainsFunc(f.Compatible, func(c string) bool { return strings.HasPrefix(c, "apple,") })
 	switch {
 	case f.OS != "linux":
@@ -270,7 +270,7 @@ func precheck(f JoinFacts, server string) prechecked {
 	case !apple:
 		return prechecked{Stops: []string{"this is not an Apple Silicon Mac (its device tree names no Apple machine)" + tests}}
 	case f.NotOmarchy != "":
-		return prechecked{Stops: []string{"this system is not Omarchy (" + f.NotOmarchy + ")" + tests}}
+		return prechecked{Stops: []string{"this system is not SigmaOS (" + f.NotOmarchy + ")" + tests}}
 	case f.EUID != 0:
 		return prechecked{Stops: []string{"setup needs root: run the Join command as it is, and it asks for sudo itself"}}
 	case f.SudoUID == "" || f.SudoUID == "0":
@@ -297,7 +297,7 @@ func precheck(f JoinFacts, server string) prechecked {
 		stop("this Mac is running a lab kernel (job %s): restart into your own kernel first", tag)
 	}
 	if f.Passphrase != "" {
-		stop("the disk waits for a passphrase at every start (%s), and the lab restarts the Mac with nobody at it. Two ways out: reinstall Omarchy without encryption; "+
+		stop("the disk waits for a passphrase at every start (%s), and the lab restarts the Mac with nobody at it. Two ways out: reinstall SigmaOS without encryption; "+
 			"or, on an install that is for the lab only, turn on lab-only-autounlock (scripts/lab-only-autounlock in the lab's repository): whoever holds the Mac can then read that disk", f.Passphrase)
 	}
 	for _, why := range f.Bootloader {

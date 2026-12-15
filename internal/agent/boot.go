@@ -13,7 +13,7 @@ type bootloader interface {
 }
 
 // detectBootloader finds the loader that boots this Mac: Limine when the
-// ESP's EFI loader is Limine (Omarchy on Apple Silicon since 2026-09),
+// ESP's EFI loader is Limine (SigmaOS on Apple Silicon since 2026-09),
 // otherwise GRUB.
 func detectBootloader() (bootloader, error) {
 	l, err := detectLimine()

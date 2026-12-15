@@ -89,8 +89,8 @@ func accessCmd(ctx context.Context, cfg *Config, sys System, args []string, out 
 	return nil
 }
 
-// publishCmd is `publish on|off`: whether omarchy-m-test reports of this Mac
-// may go on omarchy-m-testing.org. `publish on` shows the deletion link of
+// publishCmd is `publish on|off`: whether sigmaos-m-test reports of this Mac
+// may go on sigmaos-m-testing.org. `publish on` shows the deletion link of
 // every report published so far, each time it runs.
 func publishCmd(ctx context.Context, cfg *Config, sys System, args []string, out io.Writer) error {
 	if len(args) != 1 || (args[0] != "on" && args[0] != "off") {
@@ -101,9 +101,9 @@ func publishCmd(ctx context.Context, cfg *Config, sys System, args []string, out
 		return err
 	}
 	if !on {
-		fmt.Fprintln(out, "Publishing is off: no omarchy-m-test report of this Mac goes on omarchy-m-testing.org from its next check-in. Reports already published stay up until you delete them.")
+		fmt.Fprintln(out, "Publishing is off: no sigmaos-m-test report of this Mac goes on sigmaos-m-testing.org from its next check-in. Reports already published stay up until you delete them.")
 	} else {
-		fmt.Fprintln(out, "Publishing is on: the lab may publish this Mac's omarchy-m-test reports on omarchy-m-testing.org from its next check-in.")
+		fmt.Fprintln(out, "Publishing is on: the lab may publish this Mac's sigmaos-m-test reports on sigmaos-m-testing.org from its next check-in.")
 	}
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()

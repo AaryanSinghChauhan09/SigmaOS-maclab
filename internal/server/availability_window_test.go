@@ -377,11 +377,11 @@ func TestOMTEveryRefreshesOnlyInsideAWindow(t *testing.T) {
 		clock.Advance(10 * time.Minute)
 		time.Sleep(100 * time.Millisecond)
 		if b, _, _ := l.sim.Identity(); b != boot {
-			t.Fatal("an omarchy-m-test refresh rebooted the Mac outside its window")
+			t.Fatal("an sigmaos-m-test refresh rebooted the Mac outside its window")
 		}
 		for _, j := range l.jobsOf() {
 			if !before[j.ID] && j.State != api.JobQueued {
-				t.Fatalf("an omarchy-m-test refresh started outside the window: %s %s %v", j.ID, j.State, j.Events)
+				t.Fatalf("an sigmaos-m-test refresh started outside the window: %s %s %v", j.ID, j.State, j.Events)
 			}
 		}
 	}
@@ -402,7 +402,7 @@ func TestOMTEveryRefreshesOnlyInsideAWindow(t *testing.T) {
 		}
 		time.Sleep(100 * time.Millisecond)
 	}
-	t.Fatal("no omarchy-m-test refresh ran inside the window")
+	t.Fatal("no sigmaos-m-test refresh ran inside the window")
 }
 
 // jobsOf lists the Mac's jobs through labd's API.

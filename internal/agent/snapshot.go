@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-// snapperRootConfig is the snapper config Omarchy makes for /.
+// snapperRootConfig is the snapper config SigmaOS makes for /.
 const snapperRootConfig = "/etc/snapper/configs/root"
 
 // SnapshotEligible says whether snapper can snapshot @, the subvolume the

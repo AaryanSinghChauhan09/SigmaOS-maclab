@@ -1,21 +1,21 @@
-"""The look of a run: the installed Omarchy logo, the user's theme colours and gum styling.
+"""The look of a run: the installed SigmaOS logo, the user's theme colours and gum styling.
 
 Everything is read through the host, only when the human is at a terminal:
 
-- The logo: logo.txt in $OMARCHY_PATH, else /usr/share/omarchy (the
-  omarchy-mac package) or ~/.local/share/omarchy (a git install).
+- The logo: logo.txt in $SIGMAOS_PATH, else /usr/share/sigmaos (the
+  sigmaos-mac package) or ~/.local/share/sigmaos (a git install).
 - The colours: the current theme's colors.toml,
-  ~/.local/state/omarchy/current/theme/ (older installs:
-  ~/.config/omarchy/current/theme/), resolved by `omarchy-theme-color --all`
-  exactly as Omarchy's own templates resolve it. Without that command the
+  ~/.local/state/sigmaos/current/theme/ (older installs:
+  ~/.config/sigmaos/current/theme/), resolved by `sigmaos-theme-color --all`
+  exactly as SigmaOS's own templates resolve it. Without that command the
   file is read here, and a theme with no colors.toml yet gives its
   alacritty.toml colours.
 - Section titles are plain text at the terminal's own (monospace) font,
   bold in the theme's accent: never a FIGlet font.
-- gum: Omarchy's installer styling (presentation.sh) for any GUM_* the
+- gum: SigmaOS's installer styling (presentation.sh) for any GUM_* the
   user's environment doesn't already set.
 
-Another Asahi distro has none of these: the run uses Tokyo Night, Omarchy's
+Another Asahi distro has none of these: the run uses Tokyo Night, SigmaOS's
 default theme, with a plain title instead of the logo.
 """
 
@@ -26,11 +26,11 @@ from dataclasses import dataclass, field
 
 from .host import Host
 
-OMARCHY_DIRS = ("/usr/share/omarchy", "{home}/.local/share/omarchy")
-THEME_DIRS = ("{home}/.local/state/omarchy/current/theme", "{home}/.config/omarchy/current/theme")
-THEME_COLOR = "omarchy-theme-color"
+SIGMAOS_DIRS = ("/usr/share/sigmaos", "{home}/.local/share/sigmaos")
+THEME_DIRS = ("{home}/.local/state/sigmaos/current/theme", "{home}/.config/sigmaos/current/theme")
+THEME_COLOR = "sigmaos-theme-color"
 
-# Omarchy's tokyo-night colors.toml.
+# SigmaOS's tokyo-night colors.toml.
 TOKYO_NIGHT = {
     "accent": "#7aa2f7",
     "muted": "#414868",
@@ -57,7 +57,7 @@ _HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
 _TOML_LINE = re.compile(r"""^\s*([A-Za-z0-9_-]+)\s*=\s*["']?(#[0-9A-Fa-f]{6})["']?""")
 _TOML_TABLE = re.compile(r"^\s*\[([^\]]+)\]")
 
-# omarchy-mac's install/helpers/presentation.sh, in ANSI slots (the terminal
+# sigmaos-mac's install/helpers/presentation.sh, in ANSI slots (the terminal
 # already wears the theme) ...
 _GUM_OMARCHY = {
     "GUM_CONFIRM_PROMPT_FOREGROUND": "6",
@@ -81,7 +81,7 @@ _GUM_PADDED = ("GUM_CHOOSE_PADDING", "GUM_CONFIRM_PADDING", "GUM_INPUT_PADDING")
 class Theme:
     colours: dict[str, str]
     logo: str | None = None
-    omarchy: bool = False           # colours came from the user's Omarchy theme
+    sigmaos: bool = False           # colours came from the user's SigmaOS theme
     gum_env: dict[str, str] = field(default_factory=dict)
 
     def colour(self, name: str) -> str:
@@ -96,10 +96,10 @@ def load(host: Host) -> Theme:
     home = host.env("HOME") or ""
     logo = _logo(host, home)
     colours = _theme_colours(host, home)
-    omarchy = colours is not None
-    gum = _GUM_OMARCHY if omarchy else _GUM_TOKYO_NIGHT
+    sigmaos = colours is not None
+    gum = _GUM_OMARCHY if sigmaos else _GUM_TOKYO_NIGHT
     gum_env = {key: value for key, value in gum.items() if host.env(key) is None}
-    return Theme(_complete(colours), logo, omarchy, gum_env)
+    return Theme(_complete(colours), logo, sigmaos, gum_env)
 
 
 def _complete(colours: dict[str, str] | None) -> dict[str, str]:
@@ -129,8 +129,8 @@ def _read(host: Host, path: str) -> str | None:
 
 
 def _logo(host: Host, home: str) -> str | None:
-    configured = host.env("OMARCHY_PATH")
-    dirs = [configured] if configured else [d.format(home=home) for d in OMARCHY_DIRS if home or "{home}" not in d]
+    configured = host.env("SIGMAOS_PATH")
+    dirs = [configured] if configured else [d.format(home=home) for d in SIGMAOS_DIRS if home or "{home}" not in d]
     for directory in dirs:
         text = _read(host, f"{directory}/logo.txt")
         if text and text.strip():

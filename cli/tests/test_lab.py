@@ -1,4 +1,4 @@
-"""Seam A: what omarchy-m-test 0.2.0 says to and about Omarchy Mac Lab.
+"""Seam A: what sigmaos-m-test 0.2.0 says to and about SigmaOS Mac Lab.
 
 A saved report sent with --upload, the lines while the lab is Dark, a report
 the lab already holds, the refusals in Preview and at the Alias, the Lab
@@ -14,22 +14,22 @@ import os
 import re
 import unittest
 
-from omarchy_m_test import TOOL_VERSION, updates
-from omarchy_m_test.app import DEFAULT_SITE, main
-from omarchy_m_test.host import HttpResponse, NetworkError
-from omarchy_m_test.recording import RecordedHost
+from sigmaos_m_test import TOOL_VERSION, updates
+from sigmaos_m_test.app import DEFAULT_SITE, main
+from sigmaos_m_test.host import HttpResponse, NetworkError
+from sigmaos_m_test.recording import RecordedHost
 from tests.desktop import UNANSWERED
 from tests.test_seam_a import ENTER, REPORT_FILE, SCHEMA_DIR, SITE, created, host, read
 
-LAB = "https://lab.omarchy-mac.org"
-PACKAGE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "omarchy_m_test")
+LAB = "https://lab.sigmaos-mac.org"
+PACKAGE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sigmaos_m_test")
 SAVED = "runs/m2.json"
 # As the run saved it, in a layout json.dumps would not give back: sent as it is, not written out again.
 REPORT = json.dumps(json.loads(read(os.path.join(SCHEMA_DIR, "golden", "signed", "m2-max-image2.json"))), indent=1) + "\n\n"
 # What the edge answers while the lab is Dark.
-EDGE_PAGE = "<!DOCTYPE html>\n<html><head><title>lab.omarchy-mac.org | 530: Origin is unreachable</title></head><body>error code: 1033</body></html>\n"
-PREVIEW = "Omarchy Mac Lab is not open yet and takes no reports. Until it opens, omarchy-m-testing.org is the live site: upload there."
-ALIAS = "Omarchy Mac Lab is at lab.omarchy-mac.org: use that address\n"
+EDGE_PAGE = "<!DOCTYPE html>\n<html><head><title>lab.sigmaos-mac.org | 530: Origin is unreachable</title></head><body>error code: 1033</body></html>\n"
+PREVIEW = "SigmaOS Mac Lab is not open yet and takes no reports. Until it opens, sigmaos-m-testing.org is the live site: upload there."
+ALIAS = "SigmaOS Mac Lab is at lab.sigmaos-mac.org: use that address\n"
 
 
 def saved(responses=(), text: str | None = REPORT) -> RecordedHost:
@@ -124,8 +124,8 @@ class SavedReportTest(unittest.TestCase):
 
                 self.assertEqual(status, 3)
                 self.assertEqual(mac.output.strip().splitlines(), [
-                    f"Omarchy Mac Lab cannot be reached right now. Your report is saved at {SAVED}.",
-                    f"Upload it later: omarchy-m-test --upload {SAVED}",
+                    f"SigmaOS Mac Lab cannot be reached right now. Your report is saved at {SAVED}.",
+                    f"Upload it later: sigmaos-m-test --upload {SAVED}",
                 ])
 
     def test_the_later_line_keeps_another_site(self):
@@ -133,7 +133,7 @@ class SavedReportTest(unittest.TestCase):
 
         main(["--upload", SAVED, "--site", SITE], mac)
 
-        self.assertIn(f"Upload it later: omarchy-m-test --upload {SAVED} --site {SITE}", mac.output)
+        self.assertIn(f"Upload it later: sigmaos-m-test --upload {SAVED} --site {SITE}", mac.output)
 
     def test_in_preview_the_refusal_points_at_the_old_site(self):
         mac = saved([answer(403, error=PREVIEW)])
@@ -144,8 +144,8 @@ class SavedReportTest(unittest.TestCase):
     def test_at_the_alias_the_refusal_names_the_lab_address(self):
         mac = saved([HttpResponse(421, ALIAS)])
 
-        self.assertEqual(main(["--upload", SAVED, "--site", "https://maclab.omarchy.org"], mac), 3)
-        self.assertIn("Upload failed: Omarchy Mac Lab is at lab.omarchy-mac.org: use that address", mac.output)
+        self.assertEqual(main(["--upload", SAVED, "--site", "https://maclab.sigmaos.org"], mac), 3)
+        self.assertIn("Upload failed: SigmaOS Mac Lab is at lab.sigmaos-mac.org: use that address", mac.output)
 
     def test_an_edge_challenge_is_a_plain_error(self):
         challenge = "<!DOCTYPE html><html><head><title>Just a moment...</title></head><body>Enable JavaScript and cookies</body></html>"
@@ -187,8 +187,8 @@ class RunTest(unittest.TestCase):
                 self.assertEqual(status, 3)
                 self.assertIn(REPORT_FILE, mac.written)
                 self.assertEqual(mac.output.strip().splitlines()[-2:], [
-                    f"Omarchy Mac Lab cannot be reached right now. Your report is saved at {REPORT_FILE}.",
-                    f"Upload it later: omarchy-m-test --upload {REPORT_FILE} --site {SITE}",
+                    f"SigmaOS Mac Lab cannot be reached right now. Your report is saved at {REPORT_FILE}.",
+                    f"Upload it later: sigmaos-m-test --upload {REPORT_FILE} --site {SITE}",
                 ])
                 self.assertNotIn("<html", mac.output)
 
@@ -201,7 +201,7 @@ def bumped(part: int) -> str:
 
 class LabAddressTest(unittest.TestCase):
     def test_the_install_line_and_the_releases_name_the_lab(self):
-        self.assertEqual(updates.INSTALL_COMMAND, "curl -fsSL https://lab.omarchy-mac.org/install | bash")
+        self.assertEqual(updates.INSTALL_COMMAND, "curl -fsSL https://lab.sigmaos-mac.org/install | bash")
         self.assertEqual(updates.LATEST_VERSION_URL, "https://github.com/AaryanSinghChauhan09/SigmaOS-maclab/releases/latest/download/VERSION")
 
     def test_a_release_candidate_is_never_announced(self):
@@ -218,11 +218,11 @@ class LabAddressTest(unittest.TestCase):
     def test_no_line_names_the_old_site(self):
         for path, text in sources():
             for value in strings(text):
-                self.assertNotIn("omarchy-m-testing", value, path)
+                self.assertNotIn("sigmaos-m-testing", value, path)
 
 
 # The names the wire and the Mac keep (spec, section 10): never shown as words.
-KEPT_NAMES = {"/api/v1/tester_bindings", "/api/v1/tester_requests", "omarchy-m-test-tester", "omarchy-m-test/tester.json", "tester"}
+KEPT_NAMES = {"/api/v1/tester_bindings", "/api/v1/tester_requests", "sigmaos-m-test-tester", "sigmaos-m-test/tester.json", "tester"}
 
 
 def sources():
@@ -254,7 +254,7 @@ class WordsTest(unittest.TestCase):
         self.assertIn("--upload REPORT", mac.output)
         self.assertIn("Verified runs", mac.output)
         self.assertIn("Community runs", mac.output)
-        self.assertIn("Omarchy Mac Lab", mac.output)
+        self.assertIn("SigmaOS Mac Lab", mac.output)
         self.assertNotIn("tester", mac.output.lower())
 
     def test_the_disclaimer_names_the_lab(self):
@@ -262,15 +262,15 @@ class WordsTest(unittest.TestCase):
 
         main([], mac)
 
-        self.assertIn("Omarchy Mac Lab", mac.output)
+        self.assertIn("SigmaOS Mac Lab", mac.output)
         self.assertNotIn("tester", mac.output.lower())
 
     def test_the_wire_names_and_the_state_folder_stay(self):
-        from omarchy_m_test import signing, tester
+        from sigmaos_m_test import signing, tester
 
         self.assertEqual((tester.BINDING_PATH, tester.REQUEST_PATH), ("/api/v1/tester_bindings", "/api/v1/tester_requests"))
-        self.assertEqual((tester.NAMESPACE, tester.LINK_NAME), ("omarchy-m-test-tester", "omarchy-m-test/tester.json"))
-        self.assertEqual((signing.NAMESPACE, signing.KEY_NAME), ("omarchy-m-test-report", "omarchy-m-test/machine-key"))
+        self.assertEqual((tester.NAMESPACE, tester.LINK_NAME), ("sigmaos-m-test-tester", "sigmaos-m-test/tester.json"))
+        self.assertEqual((signing.NAMESPACE, signing.KEY_NAME), ("sigmaos-m-test-report", "sigmaos-m-test/machine-key"))
         self.assertEqual(tester.GITHUB_CLIENT_ID, "Ov23liyct9clXDWu2d42")
 
 

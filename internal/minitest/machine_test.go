@@ -10,7 +10,7 @@ import (
 )
 
 const (
-	tailscaledLabel = "org.omarchy-mac.lab.tailscaled"
+	tailscaledLabel = "org.sigmaos-mac.lab.tailscaled"
 	sshdKeysOnly    = "etc/ssh/sshd_config.d/000-lab.conf"
 	goodTailnetKey  = "tskey-auth-goodMadeUpKey11CNTRL-notASecretOnlyATest00"
 )
@@ -142,10 +142,10 @@ s="$STUB_STATE/machine"; mkdir -p "$s"
 [[ $1 != --socket=* ]] || shift
 case "$1" in
   status)
-    [[ -f $STUB_STATE/loaded.org.omarchy-mac.lab.tailscaled ]] || { echo "failed to connect to local tailscaled" >&2; exit 1; }
+    [[ -f $STUB_STATE/loaded.org.sigmaos-mac.lab.tailscaled ]] || { echo "failed to connect to local tailscaled" >&2; exit 1; }
     cat "$s/tailnet" 2>/dev/null || echo '{"BackendState":"NeedsLogin","Self":{"HostName":"marcelos-mac-mini","Tags":null},"Peer":null}' ;;
   up)
-    [[ -f $STUB_STATE/loaded.org.omarchy-mac.lab.tailscaled ]] || exit 1
+    [[ -f $STUB_STATE/loaded.org.sigmaos-mac.lab.tailscaled ]] || exit 1
     key="" tags=""
     for a in "$@"; do
       case "$a" in

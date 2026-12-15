@@ -10,7 +10,7 @@
 # labd's own: not a challenge, not a page of the edge's.
 #
 #   - lab, the Go CLI: lab status, under the saved login.
-#   - omarchy-m-test, the Python CLI: its own HTTP code (this checkout's
+#   - sigmaos-m-test, the Python CLI: its own HTTP code (this checkout's
 #     cli/) fetches /install and posts an empty report, which labd refuses
 #     in its own words. Nothing is uploaded.
 #   - lab-agent: the Mac is checking in, which only its agent does.
@@ -54,7 +54,7 @@ PLAN
 fi
 
 command -v python3 >/dev/null 2>&1 || fail "this needs python3, for the Python CLI's own HTTP code"
-[[ -d $REPO/cli/omarchy_m_test ]] || fail "no cli/ in this checkout: the Python CLI's own code is what the test sends with"
+[[ -d $REPO/cli/sigmaos_m_test ]] || fail "no cli/ in this checkout: the Python CLI's own code is what the test sends with"
 edge_workspace
 if [[ $MODE == local ]]; then
   edge_lab
@@ -76,7 +76,7 @@ fi
 # 2. The Python CLI, by its own HTTP code. It prints numbers only.
 if PYTHONPATH="$REPO/cli" PYTHONDONTWRITEBYTECODE=1 python3 - "$ADDRESS" > "$WORK/python.out" 2> "$WORK/python.err" <<'PY'
 import sys
-from omarchy_m_test import host
+from sigmaos_m_test import host
 
 def page(text):
     head = text[:2048].lower()

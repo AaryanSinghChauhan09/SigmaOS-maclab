@@ -100,13 +100,13 @@ type Config struct {
 	ArtifactBudget int64
 	// Transfers are the limits uploads work inside; the zero value is the lab's.
 	Transfers Transfers
-	// OMT runs omarchy-m-test in every job on Macs with a desktop user.
+	// OMT runs sigmaos-m-test in every job on Macs with a desktop user.
 	OMT bool
 	// OMTPublish has the lab publish by itself the runs that became a Mac's
 	// Reference: each baseline, and a scheduled refresh once a week. Without
 	// it a report is published only by hand.
 	OMTPublish bool
-	// OMTEvery re-runs omarchy-m-test on each idle Mac's known-good kernel this often; 0 never.
+	// OMTEvery re-runs sigmaos-m-test on each idle Mac's known-good kernel this often; 0 never.
 	OMTEvery time.Duration
 	// StageTimeout is how long labd waits for one staging attempt (default 20
 	// minutes). Tests shorten it.
@@ -750,7 +750,7 @@ func (s *Server) routes() []route {
 		{"GET /sign-in", anyone, s.hSignIn},
 		{"GET /auth/github/callback", anyone, s.hSignInCallback},
 		{"POST /sign-out", anyone, s.hSignOut},
-		// Reports from omarchy-m-test, and the two links each is answered
+		// Reports from sigmaos-m-test, and the two links each is answered
 		// with (reports.go): the deletion link's secret is its credential.
 		{"POST /api/v1/reports", anyone, s.hUploadReport},
 		// A Mac's sign-in, and its status and sign-out (mac_signin.go):
@@ -2141,7 +2141,7 @@ func (s *Server) hWait(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// hPublish publishes a finished job's omarchy-m-test report by hand: a
+// hPublish publishes a finished job's sigmaos-m-test report by hand: a
 // Maintainer any job's, an M team member their own job's.
 func (s *Server) hPublish(w http.ResponseWriter, r *http.Request) {
 	j, err := s.store.job(r.PathValue("id"))

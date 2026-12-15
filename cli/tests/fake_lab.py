@@ -1,4 +1,4 @@
-"""A stand-in for Omarchy Mac Lab, and for GitHub's device flow, on loopback.
+"""A stand-in for SigmaOS Mac Lab, and for GitHub's device flow, on loopback.
 
 It answers as cli/README.md ("What the lab answers") says the lab does: the
 upload, the Mac sign-in and the signed status and sign-out requests, with
@@ -18,15 +18,15 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-LAB_ADDRESS = "lab.omarchy-mac.org"
-BLOCKED = "This GitHub account is blocked from Omarchy Mac Lab."
-PREVIEW_UPLOAD = "Omarchy Mac Lab is not open yet and takes no reports. Until it opens, omarchy-m-testing.org is the live site: upload there."
-PREVIEW_SIGN_IN = "Omarchy Mac Lab is not open yet and signs no Mac in. Until it opens, omarchy-m-testing.org is the live site: sign in there."
-ALIAS = f"Omarchy Mac Lab is at {LAB_ADDRESS}: use that address\n"
-EDGE_PAGE = ("<!DOCTYPE html>\n<html><head><title>lab.omarchy-mac.org | 530: Origin is unreachable</title></head>"
+LAB_ADDRESS = "lab.sigmaos-mac.org"
+BLOCKED = "This GitHub account is blocked from SigmaOS Mac Lab."
+PREVIEW_UPLOAD = "SigmaOS Mac Lab is not open yet and takes no reports. Until it opens, sigmaos-m-testing.org is the live site: upload there."
+PREVIEW_SIGN_IN = "SigmaOS Mac Lab is not open yet and signs no Mac in. Until it opens, sigmaos-m-testing.org is the live site: sign in there."
+ALIAS = f"SigmaOS Mac Lab is at {LAB_ADDRESS}: use that address\n"
+EDGE_PAGE = ("<!DOCTYPE html>\n<html><head><title>lab.sigmaos-mac.org | 530: Origin is unreachable</title></head>"
              "<body><h1>Error 1033</h1><p>Cloudflare Tunnel error</p></body></html>\n")
-REPORT_NAMESPACE = "omarchy-m-test-report"
-SIGN_IN_NAMESPACE = "omarchy-m-test-tester"
+REPORT_NAMESPACE = "sigmaos-m-test-report"
+SIGN_IN_NAMESPACE = "sigmaos-m-test-tester"
 TOKEN = "gho_fakeLabToken0123456789"
 
 
@@ -135,12 +135,12 @@ class FakeLab:
         if self.mode == "preview":
             return 403, {"error": PREVIEW_SIGN_IN}
         if sorted(document) != ["binding_version", "github_token", "signature"] or document["binding_version"] != 1:
-            return 422, {"error": "The sign-in isn't what omarchy-m-test sends. Update omarchy-m-test and sign in again."}
+            return 422, {"error": "The sign-in isn't what sigmaos-m-test sends. Update sigmaos-m-test and sign in again."}
         if not verifies(document, SIGN_IN_NAMESPACE):
             return 422, {"error": "The sign-in's signature is not valid, so it was refused."}
         login = self.accounts.get(document["github_token"])
         if login is None:
-            return 401, {"error": "GitHub didn't confirm the sign-in (GitHub answered HTTP 404). Run omarchy-m-test --sign-in again."}
+            return 401, {"error": "GitHub didn't confirm the sign-in (GitHub answered HTTP 404). Run sigmaos-m-test --sign-in again."}
         if login in self.blocked:
             return 403, {"error": BLOCKED}
         key = document["signature"]["public_key"]
@@ -154,7 +154,7 @@ class FakeLab:
         wanted = {"status": ["request", "request_version", "requested_at", "signature"],
                   "sign-out": ["request", "request_version", "requested_at", "sign_in", "signature"]}.get(kind)
         if sorted(document) != wanted or document["request_version"] != 1 or not isinstance(document["requested_at"], int):
-            return 422, {"error": "The request isn't what omarchy-m-test sends. Update omarchy-m-test and try again."}
+            return 422, {"error": "The request isn't what sigmaos-m-test sends. Update sigmaos-m-test and try again."}
         if not verifies(document, SIGN_IN_NAMESPACE):
             return 422, {"error": "The request's signature is not valid, so it was refused."}
         if abs(time.time() - document["requested_at"]) > 86400:
@@ -165,7 +165,7 @@ class FakeLab:
             if held is None:
                 return 200, {"signed_in": False, "signed_out": None}
             if held[1] != document["sign_in"]:
-                return 409, {"error": "This Mac signed in again after this sign-out was made, so it was refused. Run omarchy-m-test --sign-out again."}
+                return 409, {"error": "This Mac signed in again after this sign-out was made, so it was refused. Run sigmaos-m-test --sign-out again."}
             del self.sign_ins[key]
             return 200, {"signed_in": False, "signed_out": held[0]}
         if held is None:

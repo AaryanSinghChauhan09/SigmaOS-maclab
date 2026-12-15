@@ -72,7 +72,7 @@ func (r *ioRecorder) ioInstalls() []api.Command {
 }
 
 // ioLab is a Volunteer's Mac at its default Access level, open to the lab
-// for two hours, with omarchy-m-test on, a lease held by "io-tester" and
+// for two hours, with sigmaos-m-test on, a lease held by "io-tester" and
 // Release 9.9's expected manifest frozen through labd's endpoint. The Sim
 // would answer the identity checks as a Mac with the Release installed. It
 // returns the manifest's sha256 and the installer entry the Mac would show.
@@ -91,22 +91,22 @@ func ioLab(t *testing.T, c labConfig) (*lab, *agent.FakeClock, string, installed
 	m.Kernel.Release, m.Kernel.VmlinuzSHA256 = tKrel, tVml
 	m.Kernel.PayloadManifest, m.Kernel.PayloadManifestSHA256, m.Kernel.PayloadCount = "payload/linux-aurora.files.sha256", installed.SHA256([]byte(payload)), 4
 	m.Kernel.RegeneratedOnMac = []string{"modules.dep"}
-	m.M1n1.BinSHA256, m.M1n1.Version = tM1n1, "v1.6.1-omarchy.sim"
+	m.M1n1.BinSHA256, m.M1n1.Version = tM1n1, "v1.6.1-sigmaos.sim"
 	mb, _ := json.MarshalIndent(m, "", "  ")
 	if resp, body := l.post("/api/installed/"+ioRelease+"/manifest", map[string]any{"manifest": l.artifact(string(mb)), "payload": l.artifact(payload), "approved_by": []string{"boss", "dave"}}); resp.StatusCode != 200 {
 		t.Fatalf("freeze manifest: %s %s", resp.Status, body)
 	}
 
 	tokens := []string{"root=UUID=sim", "rw", "quiet", "splash"}
-	path := "boot():/EFI/Linux/omarchy_linux-aurora.efi#" + tB2
+	path := "boot():/EFI/Linux/sigmaos_linux-aurora.efi#" + tB2
 	lines := []string{"  //linux-aurora", "  protocol: efi", "  path: " + path, "  cmdline: root=UUID=sim rw quiet splash"}
-	entry := installed.Entry{Found: true, Name: "Omarchy / linux-aurora", Protocol: "efi", Path: path,
+	entry := installed.Entry{Found: true, Name: "SigmaOS / linux-aurora", Protocol: "efi", Path: path,
 		Cmdline: strings.Join(tokens, " "), CmdlineTokens: tokens, EntryLines: lines, EntrySHA256: installed.EntryDigest(lines), UKISHA256: tUKI, UKIBlake2b: tB2,
 		UKISections: map[string]installed.Section{".linux": {SHA256: tVml}, ".initrd": {SHA256: tIrd}, ".cmdline": {SHA256: "cc", Text: strings.Join(tokens, " ")}, ".uname": {SHA256: "uu", Text: tKrel}}}
 	l.sim.SetInstalledObs(func(phase, job, bootID, kernel, cmdline string) []byte {
-		stage2 := "v1.6.1-omarchy.sim"
+		stage2 := "v1.6.1-sigmaos.sim"
 		if phase == installed.PhaseBefore {
-			stage2 = "v1.6.1-omarchy.old"
+			stage2 = "v1.6.1-sigmaos.old"
 		}
 		o := map[string]any{"schema": "maclab.installed-observed/1", "phase": phase, "device": name, "job": job,
 			"running":  map[string]any{"boot_id": bootID, "uname_r": kernel, "proc_cmdline": cmdline},

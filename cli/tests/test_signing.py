@@ -20,10 +20,10 @@ import subprocess
 import tempfile
 import unittest
 
-from omarchy_m_test import signing
-from omarchy_m_test.app import main
-from omarchy_m_test.host import RealHost
-from omarchy_m_test.recording import ENDED, RecordedHost
+from sigmaos_m_test import signing
+from sigmaos_m_test.app import main
+from sigmaos_m_test.host import RealHost
+from sigmaos_m_test.recording import ENDED, RecordedHost
 from tests.desktop import DECLINED, UNANSWERED
 from tests.schema_validator import errors
 from tests.test_seam_a import ENTER, RECORDINGS, REPORT_FILE, SCHEMA, SCHEMA_DIR, SITE, created, golden, read
@@ -49,12 +49,12 @@ def signing_mac(state: str, rec: dict | None = None, answers=(ENTER, ENDED), res
     """The recorded Mac, with its state directory at `state` and a real machine key there."""
     rec = copy.deepcopy(rec or recording())
     rec["env"] = {**rec.get("env", {}), "XDG_STATE_HOME": state}
-    rec["files"] = {**rec["files"], f"{state}/omarchy-m-test/checkpoint.json": None, f"{state}/omarchy-m-test/tester.json": DECLINED}
+    rec["files"] = {**rec["files"], f"{state}/sigmaos-m-test/checkpoint.json": None, f"{state}/sigmaos-m-test/tester.json": DECLINED}
     return RecordedHost(rec, answers=list(answers), responses=list(responses), signer=RealHost().machine_sign)
 
 
 def with_fixture_key(state: str) -> None:
-    directory = os.path.join(state, "omarchy-m-test")
+    directory = os.path.join(state, "sigmaos-m-test")
     os.makedirs(directory, mode=0o700)
     for suffix in ("", ".pub"):
         shutil.copy(FIXTURE_KEY + suffix, os.path.join(directory, "machine-key" + suffix))
@@ -85,7 +85,7 @@ class MachineKeyTest(unittest.TestCase):
     def setUp(self):
         self.state = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.state)
-        self.key = os.path.join(self.state, "omarchy-m-test", "machine-key")
+        self.key = os.path.join(self.state, "sigmaos-m-test", "machine-key")
 
     def run_cli(self, *argv: str, **kwargs) -> tuple[int, RecordedHost]:
         mac = signing_mac(self.state, **kwargs)
@@ -218,17 +218,17 @@ class UnsignedTest(unittest.TestCase):
     def test_without_ssh_keygen_the_report_is_written_unsigned_and_the_run_says_so(self):
         rec = recording()
         rec["env"] = {"HOME": "/home/<user>"}
-        rec["files"] = {**rec["files"], "/home/<user>/.local/state/omarchy-m-test/checkpoint.json": None,
-                        "/home/<user>/.local/state/omarchy-m-test/tester.json": DECLINED}
+        rec["files"] = {**rec["files"], "/home/<user>/.local/state/sigmaos-m-test/checkpoint.json": None,
+                        "/home/<user>/.local/state/sigmaos-m-test/tester.json": DECLINED}
         mac = RecordedHost(rec, answers=[ENTER, ENDED])
 
         status = main(["--dry-run"], mac)
 
         self.assertEqual(status, 0)
         self.assertEqual(mac.written[REPORT_FILE], golden("m2-max-image2"))
-        self.assertEqual([call[0] for call in mac.signed], ["/home/<user>/.local/state/omarchy-m-test/machine-key"])
+        self.assertEqual([call[0] for call in mac.signed], ["/home/<user>/.local/state/sigmaos-m-test/machine-key"])
         self.assertIn("This report isn't signed with this Mac's key: ssh-keygen isn't installed (it comes with openssh). "
-                      "Omarchy Mac Lab only accepts signed reports.", mac.output)
+                      "SigmaOS Mac Lab only accepts signed reports.", mac.output)
 
     def test_without_a_home_directory_there_is_nowhere_to_keep_the_key(self):
         mac = RecordedHost(recording(), answers=[ENTER, ENDED])

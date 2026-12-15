@@ -35,7 +35,7 @@ func TestReleaseSigners(t *testing.T) {
 		t.Errorf("a build with no release key pins %q", got)
 	}
 	ReleaseKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKHA9ywzf4hxAd5Ohzw8tRg5i2lxHAxp2mDV0PWi5o0u"
-	want := `release@omarchy-m-testing.org namespaces="omarchy-m-test-release" ` + ReleaseKey + "\n"
+	want := `release@sigmaos-m-testing.org namespaces="sigmaos-m-test-release" ` + ReleaseKey + "\n"
 	if got := ReleaseSigners(); got != want {
 		t.Errorf("allowed signers: %q, want %q", got, want)
 	}

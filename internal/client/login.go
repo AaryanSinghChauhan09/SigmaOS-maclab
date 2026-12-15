@@ -20,8 +20,8 @@ import (
 // names in its User-Agent. The lab CLI sets it from its build.
 var Release = "dev"
 
-// LabAddress is where Omarchy Mac Lab answers.
-const LabAddress = "https://lab.omarchy-mac.org"
+// LabAddress is where SigmaOS Mac Lab answers.
+const LabAddress = "https://lab.sigmaos-mac.org"
 
 // ownPage is the page a person makes and renews their Lab tokens on.
 const ownPage = "/me"
@@ -32,7 +32,7 @@ const tokenPrefix = "lab_"
 // dark is what lab says while the lab cannot be reached, in two parts
 // around the status the edge gave.
 const (
-	darkNow  = "Omarchy Mac Lab cannot be reached right now"
+	darkNow  = "SigmaOS Mac Lab cannot be reached right now"
 	darkThen = "No reset is possible until it returns."
 )
 
@@ -42,11 +42,11 @@ func userAgent() string { return "lab/" + strings.TrimPrefix(Release, "v") }
 // lives beside it in client.json, which lab never reads or writes.
 func LoginPath() string {
 	dir, _ := os.UserConfigDir()
-	return filepath.Join(dir, "maclab", "omarchy-mac-lab.json")
+	return filepath.Join(dir, "maclab", "sigmaos-mac-lab.json")
 }
 
 // ErrNotLoggedIn is Load finding no saved login.
-var ErrNotLoggedIn = fmt.Errorf("Not logged in to Omarchy Mac Lab. Make a Lab token on your own page, %s, then run: lab login %s", LabAddress+ownPage, LabAddress)
+var ErrNotLoggedIn = fmt.Errorf("Not logged in to SigmaOS Mac Lab. Make a Lab token on your own page, %s, then run: lab login %s", LabAddress+ownPage, LabAddress)
 
 // Load is the client for this call: the saved login, always. MACLAB_URL and
 // MACLAB_TOKEN given together reach another lab for this one call, and the
@@ -154,7 +154,7 @@ func (c *Client) Save() error {
 	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
 		return err
 	}
-	f, err := os.CreateTemp(filepath.Dir(path), ".omarchy-mac-lab-*")
+	f, err := os.CreateTemp(filepath.Dir(path), ".sigmaos-mac-lab-*")
 	if err != nil {
 		return err
 	}
@@ -217,7 +217,7 @@ func Login(ctx context.Context, rawURL, token, caFile string, allowPlain bool) (
 		return nil, err
 	}
 	if who.Handle == "" {
-		return nil, fmt.Errorf("%s answered, but not as Omarchy Mac Lab does: nothing was saved", at)
+		return nil, fmt.Errorf("%s answered, but not as SigmaOS Mac Lab does: nothing was saved", at)
 	}
 	if err := c.Save(); err != nil {
 		return nil, err

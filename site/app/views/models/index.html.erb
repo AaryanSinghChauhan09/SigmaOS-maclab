@@ -1,6 +1,6 @@
 <% content_for :title, "Models" %>
 <h1>Models</h1>
-<p class="subtitle">Every Apple Silicon Mac, how far Omarchy has brought it up, and which still need testing.</p>
+<p class="subtitle">Every Apple Silicon Mac, how far SigmaOS has brought it up, and which still need testing.</p>
 
 <%= card "bring-up", id: "lineup" do %>
   <p class="dim"><%= pluralize(@lineup.boards.size - @lineup.untested_boards.size, "board") %> of <%= @lineup.boards.size %> tested. Untested: <%= @lineup.untested_boards.map { |board| board.board.upcase }.join(", ").presence || "none" %>.</p>

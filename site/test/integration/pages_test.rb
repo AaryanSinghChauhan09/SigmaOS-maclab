@@ -9,7 +9,7 @@ class PagesTest < ActionDispatch::IntegrationTest
     get "/models"
     assert_response :success
     assert_select "tr#model-j416c td", "MacBook Pro (16-inch, M2 Max, 2023)"
-    assert_select "tr#model-j416c td", "converged 4.0.0-alpha · build 99ace40.361571887310001 (linux-aurora 7.1.12.aurora2-2, omarchy-mac-boot 20260925-3)"
+    assert_select "tr#model-j416c td", "converged 4.0.0-alpha · build 99ace40.361571887310001 (linux-aurora 7.1.12.aurora2-2, sigmaos-mac-boot 20260925-3)"
     assert_select "tr#model-j314s td", "mx-mac 4.0.2-dev · build aae2586"
   end
 
@@ -24,7 +24,7 @@ class PagesTest < ActionDispatch::IntegrationTest
     assert_equal [ "–", "supported 7.1.12", "–" ], css_select("tr#feature-aop td.expected").map(&:text)
     assert_select "tr#feature-gpu td.expected.expected-yes", "linux-asahi"
     assert_select %(tr#feature-gpu td[data-state="works"])
-    label = "converged 4.0.0-alpha · build 99ace40.361571887310001 (linux-aurora 7.1.12.aurora2-2, omarchy-mac-boot 20260925-3)"
+    label = "converged 4.0.0-alpha · build 99ace40.361571887310001 (linux-aurora 7.1.12.aurora2-2, sigmaos-mac-boot 20260925-3)"
     assert_select "th.config-head a[title=?][href=?]", label, "#configuration-1", "#1"
     assert_select ".configuration-key li#configuration-1", label
     assert_select "tr.report-row", 2
@@ -45,7 +45,7 @@ class PagesTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "#layer-asahi .card-title", "asahi hardware"
     assert_select "#layer-aurora tr#feature-usb4-displays"
-    assert_select "#layer-omarchy tr#feature-notch-bar .chip-result.cell-unconfirmed"
+    assert_select "#layer-sigmaos tr#feature-notch-bar .chip-result.cell-unconfirmed"
     assert_select "tr#feature-gpu .feature-result[data-board=j416c]", 2
     assert_select "tr#feature-gpu .feature-result[data-board=j416c] .chip-result[href=?]", "/models/j416c#feature-gpu", 2
     assert_select "tr#feature-gpu .feature-result[data-board=j416c] .cell-tooltip strong", "MacBook Pro (16-inch, M2 Max, 2023)"
@@ -141,7 +141,7 @@ class PagesTest < ActionDispatch::IntegrationTest
     body = upload_report golden("m2-max-image2")
     get path_of(body["report_url"])
 
-    assert_select ".terminal .terminal-bar", /omarchy-m-test/
+    assert_select ".terminal .terminal-bar", /sigmaos-m-test/
     assert_select ".terminal .badge-community", "community report"
     # One title per check-id prefix, plus the hardware inventory.
     assert_select "h2.section-title", %w[system boot packages setup hardware gpu ane video display audio network sleep input sep touch-id camera ports power cpu thermal sensors storage graphics engines benchmark].size + 1
@@ -151,7 +151,7 @@ class PagesTest < ActionDispatch::IntegrationTest
     assert_select "li#check-gpu\\.mlx .status.status-skip", "SKIP"
     assert_select "li#check-ane\\.enabled .status.status-skip", "SKIP"
     assert_select "dd", "converged 4.0.0-alpha"
-    assert_select "dd", "omarchy, limine, encryption on"
+    assert_select "dd", "sigmaos, limine, encryption on"
     assert_select "li#check-setup\\.first-boot-hardware .status.status-fail", "FAIL"
     assert_select "li#check-setup\\.first-boot-hardware .badge-fails", "doesn't work, but should on this Mac"
     assert_select ".packages summary", "packages (13)"

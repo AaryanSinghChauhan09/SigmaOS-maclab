@@ -1,7 +1,7 @@
 package server
 
-// omarchy-m-test (github.com/maralcbr/omarchy-m-testing) checks every hardware
-// feature of a Mac under Omarchy and writes a signed report. The lab runs it
+// sigmaos-m-test (github.com/maralcbr/sigmaos-m-testing) checks every hardware
+// feature of a Mac under SigmaOS and writes a signed report. The lab runs it
 // in the desktop session after a boot, compares the report with the same
 // Mac's report on its known-good kernel, and can publish the report of a
 // Known-good run.
@@ -25,19 +25,19 @@ import (
 
 // omtPackagingChecks look for the running kernel among the installed packages
 // and in /boot. A lab boot runs a kernel that is neither, so they fail for
-// every lab kernel and say nothing about it. boot.chain runs Omarchy's boot
+// every lab kernel and say nothing about it. boot.chain runs SigmaOS's boot
 // check, which wants the installed linux-aurora running (Limine Macs).
 var omtPackagingChecks = map[string]bool{"boot.files": true, "boot.kernel-package": true, "boot.chain": true}
 
 const (
-	omtTest     = "omarchy-m-test"
+	omtTest     = "sigmaos-m-test"
 	omtFile     = "test-" + omtTest + "/omt-report.json" // omtReportFile(omtTest)
 	omtMinAgent = "0.3.0"                                // first agent with the builtin test
 )
 
-// omtReportFile is where a job keeps the report of its omarchy-m-test run
+// omtReportFile is where a job keeps the report of its sigmaos-m-test run
 // named name: the agent uploads a test's files under test-<name>/. The test
-// is the builtin omarchy-m-test whatever its name in the job.
+// is the builtin sigmaos-m-test whatever its name in the job.
 func omtReportFile(name string) string { return "test-" + name + "/omt-report.json" }
 
 // omtReport is the part of a report the lab reads; the file itself is kept whole.
@@ -97,7 +97,7 @@ func (s *Server) omtBaseline(device string) *omtBaseline {
 	return &base
 }
 
-// omtWanted says whether a job on this Mac runs omarchy-m-test without being asked:
+// omtWanted says whether a job on this Mac runs sigmaos-m-test without being asked:
 // it needs a desktop user and an agent that carries the test.
 func (s *Server) omtWanted(d api.Device, spec api.JobSpec) bool {
 	return s.cfg.OMT && spec.Crash == "" && d.Facts.GUIUser != "" && versionAtLeast(d.Facts.AgentVersion, omtMinAgent)
@@ -107,7 +107,7 @@ func omtSpec() api.TestSpec {
 	return api.TestSpec{Name: omtTest, Builtin: omtTest, GUI: true, TimeoutSec: 900}
 }
 
-// omtResult reads the report a finished omarchy-m-test left in the job,
+// omtResult reads the report a finished sigmaos-m-test left in the job,
 // compares it with the Mac's known-good report, and records it as the new
 // baseline when this run was on the known-good kernel. name is the test labd
 // asked for, never the name the Mac answered with: the report is that
@@ -122,13 +122,13 @@ func (r *jobRun) omtResult(name string, tr *api.TestResult) {
 	}
 	if err != nil {
 		if tr.Passed {
-			tr.Passed, tr.Error = false, "omarchy-m-test wrote no report"
+			tr.Passed, tr.Error = false, "sigmaos-m-test wrote no report"
 		}
 		return
 	}
 	var rep omtReport
 	if err := json.Unmarshal(data, &rep); err != nil {
-		tr.Passed, tr.Error = false, "omarchy-m-test report is not JSON: "+err.Error()
+		tr.Passed, tr.Error = false, "sigmaos-m-test report is not JSON: "+err.Error()
 		return
 	}
 	sum := sha256.Sum256(data)
@@ -172,7 +172,7 @@ func (r *jobRun) omtResult(name string, tr *api.TestResult) {
 		r.ir.omt(tr, res, data)
 		tr.Error += omtFrozenSkipNote(r.ir.c.omtUnattended, rep.Unattended, res.Regressions)
 		r.s.updateJob(j, func(j *api.Job) { j.Result.OMT = res })
-		r.ev("omarchy-m-test %s: %d pass, %d fail, %d skipped; %s vs %s", res.Tool, res.Pass, res.Fail, res.Skip, r.ir.res.OMT, res.ComparedTo)
+		r.ev("sigmaos-m-test %s: %d pass, %d fail, %d skipped; %s vs %s", res.Tool, res.Pass, res.Fail, res.Skip, r.ir.res.OMT, res.ComparedTo)
 		return
 	}
 	switch {
@@ -185,7 +185,7 @@ func (r *jobRun) omtResult(name string, tr *api.TestResult) {
 			res.ComparedTo, res.BaselineJob = "the previous known-good run "+base.Job, base.Job
 		}
 	case base == nil:
-		res.ComparedTo = "no known-good run of omarchy-m-test on this Mac yet (lab baseline makes one)"
+		res.ComparedTo = "no known-good run of sigmaos-m-test on this Mac yet (lab baseline makes one)"
 	default:
 		res.Regressions, res.Fixed = omtDiff(base.Status, status, byID)
 		nr, nf := omtNodes(base, status, rep)
@@ -202,14 +202,14 @@ func (r *jobRun) omtResult(name string, tr *api.TestResult) {
 		res.Regressions, res.Allowed = omtAllowed(res.Regressions, j.Spec.OMTAllow, rep)
 		res.ComparedTo, res.BaselineJob = "known-good run "+base.Job+" on "+base.Kernel, base.Job
 		if base.Tool != res.Tool {
-			res.ComparedTo += fmt.Sprintf(" (omarchy-m-test %s then, %s now)", base.Tool, res.Tool)
+			res.ComparedTo += fmt.Sprintf(" (sigmaos-m-test %s then, %s now)", base.Tool, res.Tool)
 		}
 	}
 	if len(res.NotCompared) > 0 {
 		res.ComparedTo += "; coverage not run: " + strings.Join(res.NotCompared, ", ")
 	}
 	r.s.updateJob(j, func(j *api.Job) { j.Result.OMT = res })
-	r.ev("omarchy-m-test %s: %d pass, %d fail, %d skipped; %d regressed, %d fixed vs %s",
+	r.ev("sigmaos-m-test %s: %d pass, %d fail, %d skipped; %d regressed, %d fixed vs %s",
 		res.Tool, res.Pass, res.Fail, res.Skip, len(res.Regressions), len(res.Fixed), res.ComparedTo)
 	var changed []string
 	for _, c := range res.Regressions {
@@ -219,7 +219,7 @@ func (r *jobRun) omtResult(name string, tr *api.TestResult) {
 		changed = append(changed, c.ID+" fixed")
 	}
 	if len(changed) > 0 {
-		r.ev("omarchy-m-test: %s", strings.Join(changed, ", "))
+		r.ev("sigmaos-m-test: %s", strings.Join(changed, ", "))
 	}
 	if j.Spec.Mesa != nil {
 		res.Reference = "staged Mesa diagnostic: kept existing installed-desktop reference"
@@ -509,11 +509,11 @@ func (s *Server) publishOMT(j *api.Job, by Person) (string, error) {
 	res := j.Result.OMT
 	switch {
 	case s.Preview():
-		return "", errors.New("Omarchy Mac Lab is not open yet and publishes no report")
+		return "", errors.New("SigmaOS Mac Lab is not open yet and publishes no report")
 	case j.Spec.Mesa != nil:
 		return "", errors.New("staged Mesa diagnostics are private and never published")
 	case res == nil:
-		return "", errors.New("this job has no omarchy-m-test report")
+		return "", errors.New("this job has no sigmaos-m-test report")
 	case j.Spec.InstalledManifest != "":
 		return "", errors.New("an Installed run is never published")
 	}
@@ -670,7 +670,7 @@ func (r *jobRun) publishRun(becameReference bool) {
 		return
 	}
 	not := func(why string) {
-		r.ev("omarchy-m-test report not published: %s", why)
+		r.ev("sigmaos-m-test report not published: %s", why)
 		s.updateJob(j, func(j *api.Job) {
 			if j.Result.OMT != nil && j.Result.OMT.ReportID == "" {
 				j.Result.OMT.PublishNote = why
@@ -714,10 +714,10 @@ func (r *jobRun) publishRun(becameReference bool) {
 	}
 	url, err := s.omtPublish(j, by)
 	if err != nil {
-		r.ev("omarchy-m-test report not published: %v", err)
+		r.ev("sigmaos-m-test report not published: %v", err)
 		return
 	}
-	r.ev("omarchy-m-test report published: %s", url)
+	r.ev("sigmaos-m-test report published: %s", url)
 	if v := s.dev(j.Spec.Device); refresh && v != nil {
 		v.mu.Lock()
 		v.d.RefreshPublished = j.Created
@@ -735,7 +735,7 @@ func reportID(o *api.OMTResult) string {
 	return o.Published[strings.LastIndex(o.Published, "/")+1:]
 }
 
-// reportState is what became of j's omarchy-m-test report, in one of four
+// reportState is what became of j's sigmaos-m-test report, in one of four
 // words; "" for a job that has no report.
 func (s *Server) reportState(j *api.Job) string {
 	o := j.Result.OMT
@@ -851,7 +851,7 @@ func omtRefresh(device string) api.JobSpec {
 	return api.JobSpec{Device: device, Holder: omtHolder}
 }
 
-// omtScheduler re-runs omarchy-m-test on each Mac's known-good kernel once
+// omtScheduler re-runs sigmaos-m-test on each Mac's known-good kernel once
 // every OMTEvery: the Reference that lab kernels are compared with stays
 // fresh. The run that becomes the Reference is the refresh the lab publishes
 // by itself, once a week (publishRun).
@@ -891,10 +891,10 @@ func (s *Server) omtScheduler() {
 			}
 			j, _, err := s.Submit(spec)
 			if err != nil {
-				s.log.Printf("%s: scheduled omarchy-m-test: %v", d.Name, err)
+				s.log.Printf("%s: scheduled sigmaos-m-test: %v", d.Name, err)
 				continue
 			}
-			s.log.Printf("%s: scheduled omarchy-m-test on the known-good kernel: job %s", d.Name, j.ID)
+			s.log.Printf("%s: scheduled sigmaos-m-test on the known-good kernel: job %s", d.Name, j.ID)
 		}
 	}
 }
@@ -908,7 +908,7 @@ func versionAtLeast(have, want string) bool { return api.VersionAtLeast(have, wa
 func (r *jobRun) promoteOMT(outcome string) bool {
 	j := r.j
 	if outcome != api.OutcomePass {
-		r.ev("omarchy-m-test reference kept: the job ended %s", outcome)
+		r.ev("sigmaos-m-test reference kept: the job ended %s", outcome)
 		r.s.updateJob(j, func(j *api.Job) {
 			if j.Result.OMT != nil {
 				j.Result.OMT.Reference = "kept the previous reference: the job ended " + outcome
@@ -917,10 +917,10 @@ func (r *jobRun) promoteOMT(outcome string) bool {
 		return false
 	}
 	if err := writeFileAtomic(r.s.omtBaselinePath(j.Spec.Device), r.omtRef); err != nil {
-		r.ev("omarchy-m-test reference: %v", err)
+		r.ev("sigmaos-m-test reference: %v", err)
 		return false
 	}
-	r.ev("omarchy-m-test reference is now this run")
+	r.ev("sigmaos-m-test reference is now this run")
 	r.s.updateJob(j, func(j *api.Job) {
 		if j.Result.OMT != nil {
 			j.Result.OMT.Reference = "became the reference"
@@ -959,7 +959,7 @@ func writeFileAtomic(path string, data []byte) error {
 func packagedOMTReport(body []byte, kernel string) error {
 	var report omtReport
 	if err := json.Unmarshal(body, &report); err != nil {
-		return fmt.Errorf("invalid omarchy-m-test report: %w", err)
+		return fmt.Errorf("invalid sigmaos-m-test report: %w", err)
 	}
 	if kernel == "" || report.Machine.Kernel != kernel {
 		return errors.New("report kernel does not match the tested kernel")

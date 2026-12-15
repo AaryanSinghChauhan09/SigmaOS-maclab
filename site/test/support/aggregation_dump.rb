@@ -11,7 +11,7 @@ module AggregationDump
     [ "build", { "confirmed" => "1" } ], [ "model", { "confirmed" => "1" } ], [ "release", { "confirmed" => "1" } ],
     [ "build", { "state" => "works" } ], [ "build", { "state" => "gap" } ], [ "build", { "state" => "untested" } ], [ "build", { "state" => "fails" } ],
     [ "model", { "state" => "regression" } ], [ "model", { "state" => "partial" } ],
-    [ "build", { "layer" => "aurora" } ], [ "model", { "layer" => "omarchy", "state" => "works" } ],
+    [ "build", { "layer" => "aurora" } ], [ "model", { "layer" => "sigmaos", "state" => "works" } ],
     [ "build", { "runs" => "tester" } ], [ "model", { "runs" => "tester" } ], [ "model", { "runs" => "community" } ],
     [ "build", { "gen" => "m1" } ], [ "model", { "gen" => "M2" } ], [ "model", { "kernel" => "7.1.12-2-11-ARCH" } ],
     [ "build", { "from" => "2026-09-27", "to" => "2026-09-27" } ], [ "release", { "tool" => "0.1.8" } ], [ "build", { "chip" => "M1 Pro", "soc" => "t6000" } ],
@@ -111,7 +111,7 @@ module AggregationDump
   def self.run(report)
     build = report.build
     counts = ->(confirmed) { report.result_counts(confirmed:).then { |c| %w[pass fail gap skip].to_h { |key| [ key, c[key] ] } } }
-    { "id" => report.public_id, "release" => report.omarchy_version, "kernel" => report.kernel, "tester" => report.tester?,
+    { "id" => report.public_id, "release" => report.sigmaos_version, "kernel" => report.kernel, "tester" => report.tester?,
       "build" => build && { "id" => build.id, "label" => build.label, "words" => build.words, "set" => build.set, "set_source" => build.set_source,
                             "commit" => build.commit, "stamp" => build.stamp, "kernel" => build.kernel, "boot" => build.boot, "image" => build.image_words },
       "labels" => [ report.configuration.label, report.configuration(by_build: false).label, report.configuration(by_model: true).label ],

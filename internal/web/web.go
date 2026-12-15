@@ -174,7 +174,7 @@ type Page struct {
 }
 
 // LiveSite is the site that serves the public until the lab opens.
-const LiveSite = "omarchy-m-testing.org"
+const LiveSite = "sigmaos-m-testing.org"
 
 // Site is the interface as one labd serves it, under its prefix.
 type Site struct {

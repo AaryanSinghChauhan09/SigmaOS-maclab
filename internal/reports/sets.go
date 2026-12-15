@@ -8,14 +8,14 @@ import (
 )
 
 // The candidate sets the lab knows by their packages (candidate_sets.yml),
-// so a run on a set's exact omarchy package maps to the set even when its
+// so a run on a set's exact sigmaos package maps to the set even when its
 // image doesn't name it.
 
 //go:embed candidate_sets.yml
 var candidateSetsYAML string
 
 // KnownSet is one candidate set of candidate_sets.yml.
-type KnownSet struct{ Name, SourceCommit, Created, Omarchy string }
+type KnownSet struct{ Name, SourceCommit, Created, SigmaOS string }
 
 var knownSets = mustKnownSets(candidateSetsYAML)
 
@@ -59,27 +59,27 @@ func parseKnownSets(text string) ([]KnownSet, error) {
 			sets[len(sets)-1].SourceCommit = value
 		case indented && len(sets) > 0 && key == "created":
 			sets[len(sets)-1].Created = value
-		case indented && len(sets) > 0 && key == "omarchy":
-			sets[len(sets)-1].Omarchy = value
+		case indented && len(sets) > 0 && key == "sigmaos":
+			sets[len(sets)-1].SigmaOS = value
 		default:
-			return nil, fmt.Errorf("reports: candidate_sets.yml line %d: %q is not a set's name, source_commit, created or omarchy", n+1, key)
+			return nil, fmt.Errorf("reports: candidate_sets.yml line %d: %q is not a set's name, source_commit, created or sigmaos", n+1, key)
 		}
 	}
 	for _, set := range sets {
-		if set.SourceCommit == "" || set.Created == "" || set.Omarchy == "" {
+		if set.SourceCommit == "" || set.Created == "" || set.SigmaOS == "" {
 			return nil, fmt.Errorf("reports: candidate_sets.yml: %s lacks a value", set.Name)
 		}
 	}
 	return sets, nil
 }
 
-// knownSetFor is the set built with exactly this omarchy package version, or "".
-func knownSetFor(omarchy string) string {
-	if omarchy == "" {
+// knownSetFor is the set built with exactly this sigmaos package version, or "".
+func knownSetFor(sigmaos string) string {
+	if sigmaos == "" {
 		return ""
 	}
 	for _, set := range knownSets {
-		if set.Omarchy == omarchy {
+		if set.SigmaOS == sigmaos {
 			return set.Name
 		}
 	}

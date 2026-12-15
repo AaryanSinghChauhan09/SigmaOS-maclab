@@ -91,7 +91,7 @@ func (s *Server) lineupRow(row *reports.LineupRow) lineupRowView {
 	return v
 }
 
-// pModels is every Apple Silicon Mac: how far Omarchy has brought it up,
+// pModels is every Apple Silicon Mac: how far SigmaOS has brought it up,
 // which still need testing, and the Macs with reports.
 func (s *Server) pModels(w http.ResponseWriter, r *http.Request) {
 	p := s.published(w)

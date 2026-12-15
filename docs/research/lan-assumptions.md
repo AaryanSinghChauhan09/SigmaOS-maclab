@@ -45,7 +45,7 @@ Each item ends with one line of direction (→). The decisions come later.
    on every other Volunteer Mac. `accepted_by`, `approved_by` and the lease
    holder are self-declared strings. (S1, S2, S3)
 5. **`--autologin` plus stay-awake permanently removes the lock screen from the
-   Volunteer's daily machine.** Without autologin, omarchy-m-test can't run, so
+   Volunteer's daily machine.** Without autologin, sigmaos-m-test can't run, so
    installed jobs, and with them Qualification, can't run. (H4)
 
 ---
@@ -95,10 +95,10 @@ tier 1 if `apple_wdt` is armed. Never tier 2.
 | H1 | `internal/server/notify.go:19-50`, `cmd/labd/main.go:24-25`, `internal/server/server.go:39-40` | There is one `--ntfy` topic URL and one `--notify-cmd` for the whole lab. Every `needs_hands` alert (`recover.go:127`), every "is back" (`device.go:158`), every "asleep during a test" (`device.go:434`) and every failed-job notice (`runner.go:192-194`) goes to the same place. The Volunteer who has to press the button isn't on it, unless every Volunteer shares one topic and gets every other Mac's alerts. `--notify-cmd` does get `MACLAB_DEVICE` (`notify.go:44`), so routing per device is only possible through a hand-written script. → Per-Mac (per-Volunteer) notification target; Maintainers get a copy. | blocks Qualification (`needs_hands` on a Volunteer Mac never reaches the Volunteer) |
 | H2 | `internal/server/recover.go:143-173`, `README.md:88-97` | The instruction is written for someone at a lab desk ("Find m1air (MacBook Air M1, left desk)", with the label described as "where the Mac physically is", `cmd/lab/main.go:137`). For a Volunteer, it's their own laptop. It doesn't say that the Mac is running a lab kernel, that their data is fine, or what to do if they need the machine now. The wording is the only problem. | degrades |
 | H3 | `cmd/lab/mcp.go:21`, `README.md:297-298` | AI agents are told that `needs_hands` means "tell the user". The user is a Maintainer, not the Volunteer. | degrades |
-| H4 | `internal/agent/setup.go:115-123`, `:418-442`; `internal/agent/linux.go:298-328`; `internal/server/installed.go:226-228` | GUI tests, and so omarchy-m-test, need the GUI user's Hyprland session to exist after a lab reboot ("is autologin enabled?"). `--autologin` gets there by turning on SDDM autologin and Omarchy's stay-awake (no idle lock, no screensaver), permanently. An installed job *requires* omarchy-m-test. So a Volunteer either gives up the lock screen on their daily machine at all times, or their Mac can't take part in Qualification. → Autologin and stay-awake only for lab boots (or only during a window), restored afterwards. | blocks Qualification without autologin; blocks enrollment for any Volunteer who won't accept it |
-| H5 | `internal/agent/setup.go:46-168` | `setup` is a one-shot root run with no `uninstall` or "pause". It edits the bootloader config, sysctl, the watchdog, SDDM and the user's Omarchy state. A Volunteer who wants their Mac back has no supported way to undo it (there are backups, but no command). There is also no `DELETE /api/devices/{name}` (`internal/server/server.go:331-386`). | degrades enrollment |
+| H4 | `internal/agent/setup.go:115-123`, `:418-442`; `internal/agent/linux.go:298-328`; `internal/server/installed.go:226-228` | GUI tests, and so sigmaos-m-test, need the GUI user's Hyprland session to exist after a lab reboot ("is autologin enabled?"). `--autologin` gets there by turning on SDDM autologin and SigmaOS's stay-awake (no idle lock, no screensaver), permanently. An installed job *requires* sigmaos-m-test. So a Volunteer either gives up the lock screen on their daily machine at all times, or their Mac can't take part in Qualification. → Autologin and stay-awake only for lab boots (or only during a window), restored afterwards. | blocks Qualification without autologin; blocks enrollment for any Volunteer who won't accept it |
+| H5 | `internal/agent/setup.go:46-168` | `setup` is a one-shot root run with no `uninstall` or "pause". It edits the bootloader config, sysctl, the watchdog, SDDM and the user's SigmaOS state. A Volunteer who wants their Mac back has no supported way to undo it (there are backups, but no command). There is also no `DELETE /api/devices/{name}` (`internal/server/server.go:331-386`). | degrades enrollment |
 | H6 | `internal/agent/setup.go:125-147`, `internal/server/server.go:472-527`, `internal/server/store.go:73-85` | The enroll token is single-use and expires in 24 h. `setup` consumes it (`Enroll`) *before* it saves `/etc/maclab/agent.json` and starts the service. If a later step fails, labd keeps a device with that name and the Mac has no secret. A new token for the same name is refused ("already enrolled", `server.go:482-484`), and there is no API to delete the device. With the Mac across the room this costs a minute. With a remote Volunteer it takes a Maintainer with shell on labd's database. | blocks enrollment (on any failed first attempt) |
-| H7 | `internal/server/omt.go:264-318`, `cmd/labd/main.go:30-31`, `internal/server/runner.go:328-334` | `--publish` and `--omt-publish` upload a signed hardware report of the Volunteer's Mac to omarchy-m-testing.org. The deletion link is stored only in labd's job directory (`omt.go:317`, mode 0600). Nothing records the Volunteer's consent, and the Volunteer can't delete the report themselves. | degrades (consent) |
+| H7 | `internal/server/omt.go:264-318`, `cmd/labd/main.go:30-31`, `internal/server/runner.go:328-334` | `--publish` and `--omt-publish` upload a signed hardware report of the Volunteer's Mac to sigmaos-m-testing.org. The deletion link is stored only in labd's job directory (`omt.go:317`, mode 0600). Nothing records the Volunteer's consent, and the Volunteer can't delete the report themselves. | degrades (consent) |
 
 ## 5. Assumes a single admin
 
@@ -120,11 +120,11 @@ tier 1 if `apple_wdt` is armed. Never tier 2.
 
 ## Not checked
 
-- Whether Omarchy on Apple Silicon encrypts the root filesystem by default. The
+- Whether SigmaOS on Apple Silicon encrypts the root filesystem by default. The
   code never mentions a boot-time disk passphrase (searched for
   `luks|cryptsetup|passphrase`: only a GRUB comment, `internal/agent/grub.go:14`).
   If a Volunteer's Mac asks for one at boot, every lab reboot waits for a human,
-  and that alone would block Qualification. Verify this on a real Omarchy Asahi
+  and that alone would block Qualification. Verify this on a real SigmaOS Asahi
   install.
 - Real artifact sizes and Tailscale/DERP throughput. L1's risk is an inference
   from the code's timeouts, not a measurement.

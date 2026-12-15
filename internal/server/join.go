@@ -175,7 +175,7 @@ const (
 	joinSaysTooMany    = "Too many refused attempts from this network: wait 15 minutes, then make a new Join command."
 	joinSaysChallenged = "The front door of the lab challenged this request instead of answering it: try again later or from another network."
 	joinSaysOther      = "The lab did not answer as expected"
-	joinSaysUnsigned   = "The lab-agent that came is not signed by the release key of Omarchy Mac Lab (or ssh-keygen is missing). Nothing was run."
+	joinSaysUnsigned   = "The lab-agent that came is not signed by the release key of SigmaOS Mac Lab (or ssh-keygen is missing). Nothing was run."
 )
 
 // joinScriptText is the script labd serves at /join. Its body is one
@@ -187,7 +187,7 @@ const (
 // stdin. setup asks its questions on the terminal (/dev/tty), as sudo asks
 // for the password, so they reach the person under curl | bash too.
 var joinScriptText = template.Must(template.New("join").Parse(`#!/bin/bash
-# Omarchy Mac Lab's Join command, for the lab at {{.Base}}
+# SigmaOS Mac Lab's Join command, for the lab at {{.Base}}
 # Run the Join command from Lend a Mac on the Mac, as yourself:
 #   curl -fsSL {{.Base}}/join | LAB_JOIN=enr_... bash
 # Nothing runs until the last line has come.

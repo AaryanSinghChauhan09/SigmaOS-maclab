@@ -1,4 +1,4 @@
-// Package client is the Go client for Omarchy Mac Lab's API, used by the lab
+// Package client is the Go client for SigmaOS Mac Lab's API, used by the lab
 // CLI and its MCP server. login.go has the one login it keeps and which lab
 // a call goes to.
 package client
@@ -332,7 +332,7 @@ func (c *Client) Wait(ctx context.Context, id string, timeout time.Duration) (*a
 	}
 }
 
-// Publish uploads a job's omarchy-m-test report and returns its page.
+// Publish uploads a job's sigmaos-m-test report and returns its page.
 func (c *Client) Publish(ctx context.Context, id string) (string, error) {
 	var out struct {
 		ReportURL string `json:"report_url"`

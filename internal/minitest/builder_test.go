@@ -13,8 +13,8 @@ import (
 )
 
 const (
-	containerLabel = "org.omarchy-mac.lab.container"
-	builderLabel   = "org.omarchy-mac.lab.builder"
+	containerLabel = "org.sigmaos-mac.lab.container"
+	builderLabel   = "org.sigmaos-mac.lab.builder"
 	builderToken   = "usr/local/lab/secrets/builder.token"
 	madeUpToken    = "bldr_0123456789abcdef0123456789abcdef01234567"
 	builderIO      = "usr/local/lab/io"

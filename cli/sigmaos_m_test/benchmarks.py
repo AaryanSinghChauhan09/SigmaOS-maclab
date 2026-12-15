@@ -81,7 +81,7 @@ CLIP_SECONDS = 5
 CLIP_SOURCE = f"testsrc2=size={SIZE}:rate=30"
 CLIP_FRAMES = CLIP_SECONDS * 30
 LOOPS = 3  # the clip is decoded 1 + LOOPS times, so a fast decoder runs long enough to time
-TEMP_PREFIX = "/tmp/omarchy-m-test-bench."
+TEMP_PREFIX = "/tmp/sigmaos-m-test-bench."
 MAKE_TEMP = ["mktemp", "-d", TEMP_PREFIX + "XXXXXXXX"]
 NOT_INSTALLED, TIMED_OUT = 127, 124
 

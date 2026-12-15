@@ -50,7 +50,7 @@ type opsLab struct {
 	stop  context.CancelFunc
 }
 
-const opsAlias = "maclab.omarchy.org"
+const opsAlias = "maclab.sigmaos.org"
 
 // newOpsAt starts a labd on data whose mini is m, as a labd on the mini is
 // started: with the Lab address, the Alias and the folder of marker files.
@@ -60,7 +60,7 @@ func newOpsAt(t *testing.T, data string, clock *agent.FakeClock, m *machine, mod
 	if err := os.MkdirAll(marks, 0o700); err != nil {
 		t.Fatal(err)
 	}
-	pub, err := ParsePublicURL("https://lab.omarchy-mac.org")
+	pub, err := ParsePublicURL("https://lab.sigmaos-mac.org")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -94,7 +94,7 @@ func newOpsAt(t *testing.T, data string, clock *agent.FakeClock, m *machine, mod
 			case 0:
 				return 0, "", errors.New("no answer")
 			case http.StatusPermanentRedirect:
-				return status, "https://lab.omarchy-mac.org" + strings.TrimPrefix(address, "https://"+opsAlias), nil
+				return status, "https://lab.sigmaos-mac.org" + strings.TrimPrefix(address, "https://"+opsAlias), nil
 			}
 			return status, "", nil
 		},
@@ -130,7 +130,7 @@ func newOps(t *testing.T, mod func(*Config)) *opsLab {
 // first.
 func (o *opsLab) told() []string {
 	o.t.Helper()
-	rows, err := o.s.store.db.Query(`SELECT text FROM lines WHERE channel = 'agents' AND text NOT LIKE 'Omarchy Mac Lab, weekly digest%' ORDER BY id`)
+	rows, err := o.s.store.db.Query(`SELECT text FROM lines WHERE channel = 'agents' AND text NOT LIKE 'SigmaOS Mac Lab, weekly digest%' ORDER BY id`)
 	if err != nil {
 		o.t.Fatal(err)
 	}
@@ -535,7 +535,7 @@ func TestTheAliasNoLongerActiveIsToldOnce(t *testing.T) {
 	o.m.mu.Lock()
 	defer o.m.mu.Unlock()
 	for _, a := range o.m.asked {
-		if a != "https://"+opsAlias+"/healthz" && a != "https://lab.omarchy-mac.org/healthz" {
+		if a != "https://"+opsAlias+"/healthz" && a != "https://lab.sigmaos-mac.org/healthz" {
 			t.Fatalf("labd asked %s", a)
 		}
 	}
@@ -906,7 +906,7 @@ func TestNextDigestIsTheNextMonday0900InBrisbane(t *testing.T) {
 // digests is every weekly digest recorded for "Agents".
 func (o *opsLab) digests() []string {
 	o.t.Helper()
-	rows, err := o.s.store.db.Query(`SELECT text FROM lines WHERE channel = 'agents' AND text LIKE 'Omarchy Mac Lab, weekly digest%' ORDER BY id`)
+	rows, err := o.s.store.db.Query(`SELECT text FROM lines WHERE channel = 'agents' AND text LIKE 'SigmaOS Mac Lab, weekly digest%' ORDER BY id`)
 	if err != nil {
 		o.t.Fatal(err)
 	}
@@ -941,7 +941,7 @@ func TestTheWeeklyDigestListsPendingUpdatesAndTheBackupAndDrillDates(t *testing.
 	}
 	o.clock.Advance(time.Minute)
 	o.s.digestIfDue(context.Background())
-	want := "Omarchy Mac Lab, weekly digest, Mon 16 Nov\n" +
+	want := "SigmaOS Mac Lab, weekly digest, Mon 16 Nov\n" +
 		"Pending updates:\n- macOS: macOS Tahoe 26.1.1-25B80\n- cloudflared 2026.10.1 -> 2026.11.0\n- restic 0.19.1 -> 0.19.2\n" +
 		"Last good backup: Mon 16 Nov 02:31 AEST, 6 h 29 min ago\n" +
 		"Last good Restore drill: Sun 1 Nov 05:34 AEST"
@@ -994,7 +994,7 @@ func TestTheWeeklyDigestSaysWhatItCouldNotList(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			o := newOps(t, func(cfg *Config) { cfg.Watch.Updates = c.updates })
 			o.s.postWeeklyDigest(context.Background(), time.Date(2026, 11, 15, 23, 0, 0, 0, time.UTC))
-			want := "Omarchy Mac Lab, weekly digest, Mon 16 Nov\n" + c.want + "Last good backup: none yet\nLast good Restore drill: none yet"
+			want := "SigmaOS Mac Lab, weekly digest, Mon 16 Nov\n" + c.want + "Last good backup: none yet\nLast good Restore drill: none yet"
 			if got := o.digests(); len(got) != 1 || got[0] != want {
 				t.Fatalf("the digest is\n%s\nwant\n%s", strings.Join(got, "\n---\n"), want)
 			}

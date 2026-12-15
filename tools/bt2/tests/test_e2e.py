@@ -32,7 +32,7 @@ ETC = '/etc/systemd/system'
 ALIAS = 'limine-snapper-watcher.service'
 UNITS = ['limine-snapper-sync.service', ALIAS, 'snapper-timeline.timer', 'snapper-cleanup.timer',
          'snapper-cleanup.service', 'snapper-timeline.service', 'linux-modules-cleanup.service',
-         'omarchy-mac-efi-vars.service', 'omarchy-vendor-firmware.service']
+         'sigmaos-mac-efi-vars.service', 'sigmaos-vendor-firmware.service']
 
 
 class E2E(unittest.TestCase):
@@ -145,7 +145,7 @@ class E2E(unittest.TestCase):
         st = self.st
         run8 = st['run8']
         d = st['menu']['default']
-        self.assertEqual((d['name'], d['path']), ('Omarchy/linux-aurora', 'EFI/Linux/omarchy_linux-aurora.efi'))
+        self.assertEqual((d['name'], d['path']), ('SigmaOS/linux-aurora', 'EFI/Linux/sigmaos_linux-aurora.efi'))
         self.assertTrue(d['auto_entry'])
         self.assertEqual(st['running_kernel']['copy'], 'capture/modules/%s.tar' % fm.K6)
         self.assertEqual(st['running_kernel']['owned_by'], ['linux-aurora', 'linux-aurora-headers'])
@@ -169,7 +169,7 @@ class E2E(unittest.TestCase):
         inst = self.step('install')
         self.assertEqual([p['tag'] for p in inst['phases']], ['main', 'boot'])
         self.assertEqual(inst['candidate']['krel'], fm.K7)
-        self.assertEqual(inst['candidate']['entry_name'], 'Omarchy/linux-aurora')
+        self.assertEqual(inst['candidate']['entry_name'], 'SigmaOS/linux-aurora')
         self.assertTrue(inst['candidate']['pin_ok'])
         self.assertEqual(inst['default_entry']['mode'], 'fallback')
         self.assertEqual(inst['running_tree']['status'], 'exact')
@@ -210,7 +210,7 @@ class E2E(unittest.TestCase):
         self.assertIn('esp_excluded_changed', info, 'ubootefi.var/maclab changes are reported, not compared')
         self.assertIn('esp_boot_refreshed', info, 'per-boot random seed is reported, not compared')
         # the package-owned unit file was rewritten by pacman twice: same bytes/meta, new inode (reported)
-        self.assertIn(('systemd_etc_inode_replaced', ETC + '/omarchy-vendor-firmware.service'),
+        self.assertIn(('systemd_etc_inode_replaced', ETC + '/sigmaos-vendor-firmware.service'),
                       {(i['item'], i['path']) for i in final['informational']})
         # negative controls (audit is read-only and may run again after cleanup):
         # 1. an entry nothing in bt2 rewrote keeps its inode requirement
@@ -227,13 +227,13 @@ class E2E(unittest.TestCase):
         os.rename(mac.base + '/orig-wants-link', wl)
         os.utime(os.path.dirname(wl), ns=(st_d.st_atime_ns, st_d.st_mtime_ns))
         # 2. a package-owned unit file with a flipped byte (same size and mtime) is still a difference
-        vf = mac.R(ETC + '/omarchy-vendor-firmware.service')
+        vf = mac.R(ETC + '/sigmaos-vendor-firmware.service')
         st_v, data = os.lstat(vf), fm.rd(vf)
         with open(vf, 'r+b') as f:
             f.write(bytes([data[0] ^ 1]))
         os.utime(vf, ns=(st_v.st_atime_ns, st_v.st_mtime_ns))
         bad = self.step('audit', want=3)
-        self.assertIn('omarchy-vendor-firmware.service', bad['refused_reason'])
+        self.assertIn('sigmaos-vendor-firmware.service', bad['refused_reason'])
         with open(vf, 'r+b') as f:
             f.write(data[:1])
         os.utime(vf, ns=(st_v.st_atime_ns, st_v.st_mtime_ns))
@@ -259,10 +259,10 @@ class E2E(unittest.TestCase):
         self.assertFalse(d['auto_entry'])
         self.assertIsNone(st['running_kernel']['copy'])
         self.assertTrue(st['modules'][fm.KM3]['keep_marker'])
-        self.assertIsNone(st['packages']['omarchy-mac-boot']['version'])
+        self.assertIsNone(st['packages']['sigmaos-mac-boot']['version'])
         conflicts = sorted(cf['path'] for cf in cap['conflicts'])
-        self.assertEqual(conflicts, ['/etc/default/update-m1n1', '/etc/initcpio/install/omarchy-vendorfw',
-                                     '/etc/systemd/system/omarchy-vendor-firmware.service'])
+        self.assertEqual(conflicts, ['/etc/default/update-m1n1', '/etc/initcpio/install/sigmaos-vendorfw',
+                                     '/etc/systemd/system/sigmaos-vendor-firmware.service'])
         inos = {p: os.lstat(mac.R(p)).st_ino for p in conflicts}
         prep = self.step('esp-prep')
         self.assertFalse(prep['changed'])
@@ -274,8 +274,8 @@ class E2E(unittest.TestCase):
         self.assertEqual(inst['default_entry']['mode'], 'custom')
         self.assertEqual(inst['candidate']['entry_name'], 'SiliconForest Linux/linux-aurora')
         self.assertTrue(inst['marker'].get('preexisting'))
-        self.assertEqual(inst['units_started'], ['omarchy-mac-efi-vars.service'])
-        self.assertIn('EFI/Linux/omarchy_linux-m3-eryk.efi', [f['path'] for f in inst['esp_new_files']])
+        self.assertEqual(inst['units_started'], ['sigmaos-mac-efi-vars.service'])
+        self.assertIn('EFI/Linux/sigmaos_linux-m3-eryk.efi', [f['path'] for f in inst['esp_new_files']])
         self.assertIn('SiliconForest Linux/linux-m3-eryk', inst['menu_entries_new'])
         mac.job(fm.K7, installer_path=self.installer_path(inst))
         # aurora6's depmod residue is unowned once 7-1 replaced it: cleanup moved it during the candidate boot
@@ -287,9 +287,9 @@ class E2E(unittest.TestCase):
         self.assertEqual(sorted(rb['conflicts_reinstated']), conflicts)
         for p in conflicts:
             self.assertEqual(os.lstat(mac.R(p)).st_ino, inos[p], 'conflict reinstated by rename: ' + p)
-        self.assertIsNone(mac.versions().get('omarchy-mac-boot'))
+        self.assertIsNone(mac.versions().get('sigmaos-mac-boot'))
         er = self.step('esp-restore')
-        self.assertIn('EFI/Linux/omarchy_linux-m3-eryk.efi',
+        self.assertIn('EFI/Linux/sigmaos_linux-m3-eryk.efi',
                       [os.path.relpath(x['from'], mac.R('/boot/efi')) for x in er['moved_extras']])
         self.step('etc-restore')
         self.finish(expect_old=[fm.K6, fm.K7])
@@ -323,7 +323,7 @@ class E2E(unittest.TestCase):
         # labd installed-mode job of the ORIGINAL cohort: the installer entry is the K6 package UKI; it boots and
         # returns to the default; the agent's block cleanup rewrites limine.conf (same bytes, new mtime)
         mac.job(fm.K6, job_id='4710', installer_path=self.installer_path({'candidate': {'entry_name':
-                                                                                         'Omarchy/linux-aurora'}}))
+                                                                                         'SigmaOS/linux-aurora'}}))
         self.assertNotEqual(mac.boot_id, boot0)
         self.assertNotEqual(fm.rd(mac.R('/boot/efi/loader/random-seed')), seed0)
         self.assertEqual(fm.rd(mac.R('/boot/efi/limine.conf')), menu0)
@@ -347,14 +347,14 @@ class E2E(unittest.TestCase):
         mac = self.mac = fm.m1_mac('fail')
         self.begin()
         self.step('esp-prep')
-        res = self.step('install', want=4, BT2_FAKE_FAIL_PKG='omarchy-mac-boot')
+        res = self.step('install', want=4, BT2_FAKE_FAIL_PKG='sigmaos-mac-boot')
         self.assertIn('boot: pacman FAILED', res['error'])
         with open(mac.run + '/install/boot.0.outcome.json') as f:
             out = json.load(f)
         self.assertEqual((out['outcome'], out['exit_code'], out['group_drained']), ('FAILED', 1, True))
         v = mac.versions()
         self.assertEqual(v['linux-aurora'], '7.2.11.aurora7-1', 'main phase completed before the failure')
-        self.assertEqual(v['omarchy-mac-boot'], '20261010-1', 'DB untouched by the failed transaction')
+        self.assertEqual(v['sigmaos-mac-boot'], '20261010-1', 'DB untouched by the failed transaction')
         self.assertNotEqual(fm.rd(mac.R('/usr/bin/update-m1n1')), b'#!/bin/sh\n# update-m1n1 old\n',
                             'the failed transaction left partial payload')
         self.step('install', want=3)        # never retried automatically
@@ -374,10 +374,10 @@ class E2E(unittest.TestCase):
         cap = self.begin()
         conflicts = sorted(cf['path'] for cf in cap['conflicts'])
         self.step('esp-prep')
-        res = self.step('install', want=4, BT2_FAKE_FAIL_PKG='omarchy-mac-boot')
+        res = self.step('install', want=4, BT2_FAKE_FAIL_PKG='sigmaos-mac-boot')
         self.assertIn('boot: pacman FAILED', res['error'])
-        self.assertIsNone(mac.versions().get('omarchy-mac-boot'), 'not registered: -R cannot remove its files')
-        residue = '/usr/bin/omarchy-vendorfw.sh'
+        self.assertIsNone(mac.versions().get('sigmaos-mac-boot'), 'not registered: -R cannot remove its files')
+        residue = '/usr/bin/sigmaos-vendorfw.sh'
         self.assertTrue(os.path.lexists(mac.R(residue)), 'the dead transaction wrote payload')
         mac.controller_locks()
         # bt2 restore: rollback does all it can, then refuses to call the rollback exact (stop, record, report)
@@ -392,7 +392,7 @@ class E2E(unittest.TestCase):
         os.rename(mac.R(residue), mac.base + '/reviewed-' + os.path.basename(residue))
         rb2 = self.step('rollback')
         self.assertEqual(rb2['partial_residue'], [])
-        self.assertEqual(rb2['unrecoverable_partial'], ['omarchy-mac-boot'])
+        self.assertEqual(rb2['unrecoverable_partial'], ['sigmaos-mac-boot'])
         # the dead transaction's files at the three conflict paths were displaced (by attempt 1) and are named in
         # this receipt, so cleanup can remove hold/ after the final audit
         self.assertEqual(len(rb2['conflicts_displaced']), len(conflicts))

@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-Parent spec: maralcbr/omarchy-m-testing#1
+Parent spec: maralcbr/sigmaos-m-testing#1
 
 - [x] Camera opens and produces frames; human confirms the image
 - [x] Function keys and trackpad gestures checked with prompts

@@ -177,7 +177,7 @@ type labConfig struct {
 	// config adjusts labd's Config before it starts.
 	config func(*Config)
 	// reports has the lab take reports and publish by itself, and the
-	// simulated Mac's omarchy-m-test leave reports its Machine key signed
+	// simulated Mac's sigmaos-m-test leave reports its Machine key signed
 	// (publish_run_test.go).
 	reports bool
 	// tls serves labd over https with a certificate from this CA, which the
@@ -1279,7 +1279,7 @@ func omtDriversReport(kernel string, nodes ...string) []byte {
 	for _, n := range nodes {
 		inv, ev = append(inv, unclaimed[n][0]), append(ev, strconv.Quote(unclaimed[n][1]))
 	}
-	return fmt.Appendf(nil, `{"schema_version":1,"tool":{"name":"omarchy-m-test","version":"0.1.13"},"catalogue_version":14,
+	return fmt.Appendf(nil, `{"schema_version":1,"tool":{"name":"sigmaos-m-test","version":"0.1.13"},"catalogue_version":14,
 "machine":{"model":"Apple MacBook Air (M1, 2020)","soc":"t8103","kernel":%q},"inventory":{"unclaimed":[%s]},
 "checks":[{"id":"system.identity","kind":"automatic","status":"pass","evidence":["chip: M1 (t8103)"],"classification":{"outcome":"works"}},
 {"id":"hardware.drivers","kind":"automatic","status":"fail","evidence":["279 hardware nodes: %d unclaimed",%s],"classification":{"outcome":"not-in-aurora"}}]}`,
@@ -1928,7 +1928,7 @@ func TestCancelKeepsKernelFailure(t *testing.T) {
 	}
 }
 
-// omarchy-m-test under another name in the job still runs as the builtin,
+// sigmaos-m-test under another name in the job still runs as the builtin,
 // and its report is read from where that test's files went.
 func TestOmarchyMTestRenamed(t *testing.T) {
 	l := newLab(t, true)

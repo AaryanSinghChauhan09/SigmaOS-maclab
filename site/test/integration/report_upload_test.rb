@@ -59,7 +59,7 @@ class ReportUploadTest < ActionDispatch::IntegrationTest
     upload_report report
 
     assert_response :unprocessable_content
-    assert_match "Update omarchy-m-test", response.parsed_body["error"]
+    assert_match "Update sigmaos-m-test", response.parsed_body["error"]
     assert_equal [ "unknown check id made.up" ], response.parsed_body["details"]
     assert_equal 0, Report.count
   end

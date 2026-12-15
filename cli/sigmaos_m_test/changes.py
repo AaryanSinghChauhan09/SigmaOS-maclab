@@ -16,7 +16,7 @@ local seat (systemd gives them /dev/rfkill), so no sudo is needed.
 
 Wi-Fi driver (wifi_link, reload_wifi_driver): the Broadcom driver is
 unloaded and loaded again (`sudo -n modprobe -r brcmfmac_wcc brcmfmac`, then
-`sudo -n modprobe brcmfmac`), as a boot or omarchy-mac's resume recovery
+`sudo -n modprobe brcmfmac`), as a boot or sigmaos-mac's resume recovery
 starts it. Only with a rejoin path: presence allows it (never over SSH, so
 never over an SSH session carried by this Wi-Fi, and only at a local seat),
 the interface is brcmfmac's and associated, and NetworkManager has it

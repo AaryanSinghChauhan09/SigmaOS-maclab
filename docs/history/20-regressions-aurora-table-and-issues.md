@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-Parent spec: maralcbr/omarchy-m-testing#1
+Parent spec: maralcbr/sigmaos-m-testing#1
 
 - [x] Regression classification only against a verified earlier pass on the same model and stack
 - [x] Aurora feature-support table per chip generation, from tester-verified runs, with sources

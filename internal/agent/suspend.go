@@ -53,10 +53,10 @@ var errNoPMTest = errors.New("the kernel has no pm_test devices mode (CONFIG_PM_
 var sleepUnits = []string{"sleep.target", "suspend.target", "systemd-suspend.service"}
 
 // sleepLockUnits are the GUI user's units that lock the desktop when logind
-// announces a suspend. Omarchy's omarchy-sleep-lock.service holds a delay
+// announces a suspend. SigmaOS's sigmaos-sleep-lock.service holds a delay
 // inhibitor and has the shell lock the session; only the user's password
 // unlocks it, and the lock screen turns the panel off 5s later.
-var sleepLockUnits = []string{"omarchy-sleep-lock.service"}
+var sleepLockUnits = []string{"sigmaos-sleep-lock.service"}
 
 // suspendDevices runs one pm_test=devices cycle. Everything it does ends
 // within the test's timeout (testTimeout), putting things back too, so that

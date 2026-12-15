@@ -37,9 +37,9 @@ class ExportsTest < ActionDispatch::IntegrationTest
     assert_equal DataExport::REPORT_COLUMNS, rows[0]
     assert_equal 3, rows.size
     m2 = DataExport::REPORT_COLUMNS.zip(rows[1]).to_h
-    assert_equal({ "id" => @m2["id"], "board" => "j416c", "stack" => "converged", "omarchy_version" => "4.0.0-alpha", "checks" => "89",
+    assert_equal({ "id" => @m2["id"], "board" => "j416c", "stack" => "converged", "sigmaos_version" => "4.0.0-alpha", "checks" => "89",
                    "pass" => "37", "fail" => "4", "skip" => "48", "encryption" => "on" },
-                 m2.slice("id", "board", "stack", "omarchy_version", "checks", "pass", "fail", "skip", "encryption"))
+                 m2.slice("id", "board", "stack", "sigmaos_version", "checks", "pass", "fail", "skip", "encryption"))
   end
 
   test "uploaded text that looks like a spreadsheet formula is exported as text" do
@@ -58,8 +58,8 @@ class ExportsTest < ActionDispatch::IntegrationTest
     assert_equal 1 + golden("m2-max-image2")["checks"].size + golden("m1-pro-mx-mac")["checks"].size, rows.size
     failed = rows.map { |row| DataExport::CHECK_COLUMNS.zip(row).to_h }.find { |row| row["report_id"] == @m2["id"] && row["status"] == "fail" }
     assert_equal({ "check_id" => "setup.first-boot-hardware", "outcome" => "fails", "feature" => "first-boot-hardware-setup",
-                   "layer" => "omarchy", "expected_aurora" => "supported", "expected_omarchy" => "supported", "expected_asahi" => "" },
-                 failed.slice("check_id", "outcome", "feature", "layer", "expected_asahi", "expected_aurora", "expected_omarchy"))
+                   "layer" => "sigmaos", "expected_aurora" => "supported", "expected_sigmaos" => "supported", "expected_asahi" => "" },
+                 failed.slice("check_id", "outcome", "feature", "layer", "expected_asahi", "expected_aurora", "expected_sigmaos"))
   end
 
   test "matrix.json has each cell's state and per-machine agreement" do

@@ -45,7 +45,7 @@ type KnownGood struct {
 type Linux struct {
 	WorkDir string
 	GUIUser string
-	// Server is the Lab address the Mac is enrolled at: the omarchy-m-test
+	// Server is the Lab address the Mac is enrolled at: the sigmaos-m-test
 	// builtin installs the test tool from its install line. ReleaseKey is
 	// the release key that line must pin; "" is the one this lab-agent pins.
 	Server     string
@@ -263,7 +263,7 @@ func (l *Linux) WatchKernel(ctx context.Context, fn func(string)) {
 	}
 }
 
-// bootSyncUnits rewrite limine.conf on Omarchy, in the order they are
+// bootSyncUnits rewrite limine.conf on SigmaOS, in the order they are
 // stopped: snapper's hourly cleanup (limine-snapper-sync's drop-in syncs the
 // menu when it stops), then limine-snapper-sync's watcher.
 var bootSyncUnits = []string{"snapper-cleanup.timer", "snapper-cleanup.service", "limine-snapper-sync.service"}

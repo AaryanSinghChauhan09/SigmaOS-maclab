@@ -12,18 +12,18 @@ import (
 	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
-// The head of Omarchy's Apple Silicon limine.conf, as limine-update writes it.
-const omarchyLimineConf = `default_entry: 2
-interface_branding: Omarchy Bootloader
+// The head of SigmaOS's Apple Silicon limine.conf, as limine-update writes it.
+const sigmaosLimineConf = `default_entry: 2
+interface_branding: SigmaOS Bootloader
 timeout: 3
 
-/+Omarchy
-comment: Omarchy
+/+SigmaOS
+comment: SigmaOS
 comment: machine-id=0123456789abcdef0123456789abcdef order-priority=50
   //linux-aurora
   comment: 7.1.12-2-11.6-sep-ARCH
   protocol: efi
-  path: boot():/EFI/Linux/omarchy_linux-aurora.efi
+  path: boot():/EFI/Linux/sigmaos_linux-aurora.efi
 `
 
 func testLimine(t *testing.T) *limineLayout {
@@ -34,7 +34,7 @@ func testLimine(t *testing.T) *limineLayout {
 	bootPartitionLocks = []string{filepath.Join(dir, "boot-partition.lock"), filepath.Join(dir, "limine-global.lock")}
 	t.Cleanup(func() { bootPartitionLocks = priorLocks })
 	l := &limineLayout{Conf: filepath.Join(dir, "limine.conf"), Stage: filepath.Join(dir, "maclab")}
-	if err := os.WriteFile(l.Conf, []byte(omarchyLimineConf), 0o644); err != nil {
+	if err := os.WriteFile(l.Conf, []byte(sigmaosLimineConf), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.MkdirAll(l.Stage, 0o755); err != nil {
@@ -59,7 +59,7 @@ func TestLimineEntries(t *testing.T) {
 		t.Fatal(err)
 	}
 	got, _ := os.ReadFile(l.Conf)
-	want := omarchyLimineConf + "\n" + limineBegin + "\n" +
+	want := sigmaosLimineConf + "\n" + limineBegin + "\n" +
 		"/maclab-j1001-120000-abcd\n    comment: maclab j1001-120000-abcd: 7.1.12-lab\n    protocol: efi\n    path: boot():/maclab/j1001-120000-abcd/uki.efi\n" +
 		limineEnd + "\n"
 	if string(got) != want {
@@ -74,16 +74,16 @@ func TestLimineEntries(t *testing.T) {
 	if n := strings.Count(string(got), limineBegin); n != 1 {
 		t.Fatalf("%d maclab blocks", n)
 	}
-	if !strings.Contains(string(got), "\n/maclab-j1001-130000-ef01\n") || !strings.HasPrefix(string(got), omarchyLimineConf) {
+	if !strings.Contains(string(got), "\n/maclab-j1001-130000-ef01\n") || !strings.HasPrefix(string(got), sigmaosLimineConf) {
 		t.Fatalf("limine.conf:\n%s", got)
 	}
 
-	// Cleaning up every job leaves an empty block and Omarchy's menu as it was.
+	// Cleaning up every job leaves an empty block and SigmaOS's menu as it was.
 	os.RemoveAll(filepath.Join(l.Stage, "j1001-120000-abcd"))
 	os.RemoveAll(filepath.Join(l.Stage, "j1001-130000-ef01"))
 	l.writeEntries()
 	got, _ = os.ReadFile(l.Conf)
-	if want := omarchyLimineConf + "\n" + limineBegin + "\n" + limineEnd + "\n"; string(got) != want {
+	if want := sigmaosLimineConf + "\n" + limineBegin + "\n" + limineEnd + "\n"; string(got) != want {
 		t.Fatalf("limine.conf:\n%s", got)
 	}
 }
@@ -95,7 +95,7 @@ func TestLimineEntriesAfterRewrite(t *testing.T) {
 	stageLimineEntry(t, l, "j1")
 	l.writeEntries()
 	conf, _ := os.ReadFile(l.Conf)
-	moved := strings.Replace(string(conf), "/+Omarchy", "/+Omarchy\n  //linux-aurora-fallback\n  protocol: efi\n  path: boot():/EFI/Linux/omarchy_linux-aurora-fallback.efi", 1)
+	moved := strings.Replace(string(conf), "/+SigmaOS", "/+SigmaOS\n  //linux-aurora-fallback\n  protocol: efi\n  path: boot():/EFI/Linux/sigmaos_linux-aurora-fallback.efi", 1)
 	os.WriteFile(l.Conf, []byte(moved), 0o644)
 	l.writeEntries()
 	got, _ := os.ReadFile(l.Conf)
@@ -123,9 +123,9 @@ func TestLimineRearmAfterSnapperSync(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// the sync writes Omarchy's menu back without the block, and the
+	// the sync writes SigmaOS's menu back without the block, and the
 	// one-shot is gone too
-	os.WriteFile(l.Conf, []byte(omarchyLimineConf), 0o644)
+	os.WriteFile(l.Conf, []byte(sigmaosLimineConf), 0o644)
 	deleteEfivar("LoaderEntryOneShot", bliGUID)
 	if err := l.arm(entryPrefix + job); err != nil {
 		t.Fatal(err)
@@ -147,7 +147,7 @@ func TestLimineRearmAfterSnapperSync(t *testing.T) {
 	}
 
 	// no one-shot can be set: arming fails
-	os.WriteFile(l.Conf, []byte(omarchyLimineConf), 0o644)
+	os.WriteFile(l.Conf, []byte(sigmaosLimineConf), 0o644)
 	efivarsDir = filepath.Join(t.TempDir(), "gone")
 	if err := l.arm(entryPrefix + job); err == nil {
 		t.Fatal("arm without efivars succeeded")

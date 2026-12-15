@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-const noConsole = "The serial console is not part of Omarchy Mac Lab."
+const noConsole = "The serial console is not part of SigmaOS Mac Lab."
 
 func TestTheSerialConsoleCommandsAreRetired(t *testing.T) {
 	c := labAt(t, func(w http.ResponseWriter, r *http.Request) {

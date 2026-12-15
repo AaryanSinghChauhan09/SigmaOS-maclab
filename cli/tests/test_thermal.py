@@ -6,9 +6,9 @@ import copy
 import json
 import unittest
 
-from omarchy_m_test import hwread
-from omarchy_m_test.host import HARDWARE_SNAPSHOT
-from omarchy_m_test.recording import RecordedHost, RecordingHost
+from sigmaos_m_test import hwread
+from sigmaos_m_test.host import HARDWARE_SNAPSHOT
+from sigmaos_m_test.recording import RecordedHost, RecordingHost
 from tests.test_core_checks import M1_PRO, M2_MAX, answer, results, run
 from tests.test_seam_a import SCHEMA
 from tests.schema_validator import errors

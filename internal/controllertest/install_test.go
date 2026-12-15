@@ -76,7 +76,7 @@ func TestTheInstallMakesTheControllerOnOneAddressWithTLSAndAToken(t *testing.T) 
 	if !regexp.MustCompile(`^[0-9a-f]{64}\n$`).Match(token) {
 		t.Fatalf("the token %q", token)
 	}
-	plist, err := os.ReadFile(filepath.Join(root, "Library/LaunchDaemons/org.omarchy-mac.lab.controller.plist"))
+	plist, err := os.ReadFile(filepath.Join(root, "Library/LaunchDaemons/org.sigmaos-mac.lab.controller.plist"))
 	if err != nil {
 		t.Fatal(err)
 	}

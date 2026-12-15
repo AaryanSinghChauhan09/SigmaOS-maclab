@@ -23,11 +23,11 @@ import struct
 import unittest
 import zlib
 
-from omarchy_m_test import png
-from omarchy_m_test.app import main
-from omarchy_m_test.external_display import LAYERS, MONITORS
-from omarchy_m_test.host import bundled_argv
-from omarchy_m_test.sections import APPLE
+from sigmaos_m_test import png
+from sigmaos_m_test.app import main
+from sigmaos_m_test.external_display import LAYERS, MONITORS
+from sigmaos_m_test.host import bundled_argv
+from sigmaos_m_test.sections import APPLE
 from tests.desktop import HOME, command
 from tests.live_mac import CATALOGUE_PATH, LiveMac, MacState, live_recording
 from tests.schema_validator import errors
@@ -35,21 +35,21 @@ from tests.schema_validator import errors
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCHEMA_PATH = os.path.join(os.path.dirname(os.path.dirname(HERE)), "schema", "report-v1.schema.json")
 GRID_PATH = os.path.join(HERE, "corpus", "m2-max-image2", "onscreen-grid.png")
-REPORT_FILE = "omarchy-m-test-report.json"
+REPORT_FILE = "sigmaos-m-test-report.json"
 RECORD_FILE = "recording.json"
 ENTER = ""
 ARGS = ["--dry-run", "--catalogue", CATALOGUE_PATH]
 VIDEO = tuple(section for section in APPLE if section.id == "video")
 
-TEMP = "/tmp/omarchy-m-test-video.Q7c2Xf9a"
-MAKE_TEMP = ["mktemp", "-d", "/tmp/omarchy-m-test-video.XXXXXXXX"]
+TEMP = "/tmp/sigmaos-m-test-video.Q7c2Xf9a"
+MAKE_TEMP = ["mktemp", "-d", "/tmp/sigmaos-m-test-video.XXXXXXXX"]
 REMOVE_TEMP = ["rm", "-rf", "--", TEMP]
 SYSTEM_CONF = "/etc/mpv/mpv.conf"
 USER_CONF = f"{HOME}/.config/mpv/mpv.conf"
 CHECKS = ("video.h264-on-screen", "video.hevc-on-screen")
 CODECS = ("h264", "hevc")
 
-SHIPPED_CONF = "# omarchy-mac: Apple Silicon video decode\nhwdec=vaapi-copy\nhwdec-codecs=h264,hevc,vp9\nvo=gpu\ngpu-api=opengl\n"
+SHIPPED_CONF = "# sigmaos-mac: Apple Silicon video decode\nhwdec=vaapi-copy\nhwdec-codecs=h264,hevc,vp9\nvo=gpu\ngpu-api=opengl\n"
 ZERO_COPY_CONF = "hwdec=vaapi\nvo=gpu-next\n"
 
 # `hyprctl -j monitors all`, the part the lock check reads: the reasons as Hyprland 0.57 names them.
@@ -62,7 +62,7 @@ UNLOCKED = monitors(["WINDOWED", "CANDIDATE"])
 LOCKED = monitors(["LOCK", "WINDOWED", "CANDIDATE"])
 
 
-# `hyprctl -j layers`: what an Omarchy desktop keeps there (Hyprland 0.57, a 3024x1964 screen at scale 2) and what's on top.
+# `hyprctl -j layers`: what an SigmaOS desktop keeps there (Hyprland 0.57, a 3024x1964 screen at scale 2) and what's on top.
 def layers(*overlays: dict, output: str = "eDP-1") -> str:
     return json.dumps({output: {"levels": {
         "0": [{"namespace": "omarchy-background", "x": 0, "y": 0, "w": 1512, "h": 982}],
@@ -73,8 +73,8 @@ def layers(*overlays: dict, output: str = "eDP-1") -> str:
 
 
 NO_OVERLAY = layers()
-SCREENSAVER = layers({"namespace": "org.omarchy.screensaver", "x": 0, "y": 0, "w": 1512, "h": 982})
-# Omarchy's OSD: transparent and full-screen (shell/plugins/osd/Osd.qml, Ui/OverlayWindow.qml), with its card low down.
+SCREENSAVER = layers({"namespace": "org.sigmaos.screensaver", "x": 0, "y": 0, "w": 1512, "h": 982})
+# SigmaOS's OSD: transparent and full-screen (shell/plugins/osd/Osd.qml, Ui/OverlayWindow.qml), with its card low down.
 TRANSPARENT = layers({"namespace": "omarchy-osd", "x": 0, "y": 0, "w": 1512, "h": 982})
 OTHER_SCREENSAVER = layers({"namespace": "swaylock-plugin-saver", "x": 0, "y": 0, "w": 1512, "h": 982})
 
@@ -154,7 +154,7 @@ def mpv_log(hwdec: str | None, vo: str, context: str, codec: str = "h264", end: 
         f"[   0.141][v][vo/{vo}] Initializing GPU context '{context}'",
         f"[   0.152][i][cplayer] VO: [{vo}] 1920x1080 {frame}",
         f"[   1.662][v][testcard] Starting subprocess: [timeout, 10, grim, -s, 0.5, -o, eDP-1, {TEMP}/{codec}.png]",
-        f"[   1.702][i][testcard] omarchy-m-test: {end}",
+        f"[   1.702][i][testcard] sigmaos-m-test: {end}",
         "[   1.704][i][cplayer] Exiting... (Quit)",
     ]
     return "\n".join(lines) + "\n"
@@ -342,16 +342,16 @@ class NotRunTest(unittest.TestCase):
 
     def test_a_screenshot_grim_couldnt_take_is_skipped(self):
         log = mpv_log("vaapi-copy", "gpu", "wayland").replace(
-            "[i][testcard] omarchy-m-test: screenshot taken", "[e][testcard] omarchy-m-test: grim failed (exit 1): compositor doesn't support wlr-screencopy")
+            "[i][testcard] sigmaos-m-test: screenshot taken", "[e][testcard] sigmaos-m-test: grim failed (exit 1): compositor doesn't support wlr-screencopy")
         self.assert_skipped(run(at_desktop(desktop(shot=None, log=log, returncode=6))),
-                            "grim couldn't take a screenshot (testcard: omarchy-m-test: grim failed (exit 1): compositor doesn't support wlr-screencopy)")
+                            "grim couldn't take a screenshot (testcard: sigmaos-m-test: grim failed (exit 1): compositor doesn't support wlr-screencopy)")
 
     def test_a_test_card_mpv_never_shows_fails(self):
-        log = "[   0.1][e][vo/gpu-next] Failed initializing any suitable GPU context!\n[  20.0][e][testcard] omarchy-m-test: the test card never started playing\n"
+        log = "[   0.1][e][vo/gpu-next] Failed initializing any suitable GPU context!\n[  20.0][e][testcard] sigmaos-m-test: the test card never started playing\n"
         checks = run(at_desktop(desktop(shot=None, log=log, returncode=7)))
 
         self.assertEqual(checks["video.h264-on-screen"]["status"], "fail")
-        self.assertIn("mpv never showed the test card (testcard: omarchy-m-test: the test card never started playing)",
+        self.assertIn("mpv never showed the test card (testcard: sigmaos-m-test: the test card never started playing)",
                       checks["video.h264-on-screen"]["evidence"])
 
     def test_missing_players_without_sudo_skip_the_checks(self):
@@ -390,7 +390,7 @@ class LockedScreenTest(unittest.TestCase):
         self.assertIn("red bar: expected #ff0000, saw #006f00 (wrong)", checks[CHECKS[0]]["evidence"])
 
     def test_only_wrong_colours_get_a_second_look(self):
-        never_shown = {"shot": None, "log": "[  20.0][e][testcard] omarchy-m-test: the test card never started playing\n", "returncode": 7}
+        never_shown = {"shot": None, "log": "[  20.0][e][testcard] sigmaos-m-test: the test card never started playing\n", "returncode": 7}
         mpv_stopped = {"shot": None, "log": "[   1.0][e][vo/gpu] no frame\n", "returncode": 1}
         software = {"shot": CORRECT, "log": mpv_log(None, "gpu", "wayland")}
         for name, outcome in (("never shown", never_shown), ("mpv stopped", mpv_stopped), ("software decode", software)):
@@ -519,7 +519,7 @@ class FullScreenOverlayTest(unittest.TestCase):
 
         recording = json.loads(host.written[RECORD_FILE])
         kept = json.loads(next(entry["stdout"] for entry in recording["commands"] if entry["argv"] == LAYERS))["eDP-1"]["levels"]["3"]
-        self.assertEqual(kept, [{"w": 399, "h": 982}, {"w": 1512, "h": 982, "namespace": "org.omarchy.screensaver"}])
+        self.assertEqual(kept, [{"w": 399, "h": 982}, {"w": 1512, "h": 982, "namespace": "org.sigmaos.screensaver"}])
 
     def test_a_recording_keeps_only_hyprlands_own_reasons(self):
         host = at_desktop(desktop(screen=(monitors(["LOCK", "WINDOWED", "SYNTHMODEL"]),)))

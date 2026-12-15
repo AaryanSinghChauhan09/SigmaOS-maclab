@@ -20,14 +20,14 @@ const (
 func license() *Object { return obj("id", LicenseID, "url", LicenseURL) }
 
 var ReportColumns = strings.Fields(`
-	id url uploaded_at model board soc chip kernel stack omarchy_version distro boot_loader encryption candidate_set
+	id url uploaded_at model board soc chip kernel stack sigmaos_version distro boot_loader encryption candidate_set
 	tool_version schema_version catalogue_version checks pass fail skip
-	build build_words build_commit build_stamp linux_aurora omarchy_mac_boot build_candidate_set build_candidate_set_source
+	build build_words build_commit build_stamp linux_aurora sigmaos_mac_boot build_candidate_set build_candidate_set_source
 	image_profile image_built expected_gaps`)
 
 var CheckColumns = strings.Fields(`
-	report_id uploaded_at model board soc chip kernel stack omarchy_version
-	check_id kind status outcome feature layer expected_asahi expected_aurora expected_omarchy
+	report_id uploaded_at model board soc chip kernel stack sigmaos_version
+	check_id kind status outcome feature layer expected_asahi expected_aurora expected_sigmaos
 	score score_unit score_tool score_suite answered_by_default build`)
 
 func iso8601(at time.Time) string { return at.UTC().Format("2006-01-02T15:04:05Z") }
@@ -78,7 +78,7 @@ func (b *Build) JSON() *Object {
 			image.put(fact.Key, fact.Value)
 		}
 	}
-	return obj("id", b.ID, "label", b.Label(), "words", b.Words(), "commit", b.Commit, "stamp", b.Stamp, "linux_aurora", b.Kernel, "omarchy_mac_boot", b.Boot,
+	return obj("id", b.ID, "label", b.Label(), "words", b.Words(), "commit", b.Commit, "stamp", b.Stamp, "linux_aurora", b.Kernel, "sigmaos_mac_boot", b.Boot,
 		"candidate_set", b.Set(), "candidate_set_source", b.SetSource(), "image", image, "tool_version", b.ToolVersion).compact()
 }
 

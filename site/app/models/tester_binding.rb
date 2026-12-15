@@ -1,5 +1,5 @@
 # A machine key bound to the GitHub account that signed in on that machine
-# (omarchy-m-test --sign-in, the GitHub device flow). machine_id is the
+# (sigmaos-m-test --sign-in, the GitHub device flow). machine_id is the
 # report grouping key (MachineSignature#machine_id), never shown or exported.
 # Signing in again on the same machine rebinds it.
 class TesterBinding < ApplicationRecord

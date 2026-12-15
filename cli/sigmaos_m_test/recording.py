@@ -45,7 +45,7 @@ What record mode keeps of the native-mode check's sources is an allowlisted
 projection (external_display.py): hyprctl monitors keeps output names, modes,
 transform, scale, the disabled/DPMS/mirror flags, Hyprland's enumerated
 solitaryBlockedBy reasons and ids, never make, model, description or serial;
-hyprctl layers keeps only each surface's size and whether it's Omarchy's
+hyprctl layers keeps only each surface's size and whether it's SigmaOS's
 screensaver, for the video check; drm_info and debugfs DRM state keep numeric connector
 and CRTC ids only; apple-dcp kernel findings become fixed categories with
 validated numbers, in the native-mode check's kernel log and wherever else a
@@ -54,7 +54,7 @@ A binary file the recorder could not scrub is kept only as its size and
 replays as that many zero bytes. An environment variable the recording
 doesn't list is unset; "env" is only saved when a run read one that was set.
 
-Record mode (`omarchy-m-test --record FILE`) wraps the real host in a
+Record mode (`sigmaos-m-test --record FILE`) wraps the real host in a
 RecordingHost: every command, file and directory the CLI asks for is kept,
 plus the RECORDED_SOURCES that later checks need (kernel log, device tree,
 first-boot, Wi-Fi and lid journals, PCI devices). Before the
@@ -108,7 +108,7 @@ RECORDED_CLOCK = 1790553600
 RECORDED_SOURCES: tuple[list[str], ...] = (
     ["journalctl", "--dmesg", "--boot=0", "--no-pager"],
     ["dtc", "-I", "fs", "-O", "dts", "/proc/device-tree"],
-    ["journalctl", "--unit=omarchy-provision-hardware.service", "--output=short-iso", "--no-pager"],
+    ["journalctl", "--unit=sigmaos-provision-hardware.service", "--output=short-iso", "--no-pager"],
     ["journalctl", "--boot=0", "--unit=NetworkManager.service", "--unit=iwd.service", "--output=short-precise", "--no-pager"],
     ["journalctl", "--boot=0", "--unit=systemd-logind.service", "--no-pager"],
     ["uname", "-a"],
@@ -118,7 +118,7 @@ RECORDED_SOURCES: tuple[list[str], ...] = (
 
 # Binary files whose content may be kept: only ones a check produced itself,
 # such as the video check's screenshots of its test card (video.py).
-RECORDABLE_BINARY_PREFIXES: tuple[str, ...] = ("/tmp/omarchy-m-test-video.",)
+RECORDABLE_BINARY_PREFIXES: tuple[str, ...] = ("/tmp/sigmaos-m-test-video.",)
 
 
 class RecordingMiss(Exception):
@@ -551,8 +551,8 @@ class RecordingHost:
                     or any(_is_sequence(names) for names in [*saved_dirs.values(), *saved_regular.values()]))
         recording = {
             "recording_version": SEQUENCE_VERSION if sequence else RECORDING_VERSION,
-            "description": "Recorded by omarchy-m-test --record",
-            "source": "omarchy-m-test --record",
+            "description": "Recorded by sigmaos-m-test --record",
+            "source": "sigmaos-m-test --record",
             "commands": [
                 {
                     "argv": [scrubber.scrub(arg) for arg in entry["argv"]],

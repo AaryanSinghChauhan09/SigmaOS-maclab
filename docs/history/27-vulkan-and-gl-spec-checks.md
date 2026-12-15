@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-Parent spec: maralcbr/omarchy-m-testing#63
+Parent spec: maralcbr/sigmaos-m-testing#63
 
 - [x] `graphics.vulkan-spec`: conformance version and missing mandatory features (1.1–1.4 tables, spec sections cited in the code) from `vulkaninfo --json`
 - [x] `graphics.gl-spec`: GL 4.6 core/compat and GLES 3.2 limits vs spec minimums through EGL surfaceless; other versions reported as not checked; path recorded as native, Zink or llvmpipe

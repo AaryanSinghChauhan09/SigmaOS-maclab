@@ -7,11 +7,11 @@ import json
 import math
 import unittest
 
-from omarchy_m_test import bundled, catalogue, hwread, sensors, sleep
-from omarchy_m_test.host import HARDWARE_SNAPSHOT
-from omarchy_m_test.machine import Machine
-from omarchy_m_test.recording import RecordedHost
-from omarchy_m_test.session import Changes, Context
+from sigmaos_m_test import bundled, catalogue, hwread, sensors, sleep
+from sigmaos_m_test.host import HARDWARE_SNAPSHOT
+from sigmaos_m_test.machine import Machine
+from sigmaos_m_test.recording import RecordedHost
+from sigmaos_m_test.session import Changes, Context
 from tests.schema_validator import errors
 from tests.test_core_checks import M2_MAX, answer, results, run
 from tests.test_seam_a import SCHEMA

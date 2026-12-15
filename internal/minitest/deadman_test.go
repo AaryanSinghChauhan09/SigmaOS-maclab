@@ -14,8 +14,8 @@ import (
 )
 
 const (
-	deadManLabel = "org.omarchy-mac.lab.dead-man"
-	drillLabel   = "org.omarchy-mac.lab.restore-drill"
+	deadManLabel = "org.sigmaos-mac.lab.dead-man"
+	drillLabel   = "org.sigmaos-mac.lab.restore-drill"
 	checksFolder = "var/lab/secrets/checks"
 )
 

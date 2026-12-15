@@ -1,4 +1,4 @@
-# Adds the omacom GitHub org members (bar omarchybot) to the tester allowlist.
+# Adds the omacom GitHub org members (bar sigmaosbot) to the tester allowlist.
 # Handles already on it are skipped; each GitHub account is pinned at its next
 # sign-in, as with every handle.
 class AddOmacomTeamToTesters < ActiveRecord::Migration[8.1]

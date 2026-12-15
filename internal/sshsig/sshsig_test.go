@@ -12,7 +12,7 @@ import (
 	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/sshsig/sshsigtest"
 )
 
-const namespace = "omarchy-m-test-release"
+const namespace = "sigmaos-m-test-release"
 
 // sshKeygenKey makes a key with ssh-keygen itself and returns its private
 // key file and its public half as "type base64".
@@ -82,13 +82,13 @@ func TestTheTestSignerMakesWhatSSHKeygenAccepts(t *testing.T) {
 	dir := t.TempDir()
 	body := []byte("a release file\n")
 	signers, sig := filepath.Join(dir, "allowed_signers"), filepath.Join(dir, "file.sig")
-	if err := os.WriteFile(signers, []byte(`release@omarchy-m-testing.org namespaces="`+namespace+`" `+k.Public+"\n"), 0o644); err != nil {
+	if err := os.WriteFile(signers, []byte(`release@sigmaos-m-testing.org namespaces="`+namespace+`" `+k.Public+"\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(sig, k.Sign(namespace, body), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	cmd := exec.Command("ssh-keygen", "-Y", "verify", "-f", signers, "-I", "release@omarchy-m-testing.org", "-n", namespace, "-s", sig)
+	cmd := exec.Command("ssh-keygen", "-Y", "verify", "-f", signers, "-I", "release@sigmaos-m-testing.org", "-n", namespace, "-s", sig)
 	cmd.Stdin = bytes.NewReader(body)
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("ssh-keygen refuses the test signer's signature: %v: %s", err, out)

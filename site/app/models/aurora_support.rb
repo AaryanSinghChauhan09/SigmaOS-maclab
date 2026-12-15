@@ -6,7 +6,7 @@
 # (MatrixCell), partial when they disagree. It sits next to the catalogue's
 # expected Aurora and Asahi states, and its sources are the runs behind it
 # and the Aurora versions they ran. Kernel features only: the Asahi and
-# Aurora layers, not Omarchy's integration.
+# Aurora layers, not SigmaOS's integration.
 class AuroraSupport
   LAYERS = %w[asahi aurora].freeze
   PACKAGE = "linux-aurora".freeze

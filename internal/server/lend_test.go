@@ -134,7 +134,7 @@ func TestLendAMacOpensWithTheTestMachineRuleTheTableThenTheTerms(t *testing.T) {
 			}
 			return i
 		}
-		rule := at("Lend only a Test machine: a Mac with nothing on it, in Omarchy or in macOS, that you cannot afford to lose or to have read.")
+		rule := at("Lend only a Test machine: a Mac with nothing on it, in SigmaOS or in macOS, that you cannot afford to lose or to have read.")
 		table := at(`<tr><td><b>Qualification</b>`)
 		full, never := at(`<tr><td><b>Full</b>`), at(`<tr><td><b>Never</b>`)
 		terms := at(html.EscapeString(web.TermsLine))

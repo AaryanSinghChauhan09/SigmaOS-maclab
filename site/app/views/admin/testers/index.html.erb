@@ -2,7 +2,7 @@
 <h1>Testers</h1>
 <p class="subtitle"><a href="<%= admin_root_path %>">Reports</a> · signed in as @<%= admin_login || "admin" %> <%= button_to "Sign out", admin_session_path, method: :delete, class: "button button-small", form: { class: "inline" } %></p>
 <%= card "allowlist (#{@testers.size})" do %>
-  <p class="dim">Runs from machines signed in (<code>omarchy-m-test --sign-in</code>) as one of these GitHub handles get the tester badge, colour the matrix on their own and count toward candidate sets.</p>
+  <p class="dim">Runs from machines signed in (<code>sigmaos-m-test --sign-in</code>) as one of these GitHub handles get the tester badge, colour the matrix on their own and count toward candidate sets.</p>
   <table class="list">
     <thead><tr><th>GitHub handle</th><th>Machines</th><th>Added</th><th></th></tr></thead>
     <tbody>

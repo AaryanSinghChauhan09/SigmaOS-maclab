@@ -27,7 +27,7 @@ import (
 // AutologinDropIn is the SDDM drop-in a Lab boot gets.
 type AutologinDropIn struct {
 	Path    string // under /run, so it never outlives the boot
-	Link    string // where SDDM reads it: a link to Path, named to sort after Omarchy's own
+	Link    string // where SDDM reads it: a link to Path, named to sort after SigmaOS's own
 	Content string
 }
 
@@ -38,7 +38,7 @@ const (
 
 // labBootAutologin is the drop-in a boot needs, if any: only a Lab boot of a
 // Volunteer's unencrypted Mac with a GUI user. A Lab-owned Mac keeps its
-// permanent autologin, and an encrypted Mac keeps the one Omarchy's installer
+// permanent autologin, and an encrypted Mac keeps the one SigmaOS's installer
 // set (the disk password prompt is its auth boundary).
 func labBootAutologin(cmdline, kind, guiUser string, encrypted bool) (AutologinDropIn, bool) {
 	if !IsLabBoot(cmdline) || kind != api.KindVolunteer || guiUser == "" || encrypted {
@@ -49,10 +49,10 @@ func labBootAutologin(cmdline, kind, guiUser string, encrypted bool) (AutologinD
 		guiUser, desktopSession())}, true
 }
 
-// lockCommand is Omarchy's own lock: Quickshell's omarchy-system-lock on
-// current Omarchy, hyprlock on older ones.
+// lockCommand is SigmaOS's own lock: Quickshell's sigmaos-system-lock on
+// current SigmaOS, hyprlock on older ones.
 func lockCommand(has func(name string) bool) ([]string, bool) {
-	for _, name := range []string{"omarchy-system-lock", "hyprlock"} {
+	for _, name := range []string{"sigmaos-system-lock", "hyprlock"} {
 		if has(name) {
 			return []string{name}, true
 		}
@@ -70,7 +70,7 @@ const (
 // labBootSessionUnit writes the autologin drop-in, before SDDM starts.
 func labBootSessionUnit() string {
 	return `[Unit]
-Description=Omarchy Mac Lab: log the GUI user in on a Lab boot of a Volunteer's Mac
+Description=SigmaOS Mac Lab: log the GUI user in on a Lab boot of a Volunteer's Mac
 DefaultDependencies=no
 After=local-fs.target
 Before=sddm.service display-manager.service
@@ -88,7 +88,7 @@ WantedBy=sysinit.target
 // labBootLockUnit locks the session the drop-in logged in.
 func labBootLockUnit() string {
 	return `[Unit]
-Description=Omarchy Mac Lab: lock the GUI user's session on a Lab boot of a Volunteer's Mac
+Description=SigmaOS Mac Lab: lock the GUI user's session on a Lab boot of a Volunteer's Mac
 After=display-manager.service
 
 [Service]
@@ -135,7 +135,7 @@ func WriteLabBootAutologin(cfg *Config, say func(string, ...any)) error {
 	}
 	d, ok := labBootAutologin(cmdline, cfg.Enrollment.Kind, cfg.GUIUser, rootEncrypted())
 	if !ok {
-		say("Lab boot with no autologin drop-in (no GUI user, or an encrypted Mac keeping Omarchy's own)")
+		say("Lab boot with no autologin drop-in (no GUI user, or an encrypted Mac keeping SigmaOS's own)")
 		return nil
 	}
 	if err := os.MkdirAll(filepath.Dir(d.Path), 0o755); err != nil {
@@ -193,12 +193,12 @@ func LockLabBootSession(cfg *Config, say func(string, ...any)) error {
 }
 
 // lockSession runs the lock as user and returns once it is up
-// (omarchy-system-lock) or when the Volunteer unlocks (hyprlock), or with an
+// (sigmaos-system-lock) or when the Volunteer unlocks (hyprlock), or with an
 // error if the lock did not come up.
 func lockSession(user string, say func(string, ...any)) error {
 	argv, ok := lockCommand(func(n string) bool { _, err := exec.LookPath(n); return err == nil })
 	if !ok {
-		return fmt.Errorf("neither omarchy-system-lock nor hyprlock is installed")
+		return fmt.Errorf("neither sigmaos-system-lock nor hyprlock is installed")
 	}
 	u, genv, err := guiEnv(user, 2*time.Minute)
 	if err != nil {
@@ -207,16 +207,16 @@ func lockSession(user string, say func(string, ...any)) error {
 	asUser := func(args ...string) *exec.Cmd {
 		return exec.Command("runuser", append([]string{"-u", u.Username, "--", "env"}, append(genv, args...)...)...)
 	}
-	if argv[0] == "omarchy-system-lock" {
-		// It asks Omarchy's shell to lock and returns at once, so the shell,
-		// not the process, says whether the lock is up. omarchy-shell refuses
-		// to run without the session's OMARCHY_PATH, which genv lacks.
+	if argv[0] == "sigmaos-system-lock" {
+		// It asks SigmaOS's shell to lock and returns at once, so the shell,
+		// not the process, says whether the lock is up. sigmaos-shell refuses
+		// to run without the session's SIGMAOS_PATH, which genv lacks.
 		inSession := func(args ...string) *exec.Cmd {
 			out, _ := asUser("systemctl", "--user", "show-environment").Output()
-			return asUser(append([]string{"OMARCHY_PATH=" + omarchyPath(out)}, args...)...)
+			return asUser(append([]string{"SIGMAOS_PATH=" + sigmaosPath(out)}, args...)...)
 		}
 		err := confirmShellLock(func() { inSession(argv...).Run() }, func() (shellLock, error) {
-			out, err := inSession("omarchy-shell", "lock", "status").Output()
+			out, err := inSession("sigmaos-shell", "lock", "status").Output()
 			if err != nil {
 				return shellLock{}, err
 			}
@@ -245,11 +245,11 @@ func lockSession(user string, say func(string, ...any)) error {
 	return nil
 }
 
-// shellLockWait bounds how long Omarchy's shell gets to come up and confirm
+// shellLockWait bounds how long SigmaOS's shell gets to come up and confirm
 // the lock once the session exists.
 const shellLockWait = 30 * time.Second
 
-// shellLock is what `omarchy-shell lock status` reports.
+// shellLock is what `sigmaos-shell lock status` reports.
 type shellLock struct {
 	Locked    bool   `json:"locked"`    // also true once a lock is only requested
 	Requested bool   `json:"requested"` // the shell has started locking
@@ -257,22 +257,22 @@ type shellLock struct {
 	LastEvent string `json:"lastEvent"`
 }
 
-// omarchyPath is OMARCHY_PATH from the user manager's environment (`systemctl
+// sigmaosPath is SIGMAOS_PATH from the user manager's environment (`systemctl
 // --user show-environment`, where uwsm puts the session's), else where
-// Omarchy installs itself.
-func omarchyPath(showEnv []byte) string {
+// SigmaOS installs itself.
+func sigmaosPath(showEnv []byte) string {
 	for _, l := range strings.Split(string(showEnv), "\n") {
-		if v, ok := strings.CutPrefix(l, "OMARCHY_PATH="); ok && v != "" {
+		if v, ok := strings.CutPrefix(l, "SIGMAOS_PATH="); ok && v != "" {
 			return v
 		}
 	}
-	return "/usr/share/omarchy"
+	return "/usr/share/sigmaos"
 }
 
 func parseShellLock(b []byte) (shellLock, error) {
 	var s shellLock
 	if err := json.Unmarshal(b, &s); err != nil {
-		return s, fmt.Errorf("omarchy-shell lock status: %w", err)
+		return s, fmt.Errorf("sigmaos-shell lock status: %w", err)
 	}
 	return s, nil
 }
@@ -298,7 +298,7 @@ func confirmShellLock(request func(), status func() (shellLock, error), wait, ev
 			}
 		}
 		if time.Now().After(deadline) {
-			return fmt.Errorf("Omarchy's shell did not confirm the lock within %s (%s)", wait, last)
+			return fmt.Errorf("SigmaOS's shell did not confirm the lock within %s (%s)", wait, last)
 		}
 		time.Sleep(every)
 	}

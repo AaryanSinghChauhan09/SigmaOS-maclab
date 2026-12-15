@@ -23,12 +23,12 @@ import (
 
 const (
 	bundleName = "lab-server-darwin-arm64.tar.gz"
-	labdLabel  = "org.omarchy-mac.lab.labd"
+	labdLabel  = "org.sigmaos-mac.lab.labd"
 	oobdLabel  = "com.maclab.oobd"
 
-	cloudflaredLabel = "org.omarchy-mac.lab.cloudflared"
-	signer           = "release@omarchy-m-testing.org"
-	namespace        = "omarchy-m-test-release"
+	cloudflaredLabel = "org.sigmaos-mac.lab.cloudflared"
+	signer           = "release@sigmaos-m-testing.org"
+	namespace        = "sigmaos-m-test-release"
 )
 
 func repo(t *testing.T) string {
@@ -112,7 +112,7 @@ const launchctlStub = `#!/bin/bash
 echo "launchctl $*" >> "$STUB_LOG"
 label="$(basename "${!#}" .plist)"
 state="$STUB_STATE/loaded"
-[[ $label == org.omarchy-mac.lab.labd ]] || state="$STUB_STATE/loaded.$label"
+[[ $label == org.sigmaos-mac.lab.labd ]] || state="$STUB_STATE/loaded.$label"
 case "$1" in
   print)
     [[ -f $state ]] || exit 113

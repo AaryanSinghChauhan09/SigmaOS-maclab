@@ -294,7 +294,7 @@ free_id() {
 make_group() {
   dscl . -create "/Groups/$ACCOUNT"
   dscl . -create "/Groups/$ACCOUNT" PrimaryGroupID "$1"
-  dscl . -create "/Groups/$ACCOUNT" RealName "Omarchy Mac Lab"
+  dscl . -create "/Groups/$ACCOUNT" RealName "SigmaOS Mac Lab"
   dscl . -create "/Groups/$ACCOUNT" Password '*'
 }
 
@@ -304,7 +304,7 @@ make_user() {
   dscl . -create "/Users/$ACCOUNT" PrimaryGroupID "$2"
   dscl . -create "/Users/$ACCOUNT" UserShell /usr/bin/false
   dscl . -create "/Users/$ACCOUNT" NFSHomeDirectory /var/lab
-  dscl . -create "/Users/$ACCOUNT" RealName "Omarchy Mac Lab"
+  dscl . -create "/Users/$ACCOUNT" RealName "SigmaOS Mac Lab"
   dscl . -create "/Users/$ACCOUNT" Password '*'
   dscl . -create "/Users/$ACCOUNT" IsHidden 1
 }
@@ -1276,7 +1276,7 @@ remote_login() {
   admin="${SUDO_USER:-$(id -un)}"
   home="$(dscl_value "/Users/$admin" NFSHomeDirectory)"
   keys="$SYSROOT${home:-/Users/$admin}/.ssh/authorized_keys"
-  printf '%s\n' "# Omarchy Mac Lab: after Unlock, SSH takes keys only. Written by scripts/mini/setup." "PasswordAuthentication no" "KbdInteractiveAuthentication no" > "$work/keys-only.conf"
+  printf '%s\n' "# SigmaOS Mac Lab: after Unlock, SSH takes keys only. Written by scripts/mini/setup." "PasswordAuthentication no" "KbdInteractiveAuthentication no" > "$work/keys-only.conf"
   if ! cmp -s "$work/keys-only.conf" "$SSHD_KEYS_ONLY" || [[ "$(looks "$SSHD_KEYS_ONLY")" != "$(shape - 644) $ROOT_OWNER:$ROOT_GROUP" ]]; then
     if ! grep -Eqs '^(ssh-|ecdsa-|sk-)' "$keys"; then
       say "SSH still takes a password: $admin has no key in $keys, and keys-only would lock $admin out. Put a key there (ssh-copy-id from the machine you come in from) and run the set-up again"

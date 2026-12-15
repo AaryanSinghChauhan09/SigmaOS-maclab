@@ -15,10 +15,10 @@ import copy
 import json
 import unittest
 
-from omarchy_m_test import camera, human, inputs, ports
-from omarchy_m_test.app import main
-from omarchy_m_test.host import LONG_RUNNING, WATCH_TIMEOUT_SECONDS, timeout_for
-from omarchy_m_test.recording import EOF, RECORDED_SOURCES, RecordedHost
+from sigmaos_m_test import camera, human, inputs, ports
+from sigmaos_m_test.app import main
+from sigmaos_m_test.host import LONG_RUNNING, WATCH_TIMEOUT_SECONDS, timeout_for
+from sigmaos_m_test.recording import EOF, RECORDED_SOURCES, RecordedHost
 from tests.desktop import command, recording
 from tests.live_mac import LiveMac, live_recording
 from tests.test_audio_display import SECTIONS, answer, neo, run
@@ -32,7 +32,7 @@ NO_CONTROLLER = ("typec 0 partner=no data=device power=sink\ntypec 1 partner=yes
 STICK_IN = NO_CONTROLLER + "usb root speed=480 class=09\nusb root speed=10000 class=09\nusb device speed=5000 class=08\n"
 IMAGE_PROMPT = camera.IMAGE_QUESTION + " [Y/n/s] "
 KEYS_PROMPT = inputs.FUNCTION_KEYS_QUESTION + " [Y/n/s] "
-# Omarchy's default config (as the recordings hold it): the three-finger swipe is off, so not asked; taps never are.
+# SigmaOS's default config (as the recordings hold it): the three-finger swipe is off, so not asked; taps never are.
 ASKED_GESTURES = (inputs.CLICK, inputs.TWO_FINGER_CLICK, inputs.SCROLL)
 GESTURE_PROMPTS = [inputs.GESTURE_QUESTIONS[name] + " [Y/n/s] " for name in ASKED_GESTURES]
 ALL_ON = "gesture 3 horizontal workspace\nfiles 2\n"

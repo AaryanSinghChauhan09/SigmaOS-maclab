@@ -20,12 +20,12 @@ type Catalogue struct {
 }
 
 // The layers a feature belongs to, in the order they are shown.
-var Layers = []string{"asahi", "aurora", "omarchy"}
+var Layers = []string{"asahi", "aurora", "sigmaos"}
 
 // AsahiSupported are the Asahi states that count as supported.
 var AsahiSupported = []string{"upstream", "linux-asahi", "yes"}
 
-var LayerWords = map[string]string{"asahi": "Asahi hardware", "aurora": "Aurora addition", "omarchy": "Omarchy integration"}
+var LayerWords = map[string]string{"asahi": "Asahi hardware", "aurora": "Aurora addition", "sigmaos": "SigmaOS integration"}
 
 func LoadCatalogue(data []byte) (*Catalogue, error) {
 	value, err := Parse(data)
@@ -113,7 +113,7 @@ func (c *Catalogue) FeatureName(id string) string {
 func (c *Catalogue) ChecksFor(featureID string) []string { return c.checksFor[featureID] }
 
 // TestedFeatures are the features some check tests: Asahi's layer first,
-// then Aurora's, then Omarchy's.
+// then Aurora's, then SigmaOS's.
 func (c *Catalogue) TestedFeatures() []*Object {
 	var tested []*Object
 	for _, feature := range c.features {

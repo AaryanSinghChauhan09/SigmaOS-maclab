@@ -38,25 +38,25 @@ the checks.
 
 A locked screen shows the lock surface over the card, so whatever the
 screenshot holds says nothing about video: logind's Active stays yes, and
-Omarchy's lock doesn't set its LockedHint, so Hyprland is asked, the way Omarchy
-asks (omarchy-hyprland-session-locked: LOCK among a monitor's
+SigmaOS's lock doesn't set its LockedHint, so Hyprland is asked, the way SigmaOS
+asks (sigmaos-hyprland-session-locked: LOCK among a monitor's
 solitaryBlockedBy). Locked before the card: nothing is played or installed, and
 both checks are skipped. Wrong colours are asked about again, as the screen can
 lock during the check. Where Hyprland can't say, an attended run carries on, and
 an unattended one, where nobody would see why it failed, is skipped.
 
-A full-screen overlay is the same: Omarchy's screensaver is a layer-shell
+A full-screen overlay is the same: SigmaOS's screensaver is a layer-shell
 overlay above a full-screen window, and on an M3 Air it put wrong colours in the
 screenshot of a screen that was not locked. So the built-in screen's overlay
 layer is read too (`hyprctl -j layers`, level 3). Before the card, any surface
 there covering most of the screen counts, whoever drew it; a narrower one
 (notifications) or a lower layer (the bar) doesn't. That is broad on purpose:
-Omarchy's OSD and its menus' dismiss surfaces are transparent and full-screen
+SigmaOS's OSD and its menus' dismiss surfaces are transparent and full-screen
 too, and a false skip only loses a test.
 
 The second look must not hide a true failure, so it is narrower. Only wrong
 colours get one, not software decode or mpv's own failures, and only a lock or
-Omarchy's screensaver (by its namespace) turns them into a skip, with the failure
+SigmaOS's screensaver (by its namespace) turns them into a skip, with the failure
 kept in the evidence. So another screensaver starting during the card is a
 visible FAIL, which is better than a real one hidden, and one that comes and goes
 within one card can still reach a result.
@@ -83,7 +83,7 @@ CODECS = (
 CHECK_IDS = tuple(check_id for _, _, check_id in CODECS)
 PACKAGES = ("mpv", "grim", "ffmpeg")
 SCRIPT = "video-card"
-TEMP_PREFIX = "/tmp/omarchy-m-test-video."
+TEMP_PREFIX = "/tmp/sigmaos-m-test-video."
 MAKE_TEMP = ["mktemp", "-d", TEMP_PREFIX + "XXXXXXXX"]
 SYSTEM_CONFIG = "/etc/mpv/mpv.conf"
 FALLBACK_HWDEC = "auto-safe"

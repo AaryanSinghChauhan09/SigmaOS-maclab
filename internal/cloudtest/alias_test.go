@@ -17,8 +17,8 @@ import (
 const (
 	aliasScript  = "alias.sh"
 	recordScript = "rehearsal-record.sh"
-	theAlias     = "maclab.omarchy.org"
-	rehearsal    = "alias-rehearsal.omarchy-m-testing.org"
+	theAlias     = "maclab.sigmaos.org"
+	rehearsal    = "alias-rehearsal.sigmaos-m-testing.org"
 )
 
 // edge.json says what the Alias is: the one name spec section 6 gives it,
@@ -35,7 +35,7 @@ func TestEdgeJSONSaysWhatTheAliasIs(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"`" + theAlias + "` is an Alias", "A Cloudflare for SaaS custom hostname on `omarchy-mac.org` with the tunnel as fallback origin", "creates the fallback origin and the custom hostname and fails if either drifts"} {
+	for _, want := range []string{"`" + theAlias + "` is an Alias", "A Cloudflare for SaaS custom hostname on `sigmaos-mac.org` with the tunnel as fallback origin", "creates the fallback origin and the custom hostname and fails if either drifts"} {
 		if !strings.Contains(string(spec), want) {
 			t.Errorf("the spec no longer says %q", want)
 		}
@@ -111,7 +111,7 @@ func TestAliasCheckNamesWhatDrifted(t *testing.T) {
 		"the certificate is not issued":  {func(f *fake) { f.hostname(theAlias)["ssl"].(map[string]any)["status"] = "pending_validation" }, "certificate=pending_validation"},
 		"validated another way":          {func(f *fake) { f.hostname(theAlias)["ssl"].(map[string]any)["method"] = "txt" }, "nothing but the CNAME"},
 		"the hostname is gone":           {func(f *fake) { f.hostnames = nil }, "there is none"},
-		"the fallback origin is another": {func(f *fake) { f.fallback["origin"] = "elsewhere.omarchy-mac.org" }, "drifted  the fallback origin: is elsewhere.omarchy-mac.org, want " + labHost},
+		"the fallback origin is another": {func(f *fake) { f.fallback["origin"] = "elsewhere.sigmaos-mac.org" }, "drifted  the fallback origin: is elsewhere.sigmaos-mac.org, want " + labHost},
 		"the fallback origin is unset":   {func(f *fake) { f.fallback = nil }, "drifted  the fallback origin: there is none"},
 		"the fallback origin is not up":  {func(f *fake) { f.fallback["status"] = "pending_deployment" }, "drifted  the fallback origin: is pending_deployment, want active"},
 	} {
@@ -155,7 +155,7 @@ func TestAliasIsNotTakenForANameThatHoldsIts(t *testing.T) {
 // is the lab's own; with --check it wants the hostname gone.
 func TestAliasRemoveDeletesTheHostnameAndKeepsTheFallbackOrigin(t *testing.T) {
 	f := asSpec(t)
-	for _, name := range []string{rehearsal, "alias-rehearsal-third.omarchy-m-testing.org"} {
+	for _, name := range []string{rehearsal, "alias-rehearsal-third.sigmaos-m-testing.org"} {
 		if out, code := f.run(aliasScript, "--apply", "--name", name); code != 0 {
 			t.Fatalf("exit %d\n%s", code, out)
 		}
@@ -189,7 +189,7 @@ func TestAliasRemoveDeletesTheHostnameAndKeepsTheFallbackOrigin(t *testing.T) {
 // under the old site's domain.
 func TestAliasTakesTheAliasAndTheRehearsalsNamesOnly(t *testing.T) {
 	f := asSpec(t)
-	for _, name := range []string{labHost, "www.omarchy-mac.org", "omarchy.org", "example.org", "maclab.omarchy.org.example.org", "omarchy-m-testing.org", "www.omarchy-m-testing.org", "a b.omarchy-m-testing.org", "x.omarchy-m-testing.org/../y", "X.omarchy-m-testing.org;id", ""} {
+	for _, name := range []string{labHost, "www.sigmaos-mac.org", "sigmaos.org", "example.org", "maclab.sigmaos.org.example.org", "sigmaos-m-testing.org", "www.sigmaos-m-testing.org", "a b.sigmaos-m-testing.org", "x.sigmaos-m-testing.org/../y", "X.sigmaos-m-testing.org;id", ""} {
 		out, code := f.run(aliasScript, "--apply", "--name", name)
 		if code == 0 || len(f.sent()) != 0 {
 			t.Errorf("--name %q was taken: exit %d\n%s", name, code, out)
@@ -283,7 +283,7 @@ type porkbun struct {
 const (
 	porkbunKey    = "pk1_made-up-for-the-test"
 	porkbunSecret = "sk1_made-up-for-the-test"
-	oldDomain     = "omarchy-m-testing.org"
+	oldDomain     = "sigmaos-m-testing.org"
 )
 
 func newPorkbun(t *testing.T) *porkbun {
@@ -429,7 +429,7 @@ func TestTheRehearsalsRecordNeverTouchesAnotherRecord(t *testing.T) {
 	}
 	p.records = nil
 	p.sent()
-	for _, name := range []string{oldDomain, "www." + oldDomain, "a.b." + oldDomain, "x.omarchy-mac.org", theAlias, labHost, "x." + oldDomain + ".example.org", "X;id." + oldDomain, ""} {
+	for _, name := range []string{oldDomain, "www." + oldDomain, "a.b." + oldDomain, "x.sigmaos-mac.org", theAlias, labHost, "x." + oldDomain + ".example.org", "X;id." + oldDomain, ""} {
 		out, code := p.run("--apply", "--name", name)
 		if code == 0 || len(p.sent()) != 0 || len(p.records) != 0 {
 			t.Errorf("--name %q was taken: exit %d\n%s", name, code, out)
@@ -492,10 +492,10 @@ func TestPorkbunsKeysComeFromAFileOnlyItsOwnerReads(t *testing.T) {
 	os.WriteFile(half, []byte(porkbunKey+"\n"), 0o600)
 	refused("a file with one key", nil, "--porkbun-keys", half)
 
-	// The keys file by default: ~/.config/omarchy-mac-lab/porkbun.keys.
+	// The keys file by default: ~/.config/sigmaos-mac-lab/porkbun.keys.
 	home := t.TempDir()
-	os.MkdirAll(filepath.Join(home, ".config", "omarchy-mac-lab"), 0o700)
-	if err := os.Rename(porkbunKeys(t, 0o600), filepath.Join(home, ".config", "omarchy-mac-lab", "porkbun.keys")); err != nil {
+	os.MkdirAll(filepath.Join(home, ".config", "sigmaos-mac-lab"), 0o700)
+	if err := os.Rename(porkbunKeys(t, 0o600), filepath.Join(home, ".config", "sigmaos-mac-lab", "porkbun.keys")); err != nil {
 		t.Fatal(err)
 	}
 	if out, code := script(t, nil, []string{api, "HOME=" + home}, recordScript, "--check", "--name", rehearsal); code != 1 || len(p.sent()) != 1 || strings.Contains(out, "Invalid API key") {

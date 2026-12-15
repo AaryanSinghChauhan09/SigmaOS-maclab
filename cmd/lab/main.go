@@ -1,4 +1,4 @@
-// Command lab is the CLI for Omarchy Mac Lab: enroll Macs, run kernels and
+// Command lab is the CLI for SigmaOS Mac Lab: enroll Macs, run kernels and
 // tests on them, and see what state they are in. `lab mcp` serves the same
 // operations to AI agents over MCP.
 package main
@@ -30,11 +30,11 @@ import (
 	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/labhttp"
 )
 
-const usage = `lab: run kernels and tests on the Macs of Omarchy Mac Lab
+const usage = `lab: run kernels and tests on the Macs of SigmaOS Mac Lab
 
   lab boot-test --catalog-descriptor PIN --profile ID --request FILE --review-descriptor PIN --out DIR [--compile | --execute --authorization FILE]
   lab login <url> [--ca-file <pem>] [--allow-plain-http]
-                                      log in to Omarchy Mac Lab: asks for a Lab token, which you make on your own
+                                      log in to SigmaOS Mac Lab: asks for a Lab token, which you make on your own
                                       page of the lab and never give as an argument
   lab builder add <name> [--kinds kernel[,package]] [-o FILE] | remove <name> [--generation G] | list
                                       builder hosts with their own token (it may only build)
@@ -63,7 +63,7 @@ const usage = `lab: run kernels and tests on the Macs of Omarchy Mac Lab
   lab set list | lab set show <name>  the Package sets, and one set's packages with each file's sha256
   lab compare <mac> --before <set|current> --after <set> [--macos] [--tier default|extended] [--hands] [--no-wait]
                                       a Compare (Maintainers): A (the known-good system or a set) and B (a set, as a
-                                      Candidate boot) run the same benchmarks and omarchy-m-test; per benchmark
+                                      Candidate boot) run the same benchmarks and sigmaos-m-test; per benchmark
                                       better, worse or no change against the Mac's noise. Private until published
   lab compare done|publish|show <job> a person is done at the Mac; publish the report; print it
   lab exec <device> <command...>      run a command on a Mac as root, through lab-agent. It needs your own Lease on
@@ -82,7 +82,7 @@ const usage = `lab: run kernels and tests on the Macs of Omarchy Mac Lab
                                       set a finished job aside in every lab gate report, e.g. a failure the lab
                                       caused; the gate lists who set it aside, why and when. --clear counts it again
   lab retry <job> [--no-wait]         run a finished job again: same Mac, kernel (or source commit), tests and cmdline
-  lab publish <job>                   publish a Known-good run's omarchy-m-test report on the lab: a Maintainer any
+  lab publish <job>                   publish a Known-good run's sigmaos-m-test report on the lab: a Maintainer any
                                       job's, an M team member their own job's. Never a test-kernel or an Installed run
   lab lease <device> [--ttl 4h] | lab release <device> [--force [--why "…"]]
                                       take a Lease on a Mac, for 4 hours unless --ttl says otherwise (a Maintainer
@@ -127,7 +127,7 @@ const usage = `lab: run kernels and tests on the Macs of Omarchy Mac Lab
   lab bench mirror [--from <dir>]     every pinned benchmark file, downloaded, checked against its sha256 and
                                       put in the artifact store, where lab-agent fetches it (Maintainers)
   lab mcp                             MCP server on stdio, for AI agents
-  lab version                         the Lab release this lab came from, and the one Omarchy Mac Lab runs
+  lab version                         the Lab release this lab came from, and the one SigmaOS Mac Lab runs
 `
 
 // The tag of the Lab release this build came from, stamped in by the Makefile.
@@ -413,8 +413,8 @@ func dispatch(ctx context.Context, c *client.Client, cmd string, args []string) 
 		bootTimeout := fs.Int("boot-timeout", 0, "seconds to wait for the Mac to come back (default 240)")
 		noWait := fs.Bool("no-wait", false, "queue and return")
 		scriptTimeout := fs.Duration("script-timeout", 0, "time each --script/--gui-script test may run, e.g. 90m for a hands-on session (default 5m, at most 4h)")
-		omtAllow := fs.String("omt-allow", "", "omarchy-m-test checks this kernel is expected to fail, comma-separated (hardware.drivers:<compatible> for one unbound node)")
-		publish := fs.Bool("publish", false, "publish the run's omarchy-m-test report on the lab, as asked by you (a Known-good run only: never a test kernel)")
+		omtAllow := fs.String("omt-allow", "", "sigmaos-m-test checks this kernel is expected to fail, comma-separated (hardware.drivers:<compatible> for one unbound node)")
+		publish := fs.Bool("publish", false, "publish the run's sigmaos-m-test report on the lab, as asked by you (a Known-good run only: never a test kernel)")
 		installedMan := fs.String("installed", "", "boot the INSTALLED release through its installer entry and check it against a frozen expected manifest (file or sha256); see `lab installed`")
 		mesaMode := fs.String("mesa-mode", api.MesaStaged, "with --mesa-package: staged (a diagnostic of the packages in a private prefix; the desktop keeps the installed Mesa)")
 		mesaOfficial := fs.Bool("mesa-official-gpu", false, "optional reviewed official65 GPU suite after staged native provider checks (requires adapter support)")
@@ -1006,7 +1006,7 @@ func follow(ctx context.Context, c *client.Client, id string) error {
 	}
 }
 
-// reportState is what became of a job's omarchy-m-test report, in one of
+// reportState is what became of a job's sigmaos-m-test report, in one of
 // four words; "" for a job with no report. A lab that does not say it yet
 // leaves what the job carries.
 func reportState(o *api.OMTResult) string {
@@ -1056,7 +1056,7 @@ func printJob(j *api.Job, events bool) {
 		}
 	}
 	if o := r.OMT; o != nil {
-		fmt.Printf("  omarchy-m-test %s on %s: %d pass, %d fail, %d skipped\n", o.Tool, o.Kernel, o.Pass, o.Fail, o.Skip)
+		fmt.Printf("  sigmaos-m-test %s on %s: %d pass, %d fail, %d skipped\n", o.Tool, o.Kernel, o.Pass, o.Fail, o.Skip)
 		fmt.Printf("    compared with %s\n", o.ComparedTo)
 		for _, c := range o.Regressions {
 			fmt.Printf("    REGRESSED %s: %s\n", c.ID, trunc(c.Evidence, 100))
@@ -1265,7 +1265,7 @@ func agentUpdateBy(d client.Device) string {
 // this lab.
 func newerRelease(out io.Writer, labRelease, address string) {
 	if api.ReleaseOlder(version, labRelease) {
-		fmt.Fprintf(out, "Omarchy Mac Lab runs a newer release, %s. Update lab: curl -fsSL %s/install/lab | bash\n", labRelease, address)
+		fmt.Fprintf(out, "SigmaOS Mac Lab runs a newer release, %s. Update lab: curl -fsSL %s/install/lab | bash\n", labRelease, address)
 	}
 }
 
@@ -1434,9 +1434,9 @@ func retired(cmd string) error {
 	case "shell", "console", "serial", "recovery-mode":
 		return errors.New(api.NoSerialConsole)
 	case "forget":
-		return errors.New("`lab forget` is not part of Omarchy Mac Lab.")
+		return errors.New("`lab forget` is not part of SigmaOS Mac Lab.")
 	case "maintainer":
-		return errors.New("`lab maintainer` is not part of Omarchy Mac Lab: Maintainer is a mark on People.")
+		return errors.New("`lab maintainer` is not part of SigmaOS Mac Lab: Maintainer is a mark on People.")
 	}
 	return nil
 }
@@ -1458,7 +1458,7 @@ func showVersion(ctx context.Context, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	fmt.Fprintln(out, "Omarchy Mac Lab", orDash(who.LabRelease, "did not say which release it runs"))
+	fmt.Fprintln(out, "SigmaOS Mac Lab", orDash(who.LabRelease, "did not say which release it runs"))
 	return nil
 }
 
@@ -1494,7 +1494,7 @@ func login(args []string, in io.Reader, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	fmt.Fprintf(out, "Logged in to Omarchy Mac Lab as @%s.\n", who.Handle)
+	fmt.Fprintf(out, "Logged in to SigmaOS Mac Lab as @%s.\n", who.Handle)
 	newerRelease(out, who.LabRelease, who.Address)
 	return nil
 }

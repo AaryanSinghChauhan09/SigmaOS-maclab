@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// Omarchy on Apple Silicon boots U-Boot -> Limine (ESP:/EFI/BOOT/BOOTAA64.EFI)
+// SigmaOS on Apple Silicon boots U-Boot -> Limine (ESP:/EFI/BOOT/BOOTAA64.EFI)
 // -> a unified kernel image on the ESP. Limine reads only FAT, so the lab
 // stages each test kernel as a UKI under <esp>/maclab/<job>/ and lists it in
 // a marked block at the end of limine.conf. The one-shot is the Boot Loader
@@ -196,7 +196,7 @@ var reMaclabBlock = regexp.MustCompile(`(?s)\n?` + regexp.QuoteMeta(limineBegin)
 
 // writeEntries rewrites the marked block at the end of limine.conf from every
 // staged job, leaving everything else in the file as it was.
-// bootPartitionLocks are the locks Omarchy's Limine tools (limine-entry-tool,
+// bootPartitionLocks are the locks SigmaOS's Limine tools (limine-entry-tool,
 // limine-snapper-sync, through /usr/lib/limine/limine-mutex) take before they
 // touch limine.conf or other files on the ESP. Newer versions take
 // /run/lock/boot-partition.lock (limine-snapper-sync 1.32 on the m1air); older

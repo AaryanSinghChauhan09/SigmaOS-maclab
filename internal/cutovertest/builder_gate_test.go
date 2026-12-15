@@ -26,7 +26,7 @@ import (
 // of a run at that many cores.
 const gateLabStub = `#!/bin/bash
 echo "lab $*" >> "$GATE/calls"
-cores() { sed -n 's/.*<string>--cpus<\/string><string>\([0-9]*\)<.*/\1/p' "$MINI_ROOT/Library/LaunchDaemons/org.omarchy-mac.lab.builder.plist"; }
+cores() { sed -n 's/.*<string>--cpus<\/string><string>\([0-9]*\)<.*/\1/p' "$MINI_ROOT/Library/LaunchDaemons/org.sigmaos-mac.lab.builder.plist"; }
 case "$1" in
   status) exit 0 ;;
   builds)
@@ -129,7 +129,7 @@ exec "$MINI_ROOT/usr/local/lab/current/scripts/mini/build-watch" "$@"
 
 const gatePsStub = `#!/bin/bash
 [[ -f $GATE/vm ]] || { echo "  4096 /sbin/launchd"; exit 0; }
-cores="$(cat "$GATE/vm.cores" 2>/dev/null || sed -n 's/.*<string>--cpus<\/string><string>\([0-9]*\)<.*/\1/p' "$LAB_SYSROOT/Library/LaunchDaemons/org.omarchy-mac.lab.builder.plist")"
+cores="$(cat "$GATE/vm.cores" 2>/dev/null || sed -n 's/.*<string>--cpus<\/string><string>\([0-9]*\)<.*/\1/p' "$LAB_SYSROOT/Library/LaunchDaemons/org.sigmaos-mac.lab.builder.plist")"
 echo "  4096 /sbin/launchd"
 echo "  9000 /usr/local/bin/container run --rm --name maclab-$(cat "$GATE/vm") --cpus $cores --memory 16G -v maclab-cache:/cache -e URL=https://github.com/o/r -v /usr/local/lab/io/b1/in:/in -v /usr/local/lab/io/b1/io:/io maclab-kbuild:1"
 echo "$(cat "$GATE/vm_kb") /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine"
@@ -175,7 +175,7 @@ esac
 const gateSetupStub = `#!/bin/bash
 echo "setup $*" >> "$GATE/mini-calls"
 [[ $1 == --builder-cpus ]] || exit 64
-plist="$LAB_SYSROOT/Library/LaunchDaemons/org.omarchy-mac.lab.builder.plist"
+plist="$LAB_SYSROOT/Library/LaunchDaemons/org.sigmaos-mac.lab.builder.plist"
 sed "s|<string>--cpus</string><string>[0-9]*</string>|<string>--cpus</string><string>$2</string>|" "$plist" > "$plist.new"
 mv "$plist.new" "$plist"
 `
@@ -189,7 +189,7 @@ if [[ -f $GATE/pages.break ]]; then
   [[ ! -f $GATE/pages.read ]] || exit 1
   touch "$GATE/pages.read"
 fi
-cores="$(sed -n 's/.*<string>--cpus<\/string><string>\([0-9]*\)<.*/\1/p' "$LAB_SYSROOT/Library/LaunchDaemons/org.omarchy-mac.lab.builder.plist")"
+cores="$(sed -n 's/.*<string>--cpus<\/string><string>\([0-9]*\)<.*/\1/p' "$LAB_SYSROOT/Library/LaunchDaemons/org.sigmaos-mac.lab.builder.plist")"
 p95="$(cat "$GATE/p95.$cores" 2>/dev/null || echo 12)"
 # failing.<cores>: a page fails at every reading after the first: page-times
 # says no 95th percentile then.
@@ -383,7 +383,7 @@ func newGate(t *testing.T) *gate {
 	if err := os.MkdirAll(filepath.Join(mini, "Library/LaunchDaemons"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(mini, "Library/LaunchDaemons/org.omarchy-mac.lab.builder.plist"), []byte(plist), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(mini, "Library/LaunchDaemons/org.sigmaos-mac.lab.builder.plist"), []byte(plist), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	for name, text := range map[string]string{

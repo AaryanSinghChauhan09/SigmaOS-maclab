@@ -1,6 +1,6 @@
 package server
 
-// The old lab's data. The labd on omarchy-gpu was maclab's: one admin token,
+// The old lab's data. The labd on sigmaos-gpu was maclab's: one admin token,
 // nobody named, two records of a Mac that has since Joined another lab. Its
 // data directory is copied to the mini and upgraded where it lies, once,
 // before labd first opens it: every record, job and build keeps its id and
@@ -45,7 +45,7 @@ type OldLabUpgrade struct {
 	TokenFiles                          []string
 }
 
-const oldLabRetiredWhy = "its record was Retired when the old lab's data was carried into Omarchy Mac Lab"
+const oldLabRetiredWhy = "its record was Retired when the old lab's data was carried into SigmaOS Mac Lab"
 
 // oldLabTokenFiles are the old lab's credentials kept as files: the admin
 // token, and the token of its own builder.

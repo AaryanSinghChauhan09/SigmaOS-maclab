@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-Parent spec: maralcbr/omarchy-m-testing#1
+Parent spec: maralcbr/sigmaos-m-testing#1
 
 - [x] Key created on first run, stored with user-only permissions, reused on later runs; no prompt
 - [x] Every report carries the machine's public key and a signature over the report

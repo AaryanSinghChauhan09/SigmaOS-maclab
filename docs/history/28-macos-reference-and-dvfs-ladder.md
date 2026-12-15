@@ -6,7 +6,7 @@
 
 **Status:** ready-for-human (needs the lab Macs booted into macOS)
 
-Parent spec: maralcbr/omarchy-m-testing#63
+Parent spec: maralcbr/sigmaos-m-testing#63
 
 - [x] `scripts/macos-reference` captures, on AC with brightness recorded: CPU DVFS ladders, H.264/HEVC decode fps on the CLI's clip (VideoToolbox), idle power (sudo), the ANE MobileNet result when available, and the `benchmark.storage` fio job on APFS
 - [x] Writes `catalogue/macos-reference/<board>.json` (schema, version, macOS version and build, date, conditions, per-board metrics, storage keyed by capacity) after printing what it will save; no serial, hostname, user or volume names

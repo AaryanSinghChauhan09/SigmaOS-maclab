@@ -3,7 +3,7 @@
 # visible tester run (Report#tester?) uploaded before the failing report in
 # which the feature worked. Without one the failure stays "fails", so a
 # user's setup error, or a feature that never worked on that Mac, isn't taken
-# for a regression. The Omarchy version may differ: that's what a regression is.
+# for a regression. The SigmaOS version may differ: that's what a regression is.
 # It's judged per feature: a feature whose checks partly work stays partial.
 class Regressions
   # A regression still open: the newest run testing the feature on this model

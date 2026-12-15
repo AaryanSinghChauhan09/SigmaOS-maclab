@@ -13,7 +13,7 @@ import (
 func TestEveryEventHasItsLine(t *testing.T) {
 	h := newLines4Test(t, nil, "")
 	a := agentsLines{h.l}
-	g := labGroupLines{l: h.l, link: func(path string) string { return "https://lab.omarchy-mac.org" + path }}
+	g := labGroupLines{l: h.l, link: func(path string) string { return "https://lab.sigmaos-mac.org" + path }}
 	until := time.Date(2026, 11, 14, 4, 30, 0, 0, time.UTC) // Sat 14:30 in Brisbane
 	cases := []struct {
 		channel string
@@ -51,17 +51,17 @@ func TestEveryEventHasItsLine(t *testing.T) {
 
 		// The Lab group: the People record's lines, with no handle but a
 		// Maintainer's.
-		{"lab", func() { g.RequestToLendMade() }, "A Request to lend is waiting. https://lab.omarchy-mac.org/people"},
-		{"lab", func() { g.RequestToLendWithdrawn() }, "A Request to lend was withdrawn. https://lab.omarchy-mac.org/people"},
-		{"lab", func() { g.RequestToLendAnswered("grace", true) }, "grace approved a Request to lend. https://lab.omarchy-mac.org/people"},
-		{"lab", func() { g.RequestToLendAnswered("grace", false) }, "grace declined a Request to lend. https://lab.omarchy-mac.org/people"},
-		{"lab", func() { g.InviteMade("grace") }, "grace gave an Invite. https://lab.omarchy-mac.org/people"},
-		{"lab", func() { g.CapRaised("grace", 8) }, "grace raised a person's cap to 8 Macs. https://lab.omarchy-mac.org/people"},
-		{"lab", func() { g.JoinCommandMade("m2-air", "") }, "A Join command was made for m2-air. https://lab.omarchy-mac.org/people"},
-		{"lab", func() { g.JoinCommandMade("m1-pro", "grace") }, "grace made a Join command for m1-pro. https://lab.omarchy-mac.org/people"},
-		{"lab", func() { g.JoinCommandCancelled("m2-air", "") }, "The Join command for m2-air was cancelled. https://lab.omarchy-mac.org/people"},
-		{"lab", func() { g.JoinCommandCancelled("m2-air", "grace") }, "grace cancelled the Join command for m2-air. https://lab.omarchy-mac.org/people"},
-		{"lab", func() { g.JoinCommandExpired("m2-air") }, "The Join command for m2-air expired unused. https://lab.omarchy-mac.org/people"},
+		{"lab", func() { g.RequestToLendMade() }, "A Request to lend is waiting. https://lab.sigmaos-mac.org/people"},
+		{"lab", func() { g.RequestToLendWithdrawn() }, "A Request to lend was withdrawn. https://lab.sigmaos-mac.org/people"},
+		{"lab", func() { g.RequestToLendAnswered("grace", true) }, "grace approved a Request to lend. https://lab.sigmaos-mac.org/people"},
+		{"lab", func() { g.RequestToLendAnswered("grace", false) }, "grace declined a Request to lend. https://lab.sigmaos-mac.org/people"},
+		{"lab", func() { g.InviteMade("grace") }, "grace gave an Invite. https://lab.sigmaos-mac.org/people"},
+		{"lab", func() { g.CapRaised("grace", 8) }, "grace raised a person's cap to 8 Macs. https://lab.sigmaos-mac.org/people"},
+		{"lab", func() { g.JoinCommandMade("m2-air", "") }, "A Join command was made for m2-air. https://lab.sigmaos-mac.org/people"},
+		{"lab", func() { g.JoinCommandMade("m1-pro", "grace") }, "grace made a Join command for m1-pro. https://lab.sigmaos-mac.org/people"},
+		{"lab", func() { g.JoinCommandCancelled("m2-air", "") }, "The Join command for m2-air was cancelled. https://lab.sigmaos-mac.org/people"},
+		{"lab", func() { g.JoinCommandCancelled("m2-air", "grace") }, "grace cancelled the Join command for m2-air. https://lab.sigmaos-mac.org/people"},
+		{"lab", func() { g.JoinCommandExpired("m2-air") }, "The Join command for m2-air expired unused. https://lab.sigmaos-mac.org/people"},
 
 		// The Lab group: the Mac's record's lines, which name the Mac only.
 		{"lab", func() { g.MacJoined("m2-air", "M2, 4+4 cores", "volunteer") }, "m2-air Joined as a Volunteer's Mac (M2, 4+4 cores)."},
@@ -107,11 +107,11 @@ func TestALineLinksToPeopleOnlyAtALabAddress(t *testing.T) {
 	h := newLines4Test(t, nil, "")
 	s := &Server{}
 	labGroupLines{l: h.l, link: s.pageAddress}.RequestToLendMade()
-	u, _ := url.Parse("https://lab.omarchy-mac.org")
+	u, _ := url.Parse("https://lab.sigmaos-mac.org")
 	s.cfg.PublicURL = u
 	labGroupLines{l: h.l, link: s.pageAddress}.RequestToLendMade()
 	rec := h.recorded()
-	if rec[0].text != "A Request to lend is waiting." || rec[1].text != "A Request to lend is waiting. https://lab.omarchy-mac.org/people" {
+	if rec[0].text != "A Request to lend is waiting." || rec[1].text != "A Request to lend is waiting. https://lab.sigmaos-mac.org/people" {
 		t.Fatalf("recorded %q and %q", rec[0].text, rec[1].text)
 	}
 }
@@ -119,7 +119,7 @@ func TestALineLinksToPeopleOnlyAtALabAddress(t *testing.T) {
 func TestTheDailySummaryNamesEachMacItsConfigurationAndState(t *testing.T) {
 	sig := &fakeSignal{}
 	h := newLines4Test(t, sig, signalDir(t))
-	g := labGroupLines{l: h.l, link: func(path string) string { return "https://lab.omarchy-mac.org" + path }}
+	g := labGroupLines{l: h.l, link: func(path string) string { return "https://lab.sigmaos-mac.org" + path }}
 	until := time.Date(2026, 11, 15, 2, 30, 0, 0, time.UTC)
 	g.DailySummary(time.Date(2026, 11, 14, 22, 0, 0, 0, time.UTC), []MacSummary{
 		{"m2-max", "M2 Max, 8+4 cores", MacLeased("ada", until)},
@@ -130,7 +130,7 @@ func TestTheDailySummaryNamesEachMacItsConfigurationAndState(t *testing.T) {
 		{"air-3", "M1, 4+4 cores", MacNotSeen},
 	}, 2)
 	h.settle()
-	want := `Omarchy Mac Lab, Sun 15 Nov
+	want := `SigmaOS Mac Lab, Sun 15 Nov
 air-3 (M1, 4+4 cores): not seen
 m1-pro (M1 Pro, 8+2 cores): free
 m2-air (Configuration unknown): outside its window
@@ -138,7 +138,7 @@ m2-max (M2 Max, 8+4 cores): leased by ada until Sun 12:30 AEST
 mini-7 (M2, 4+4 cores): Paused
 studio (M1 Ultra, 16+4 cores): running a job
 Requests to lend waiting: 2
-Macs: https://lab.omarchy-mac.org/macs`
+Macs: https://lab.sigmaos-mac.org/macs`
 	got := sig.lines()
 	if len(got) != 1 || got[0].group != testLabGroup || got[0].text != want {
 		t.Fatalf("the summary went as %+v\nwant\n%s", got, want)
@@ -146,7 +146,7 @@ Macs: https://lab.omarchy-mac.org/macs`
 
 	g.DailySummary(time.Date(2026, 11, 15, 22, 0, 0, 0, time.UTC), nil, 0)
 	h.settle()
-	if got := sig.lines()[1].text; got != "Omarchy Mac Lab, Mon 16 Nov\nNo Mac is enrolled.\nRequests to lend waiting: 0\nMacs: https://lab.omarchy-mac.org/macs" {
+	if got := sig.lines()[1].text; got != "SigmaOS Mac Lab, Mon 16 Nov\nNo Mac is enrolled.\nRequests to lend waiting: 0\nMacs: https://lab.sigmaos-mac.org/macs" {
 		t.Errorf("with no Mac the summary is %q", got)
 	}
 }

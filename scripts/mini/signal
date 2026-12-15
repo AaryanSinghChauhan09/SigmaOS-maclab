@@ -9,7 +9,7 @@
 #   sudo scripts/mini/signal [--dry-run] test
 #
 # link      links the sender to the owner's own number as a device named
-#           "Omarchy Mac Lab": it shows the link only as a QR code, drawn by
+#           "SigmaOS Mac Lab": it shows the link only as a QR code, drawn by
 #           the Deployed labd (labd qr), to scan in Signal on his phone, under
 #           Settings, Linked devices. Lines then come from his own number.
 #           It needs a build after v0.2.0-rc.0 Deployed and a terminal of at
@@ -20,7 +20,7 @@
 #           members wrote there is fetched and thrown away, never shown.
 # accept    accepts the invitation to a group, when the sender was invited
 #           and not added.
-# group     gives labd a group's id: lab is the Lab group ("Omarchy Mac
+# group     gives labd a group's id: lab is the Lab group ("SigmaOS Mac
 #           Lab"), agents is "Agents". From then on labd posts that group's
 #           lines; until then it records them and posts none.
 # test      has labd's own sender post one test line to each group.
@@ -105,11 +105,11 @@ register() {
   code="${answer//[- ]/}"
   [[ $code =~ ^[0-9]{6}$ ]] || fail "that is not a six-digit code. Run register again for a new one"
   cli -a "$number" verify "$code" || fail "signal-cli did not verify the number"
-  cli -a "$number" updateProfile --given-name "Omarchy Mac Lab" || say "the profile name was not set: members see the number alone"
-  say "registered. Add the number to \"Agents\" and to the group \"Omarchy Mac Lab\", then: scripts/mini/signal groups"
+  cli -a "$number" updateProfile --given-name "SigmaOS Mac Lab" || say "the profile name was not set: members see the number alone"
+  say "registered. Add the number to \"Agents\" and to the group \"SigmaOS Mac Lab\", then: scripts/mini/signal groups"
 }
 
-DEVICE_NAME="Omarchy Mac Lab"
+DEVICE_NAME="SigmaOS Mac Lab"
 
 # signal-cli link, run in the background with its output on a pipe in
 # LINK_DIR: it waits for a scan, with the sender stopped, until it is ended.

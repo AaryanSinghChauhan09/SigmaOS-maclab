@@ -6,11 +6,11 @@ import json
 import unittest
 from types import SimpleNamespace
 
-from omarchy_m_test import bundled, catalogue, engines, hwread, macos_reference
-from omarchy_m_test.host import HARDWARE_SNAPSHOT, CommandResult
-from omarchy_m_test.machine import Machine
-from omarchy_m_test.recording import RecordedHost
-from omarchy_m_test.session import Changes, Context
+from sigmaos_m_test import bundled, catalogue, engines, hwread, macos_reference
+from sigmaos_m_test.host import HARDWARE_SNAPSHOT, CommandResult
+from sigmaos_m_test.machine import Machine
+from sigmaos_m_test.recording import RecordedHost
+from sigmaos_m_test.session import Changes, Context
 from tests.test_core_checks import M2_MAX, results, run
 from tests.test_seam_a import SCHEMA
 from tests.schema_validator import errors
@@ -176,7 +176,7 @@ class BenchmarkTest(unittest.TestCase):
         found = self.bench({"returncode": 0, "stdout": SMOKE_OUT})
 
         self.assertEqual(found["status"], "pass")
-        self.assertEqual(found["score"], {"value": 2000, "unit": "ops", "tool": "omarchy-ane-smoke", "suite": engines.SUITE})
+        self.assertEqual(found["score"], {"value": 2000, "unit": "ops", "tool": "sigmaos-ane-smoke", "suite": engines.SUITE})
         self.assertEqual(errors(SCHEMA["properties"]["checks"]["items"]["properties"]["score"], found["score"]), [])
 
     def test_not_installed_skips_and_nothing_is_installed(self):

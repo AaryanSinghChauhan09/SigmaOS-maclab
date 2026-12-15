@@ -1,6 +1,6 @@
 # Build tickets
 
-Tracer-bullet tickets for two builds: 01–21 for the spec maralcbr/omarchy-m-testing#1, and 22–30 for the hardware coverage spec maralcbr/omarchy-m-testing#63. One file per ticket, numbered in dependency order (blockers first). Each file names its blockers; a ticket can start when every blocker is done.
+Tracer-bullet tickets for two builds: 01–21 for the spec maralcbr/sigmaos-m-testing#1, and 22–30 for the hardware coverage spec maralcbr/sigmaos-m-testing#63. One file per ticket, numbered in dependency order (blockers first). Each file names its blockers; a ticket can start when every blocker is done.
 
 Working rules:
 - Tick acceptance criteria in the ticket file as they're met.
@@ -12,12 +12,12 @@ Working rules:
 | # | Ticket | Blocked by |
 |---|---|---|
 | 01 | Walking skeleton: one check end to end | none |
-| 02 | Live on omarchy-m-testing.org with signed release and one-line installer | 01 |
+| 02 | Live on sigmaos-m-testing.org with signed release and one-line installer | 01 |
 | 03 | Recorded-Mac corpus and privacy scrubber | 01 |
 | 04 | Inventory and gap map | 01, 03 |
 | 05 | Feature catalogue v1 and classification | 01 |
 | 06 | Core automatic checks | 03, 05 |
-| 07 | Omarchy-vibes terminal UI | 01 |
+| 07 | SigmaOS-vibes terminal UI | 01 |
 | 08 | Site v0.1 pages | 01, 05 |
 | 09 | Machine signing keys | 01 |
 | 10 | v0.1 dogfood on the M1 and M2 | 02, 04, 06, 07, 08, 09 |

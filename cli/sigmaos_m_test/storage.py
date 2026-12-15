@@ -8,7 +8,7 @@
                      NGUID, namespace id or exact capacity ever leaves the host.
   benchmark.storage  fio: 1 GiB sequential write and read, then 4K random reads
                      at queue depths 1 and 32, with direct I/O, on one file in a
-                     new private directory under $XDG_CACHE_HOME/omarchy-m-test/:
+                     new private directory under $XDG_CACHE_HOME/sigmaos-m-test/:
                      made fresh by mktemp, so nothing already there, a symlink
                      or a block device included, can be what fio opens. A
                      restorer that removes it is registered before the file is
@@ -109,7 +109,7 @@ def directory(ctx: Context) -> str | None:
     if not base:
         home = ctx.host.env("HOME")
         base = f"{home}/.cache" if home else None
-    return f"{base}/omarchy-m-test" if base else None
+    return f"{base}/sigmaos-m-test" if base else None
 
 
 def make_temp_argv(where: str) -> list[str]:

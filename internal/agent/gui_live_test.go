@@ -12,7 +12,7 @@ import (
 
 // Opt-in hardware regression for a compiled test binary on the Mac. It runs
 // the ordinary GUI test implementation without staging a kernel or rebooting.
-// No report is uploaded: the builtin invokes omarchy-m-test with --dry-run.
+// No report is uploaded: the builtin invokes sigmaos-m-test with --dry-run.
 func TestGUILiveOMT(t *testing.T) {
 	u, out := os.Getenv("MACLAB_LIVE_GUI_USER"), os.Getenv("MACLAB_LIVE_OUTPUT")
 	if u == "" || out == "" {
@@ -26,7 +26,7 @@ func TestGUILiveOMT(t *testing.T) {
 	}
 	l := &Linux{WorkDir: t.TempDir(), GUIUser: u}
 	result := l.RunTest(context.Background(), "live-gui", api.TestSpec{
-		Name: "omarchy-m-test", Builtin: "omarchy-m-test", GUI: true, TimeoutSec: 300,
+		Name: "sigmaos-m-test", Builtin: "sigmaos-m-test", GUI: true, TimeoutSec: 300,
 	}, nil, nil, out)
 	b, err := json.MarshalIndent(result, "", "  ")
 	if err != nil {

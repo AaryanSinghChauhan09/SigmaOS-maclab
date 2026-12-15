@@ -17,7 +17,7 @@ import json
 import os
 from typing import Any
 
-from omarchy_m_test.recording import RECORDING_VERSION, RecordedHost
+from sigmaos_m_test.recording import RECORDING_VERSION, RecordedHost
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CORPUS = os.path.join(HERE, "corpus")

@@ -81,7 +81,7 @@ var resumeFailedCycle = strings.Replace(airCycle, "OOM killer enabled.\n",
 // lock-before-suspend unit.
 const (
 	labSystemctl = "runuser -u lab -- env XDG_RUNTIME_DIR=/run/user/1000 systemctl --user "
-	lockUnit     = "omarchy-sleep-lock.service"
+	lockUnit     = "sigmaos-sleep-lock.service"
 )
 
 // fakeSuspend stands in for /sys/power/pm_test, systemctl, busctl, journalctl
@@ -108,7 +108,7 @@ type fakeSuspend struct {
 	preparing   int
 	modeAtSleep string // pm_test when a late suspend happened
 
-	// lab's omarchy-sleep-lock.service: "active" or "inactive", or "" when lab
+	// lab's sigmaos-sleep-lock.service: "active" or "inactive", or "" when lab
 	// has no service manager running (not logged in).
 	lock                    string
 	failLockStop            bool
@@ -582,7 +582,7 @@ func TestSuspendDevicesLateSuspend(t *testing.T) {
 	}
 }
 
-// Omarchy locks the desktop before a suspend, and only the user's password
+// SigmaOS locks the desktop before a suspend, and only the user's password
 // unlocks it: the GUI user's lock unit is stopped for the cycle and started
 // again however it ends. Without a GUI user, a session or a running lock
 // unit there is nothing to do. A lock unit that can't be stopped fails the

@@ -1,7 +1,7 @@
 #!/bin/bash
 # The Alias rehearsal (spec section 6, "The Alias"; section 16, step 17a):
 # the whole route of the Alias on a throwaway name under
-# omarchy-m-testing.org, made, checked, taken away and deleted in one run.
+# sigmaos-m-testing.org, made, checked, taken away and deleted in one run.
 # Not a gate for Ready or the day: it gates the ask (alias-ask.md).
 #
 #   alias-rehearsal [--dry-run]
@@ -9,7 +9,7 @@
 #   alias-rehearsal --lab --mini USER@HOST --token-file FILE [--charged WORDS]
 #
 # --lab, started by the owner once payment details are on the Cloudflare
-# account and while omarchy-m-testing.org is still on Porkbun's nameservers:
+# account and while sigmaos-m-testing.org is still on Porkbun's nameservers:
 #   1. makes two custom hostnames on the lab's zone (scripts/cloud/alias.sh),
 #      NAME and NAME-third, and one record for each at Porkbun, a CNAME of
 #      the Lab address (scripts/cloud/rehearsal-record.sh);
@@ -29,11 +29,11 @@
 #
 #   --mini USER@HOST      the mini, as the owner reaches it over SSH with a key
 #   --token-file FILE     a short-lived Cloudflare token (Zone: Read, SSL and
-#                         Certificates: Edit on omarchy-mac.org), in a file
+#                         Certificates: Edit on sigmaos-mac.org), in a file
 #                         only you can read
 #   --porkbun-keys FILE   Porkbun's API key on the first line and its secret
 #                         key on the second, in a file only you can read
-#                         (~/.config/omarchy-mac-lab/porkbun.keys), as for
+#                         (~/.config/sigmaos-mac-lab/porkbun.keys), as for
 #                         the other cloud scripts
 #   --charged WORDS       what Cloudflare charged when the payment details
 #                         were entered, for the record ("nothing")
@@ -60,12 +60,12 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$here/visitor.sh"
 usage() { sed -n '2,54p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2; exit 2; }
 
-OLD_DOMAIN="omarchy-m-testing.org"
+OLD_DOMAIN="sigmaos-m-testing.org"
 CLOUD="$REPO/scripts/cloud"
 FD13="$FD_HERE/fd13-cache"
 label="alias-rehearsal"
 token_file=""
-porkbun_keys="${HOME:-}/.config/omarchy-mac-lab/porkbun.keys"
+porkbun_keys="${HOME:-}/.config/sigmaos-mac-lab/porkbun.keys"
 charged=""
 agents=""
 issue_minutes=30
@@ -109,7 +109,7 @@ done
 [[ ! $charged =~ [[:cntrl:]] ]] || fail "--charged takes one line"
 NAME="$label.$OLD_DOMAIN"
 THIRD="$label-third.$OLD_DOMAIN"
-LINE="Omarchy Mac Lab is at $LAB_URL: use that address"
+LINE="SigmaOS Mac Lab is at $LAB_URL: use that address"
 
 if [[ $MODE == dry ]]; then
   CLOUD="${CLOUD#"$REPO"/}"

@@ -455,7 +455,7 @@ func TestBuildEnv(t *testing.T) {
 	b := &builder{pkgJobs: "4"}
 	src := api.Source{Repo: "https://example.invalid/r", SHA: strings.Repeat("a", 40)}
 	pkg := strings.Join(b.buildEnv(api.Build{Kind: api.BuildPackage, Source: src, Pkgrel: "2"}, ""), " ")
-	if pkg != "SRC_REPO=https://example.invalid/r SRC_SHA="+src.SHA+" PKGREL=2 OMARCHY_BUILD_JOBS=4" {
+	if pkg != "SRC_REPO=https://example.invalid/r SRC_SHA="+src.SHA+" PKGREL=2 SIGMAOS_BUILD_JOBS=4" {
 		t.Errorf("package env %q", pkg)
 	}
 	kern := strings.Join(b.buildEnv(api.Build{Source: src}, "-lab1-ab12"), " ")
@@ -475,7 +475,7 @@ func TestPkgbuildForwardsJobs(t *testing.T) {
 		t.Fatal(err)
 	}
 	s := string(raw)
-	i := strings.Index(s, "[[ -z ${OMARCHY_BUILD_JOBS")
+	i := strings.Index(s, "[[ -z ${SIGMAOS_BUILD_JOBS")
 	j := strings.Index(s[max(i, 0):], "\n}\n")
 	if i < 0 || j < 0 {
 		t.Fatal("pkgbuild has no job-count check and as_build")
@@ -486,11 +486,11 @@ func TestPkgbuildForwardsJobs(t *testing.T) {
 	os.WriteFile(filepath.Join(dir, "sudo"), []byte("#!/bin/bash\n[ \"$1\" = -u ] && shift 2\nexec /usr/bin/env -i \"$@\"\n"), 0o755)
 	run := func(jobs *string) (string, error) {
 		script := "set -euo pipefail\nC=/c W=/w\nfail() { echo \"error: $*\"; exit 1; }\n" + part +
-			"\nas_build printenv OMARCHY_BUILD_JOBS || echo '<unset>'\n"
+			"\nas_build printenv SIGMAOS_BUILD_JOBS || echo '<unset>'\n"
 		cmd := exec.Command("/bin/bash", "-c", script)
 		cmd.Env = []string{"PATH=" + dir + ":/usr/bin:/bin"}
 		if jobs != nil {
-			cmd.Env = append(cmd.Env, "OMARCHY_BUILD_JOBS="+*jobs)
+			cmd.Env = append(cmd.Env, "SIGMAOS_BUILD_JOBS="+*jobs)
 		}
 		out, err := cmd.CombinedOutput()
 		return strings.TrimSpace(string(out)), err
@@ -536,7 +536,7 @@ func TestPkgbuildParses(t *testing.T) {
 	lines, n := strings.Split(string(raw), "\n"), 0
 	for i, l := range lines {
 		if strings.HasPrefix(l, `echo "jobs: `) {
-			lines[i] = `echo "jobs: OMARCHY_BUILD_JOBS=${OMARCHY_BUILD_JOBS:-(unset: the recipe's default)}"`
+			lines[i] = `echo "jobs: SIGMAOS_BUILD_JOBS=${SIGMAOS_BUILD_JOBS:-(unset: the recipe's default)}"`
 			n++
 		}
 	}

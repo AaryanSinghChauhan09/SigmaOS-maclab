@@ -219,7 +219,7 @@ func MacLeased(handle string, until time.Time) string {
 func (g labGroupLines) DailySummary(day time.Time, macs []MacSummary, requestsWaiting int) {
 	sort.Slice(macs, func(i, k int) bool { return macs[i].Name < macs[k].Name })
 	var b strings.Builder
-	b.WriteString("Omarchy Mac Lab, " + day.In(brisbane).Format("Mon 2 Jan") + "\n")
+	b.WriteString("SigmaOS Mac Lab, " + day.In(brisbane).Format("Mon 2 Jan") + "\n")
 	for _, m := range macs {
 		b.WriteString(oneLine(m.Name) + " (" + oneLine(orUnknown(m.Configuration)) + "): " + oneLine(m.State) + "\n")
 	}

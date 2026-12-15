@@ -12,10 +12,10 @@ import json
 import os
 import unittest
 
-from omarchy_m_test.app import main
-from omarchy_m_test.consent import CONSENT_VERSION
-from omarchy_m_test.host import HttpResponse, NetworkError
-from omarchy_m_test.recording import ENDED, EOF, RecordedHost, RecordingMiss
+from sigmaos_m_test.app import main
+from sigmaos_m_test.consent import CONSENT_VERSION
+from sigmaos_m_test.host import HttpResponse, NetworkError
+from sigmaos_m_test.recording import ENDED, EOF, RecordedHost, RecordingMiss
 from tests.desktop import UNANSWERED
 from tests.schema_validator import errors
 
@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 SCHEMA_DIR = os.path.join(REPO, "schema")
 RECORDINGS = os.path.join(HERE, "recordings")
-REPORT_FILE = "omarchy-m-test-report.json"
+REPORT_FILE = "sigmaos-m-test-report.json"
 SITE = "http://localhost:3000"
 
 ENTER = ""
@@ -146,7 +146,7 @@ class UploadDeclinedOrFailedTest(unittest.TestCase):
         status = main(["--site", SITE], mac)
 
         self.assertEqual(status, 3)
-        self.assertIn(f"Omarchy Mac Lab cannot be reached right now. Your report is saved at {REPORT_FILE}.", mac.output)
+        self.assertIn(f"SigmaOS Mac Lab cannot be reached right now. Your report is saved at {REPORT_FILE}.", mac.output)
 
 
 class DisclaimerTest(unittest.TestCase):

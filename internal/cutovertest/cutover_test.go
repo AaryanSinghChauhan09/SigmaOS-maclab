@@ -113,7 +113,7 @@ func read(t *testing.T, path string) string {
 func deployCopy(t *testing.T) (dir, plist, routes string) {
 	t.Helper()
 	dir = t.TempDir()
-	plist, routes = filepath.Join(dir, "org.omarchy-mac.lab.labd.plist"), filepath.Join(dir, "cloudflared.yml")
+	plist, routes = filepath.Join(dir, "org.sigmaos-mac.lab.labd.plist"), filepath.Join(dir, "cloudflared.yml")
 	for _, f := range []string{plist, routes} {
 		if err := os.WriteFile(f, []byte(read(t, filepath.Join(repo(t), "deploy", filepath.Base(f)))), 0o644); err != nil {
 			t.Fatal(err)

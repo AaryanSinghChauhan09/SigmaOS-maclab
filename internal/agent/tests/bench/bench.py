@@ -771,7 +771,7 @@ def kernel_compile(ctx):
     if missing:
         raise Skip("no " + ", ".join(missing) + " on this Mac")
     src = ctx.unpack("kernel") / ctx.manifest["kernel"]["root"]
-    # bc is pinned: Omarchy does not install it.
+    # bc is pinned: SigmaOS does not install it.
     env = {"PATH": f"{ctx.unpack('bc') / 'usr/bin'}:{os.environ.get('PATH', '/usr/bin:/bin')}"}
     _ok(h.run(["make", "defconfig"], timeout=300, cwd=str(src), env=env), "make defconfig")
     r = _ok(h.run(["make", f"-j{os.cpu_count()}", "Image"], timeout=3600, cwd=str(src), env=env), "make Image")

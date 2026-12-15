@@ -1,6 +1,6 @@
 """install / rollback of candidate packages (SPEC 'install' + 'rollback'; research M1, M2, M7-M10, M12, M17).
 
-install:  phases = [every candidate except omarchy-mac-boot] then [omarchy-mac-boot]; each phase is one bounded
+install:  phases = [every candidate except sigmaos-mac-boot] then [sigmaos-mac-boot]; each phase is one bounded
           `pacman --config <local-only> -U --noconfirm` after an exact `--print` plan; unowned conflict files of
           the phase's packages are moved to hold/conflicts/ first. Post checks: versions, running-kernel module
           tree exact (restore from capture copy if not), owned .keep-local-kernel marker, boot.bin, default entry,
@@ -33,7 +33,7 @@ import common as c
 import limine
 import writers
 
-BOOT_PKG = 'omarchy-mac-boot'
+BOOT_PKG = 'sigmaos-mac-boot'
 PEAK = 67108864                      # fallback only; the real limit is esp-prep's measured 'peak' (peak(ctx))
 PACMAN_TIMEOUT = 900
 PACMAN_GRACE = 30

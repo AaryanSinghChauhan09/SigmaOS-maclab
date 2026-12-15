@@ -164,11 +164,11 @@ def kernel_pkg(krel, version, tag):
 
 def boot_pkg(version, tag, extra=None):
     files = {'etc/default/update-m1n1': b'# update-m1n1 defaults %s\nDTBS=auto\n' % tag.encode(),
-             'usr/lib/systemd/system/omarchy-mac-efi-vars.service': b'[Unit]\nDescription=efi vars %s\n' % tag.encode(),
-             'usr/share/libalpm/hooks/95-omarchy-mac-dtb-overlays.hook': b'[Trigger]\n# %s\n' % tag.encode(),
+             'usr/lib/systemd/system/sigmaos-mac-efi-vars.service': b'[Unit]\nDescription=efi vars %s\n' % tag.encode(),
+             'usr/share/libalpm/hooks/95-sigmaos-mac-dtb-overlays.hook': b'[Trigger]\n# %s\n' % tag.encode(),
              'usr/bin/update-m1n1': b'#!/bin/sh\n# %s\n' % tag.encode()}
     files.update(extra or {})
-    return Pkg('omarchy-mac-boot', version, files, backup=['etc/default/update-m1n1'])
+    return Pkg('sigmaos-mac-boot', version, files, backup=['etc/default/update-m1n1'])
 
 
 class Fixture:
@@ -288,10 +288,10 @@ class Fixture:
         self.write('/etc/machine-id', (mid + '\n').encode())
         self.write('/etc/pacman.conf', b'[options]\nHoldPkg = pacman glibc\nArchitecture = auto\n\n[core]\n'
                                        b'Include = /etc/pacman.d/mirrorlist\n')
-        self.write('/etc/default/limine', b'TARGET_OS_NAME="Omarchy"\nENABLE_UKI=yes\n')
+        self.write('/etc/default/limine', b'TARGET_OS_NAME="SigmaOS"\nENABLE_UKI=yes\n')
         self.write('/etc/limine-entry-tool.conf', b'# limine-entry-tool\n')
         self.write('/etc/mkinitcpio.conf', b'HOOKS=(base udev autodetect)\n')
-        self.write('/etc/mkinitcpio.conf.d/90-omarchy-mac.conf', b'MODULES+=(apple-dcp)\n')
+        self.write('/etc/mkinitcpio.conf.d/90-sigmaos-mac.conf', b'MODULES+=(apple-dcp)\n')
         self.write('/etc/mkinitcpio.d/linux-aurora.preset', b"PRESETS=('default')\n")
         lib = '/usr/lib/systemd/system/'
         self.link('/etc/systemd/system/limine-snapper-watcher.service', lib + 'limine-snapper-sync.service')
@@ -365,10 +365,10 @@ class Fixture:
         uki = blob('uki-6-1', 300 * 1024)
         sf = blob('sf-uki', 200 * 1024)
         self.uki, self.sf = uki, sf
-        self.write('/boot/efi/EFI/Linux/omarchy_linux-aurora.efi', uki)
+        self.write('/boot/efi/EFI/Linux/sigmaos_linux-aurora.efi', uki)
         self.write('/boot/efi/EFI/Linux/siliconforest-normal-205f5e8b20fc.efi', sf)
         self.write('/boot/efi/boot.bin.pre-omacom-50fb', blob('pre-omacom', 100 * 1024))
-        self.write('/boot/efi/%s/limine_history/omarchy_linux-aurora.efi_sha256_%s' % (mid, sha(uki)), uki)
+        self.write('/boot/efi/%s/limine_history/sigmaos_linux-aurora.efi_sha256_%s' % (mid, sha(uki)), uki)
         if air:
             self.write('/boot/efi/siliconforest/branding/limine-wallpaper.png', blob('wallpaper', 4000))
             menu = self.air_menu('reference.conf')
@@ -388,9 +388,9 @@ class Fixture:
         self.pkgs = {'k6': k6, 'k7': k7, 'b_old': b_old, 'b_new': b_new}
         self.parkable = ['EFI/Linux/siliconforest-normal-205f5e8b20fc.efi', 'boot.bin.pre-omacom-50fb']
         lib = '/usr/lib/systemd/system/'
-        self._finish_units({'omarchy-mac-efi-vars.service': {
+        self._finish_units({'sigmaos-mac-efi-vars.service': {
             'LoadState': 'loaded', 'ActiveState': 'inactive', 'UnitFileState': 'enabled',
-            'FragmentPath': lib + 'omarchy-mac-efi-vars.service'}})
+            'FragmentPath': lib + 'sigmaos-mac-efi-vars.service'}})
 
     def _build_m3(self):
         uuid = '4f4d5801-524f-4f54-8000-000000000001'
@@ -407,29 +407,29 @@ class Fixture:
         self.link(base + 'build', '/home/chrisk/src/linux')
         self.write('/etc/m1n1.conf', b'chosen.asahi,t6030-gpu=1\n')
         self.write('/etc/default/update-m1n1', b'# local unowned update-m1n1\n')
-        self.write('/etc/initcpio/install/omarchy-vendorfw', b'#!/bin/bash\n# legacy unowned\n')
+        self.write('/etc/initcpio/install/sigmaos-vendorfw', b'#!/bin/bash\n# legacy unowned\n')
         self._esp_common()
         custom = blob('uki-custom-m3', 280 * 1024)
         stock = blob('uki-stock-m3', 260 * 1024)
         grub = blob('grub', 30000)
         self.uki = custom
         self.write('/boot/efi/EFI/Linux/omacom-aurora6-m3.efi', custom)
-        self.write('/boot/efi/EFI/Linux/omarchy_linux-aurora.efi', stock)
+        self.write('/boot/efi/EFI/Linux/sigmaos_linux-aurora.efi', stock)
         self.write('/boot/efi/EFI/grub/grubaa64.efi', grub)
         self.write('/boot/efi/EFI/Linux/siliconforest-mixtape-77648eb77168.efi', blob('mixtape', 150 * 1024))
         self.write('/boot/efi/limine.conf', m3_menu(mid, uuid, b2(stock), b2(custom),
                                                     b2(blob('mixtape', 150 * 1024))))
         os.makedirs(self.P('/.snapshots/7/snapshot'))
         k7 = kernel_pkg('7.2.11-7-1-ARCH', '7.2.11.aurora7-1', 'k7')
-        self.link('/usr/lib/systemd/system/omarchy-vendorfw.service',
-                  '/etc/systemd/system/omarchy-vendor-firmware.service')      # unowned symlink at a package path
+        self.link('/usr/lib/systemd/system/sigmaos-vendorfw.service',
+                  '/etc/systemd/system/sigmaos-vendor-firmware.service')      # unowned symlink at a package path
         b_new = boot_pkg('20261026-1', 'boot-new',
-                         extra={'etc/initcpio/install/omarchy-vendorfw': b'#!/bin/bash\n# packaged\n',
-                                'usr/lib/systemd/system/omarchy-vendorfw.service': b'[Unit]\n'})
+                         extra={'etc/initcpio/install/sigmaos-vendorfw': b'#!/bin/bash\n# packaged\n',
+                                'usr/lib/systemd/system/sigmaos-vendorfw.service': b'[Unit]\n'})
         self.cands = [k7.write_archive(self.run_dir + '/pkgs/' + k7.filename()),
                       b_new.write_archive(self.run_dir + '/pkgs/' + b_new.filename())]
         self.origs = [k6.write_archive(self.run_dir + '/originals/' + k6.filename()),
-                      {'name': 'omarchy-mac-boot', 'version': None}]
+                      {'name': 'sigmaos-mac-boot', 'version': None}]
         self.pkgs = {'k6': k6, 'k7': k7, 'b_new': b_new}
         self.parkable = ['EFI/Linux/siliconforest-mixtape-77648eb77168.efi']
         self._finish_units()
@@ -464,20 +464,20 @@ class Fixture:
 
 def m1_menu(mid, uuid, uki_b2, sf_b2):
     return ('''timeout: 3
-default_entry: Omarchy/linux-aurora
-interface_branding: Omarchy Bootloader
+default_entry: SigmaOS/linux-aurora
+interface_branding: SigmaOS Bootloader
 hash_mismatch_panic: no
 
-/+Omarchy
+/+SigmaOS
 ### This OS entry is auto-generated by limine-entry-tool
-comment: Omarchy
+comment: SigmaOS
 comment: machine-id=%(mid)s order-priority=50
   //linux-aurora
   ### This kernel entry is auto-generated by limine-entry-tool
   comment: Kernel version: 7.2.11-6-1-ARCH
   comment: kernel-id=linux-aurora
   protocol: efi
-  path: boot():/EFI/Linux/omarchy_linux-aurora.efi#%(uki)s
+  path: boot():/EFI/Linux/sigmaos_linux-aurora.efi#%(uki)s
   cmdline: root=UUID=%(uuid)s rw rootflags=subvol=@ loglevel=3 quiet splash
 
 /SiliconForest - kernel 177+182
@@ -488,7 +488,7 @@ comment: machine-id=%(mid)s order-priority=50
 /Omacom Edge - aurora6
     comment: Omacom Edge aurora6; previous kernel retained
     protocol: efi
-    path: boot():/EFI/Linux/omarchy_linux-aurora.efi#%(uki)s
+    path: boot():/EFI/Linux/sigmaos_linux-aurora.efi#%(uki)s
 
 %(lab)s
 %(end)s
@@ -510,7 +510,7 @@ comment: machine-id=%(mid)s order-priority=50
   comment: Kernel version: 7.2.11-6-1-ARCH
   comment: kernel-id=linux-aurora
   protocol: efi
-  path: boot():/EFI/Linux/omarchy_linux-aurora.efi#%(stock)s
+  path: boot():/EFI/Linux/sigmaos_linux-aurora.efi#%(stock)s
   cmdline: root=UUID=%(uuid)s rw rootflags=subvol=@ quiet
 
 /Omacom Edge - aurora6 M3 GPU

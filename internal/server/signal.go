@@ -158,7 +158,7 @@ func readRPC(rd *bufio.Reader, id string) (*rpcReply, error) {
 }
 
 // signalTestLine is what SignalTest sends.
-const signalTestLine = "A test line from Omarchy Mac Lab's Signal sender."
+const signalTestLine = "A test line from SigmaOS Mac Lab's Signal sender."
 
 // SignalTest sends one test line to each group that has an id in dir and
 // says on w what became of it. It records nothing.
@@ -167,7 +167,7 @@ func SignalTest(ctx context.Context, sender Sender, dir string, w io.Writer) err
 	for _, g := range []struct {
 		group lineGroup
 		name  string
-	}{{lineLab, `the Lab group ("Omarchy Mac Lab")`}, {lineAgents, `"Agents"`}} {
+	}{{lineLab, `the Lab group ("SigmaOS Mac Lab")`}, {lineAgents, `"Agents"`}} {
 		id := groupID(dir, g.group)
 		if id == "" {
 			fmt.Fprintf(w, "%s: no group id in %s: nothing sent\n", g.name, groupFiles[g.group])

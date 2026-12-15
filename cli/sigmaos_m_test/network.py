@@ -1,13 +1,13 @@
 """The Network section's live checks: Bluetooth pairing, and the first Wi-Fi join after the driver starts.
 
 Bluetooth pairing (human): with mac-check's powered controller, the human
-pairs a device (headphones, a mouse, a keyboard) from Omarchy's Bluetooth
+pairs a device (headphones, a mouse, a keyboard) from SigmaOS's Bluetooth
 menu and says whether it paired and works. The number of paired devices
 before and after is kept as evidence; no device name or address is ever
 read into the report (the count is taken on the Mac). The device stays
 paired: it's the human's own change.
 
-First join (automatic, disruptive): omarchy-mac issue 73. On the M2 Max's
+First join (automatic, disruptive): sigmaos-mac issue 73. On the M2 Max's
 BCM4388 the first join after the firmware loads could report "connected" in
 0.23 s and then get no DHCP lease (it had landed on the network's 6 GHz
 radio, where the uplink was dropped); the second join worked. The check
@@ -82,7 +82,7 @@ RELOAD_WARNING = (
 RELOAD_QUESTION = "Reload the Wi-Fi driver now?"
 PAIRING_QUESTION = (
     "Put a Bluetooth device (headphones, a mouse or a keyboard) in pairing mode and pair it: "
-    "open Bluetooth (Super+Ctrl+B in Omarchy, or bluetui) and pick it (s if you have none to hand). Did it pair and work?"
+    "open Bluetooth (Super+Ctrl+B in SigmaOS, or bluetui) and pick it (s if you have none to hand). Did it pair and work?"
 )
 
 

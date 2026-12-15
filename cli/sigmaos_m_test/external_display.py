@@ -19,8 +19,8 @@ from .session import Context
 CHECK_ID = "display.external-native-mode"
 MONITORS = ["hyprctl", "-j", "monitors", "all"]
 LAYERS = ["hyprctl", "-j", "layers"]
-# The one layer namespace a recording keeps, for the video check: Omarchy's screensaver.
-SCREENSAVER_NAMESPACE = "org.omarchy.screensaver"
+# The one layer namespace a recording keeps, for the video check: SigmaOS's screensaver.
+SCREENSAVER_NAMESPACE = "org.sigmaos.screensaver"
 # Why Hyprland won't scan a monitor out directly (solitaryBlockedBy): a recording keeps these words and nothing else.
 SOLITARY_REASONS = frozenset({
     "UNKNOWN", "NOTIFICATION", "LOCK", "WORKSPACE", "WINDOWED", "DND", "SPECIAL", "ALPHA", "OFFSET", "CANDIDATE",
@@ -372,7 +372,7 @@ def _layer_projection(surface: dict) -> dict:
 
 
 def _layers_projection(text: str) -> str:
-    """Only each layer surface's size and, for Omarchy's screensaver, its namespace: the video check's use for them (no other names, pids, addresses)."""
+    """Only each layer surface's size and, for SigmaOS's screensaver, its namespace: the video check's use for them (no other names, pids, addresses)."""
     try:
         outputs = json.loads(text)
         return json.dumps({str(name): {"levels": {str(level): [_layer_projection(surface) for surface in surfaces]

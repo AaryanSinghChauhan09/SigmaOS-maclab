@@ -79,7 +79,7 @@ func (p *Published) CandidateSet(name string) *CandidateSet {
 }
 
 // MatchedBy are the published runs whose image names no set but whose
-// omarchy package is this set's: listed, never counted.
+// sigmaos package is this set's: listed, never counted.
 func (s *CandidateSet) MatchedBy() []*Run {
 	var matched []*Run
 	for _, run := range s.pub.runs {
@@ -103,7 +103,7 @@ func (s *CandidateSet) VerifiedRuns() []*Run {
 // Carries reports whether a Release with these packages (name to version)
 // is this set's: a Verified run on the set names every package of the
 // Release at the Release's version, and the Release every package the run
-// names. A run naming one package at two versions links nothing. A package alone, the omarchy package the lab knows the set by
+// names. A run naming one package at two versions links nothing. A package alone, the sigmaos package the lab knows the set by
 // included, links nothing, even when the run names only it. Community runs
 // link nothing.
 func (s *CandidateSet) Carries(packages map[string]string) bool {

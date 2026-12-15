@@ -99,13 +99,13 @@ func TestLabOwnedMacNeedsNoDropInBecauseItKeepsPermanentAutologin(t *testing.T) 
 }
 
 func TestLockUsesOmarchysQuickshellLockWhenItIsThere(t *testing.T) {
-	argv, ok := lockCommand(func(n string) bool { return n == "omarchy-system-lock" || n == "hyprlock" })
-	if !ok || len(argv) == 0 || argv[0] != "omarchy-system-lock" {
-		t.Errorf("lock command %v (ok=%v), want omarchy-system-lock", argv, ok)
+	argv, ok := lockCommand(func(n string) bool { return n == "sigmaos-system-lock" || n == "hyprlock" })
+	if !ok || len(argv) == 0 || argv[0] != "sigmaos-system-lock" {
+		t.Errorf("lock command %v (ok=%v), want sigmaos-system-lock", argv, ok)
 	}
-	argv, ok = lockCommand(func(n string) bool { return n == "omarchy-system-lock" })
-	if !ok || len(argv) == 0 || argv[0] != "omarchy-system-lock" {
-		t.Errorf("lock command %v (ok=%v), want omarchy-system-lock", argv, ok)
+	argv, ok = lockCommand(func(n string) bool { return n == "sigmaos-system-lock" })
+	if !ok || len(argv) == 0 || argv[0] != "sigmaos-system-lock" {
+		t.Errorf("lock command %v (ok=%v), want sigmaos-system-lock", argv, ok)
 	}
 }
 
@@ -133,9 +133,9 @@ func TestAutologinDropInIsLinkedFromWhereSDDMReads(t *testing.T) {
 		t.Errorf("link %q to %q: want the drop-in's name in /etc/sddm.conf.d", d.Link, d.Path)
 	}
 	// SDDM reads its drop-ins in name order, the last one winning
-	for _, omarchy := range []string{"autologin.conf", "99-omarchy-login.conf", "10-wayland.conf"} {
-		if filepath.Base(d.Link) <= omarchy {
-			t.Errorf("%s sorts before Omarchy's %s, which would override it", filepath.Base(d.Link), omarchy)
+	for _, sigmaos := range []string{"autologin.conf", "99-sigmaos-login.conf", "10-wayland.conf"} {
+		if filepath.Base(d.Link) <= sigmaos {
+			t.Errorf("%s sorts before SigmaOS's %s, which would override it", filepath.Base(d.Link), sigmaos)
 		}
 	}
 }
@@ -183,7 +183,7 @@ func TestDropInLinkReplacesWhateverWasThere(t *testing.T) {
 	}
 }
 
-// What a current Omarchy shell answers, unlocked and once the compositor has
+// What a current SigmaOS shell answers, unlocked and once the compositor has
 // secured the lock.
 const (
 	shellUnlocked = `{"locked":false,"requested":false,"pending":false,"sessionLocked":false,"secure":false,"realScreens":1,"passwordPam":true,"lastEvent":"init","lastEventAt":""}`
@@ -202,7 +202,7 @@ func TestShellLockStatusParses(t *testing.T) {
 	}
 }
 
-// omarchy-system-lock returns at once; the lock counts once the shell, which
+// sigmaos-system-lock returns at once; the lock counts once the shell, which
 // may not be up yet, says the compositor secured it.
 func TestShellLockIsConfirmedOnceSecured(t *testing.T) {
 	answers := []func() (shellLock, error){
@@ -235,16 +235,16 @@ func TestShellLockNeverSecuredFails(t *testing.T) {
 	}
 }
 
-// omarchy-shell exits 1 without OMARCHY_PATH, so every status call failed and
+// sigmaos-shell exits 1 without SIGMAOS_PATH, so every status call failed and
 // the lock never came up (naeem-naeems-m3-max, job j1028-225951-4248).
 func TestOmarchyPathComesFromTheSession(t *testing.T) {
-	env := "HOME=/home/ada\nOMARCHY_PATH=/opt/omarchy\nPATH=/usr/bin\n"
-	if got := omarchyPath([]byte(env)); got != "/opt/omarchy" {
-		t.Errorf("OMARCHY_PATH %q, want the session's /opt/omarchy", got)
+	env := "HOME=/home/ada\nSIGMAOS_PATH=/opt/sigmaos\nPATH=/usr/bin\n"
+	if got := sigmaosPath([]byte(env)); got != "/opt/sigmaos" {
+		t.Errorf("SIGMAOS_PATH %q, want the session's /opt/sigmaos", got)
 	}
-	for _, env := range []string{"", "HOME=/home/ada\n", "OMARCHY_PATH=\n", "MY_OMARCHY_PATH=/x\n"} {
-		if got := omarchyPath([]byte(env)); got != "/usr/share/omarchy" {
-			t.Errorf("OMARCHY_PATH %q from %q, want Omarchy's own /usr/share/omarchy", got, env)
+	for _, env := range []string{"", "HOME=/home/ada\n", "SIGMAOS_PATH=\n", "MY_SIGMAOS_PATH=/x\n"} {
+		if got := sigmaosPath([]byte(env)); got != "/usr/share/sigmaos" {
+			t.Errorf("SIGMAOS_PATH %q from %q, want SigmaOS's own /usr/share/sigmaos", got, env)
 		}
 	}
 }

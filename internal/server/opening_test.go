@@ -39,8 +39,8 @@ func (l *signInLab) ops(method, target, body string) *httptest.ResponseRecorder 
 }
 
 const (
-	previewBanner = `The live site is <a href="https://omarchy-m-testing.org">omarchy-m-testing.org</a>.`
-	movedBanner   = `omarchy-m-testing.org is now here.`
+	previewBanner = `The live site is <a href="https://sigmaos-m-testing.org">sigmaos-m-testing.org</a>.`
+	movedBanner   = `sigmaos-m-testing.org is now here.`
 )
 
 func sendsAReport(l *signInLab) *httptest.ResponseRecorder {
@@ -246,7 +246,7 @@ func TestTheDailySummaryCanBeSentOnceByHand(t *testing.T) {
 		t.Fatalf("POST /summary: %d %q", w.Code, w.Body)
 	}
 	after := lines()
-	if len(after) != len(before)+1 || !strings.HasPrefix(after[len(after)-1], "Omarchy Mac Lab, ") {
+	if len(after) != len(before)+1 || !strings.HasPrefix(after[len(after)-1], "SigmaOS Mac Lab, ") {
 		t.Errorf("the Lab group's lines after a summary by hand: %q", after)
 	}
 }

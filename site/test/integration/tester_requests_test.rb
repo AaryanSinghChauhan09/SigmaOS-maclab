@@ -1,6 +1,6 @@
 require "test_helper"
 
-# Seam B: omarchy-m-test --status and --sign-out. The CLI sends the golden
+# Seam B: sigmaos-m-test --status and --sign-out. The CLI sends the golden
 # requests (signed by its fixture machine key, dated at its recorded clock);
 # the site says whom the machine is bound to, or unbinds it.
 class TesterRequestsTest < ActionDispatch::IntegrationTest

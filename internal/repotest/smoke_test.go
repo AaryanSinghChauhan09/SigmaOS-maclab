@@ -39,15 +39,15 @@ else
 fi
 `
 
-const fakeInstall = `mkdir -p "$HOME/.local/bin" "$HOME/.local/share/omarchy-m-test"
-ln -s "$FAKE_REPO/cli/omarchy_m_test" "$HOME/.local/share/omarchy-m-test/omarchy_m_test"
-cp "$FAKE/cli" "$HOME/.local/bin/omarchy-m-test"
+const fakeInstall = `mkdir -p "$HOME/.local/bin" "$HOME/.local/share/sigmaos-m-test"
+ln -s "$FAKE_REPO/cli/sigmaos_m_test" "$HOME/.local/share/sigmaos-m-test/sigmaos_m_test"
+cp "$FAKE/cli" "$HOME/.local/bin/sigmaos-m-test"
 `
 
 const fakeTool = `#!/bin/bash
 case "$1" in
-  --version) echo "omarchy-m-test 0.2.0" ;;
-  --dry-run) echo "omarchy-m-test only runs on Apple Silicon Macs"; exit 2 ;;
+  --version) echo "sigmaos-m-test 0.2.0" ;;
+  --dry-run) echo "sigmaos-m-test only runs on Apple Silicon Macs"; exit 2 ;;
   --upload)
     if [[ -e "$FAKE/uploaded" ]]; then
       echo "Already uploaded. Your report: https://lab.test/reports/abc"
@@ -60,7 +60,7 @@ esac
 `
 
 // smoke runs release/smoke.sh against a lab that is a curl and an
-// omarchy-m-test of the test's own, and returns its exit status, what it
+// sigmaos-m-test of the test's own, and returns its exit status, what it
 // said and each curl it ran.
 func smoke(t *testing.T, mode string) (status int, said string, curls []string) {
 	t.Helper()

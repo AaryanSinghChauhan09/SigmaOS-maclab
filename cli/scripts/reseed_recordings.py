@@ -21,12 +21,12 @@ import sys
 CLI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, CLI)
 
-from omarchy_m_test.app import main  # noqa: E402
-from omarchy_m_test.recording import ENDED  # noqa: E402
+from sigmaos_m_test.app import main  # noqa: E402
+from sigmaos_m_test.recording import ENDED  # noqa: E402
 from tests.corpus import MACHINES, raw_host, raw_recording, seeded_recording_path  # noqa: E402
 
 OUT = "recording.json"
-REPORT = "omarchy-m-test-report.json"
+REPORT = "sigmaos-m-test-report.json"
 GOLDEN = os.path.join(os.path.dirname(CLI), "schema", "golden")
 
 
@@ -41,7 +41,7 @@ def reseed(machine: str) -> str:
     path = seeded_recording_path(machine)
     raw = raw_recording(machine)
     recording["description"] = raw["description"].replace(": raw host answers for record mode", "")
-    recording["source"] = f"omarchy-m-test --record against tests/corpus/{machine}/ (scrubbed). {raw['source']}"
+    recording["source"] = f"sigmaos-m-test --record against tests/corpus/{machine}/ (scrubbed). {raw['source']}"
     with open(path, "w", encoding="utf-8") as f:
         f.write(json.dumps(recording, indent=2, ensure_ascii=False) + "\n")
     with open(os.path.join(GOLDEN, f"{machine}.json"), "w", encoding="utf-8") as f:

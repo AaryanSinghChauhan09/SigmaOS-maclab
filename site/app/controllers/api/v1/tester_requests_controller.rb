@@ -1,6 +1,6 @@
 module Api
   module V1
-    # POST /api/v1/tester_requests: omarchy-m-test --status and --sign-out
+    # POST /api/v1/tester_requests: sigmaos-m-test --status and --sign-out
     # (and a run asking, once, whether its Mac is signed in before offering
     # the sign-in). The body is signed by the machine's key under
     # MachineSignature::TESTER_NAMESPACE, like a sign-in:
@@ -33,7 +33,7 @@ module Api
         return refuse("The request is larger than #{MAX_BODY_BYTES / 1.kilobyte} KiB.", :content_too_large) if request.content_length.to_i > MAX_BODY_BYTES
 
         payload = JSON.parse(request.raw_post)
-        return refuse("The request isn't what omarchy-m-test sends. Update omarchy-m-test and try again.") unless well_formed?(payload)
+        return refuse("The request isn't what sigmaos-m-test sends. Update sigmaos-m-test and try again.") unless well_formed?(payload)
 
         signature = MachineSignature.verify!(payload, namespace: MachineSignature::TESTER_NAMESPACE)
         unless (Time.current.to_i - payload["requested_at"]).abs <= MAX_AGE
@@ -45,7 +45,7 @@ module Api
           return render(json: { signed_in: false, signed_out: nil }) unless binding
           # Only the sign-in the request names, and only if it's still that one (a sign-in racing this unbinds nothing).
           unless binding.sign_in_id == payload["sign_in"] && TesterBinding.where(id: binding.id, updated_at: binding.updated_at).delete_all == 1
-            return refuse("This Mac signed in again after this sign-out was made, so it was refused. Run omarchy-m-test --sign-out again.", :conflict)
+            return refuse("This Mac signed in again after this sign-out was made, so it was refused. Run sigmaos-m-test --sign-out again.", :conflict)
           end
           render json: { signed_in: false, signed_out: binding.github_login }
         elsif binding

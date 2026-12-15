@@ -348,11 +348,11 @@ class FiltersTest < ActionDispatch::IntegrationTest
     get "/api/v1/checks.csv", params: { model: "j613", state: "gap" }
     gaps = parse_csv(response.body).drop(1)
     assert gaps.any?
-    assert(gaps.all? { |row| %w[not-in-aurora not-in-asahi not-in-omarchy].include?(row[column["outcome"]]) })
+    assert(gaps.all? { |row| %w[not-in-aurora not-in-asahi not-in-sigmaos].include?(row[column["outcome"]]) })
 
-    get "/api/v1/checks.csv", params: { model: "j613", state: "works", layer: "omarchy", confirmed: "1" }
+    get "/api/v1/checks.csv", params: { model: "j613", state: "works", layer: "sigmaos", confirmed: "1" }
     rows = parse_csv(response.body).drop(1)
-    assert(rows.all? { |row| row[column["outcome"]] == "works" && row[column["layer"]] == "omarchy" && row[column["answered_by_default"]] == "false" })
+    assert(rows.all? { |row| row[column["outcome"]] == "works" && row[column["layer"]] == "sigmaos" && row[column["answered_by_default"]] == "false" })
   end
 
   test "matrix.json takes the filters and ?group=release, and without any is unchanged" do

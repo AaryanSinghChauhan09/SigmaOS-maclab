@@ -1,7 +1,7 @@
 """Machine signing: every report is signed with this Mac's own key.
 
 On its first run the CLI creates an ed25519 key under the state directory
-($XDG_STATE_HOME/omarchy-m-test/machine-key, ~/.local/state/...), readable
+($XDG_STATE_HOME/sigmaos-m-test/machine-key, ~/.local/state/...), readable
 only by this user, and reuses it on every later run. Nobody is asked anything
 and the private half never leaves the Mac: a report carries only the public
 key and a signature (see the "signature" object in schema/report-v1.schema.json).
@@ -11,7 +11,7 @@ canonical form: the report without its "signature" member, as JSON with keys
 sorted, no whitespace and non-ASCII kept as UTF-8, exactly what
 json.dumps(sort_keys=True, separators=(",", ":"), ensure_ascii=False) gives.
 Reports have no floating-point numbers, so this form is the same in any
-language; Omarchy Mac Lab (internal/reports) rebuilds it to verify.
+language; SigmaOS Mac Lab (internal/reports) rebuilds it to verify.
 """
 
 from __future__ import annotations
@@ -21,8 +21,8 @@ import json
 from .host import Host, SigningError
 from .session import state_dir
 
-NAMESPACE = "omarchy-m-test-report"
-KEY_NAME = "omarchy-m-test/machine-key"
+NAMESPACE = "sigmaos-m-test-report"
+KEY_NAME = "sigmaos-m-test/machine-key"
 
 
 def canonical(report: dict) -> bytes:

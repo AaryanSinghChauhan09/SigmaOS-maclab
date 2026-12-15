@@ -14,9 +14,9 @@ import json
 import os
 import unittest
 
-from omarchy_m_test.app import main
-from omarchy_m_test.catalogue import Catalogue, status_label
-from omarchy_m_test.recording import ENDED, RecordedHost
+from sigmaos_m_test.app import main
+from sigmaos_m_test.catalogue import Catalogue, status_label
+from sigmaos_m_test.recording import ENDED, RecordedHost
 from tests.schema_validator import errors
 from tests.test_seam_a import ENTER, REPO, REPORT_FILE, RECORDINGS, SCHEMA, golden, read
 
@@ -134,9 +134,9 @@ class FailureClassificationTest(unittest.TestCase):
          "not-in-aurora", "not yet supported by Aurora"),
         ("an M3, where Asahi has it and Aurora's state is unknown", recording(kernel_fails=True, soc="t8122"), None,
          "not-in-aurora", "not yet supported by Aurora"),
-        ("the kernel has it, Omarchy's integration doesn't", recording(kernel_fails=True),
-         draft(identity_checks("notch-bar", omarchy={"status": "unsupported"})),
-         "not-in-omarchy", "not yet supported by Omarchy"),
+        ("the kernel has it, SigmaOS's integration doesn't", recording(kernel_fails=True),
+         draft(identity_checks("notch-bar", sigmaos={"status": "unsupported"})),
+         "not-in-sigmaos", "not yet supported by SigmaOS"),
         ("this board has no such hardware", recording(kernel_fails=True),
          draft(lambda c: feature(c, "devicetree").setdefault("models", {}).update({"j416c": {"asahi": {"status": "absent", "cell": "-"}}})),
          "not-applicable", "this Mac doesn't have this hardware"),
@@ -164,8 +164,8 @@ class FailureClassificationTest(unittest.TestCase):
         _, mac = run(recording(kernel_fails=True), catalogue=draft(identity_checks("notch-bar")))
 
         self.assertEqual(written(mac)["checks"][0]["classification"], {
-            "outcome": "fails", "feature": "notch-bar", "layer": "omarchy",
-            "expected": {"asahi": "linux-asahi", "aurora": "asahi", "omarchy": "supported"},
+            "outcome": "fails", "feature": "notch-bar", "layer": "sigmaos",
+            "expected": {"asahi": "linux-asahi", "aurora": "asahi", "sigmaos": "supported"},
         })
 
     def test_an_m5_names_its_chip(self):
@@ -269,7 +269,7 @@ class ExplainTest(unittest.TestCase):
         status, mac = run(rec, argv=["--explain", SAVED])
 
         self.assertEqual(status, 4)
-        self.assertIn("isn't an omarchy-m-test report", mac.output)
+        self.assertIn("isn't an sigmaos-m-test report", mac.output)
 
 
 class BrokenCatalogueTest(unittest.TestCase):

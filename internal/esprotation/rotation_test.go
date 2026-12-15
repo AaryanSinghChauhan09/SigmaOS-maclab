@@ -435,7 +435,7 @@ func TestActualMBPMenuShapeAndPeak(t *testing.T) {
 	if e = validate(f.p); e != nil {
 		t.Fatal(e)
 	}
-	if !bytes.Contains(after, []byte("default_entry: Omarchy/linux-aurora")) || !bytes.Contains(after, []byte("///2 │")) || !bytes.Contains(after, []byte("# maclab: end")) {
+	if !bytes.Contains(after, []byte("default_entry: SigmaOS/linux-aurora")) || !bytes.Contains(after, []byte("///2 │")) || !bytes.Contains(after, []byte("# maclab: end")) {
 		t.Fatal("unrelated menu bytes lost")
 	}
 	need, e := Required(64421888, 4096, 1)

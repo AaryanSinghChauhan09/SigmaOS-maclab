@@ -157,14 +157,14 @@ class M1RoundTrip(Base):
     def test_upgrade_rollback_exact(self):
         lab = self.lab
         st = lab.state
-        orig_uki = fx.rd(lab.R('/boot/efi/EFI/Linux/omarchy_linux-aurora.efi'))
+        orig_uki = fx.rd(lab.R('/boot/efi/EFI/Linux/sigmaos_linux-aurora.efi'))
         res = self.ok('install')
         v = lab.versions()
         for p in lab.cfg['candidates']:
             self.assertEqual(v[p['name']], p['version'])
         self.assertEqual([p['tag'] for p in res['phases']], ['main', 'boot'])
         self.assertEqual(res['candidate']['krel'], fx.K7)
-        self.assertEqual(res['candidate']['entry_name'], 'Omarchy/linux-aurora')
+        self.assertEqual(res['candidate']['entry_name'], 'SigmaOS/linux-aurora')
         self.assertTrue(res['candidate']['pin_ok'])
         self.assertTrue(res['bootbin_unchanged'])
         self.assertEqual(res['default_entry']['name'], self.prep['fallback']['entry'])
@@ -205,7 +205,7 @@ class M1RoundTrip(Base):
         self.assertFalse([m for m in mods if m.startswith('.bt2')], mods)
         after = lab.snapshot(skip=(ETC, '/usr/lib/modules/' + fx.K7))
         self.assertEqual(after, self.before)
-        self.assertEqual(fx.rd(lab.R('/boot/efi/EFI/Linux/omarchy_linux-aurora.efi')), orig_uki)
+        self.assertEqual(fx.rd(lab.R('/boot/efi/EFI/Linux/sigmaos_linux-aurora.efi')), orig_uki)
         # rerun rollback: nothing left to do, still exact
         rb2 = self.ok('rollback')
         self.assertEqual(rb2['phases'], [])
@@ -238,27 +238,27 @@ class M3FirstInstall(Base):
         lab = self.lab
         st = lab.state
         self.assertEqual(sorted(cf['path'] for cf in st['conflicts']),
-                         ['/etc/default/update-m1n1', '/etc/systemd/system/omarchy-vendor-firmware.service'])
+                         ['/etc/default/update-m1n1', '/etc/systemd/system/sigmaos-vendor-firmware.service'])
         inos = {cf['path']: os.lstat(lab.R(cf['path'])).st_ino for cf in st['conflicts']}
         res = self.ok('install')
         self.assertEqual([p['tag'] for p in res['phases']], ['main', 'boot'])
         self.assertEqual(sorted(res['conflicts_held']), sorted(inos))
-        self.assertEqual(lab.versions()['omarchy-mac-boot'], '20261026-1')
+        self.assertEqual(lab.versions()['sigmaos-mac-boot'], '20261026-1')
         self.assertEqual(fx.rd(lab.R('/etc/default/update-m1n1')), b'M1N1_UPDATE=1 # package default\n')
         self.assertEqual(res['default_entry']['mode'], 'custom')
         self.assertEqual(res['default_entry']['name'], 'Omacom Edge - aurora6 M3 GPU')
         self.assertEqual(res['candidate']['entry_name'], 'SiliconForest Linux/linux-aurora')
         self.assertEqual(res['candidate']['krel'], fx.K7)
-        self.assertIn('EFI/Linux/omarchy_linux-m3-eryk.efi', [f['path'] for f in res['esp_new_files']])
+        self.assertIn('EFI/Linux/sigmaos_linux-m3-eryk.efi', [f['path'] for f in res['esp_new_files']])
         self.assertIn('SiliconForest Linux/linux-m3-eryk', res['menu_entries_new'])
-        self.assertEqual(res['units_started'], ['omarchy-mac-efi-vars.service'])
+        self.assertEqual(res['units_started'], ['sigmaos-mac-efi-vars.service'])
         self.assertTrue(res['marker'].get('preexisting'))
         self.assertEqual(res['running_tree']['status'], 'exact')
         rb = self.ok('rollback')
-        self.assertEqual(rb['units_stopped'], ['omarchy-mac-efi-vars.service'])
+        self.assertEqual(rb['units_stopped'], ['sigmaos-mac-efi-vars.service'])
         self.assertEqual([(p['tag'], p['op']) for p in rb['phases']], [('boot', 'R'), ('rest-u', 'U')])
         self.assertFalse(rb['tree']['held'])
-        self.assertIsNone(lab.versions().get('omarchy-mac-boot'))
+        self.assertIsNone(lab.versions().get('sigmaos-mac-boot'))
         for cf in st['conflicts']:
             s = os.lstat(lab.R(cf['path']))
             self.assertEqual((fx.sha(fx.rd(lab.R(cf['path']))), s.st_mode & 0o7777, s.st_mtime_ns),
@@ -270,7 +270,7 @@ class M3FirstInstall(Base):
                                    ETC + '/snapper-timeline.timer', ETC + '/snapper-cleanup.timer',
                                    '/usr/lib/modules/' + fx.K7))
         self.assertEqual(after, self.before)
-        self.assertEqual(lab.show('omarchy-mac-efi-vars.service')['ActiveState'], 'inactive')
+        self.assertEqual(lab.show('sigmaos-mac-efi-vars.service')['ActiveState'], 'inactive')
 
 
 class Failures(Base):
@@ -352,7 +352,7 @@ class Failures(Base):
         self.ok('install')
         r1 = self.bad('rollback', 4, BT2_FAKE_FAIL_PKG='mesa-aurora')
         self.assertIn('rest-u', r1['error'])
-        self.assertEqual(lab.versions()['omarchy-mac-boot'], '20261010-1')   # boot phase done in attempt 1
+        self.assertEqual(lab.versions()['sigmaos-mac-boot'], '20261010-1')   # boot phase done in attempt 1
         rb = self.ok('rollback')
         self.assertEqual([p['tag'] for p in rb['phases']], ['rest-u'])
         self.assertTrue(rb['tree']['hold_deleted'])

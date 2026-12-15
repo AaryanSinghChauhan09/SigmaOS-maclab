@@ -1,8 +1,8 @@
-"""What the human sees: plain text, or Omarchy's installer look at a terminal.
+"""What the human sees: plain text, or SigmaOS's installer look at a terminal.
 
 Ui.for_host picks one. Off a terminal (a pipe, a test) the run prints plain
 lines and prompts with host.prompt, nothing else. At a terminal it looks like
-Omarchy's installer: the screen cleared, the installed logo centred in the
+SigmaOS's installer: the screen cleared, the installed logo centred in the
 theme's green, section titles in plain bold text in the theme's accent over a
 thin rule (the terminal's own monospace font, never a FIGlet one), gum
 prompts, and during automatic checks a live feed: the last lines of what the
@@ -66,7 +66,7 @@ OUTCOME_COLOURS = {
     "fails": "red",
     "regression": "red",
     "partial": "yellow",
-    "not-in-omarchy": "blue",
+    "not-in-sigmaos": "blue",
     "not-in-aurora": "blue",
     "not-in-asahi": "blue",
     "unknown-hardware": "magenta",
@@ -253,7 +253,7 @@ class Ui:
 
 
 class StyledUi(Ui):
-    """Omarchy's installer look."""
+    """SigmaOS's installer look."""
 
     styled = True
 
@@ -297,7 +297,7 @@ class StyledUi(Ui):
             self.host.show("\n" + self.paint("green", self._centred(self.theme.logo)) + "\n")
         else:
             self.host.show("\n" + self.pad + BOLD + self.paint("green", TOOL_NAME) + "\n")
-        caption = f"{TOOL_NAME} {TOOL_VERSION}: Omarchy Mac Lab's hardware test for Apple Silicon"
+        caption = f"{TOOL_NAME} {TOOL_VERSION}: SigmaOS Mac Lab's hardware test for Apple Silicon"
         self.host.show(self.paint("dark_foreground", self._centred(caption)) + "\n")
 
     def text(self, text: str) -> None:

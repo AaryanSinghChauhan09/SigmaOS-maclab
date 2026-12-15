@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-// The test tool's install line, curl -fsSL https://lab.omarchy-mac.org/install | bash,
+// The test tool's install line, curl -fsSL https://lab.sigmaos-mac.org/install | bash,
 // is served by the lab: translated from the old site's site_test.rb.
 
 const (

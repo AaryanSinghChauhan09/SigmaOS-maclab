@@ -172,7 +172,7 @@ func TestTheImportCommandDumpsTheOldSiteThenImportsFromTheFileAlone(t *testing.T
 	if code, _ = l.run("", "check", "machine-id", "--machine-id-key", idKey, "--public-key", other, "--data", l.data); code != 1 {
 		t.Errorf("check machine-id for a Mac the old site never saw: exit %d", code)
 	}
-	link := "https://omarchy-m-testing.org/reports/" + oldsitetest.Verified + "/deletion?token=" + oldsitetest.VerifiedToken
+	link := "https://sigmaos-m-testing.org/reports/" + oldsitetest.Verified + "/deletion?token=" + oldsitetest.VerifiedToken
 	if code, out = l.run(link+"\n", "check", "deletion-link", "--data", l.data); code != 0 || !strings.Contains(out, "deleted its report") {
 		t.Errorf("check deletion-link: exit %d, %s", code, out)
 	}

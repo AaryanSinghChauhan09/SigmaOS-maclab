@@ -188,7 +188,7 @@ const (
 	m2Board    = "j416c"
 	m3ID       = "xHGd4Toq7io8CSHYYFhTjZBD"
 	m3Build    = "f60e1ba.2026092602"
-	m3Words    = "f60e1ba.2026092602 (linux-aurora 7.1.12.aurora2-11, omarchy-mac-boot 20260926-1)"
+	m3Words    = "f60e1ba.2026092602 (linux-aurora 7.1.12.aurora2-11, sigmaos-mac-boot 20260926-1)"
 	m1AirBuild = "0052582.362956774610001"
 	oldKernel  = "7.1.12-2-2-ARCH"
 	newKernel  = "7.1.12-2-11-ARCH"
@@ -313,7 +313,7 @@ func TestTheHomePageShowsTheMatrixOrSaysThereAreNoReportsYet(t *testing.T) {
 	}
 	home := l.do("GET", "/", "").Body.String()
 	offersToCopy(t, home, "the install command", "curl -fsSL "+labAddress+"/install | bash")
-	offersToCopy(t, home, "omarchy-m-test", "omarchy-m-test")
+	offersToCopy(t, home, "sigmaos-m-test", "sigmaos-m-test")
 	l.add(goldenDoc(t, "m2-max-image2"), "a")
 	page = l.page("/")
 	if page.count(t, "table.matrix tr.model-summary") != 1 || page.count(t, "tbody.matrix-history tr.build-row") != 1 {
@@ -331,7 +331,7 @@ func (l *publicLab) upload(outcome, kernel, release, machine, stack string) stri
 	body := goldenWith(l.t, "m2-max-image2", "display.backlight", outcome)
 	body["machine"].(doc)["kernel"] = kernel
 	body["system"].(doc)["stack"] = stack
-	setPackage(l.t, body, "omarchy", release)
+	setPackage(l.t, body, "sigmaos", release)
 	setPackage(l.t, body, "linux-aurora", kernel)
 	return l.add(body, machine)
 }
@@ -522,7 +522,7 @@ func TestTwoMachinesAgreeingOnARegressionColourTheCellRed(t *testing.T) {
 	l := newPublicLab(t, nil)
 	l.add(goldenDoc(t, "m2-max-image2"), "verified:t")
 	for _, machine := range []string{"a", "b"} {
-		l.add(setPackage(t, goldenWith(t, "m2-max-image2", "gpu.driver", "fails", "gpu.vulkan", "fails"), "omarchy", "4.1.0-1"), machine)
+		l.add(setPackage(t, goldenWith(t, "m2-max-image2", "gpu.driver", "fails", "gpu.vulkan", "fails"), "sigmaos", "4.1.0-1"), machine)
 	}
 	page := l.page("/matrix")
 	gpu := page.sole(t, `tr.matrix-row[data-board="j416c"][data-version="4.1.0"] td[data-feature="gpu"]`)
@@ -638,7 +638,7 @@ func TestTheModelsPageListsEachMacWithItsStacksAndReportCount(t *testing.T) {
 			t.Errorf("no %s says %q", selector, words)
 		}
 	}
-	if !page.hasText(t, "tr#model-j416c td", "converged 4.0.0-alpha · build 99ace40.361571887310001 (linux-aurora 7.1.12.aurora2-2, omarchy-mac-boot 20260925-3)") {
+	if !page.hasText(t, "tr#model-j416c td", "converged 4.0.0-alpha · build 99ace40.361571887310001 (linux-aurora 7.1.12.aurora2-2, sigmaos-mac-boot 20260925-3)") {
 		t.Error("the M2 Max's build is not named")
 	}
 }
@@ -658,7 +658,7 @@ func TestAModelPageShowsWhatItsChipIsExpectedToDoAndEachStacksResults(t *testing
 	if !reflect.DeepEqual(expected, []string{"–", "supported 7.1.12", "–"}) {
 		t.Errorf("what is expected of aop: %q", expected)
 	}
-	label := "converged 4.0.0-alpha · build 99ace40.361571887310001 (linux-aurora 7.1.12.aurora2-2, omarchy-mac-boot 20260925-3)"
+	label := "converged 4.0.0-alpha · build 99ace40.361571887310001 (linux-aurora 7.1.12.aurora2-2, sigmaos-mac-boot 20260925-3)"
 	head := page.sole(t, "th.config-head a")
 	if !page.hasText(t, "tr#feature-gpu td.expected.expected-yes", "linux-asahi") || page.count(t, `tr#feature-gpu td[data-state="works"]`) != 1 ||
 		head.attr("title") != label || head.attr("href") != "#configuration-1" || head.words() != "#1" || !page.hasText(t, ".configuration-key li#configuration-1", label) {
@@ -690,7 +690,7 @@ func TestTheFeaturesPageKeepsCompactResultsWithAccessibleModelAndBuildDetails(t 
 	all, _, _ := testedFeatures(t)
 	page := l.page("/features")
 	if !page.hasText(t, "#layer-asahi .card-title", "asahi hardware") || page.count(t, "#layer-aurora tr#feature-usb4-displays") != 1 ||
-		page.count(t, "#layer-omarchy tr#feature-notch-bar .chip-result.cell-unconfirmed") == 0 {
+		page.count(t, "#layer-sigmaos tr#feature-notch-bar .chip-result.cell-unconfirmed") == 0 {
 		t.Error("the three layers' cards are not as the old page's")
 	}
 	if page.count(t, "tr#feature-gpu .feature-result[data-board=j416c]") != 2 ||
@@ -998,8 +998,8 @@ func TestTheMatrixModelsAndFeaturesShowEachBuild(t *testing.T) {
 		}
 	}
 	sort.Strings(m2Builds)
-	if want := []string{"build 1937418.362376005140001 (linux-aurora 7.1.12.aurora2-10, omarchy-mac-boot 20260926-1)",
-		"build 1937418.362376005140001 (linux-aurora 7.1.12.aurora2-10.90, omarchy-mac-boot 20260926-1)"}; !reflect.DeepEqual(m2Builds, want) {
+	if want := []string{"build 1937418.362376005140001 (linux-aurora 7.1.12.aurora2-10, sigmaos-mac-boot 20260926-1)",
+		"build 1937418.362376005140001 (linux-aurora 7.1.12.aurora2-10.90, sigmaos-mac-boot 20260926-1)"}; !reflect.DeepEqual(m2Builds, want) {
 		t.Errorf("the M2 Max's builds: %q", m2Builds)
 	}
 
@@ -1029,7 +1029,7 @@ func TestARunOnAnImageNamingItsSetIsOfferedByTheSetsName(t *testing.T) {
 	body["system"].(doc)["candidate_set"] = set
 	body["system"].(doc)["image"] = doc{"format": "1", "platform": "apple-silicon", "candidate_set": set, "package_set_sha256": strings.Repeat("ab", 32), "built": "2026-09-28T03:04:05Z"}
 	l.add(body, "a")
-	words := set + " (runtime 1937418.362376005140001, linux-aurora 7.1.12.aurora2-10, omarchy-mac-boot 20260926-1, built 2026-09-28T03:04:05Z, package set abababababab)"
+	words := set + " (runtime 1937418.362376005140001, linux-aurora 7.1.12.aurora2-10, sigmaos-mac-boot 20260926-1, built 2026-09-28T03:04:05Z, package set abababababab)"
 	page := l.page("/matrix?group=build")
 	if !page.hasText(t, fmt.Sprintf(`select[name=build] option[value="%s"]`, words), set+" (1)") {
 		t.Error("the build is not offered by its set's name")

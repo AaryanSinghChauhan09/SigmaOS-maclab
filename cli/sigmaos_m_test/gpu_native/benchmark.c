@@ -204,7 +204,7 @@ static bool native_identity(const VkPhysicalDeviceProperties *properties,
 static void init(struct context *c) {
   memset(c, 0, sizeof *c);
   VkApplicationInfo app = {.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO,
-                           .pApplicationName = "omarchy-m-test-gpu-suite-1",
+                           .pApplicationName = "sigmaos-m-test-gpu-suite-1",
                            .apiVersion = VK_API_VERSION_1_2};
   VkInstanceCreateInfo ii = {.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,
                              .pApplicationInfo = &app};

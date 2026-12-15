@@ -117,7 +117,7 @@ func twoReleases(t *testing.T) (l *signInLab, grace, linus, ravi *browser) {
 	at := l.s.now()
 	relFreeze(t, l.s, "9.8", at.Add(-48*time.Hour), l.who(maintainerID), kernelPackage("9.8-1"))
 	relFreeze(t, l.s, "9.9", at.Add(-24*time.Hour), l.who(lrGrace),
-		[]api.ReleasePackage{{Name: "linux-aurora", Version: "7.1.12.aurora2-2"}, {Name: "omarchy-mac-boot", Version: "20260925-3"}},
+		[]api.ReleasePackage{{Name: "linux-aurora", Version: "7.1.12.aurora2-2"}, {Name: "sigmaos-mac-boot", Version: "20260925-3"}},
 		api.ReleaseMac{Mac: "m1-pro", DeviceID: "d-m1-pro", Board: "apple,j316s", Configuration: "j316s, 10 CPU and 16 GPU cores"},
 		api.ReleaseMac{Mac: "m2-max", DeviceID: "d-m2-max", Board: "apple,j414c", Configuration: "j414c, 12 CPU and 38 GPU cores"})
 	relRun(t, l.s, "job-a1", "9.9", "m1-pro", at.Add(-3*time.Hour), api.OutcomeTestsFailed)
@@ -170,7 +170,7 @@ func TestReleasesOpensToTheMTeamAndMaintainersAndIsNowherePublic(t *testing.T) {
 func TestReleasesListsOneRowPerReleaseNewestFirst(t *testing.T) {
 	l, grace, _, _ := twoReleases(t)
 	run := onSet(goldenDoc(t, "m2-max-image2"), "edge-1")
-	run["system"].(doc)["packages"] = []any{doc{"name": "linux-aurora", "version": "7.1.12.aurora2-2"}, doc{"name": "omarchy-mac-boot", "version": "20260925-3"}}
+	run["system"].(doc)["packages"] = []any{doc{"name": "linux-aurora", "version": "7.1.12.aurora2-2"}, doc{"name": "sigmaos-mac-boot", "version": "20260925-3"}}
 	relReport(t, l.dir, "run-edge-1", run, l.s.now().Add(-72*time.Hour), true)
 	relVerdict(t, l.s, l.who(lrLinus), "9.9", api.ReleaseQualified, "both laptops boot it")
 	if err := l.s.store.addPromotion("9.9", "d-m1-pro", api.ReleasePromotion{Time: l.s.now(), Mac: "m1-pro", Job: "job-a2", Kernel: "7.1.12-aurora-9.9", AccountID: maintainerID, Handle: "ravi"}); err != nil {
@@ -248,7 +248,7 @@ func TestAReleaseOpensInPlaceWithWhatItIsItsMacsAndItsVerdictHistory(t *testing.
 		for _, li := range what.all(t, "li.release-package") {
 			packages = append(packages, li.words())
 		}
-		same(t, who+": its packages with versions", packages, []string{"linux-aurora 7.1.12.aurora2-2", "omarchy-mac-boot 20260925-3"})
+		same(t, who+": its packages with versions", packages, []string{"linux-aurora 7.1.12.aurora2-2", "sigmaos-mac-boot 20260925-3"})
 		if got := what.sole(t, "p.release-approved").words(); got != "Approved by @"+l.who(lrLinus).Handle+", @"+l.who(lrGrace).Handle {
 			t.Errorf("%s: who approved it: %q", who, got)
 		}

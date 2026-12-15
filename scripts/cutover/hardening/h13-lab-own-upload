@@ -71,8 +71,8 @@ owner_session
 python3 - "$REPO/cli" "$REPO/schema/golden/signed/m2-max-image2.json" "$WORK/signed.json" "$WORK/with-lab-job.json" 2> "$WORK/sign.err" <<'PY' || give_up "a report could not be signed here: $(plain "$WORK/sign.err")"
 import json, sys
 sys.path.insert(0, sys.argv[1])
-from omarchy_m_test import report, signing
-from omarchy_m_test.host import RealHost
+from sigmaos_m_test import report, signing
+from sigmaos_m_test.host import RealHost
 with open(sys.argv[2], encoding="utf-8") as f:
     unsigned = {name: value for name, value in json.load(f).items() if name != "signature"}
 for out, extra in ((sys.argv[3], {}), (sys.argv[4], {"lab_job": "j-h13"})):

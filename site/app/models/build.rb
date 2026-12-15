@@ -1,13 +1,13 @@
 # The build a run is on, derived from what its report records, the way
-# omarchy-m-test derives it (cli/omarchy_m_test/system.py, build_words):
+# sigmaos-m-test derives it (cli/sigmaos_m_test/system.py, build_words):
 #
-#   id       the Omarchy runtime's commit (7 characters, from the omarchy
+#   id       the SigmaOS runtime's commit (7 characters, from the sigmaos
 #            package's ".g<commit>") and its build stamp (the pkgrel suffix the
 #            candidate-set lane gives every package of one build, "-1.2026092602"),
 #            e.g. "f60e1ba.2026092602"; a release package's own version when it
 #            has neither
 #   kernel   the linux-aurora version, less the build's stamp
-#   boot     the omarchy-mac-boot version, less the build's stamp
+#   boot     the sigmaos-mac-boot version, less the build's stamp
 #
 # An image that names its candidate set is labelled by the set, with the
 # runtime build, when the image was built and its package set digest after it
@@ -17,12 +17,12 @@
 # Reference runs (another distro) have none. Old reports have all this needs.
 #
 # The candidate set is the one the image names (system.candidate_set), else a
-# set the site knows was built with exactly this omarchy package
+# set the site knows was built with exactly this sigmaos package
 # (config/candidate_sets.yml): matched, shown, but never counted towards the
 # set's promotion.
 class Build
-  RUNTIME_PACKAGES = %w[omarchy omarchy-settings omarchy-dev].freeze
-  # system.image's keys in the order the CLI reads them (cli/omarchy_m_test/system.py IMAGE_KEYS).
+  RUNTIME_PACKAGES = %w[sigmaos sigmaos-settings sigmaos-dev].freeze
+  # system.image's keys in the order the CLI reads them (cli/sigmaos_m_test/system.py IMAGE_KEYS).
   IMAGE_KEYS = %w[format platform candidate_set candidate_source_commit builder_commit builder_tree_clean image_profile
                   package_set_sha256 built].freeze
   # How long a commit or digest reads on a page; the exports keep them whole.
@@ -52,11 +52,11 @@ class Build
     @packages = packages
     runtime = RUNTIME_PACKAGES.filter_map { |name| packages[name] }.first
     @commit = runtime && runtime[COMMIT, 1]&.first(7)
-    @stamp = [ *RUNTIME_PACKAGES, "omarchy-mac" ].filter_map { |name| packages[name]&.[](STAMP, 1) }.first
+    @stamp = [ *RUNTIME_PACKAGES, "sigmaos-mac" ].filter_map { |name| packages[name]&.[](STAMP, 1) }.first
     found = [ @commit, @stamp ].compact.join(".")
-    @id = found.presence || [ *RUNTIME_PACKAGES, "omarchy-mac" ].filter_map { |name| packages[name] }.first
+    @id = found.presence || [ *RUNTIME_PACKAGES, "sigmaos-mac" ].filter_map { |name| packages[name] }.first
     @kernel = unstamped(packages["linux-aurora"])
-    @boot = unstamped(packages["omarchy-mac-boot"])
+    @boot = unstamped(packages["sigmaos-mac-boot"])
     @candidate_set = candidate_set
     @image = image
     @tool_version = tool_version
@@ -69,13 +69,13 @@ class Build
 
   def built = image["built"]
 
-  # "f60e1ba.2026092602 (linux-aurora 7.1.12.aurora2-11, omarchy-mac-boot 20260926-1)", or on an image naming its
-  # set "apple-test-f22c43fb7903-20260928 (runtime f22c43f.…, linux-aurora …, omarchy-mac-boot …, built …)":
+  # "f60e1ba.2026092602 (linux-aurora 7.1.12.aurora2-11, sigmaos-mac-boot 20260926-1)", or on an image naming its
+  # set "apple-test-f22c43fb7903-20260928 (runtime f22c43f.…, linux-aurora …, sigmaos-mac-boot …, built …)":
   # the CLI shows the same (system.build_words).
   def words
     extras = []
     extras << "runtime #{id}" if candidate_set
-    extras += { "linux-aurora" => kernel, "omarchy-mac-boot" => boot }.filter_map { |name, version| "#{name} #{version}" if version }
+    extras += { "linux-aurora" => kernel, "sigmaos-mac-boot" => boot }.filter_map { |name, version| "#{name} #{version}" if version }
     extras << "built #{built}" if built
     extras << "package set #{image["package_set_sha256"].first(12)}" if image["package_set_sha256"]
     extras.any? ? "#{label} (#{extras.join(", ")})" : label
@@ -90,8 +90,8 @@ class Build
   # The image record as it reads on a page, commits and digests shortened.
   def image_words = image.map { |key, value| "#{key} #{SHORT[key] ? value.first(SHORT[key]) : value}" }.join(", ")
 
-  # The known candidate set built with this omarchy package, when the image doesn't name its set.
-  def matched_set = candidate_set ? nil : KnownCandidateSets.for_omarchy(@packages["omarchy"])
+  # The known candidate set built with this sigmaos package, when the image doesn't name its set.
+  def matched_set = candidate_set ? nil : KnownCandidateSets.for_sigmaos(@packages["sigmaos"])
 
   def set = candidate_set || matched_set
 
@@ -103,7 +103,7 @@ class Build
   end
 
   def as_json(*)
-    { id:, label:, words:, commit:, stamp:, linux_aurora: kernel, omarchy_mac_boot: boot, candidate_set: set, candidate_set_source: set_source,
+    { id:, label:, words:, commit:, stamp:, linux_aurora: kernel, sigmaos_mac_boot: boot, candidate_set: set, candidate_set_source: set_source,
       image: image.presence, tool_version: }.compact
   end
 

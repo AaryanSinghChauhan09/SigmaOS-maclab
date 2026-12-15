@@ -1,5 +1,5 @@
 # The machine key's signature on an uploaded report (the "signature" member,
-# see ../schema/report-v1.schema.json and cli/omarchy_m_test/signing.py).
+# see ../schema/report-v1.schema.json and cli/sigmaos_m_test/signing.py).
 #
 # The CLI signs with ssh-keygen -Y sign (an SSHSIG over an ed25519 key); this
 # verifies it with Ruby's own OpenSSL rather than shelling out to ssh-keygen:
@@ -13,9 +13,9 @@
 class MachineSignature
   class Invalid < StandardError; end
 
-  NAMESPACE = "omarchy-m-test-report"
+  NAMESPACE = "sigmaos-m-test-report"
   # A tester's sign-in, binding their GitHub account to the machine (TesterBinding).
-  TESTER_NAMESPACE = "omarchy-m-test-tester"
+  TESTER_NAMESPACE = "sigmaos-m-test-tester"
   KEY_TYPE = "ssh-ed25519"
   HASHES = { "sha512" => OpenSSL::Digest::SHA512, "sha256" => OpenSSL::Digest::SHA256 }.freeze
   ARMOR = /\A-----BEGIN SSH SIGNATURE-----\n([A-Za-z0-9+\/=\n]+)\n-----END SSH SIGNATURE-----\z/

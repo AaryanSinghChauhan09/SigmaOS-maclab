@@ -117,8 +117,8 @@ func TestLabAgentsCommandsAreTheSpecsTable(t *testing.T) {
 // What lab-agent says of itself names the product, and the retired ways in
 // are gone from it.
 func TestLabAgentHelpNamesOmarchyMacLab(t *testing.T) {
-	if !strings.Contains(usage, "Omarchy Mac Lab") {
-		t.Error("lab-agent help does not name Omarchy Mac Lab")
+	if !strings.Contains(usage, "SigmaOS Mac Lab") {
+		t.Error("lab-agent help does not name SigmaOS Mac Lab")
 	}
 	for _, gone := range []string{"./volunteer", "test lab"} {
 		if strings.Contains(usage, gone) {

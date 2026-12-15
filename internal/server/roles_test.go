@@ -315,7 +315,7 @@ func TestBlockedEndsSignInSessionsAndRoles(t *testing.T) {
 		}
 	}
 	again := l.browser().signIn(edithID, "")
-	if again.Code != http.StatusForbidden || strings.TrimSpace(again.Body.String()) != "This GitHub account is blocked from Omarchy Mac Lab." {
+	if again.Code != http.StatusForbidden || strings.TrimSpace(again.Body.String()) != "This GitHub account is blocked from SigmaOS Mac Lab." {
 		t.Errorf("a Blocked account signing in: %d %q", again.Code, again.Body)
 	}
 	if again.Header().Get("Set-Cookie") != "" && strings.Contains(again.Header().Get("Set-Cookie"), "lab_session") {
@@ -878,7 +878,7 @@ func TestBlockedEndsLabTokensAndLabIsToldTheSentence(t *testing.T) {
 	ravi.did(personPath(edithID, "block"), "sure", "yes")
 	for _, target := range []string{"/api/devices", "/api/auth", "/api/jobs"} {
 		w := l.asToken(token, "GET", target, "198.51.100.8")
-		if w.Code != http.StatusForbidden || strings.TrimSpace(w.Body.String()) != "This GitHub account is blocked from Omarchy Mac Lab." {
+		if w.Code != http.StatusForbidden || strings.TrimSpace(w.Body.String()) != "This GitHub account is blocked from SigmaOS Mac Lab." {
 			t.Errorf("a Blocked person's token on %s: %d %q", target, w.Code, w.Body)
 		}
 	}

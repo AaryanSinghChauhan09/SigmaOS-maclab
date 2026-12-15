@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>Label</key>
-	<string>org.omarchy.maclab.macos-runner</string>
+	<string>org.sigmaos.maclab.macos-runner</string>
 	<key>ProgramArguments</key>
 	<array>
 		<string>/usr/local/lab/bin/lab-macos-runner</string>

@@ -15,11 +15,11 @@ import json
 import os
 import unittest
 
-from omarchy_m_test import inventory
-from omarchy_m_test.app import main
-from omarchy_m_test.catalogue import parse
-from omarchy_m_test.inventory import DEVICES, KERNEL_CONFIG, KERNEL_LOG, NODE_PROPERTIES
-from omarchy_m_test.recording import ENDED, INTERRUPT, RecordedHost
+from sigmaos_m_test import inventory
+from sigmaos_m_test.app import main
+from sigmaos_m_test.catalogue import parse
+from sigmaos_m_test.inventory import DEVICES, KERNEL_CONFIG, KERNEL_LOG, NODE_PROPERTIES
+from sigmaos_m_test.recording import ENDED, INTERRUPT, RecordedHost
 from tests.desktop import CHECKPOINT, SECTIONS, UNANSWERED, host as desktop_host, with_home, with_section_commands
 from tests.schema_validator import errors
 from tests.test_core_checks import M1_PRO, M2_MAX, answer, command, results, run
@@ -131,7 +131,7 @@ class GoldenInventoryTest(unittest.TestCase):
 
     def test_the_m1_pro_on_the_converged_image_lists_only_what_really_lacks_a_driver(self):
         rec = json.loads(open(os.path.join(HERE, "recordings", "m1-pro-converged.json"), encoding="utf-8").read())
-        rec["files"][f"{rec['env']['HOME']}/.local/state/omarchy-m-test/checkpoint.json"] = None
+        rec["files"][f"{rec['env']['HOME']}/.local/state/sigmaos-m-test/checkpoint.json"] = None
         status, mac, report = run(rec)
 
         self.assertEqual(status, 0)
@@ -150,7 +150,7 @@ class GoldenInventoryTest(unittest.TestCase):
 
     def test_soc_specific_cpu_frequency_clusters_are_unbound_by_design(self):
         # The MacBook Neo's device tree names only apple,t8140-cluster-cpufreq; the M3 names t8112's.
-        from omarchy_m_test.inventory import Node
+        from sigmaos_m_test.inventory import Node
         for compatibles in (("apple,t8140-cluster-cpufreq",), ("apple,t8122-cluster-cpufreq", "apple,t8112-cluster-cpufreq")):
             node = Node(compatibles, "okay", "unbound")
             self.assertTrue(node.unbound_by_design)
@@ -158,8 +158,8 @@ class GoldenInventoryTest(unittest.TestCase):
         self.assertTrue(Node(("apple,t8140-dart",), "okay", "unbound").unclaimed)
 
     def test_the_sep_is_unclaimed_only_when_the_kernel_has_no_on_request_module_for_it(self):
-        # apple-sep has no module alias: Omarchy loads it when Touch ID is turned on (the Touch ID section checks it).
-        from omarchy_m_test.inventory import Node, _mark_opt_in, _state
+        # apple-sep has no module alias: SigmaOS loads it when Touch ID is turned on (the Touch ID section checks it).
+        from sigmaos_m_test.inventory import Node, _mark_opt_in, _state
         sep, dart = Node(("apple,sep",), "okay", "unbound"), Node(("apple,t8140-dart",), "okay", "unbound")
         for config, opt_in in (({"CONFIG_APPLE_SEP": "m"}, True), ({"CONFIG_APPLE_SEP": "y"}, False), ({}, False), (None, False)):
             with self.subTest(config=config):
@@ -172,7 +172,7 @@ class GoldenInventoryTest(unittest.TestCase):
 
     def test_the_m2_max_on_the_converged_image_has_a_driver_for_every_node(self):
         rec = json.loads(open(os.path.join(HERE, "recordings", "m2-max-converged.json"), encoding="utf-8").read())
-        rec["files"][f"{rec['env']['HOME']}/.local/state/omarchy-m-test/checkpoint.json"] = None
+        rec["files"][f"{rec['env']['HOME']}/.local/state/sigmaos-m-test/checkpoint.json"] = None
         status, mac, report = run(rec)
 
         self.assertEqual(status, 0)
@@ -193,7 +193,7 @@ class GoldenInventoryTest(unittest.TestCase):
 
     def test_a_deferred_probe_whose_device_is_still_unbound_fails(self):
         rec = json.loads(open(os.path.join(HERE, "recordings", "m2-max-converged.json"), encoding="utf-8").read())
-        rec["files"][f"{rec['env']['HOME']}/.local/state/omarchy-m-test/checkpoint.json"] = None
+        rec["files"][f"{rec['env']['HOME']}/.local/state/sigmaos-m-test/checkpoint.json"] = None
         for entry in rec["commands"]:
             if entry["argv"] == inventory.DEVICES:
                 entry["stdout"] = entry["stdout"].replace("/sys/devices/platform/soc/315c00000.dcp/uevent:DRIVER=apple-dcp\n", "")

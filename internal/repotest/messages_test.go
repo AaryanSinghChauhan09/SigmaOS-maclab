@@ -20,8 +20,8 @@ var messageFolders = []string{"cmd/lab/", "cmd/lab-agent/", "internal/client/", 
 // the lab's blocks in the bootloader's files, the backups setup leaves, the
 // folder of staged kernels and the title of a staged boot entry.
 var keptInMessages = []string{
-	"omarchy-maclab",
-	"maclab/omarchy-mac-lab.json",
+	"sigmaos-maclab",
+	"maclab/sigmaos-mac-lab.json",
 	"maclab/client.json",
 	"X-Maclab-",
 	"# maclab:",
@@ -44,7 +44,7 @@ var keptFolders = map[string]int{
 
 var maclabRE = regexp.MustCompile(`(?i)maclab`)
 
-// The product is Omarchy Mac Lab, and "maclab" alone is another project
+// The product is SigmaOS Mac Lab, and "maclab" alone is another project
 // (spec, section 2, "Names"): no message of a command says it. Kept names
 // stay as they are.
 func TestNoMessageSaysMaclabAlone(t *testing.T) {

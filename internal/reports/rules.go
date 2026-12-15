@@ -109,7 +109,7 @@ func (r *Rules) Judge(body []byte, installURL string) (*Judged, *Refusal) {
 	refuse := func(message string, details ...string) (*Judged, *Refusal) {
 		return nil, &Refusal{Status: http.StatusUnprocessableEntity, Error: message, Details: details}
 	}
-	upgrade := "Update omarchy-m-test (curl -fsSL " + installURL + " | bash) and run it again."
+	upgrade := "Update sigmaos-m-test (curl -fsSL " + installURL + " | bash) and run it again."
 	accepts := fmt.Sprint(SchemaVersion)
 
 	report, _ := payload.(*Object)
@@ -120,7 +120,7 @@ func (r *Rules) Judge(body []byte, installURL string) (*Judged, *Refusal) {
 		}
 		if _, signed := report.members["signature"]; !signed {
 			return refuse("This report isn't signed with its Mac's key, which the site requires. "+
-				"omarchy-m-test signs every report by itself (it needs ssh-keygen, from openssh). "+upgrade, "signature is missing")
+				"sigmaos-m-test signs every report by itself (it needs ssh-keygen, from openssh). "+upgrade, "signature is missing")
 		}
 	}
 	if problems := r.schema.Errors(payload); len(problems) > 0 {

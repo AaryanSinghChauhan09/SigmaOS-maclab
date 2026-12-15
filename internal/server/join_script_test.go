@@ -59,7 +59,7 @@ env | grep '^LAB_JOIN=' >> "$REC/leaked"
 if [ -e "$REC/exec" ]; then exec "$@"; fi
 cat > "$REC/sudo.stdin"
 `)
-	if runtime.GOOS != "linux" { // the script runs on Omarchy and calls GNU sha256sum
+	if runtime.GOOS != "linux" { // the script runs on SigmaOS and calls GNU sha256sum
 		r.stand("sha256sum", "exec shasum -a 256 -c -s\n")
 	}
 	return r

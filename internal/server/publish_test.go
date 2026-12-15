@@ -21,7 +21,7 @@ import (
 )
 
 // The lab publishing a job's report (spec, section 9). The jobs here are
-// left as the runner leaves them, with the report omarchy-m-test signed on
+// left as the runner leaves them, with the report sigmaos-m-test signed on
 // the Mac among their files; publish_run_test.go has the runner itself.
 
 // publishLab is a lab that takes reports and publishes by itself.
@@ -39,7 +39,7 @@ var labRuns atomic.Int64
 
 var ranJobs int
 
-// labReport is the report omarchy-m-test leaves after a run on kernel,
+// labReport is the report sigmaos-m-test leaves after a run on kernel,
 // signed by the Mac's Machine key. Each has evidence of its own, so no two
 // are the same report; change edits it before it is signed.
 func labReport(t testing.TB, mac, kernel string, change func(map[string]any)) []byte {
@@ -363,7 +363,7 @@ func TestOnlyAKnownGoodRunOnAPackagedKernelIsPublished(t *testing.T) {
 		"not-the-known-good": {labReport(t, "m2-max", "7.1.11-older", nil), func(j *api.Job) {
 			j.Result.BootKernel, j.Result.OMT.Kernel = "7.1.11-older", "7.1.11-older"
 		}, "the known-good kernel is " + lrKnownGood},
-		"no-report": {nil, func(j *api.Job) { j.Result.OMT = nil }, "no omarchy-m-test report"},
+		"no-report": {nil, func(j *api.Job) { j.Result.OMT = nil }, "no sigmaos-m-test report"},
 	} {
 		id := "j-" + name
 		l.ran(id, "m2-max", maintainerID, c.report, c.job)
@@ -525,7 +525,7 @@ func TestTheVolunteersSwitchIsCheckedAtTheMomentOfPublishing(t *testing.T) {
 		}
 	}
 	// What the old lab kept of the old site's answer in a job's folder is sent to nobody.
-	os.WriteFile(filepath.Join(l.s.jobDir("j-off"), "omt-published.json"), []byte(`{"deletion_url":"https://omarchy-m-testing.org/reports/x/deletion?token=old-secret"}`), 0o600)
+	os.WriteFile(filepath.Join(l.s.jobDir("j-off"), "omt-published.json"), []byte(`{"deletion_url":"https://sigmaos-m-testing.org/reports/x/deletion?token=old-secret"}`), 0o600)
 	if w := ravi.do("GET", "/api/jobs/j-off/files/omt-published.json", ""); w.Code != http.StatusNotFound || strings.Contains(w.Body.String(), "old-secret") {
 		t.Errorf("the old site's deletion link is served: %d", w.Code)
 	}
@@ -783,7 +783,7 @@ func TestAJobSaysWhatBecameOfItsReport(t *testing.T) {
 	l.ran("j-other", "m2-max", 0, nil, nil)
 	both("j1", api.ReportNotPublished)
 	if got := listed()["j-no-test"]; got != "no report" {
-		t.Errorf("a job with no omarchy-m-test run says %q", got)
+		t.Errorf("a job with no sigmaos-m-test run says %q", got)
 	}
 
 	id := edith.published("j1")
@@ -843,8 +843,8 @@ func TestAJobSaysWhatBecameOfItsReport(t *testing.T) {
 
 	// A job the old lab published on the old site says published while its report is carried, by its old id.
 	carried := l.fromMac("/api/v1/reports", string(labReport(t, "m2-max", lrKnownGood, nil)), macAddress).body["id"].(string)
-	l.ran("j-old", "m2-max", 0, nil, func(j *api.Job) { j.Result.OMT.Published = "https://omarchy-m-testing.org/reports/" + carried })
-	l.ran("j-old-gone", "m2-max", 0, nil, func(j *api.Job) { j.Result.OMT.Published = "https://omarchy-m-testing.org/reports/NoSuchReport" })
+	l.ran("j-old", "m2-max", 0, nil, func(j *api.Job) { j.Result.OMT.Published = "https://sigmaos-m-testing.org/reports/" + carried })
+	l.ran("j-old-gone", "m2-max", 0, nil, func(j *api.Job) { j.Result.OMT.Published = "https://sigmaos-m-testing.org/reports/NoSuchReport" })
 	both("j-old", api.ReportPublished)
 	both("j-old-gone", api.ReportIsDeleted)
 }
@@ -855,7 +855,7 @@ func TestWithPreviewOnTheLabPublishesNothing(t *testing.T) {
 	l.lrMac("m2-max", "j416c", nil)
 	ravi := l.lrMaintainer()
 	l.ran("j-by-hand", "m2-max", maintainerID, nil, nil)
-	ravi.notPublished("j-by-hand", http.StatusConflict, "Omarchy Mac Lab is not open yet and publishes no report")
+	ravi.notPublished("j-by-hand", http.StatusConflict, "SigmaOS Mac Lab is not open yet and publishes no report")
 	job := l.ran("j-itself", "m2-max", 0, nil, func(j *api.Job) { j.Spec.Baseline = true })
 	if _, err := l.s.omtPublish(job, Person{}); err == nil || !strings.Contains(err.Error(), "not open yet") {
 		t.Errorf("the lab by itself in Preview: %v", err)
@@ -913,7 +913,7 @@ func TestAJobsPageShowsItsReportsStateAndPublish(t *testing.T) {
 		t.Errorf("an unpublished job's page says %q", got)
 	}
 	if strings.Contains(edith.page("/jobs/j-no-test"), `id="report"`) {
-		t.Error("a job with no omarchy-m-test run says something of a report")
+		t.Error("a job with no sigmaos-m-test run says something of a report")
 	}
 	// Publish: a member on their own job, a Maintainer on any; never on a test-kernel run, never for the Volunteer.
 	for name, c := range map[string]struct {
@@ -1088,7 +1088,7 @@ func TestALabRunsReportIsTheAskedTestsInTheJobsOwnFolder(t *testing.T) {
 	l.lrMac("m1-pro", "j316s", nil)
 	ravi := l.lrMaintainer()
 	l.ran("j-victim", "m1-pro", 0, labReport(t, "m1-pro", lrKnownGood, nil), nil)
-	for i, name := range []string{"../../../j-victim/test-omarchy-m-test", "x/../../../j-victim/test-omarchy-m-test", "../../../j-victim/test-omarchy-m-test"} {
+	for i, name := range []string{"../../../j-victim/test-sigmaos-m-test", "x/../../../j-victim/test-sigmaos-m-test", "../../../j-victim/test-sigmaos-m-test"} {
 		j := l.ran("j-own", "m2-max", 0, nil, func(j *api.Job) { j.Result.OMT = nil })
 		os.RemoveAll(l.s.jobDir("j-own"))
 		j.State = api.JobCollecting
@@ -1103,7 +1103,7 @@ func TestALabRunsReportIsTheAskedTestsInTheJobsOwnFolder(t *testing.T) {
 		if tr.Passed || j.Result.OMT != nil {
 			t.Errorf("a Mac answering %q gave its job a report: passed %v, %+v", name, tr.Passed, j.Result.OMT)
 		}
-		ravi.notPublished("j-own", http.StatusConflict, "no omarchy-m-test report")
+		ravi.notPublished("j-own", http.StatusConflict, "no sigmaos-m-test report")
 	}
 	if n := len(l.everyReport()); n != 0 {
 		t.Errorf("%d reports were published", n)

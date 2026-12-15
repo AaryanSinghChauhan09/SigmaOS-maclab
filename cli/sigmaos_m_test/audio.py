@@ -53,7 +53,7 @@ MIC_MIN_PEAK = 8
 
 SPEAKER_SINK = re.compile(r"^audio_effect\.[a-z0-9]+-convolver$")
 HEADPHONE_SINK = re.compile(r"^alsa_output\.platform-[A-Za-z0-9_.-]*Headphones[A-Za-z0-9_.-]*$")
-BUILT_IN_MIC = re.compile(r"^(omarchy_asahi_mic(\.monitor)?|effect_output\.[a-z0-9]+-mic|alsa_input\.platform-[A-Za-z0-9_.-]+)$")
+BUILT_IN_MIC = re.compile(r"^(sigmaos_asahi_mic(\.monitor)?|effect_output\.[a-z0-9]+-mic|alsa_input\.platform-[A-Za-z0-9_.-]+)$")
 
 # Run as `sh -c SCRIPT sh PROGRAM DEVICE`: the Python program is an argument, never pasted into the script.
 TONE_SCRIPT = 'python3 -c "$1" | pacat --raw --format=s16le --channels=2 --rate=48000 --device="$2"'

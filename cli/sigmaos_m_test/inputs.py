@@ -13,12 +13,12 @@ The trackpad is asked one gesture at a time: a click, a two-finger click
 (right-click), two-finger scrolling and a three-finger swipe between
 workspaces. The swipe is only asked when the Hyprland config turns it on
 (GESTURE_CONFIG_SCRIPT: Hyprland's live workspace_swipe option when it has
-it, then the uncommented gesture lines of Omarchy's defaults and the
+it, then the uncommented gesture lines of SigmaOS's defaults and the
 user's ~/.config/hypr, the later file winning), and skipped when no config
-can be read. Omarchy leaves the
+can be read. SigmaOS leaves the
 three-finger swipe commented out, so on a default install it is "skipped:
 off in your config", never a failure. Tapping (tap-to-click, two-finger
-tap, tap-and-drag) isn't a feature Omarchy offers on the Mac and is never
+tap, tap-and-drag) isn't a feature SigmaOS offers on the Mac and is never
 asked. Only on/off facts leave the script.
 """
 
@@ -69,7 +69,7 @@ GESTURE_CONFIG_SCRIPT = r"""swipe=$(hyprctl getoption gestures:workspace_swipe 2
 [ -n "$swipe" ] && echo "swipe-live $swipe"
 field() { printf '%s\n' "$1" | sed -nE "s/.*$2=\"?([A-Za-z0-9_-]+)\"?([,;}].*)?$/\1/p"; }
 n=0
-for f in "$HOME"/.local/share/omarchy/default/hypr/*.lua "$HOME"/.local/share/omarchy/default/hypr/*.conf \
+for f in "$HOME"/.local/share/sigmaos/default/hypr/*.lua "$HOME"/.local/share/sigmaos/default/hypr/*.conf \
          "$HOME"/.config/hypr/*.lua "$HOME"/.config/hypr/*.conf; do
   [ -r "$f" ] || continue
   n=$((n + 1))

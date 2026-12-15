@@ -3,7 +3,7 @@
 The lab harness proves the deadline logic on a simulated Mac. This is the
 check on a real one: that the early unit reboots a Lab boot on its deadlines
 with no network, and that the Apple watchdog resets an early hang. Run it once
-per Mac model, and again after an Omarchy, U-Boot or m1n1 update. Record the
+per Mac model, and again after an SigmaOS, U-Boot or m1n1 update. Record the
 results at the end.
 
 You need: an enrolled Mac whose baseline passed, `lab` logged in to labd, a
@@ -91,6 +91,6 @@ events) and, if the Mac has pstore/ramoops, `prevboot/pstore/` with the
 
 ## Results
 
-| Mac model | Date | Omarchy / U-Boot | 1 | 2 | 3 | 4.1 | 4.2 | 4.3 | 4.4 | 4.5 | 5 | Notes |
+| Mac model | Date | SigmaOS / U-Boot | 1 | 2 | 3 | 4.1 | 4.2 | 4.3 | 4.4 | 4.5 | 5 | Notes |
 |-----------|------|------------------|---|---|---|-----|-----|-----|-----|-----|---|-------|
 |           |      |                  |   |   |   |     |     |     |     |     |   |       |

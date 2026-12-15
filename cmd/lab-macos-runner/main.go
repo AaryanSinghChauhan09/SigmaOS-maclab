@@ -16,12 +16,12 @@ import (
 	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/macosrunner"
 )
 
-const usage = `lab-macos-runner: the macOS side of Omarchy Mac Lab's macOS runs
+const usage = `lab-macos-runner: the macOS side of SigmaOS Mac Lab's macOS runs
 
   sudo lab-macos-runner enroll --server <Lab address> --token-stdin [--gui-user you]
                           enroll this Mac's runner once, with the line lab macos enroll <mac> prints
   lab-macos-runner boot   what the LaunchDaemon runs at boot: with a macOS run queued for this Mac,
-                          run it, upload the results and reboot back to Omarchy; else nothing
+                          run it, upload the results and reboot back to SigmaOS; else nothing
   lab-macos-runner version
 `
 

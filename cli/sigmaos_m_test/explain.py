@@ -40,7 +40,7 @@ def explain(host: Host, path: str, catalogue: Catalogue) -> bool:
         host.show(f"Couldn't read {path} ({error}).")
         return False
     except (ValueError, KeyError, TypeError):
-        host.show(f"{path} isn't an omarchy-m-test report.")
+        host.show(f"{path} isn't an sigmaos-m-test report.")
         return False
 
     used = report.get("catalogue_version")

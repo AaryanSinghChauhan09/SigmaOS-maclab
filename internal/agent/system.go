@@ -114,7 +114,7 @@ type SetupMac interface {
 type JoinFacts struct {
 	OS         string   // runtime.GOOS
 	Compatible []string // the device tree's compatible strings
-	NotOmarchy string   // why the system is not Omarchy; "" when it is
+	NotOmarchy string   // why the system is not SigmaOS; "" when it is
 	EUID       int
 	SudoUID    string // sudo's SUDO_UID, who ran the Join command; "" without sudo
 	// Enrolled is agent.json as it is; nil on a Mac in no lab. Resuming is

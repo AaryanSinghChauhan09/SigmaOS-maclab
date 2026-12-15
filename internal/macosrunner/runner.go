@@ -2,7 +2,7 @@
 // it asks labd whether a macOS run is queued for this Mac and, if one is,
 // runs the tier's benchmarks, uploads the results and reboots. The Mac was
 // booted into macOS for one boot only (lab-agent boot-macos-once, asahi-bless
-// --next), so the reboot returns it to Omarchy.
+// --next), so the reboot returns it to SigmaOS.
 package macosrunner
 
 import (
@@ -30,10 +30,10 @@ import (
 var Version = "0.1.0"
 
 // ConfigPath is where enroll keeps the runner's secret, root's only.
-const ConfigPath = "/Library/Application Support/Omarchy Mac Lab/macos-runner.json"
+const ConfigPath = "/Library/Application Support/SigmaOS Mac Lab/macos-runner.json"
 
 // WorkDir is where a run keeps its artifacts and scratch files.
-const WorkDir = "/Library/Application Support/Omarchy Mac Lab/work"
+const WorkDir = "/Library/Application Support/SigmaOS Mac Lab/work"
 
 // Config is the enrolled runner.
 type Config struct {
@@ -103,7 +103,7 @@ type Runner struct {
 	Dir    string
 	Tools  Tools
 	HTTP   *http.Client
-	// Reboot returns the Mac to Omarchy; nil is shutdown -r now.
+	// Reboot returns the Mac to SigmaOS; nil is shutdown -r now.
 	Reboot func() error
 	// BrowserTimeout bounds one browser benchmark; 0 is 15 minutes.
 	BrowserTimeout time.Duration
@@ -160,7 +160,7 @@ func (r *Runner) Boot(ctx context.Context) error {
 	if reboot == nil {
 		reboot = func() error { return exec.Command("/sbin/shutdown", "-r", "now").Run() }
 	}
-	r.say("rebooting to Omarchy")
+	r.say("rebooting to SigmaOS")
 	return errors.Join(runErr, upErr, reboot())
 }
 

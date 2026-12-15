@@ -240,7 +240,7 @@ func TestReportsThatDontMatchTheSchemaAreRejectedAndNotStored(t *testing.T) {
 func TestCheckIDsTheFeatureCatalogueDoesntKnowAreRejectedWithAnUpgradeMessage(t *testing.T) {
 	d := newDesk(t)
 	a := d.post(t, put(golden(t, "m2-max-image2"), "made.up", "checks", 0, "id"))
-	if a.status != http.StatusUnprocessableEntity || !strings.Contains(a.text("error"), "Update omarchy-m-test") {
+	if a.status != http.StatusUnprocessableEntity || !strings.Contains(a.text("error"), "Update sigmaos-m-test") {
 		t.Errorf("%d %v", a.status, a.body)
 	}
 	if !strings.Contains(a.text("error"), "(curl -fsSL http://www.example.com/install | bash)") {
@@ -336,7 +336,7 @@ func TestAReportInAnOutdatedSchemaIsRefusedWithTheLabsInstallLine(t *testing.T) 
 	for _, version := range []int64{0, -1} {
 		a := d.post(t, golden(t, "m2-max-image2").set("schema_version", integer(version)))
 		want := fmt.Sprintf("This report uses report schema v%d, which is outdated: the site accepts v1. "+
-			"Update omarchy-m-test (curl -fsSL http://www.example.com/install | bash) and run it again.", version)
+			"Update sigmaos-m-test (curl -fsSL http://www.example.com/install | bash) and run it again.", version)
 		if a.status != http.StatusUnprocessableEntity || a.text("error") != want {
 			t.Errorf("%d %v", a.status, a.body)
 		}

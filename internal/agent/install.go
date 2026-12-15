@@ -15,7 +15,7 @@ import (
 
 // Installing a Release is a named lab operation, not a Maintainer's root
 // command: lab-agent installs exactly the Release's packages, fetched from
-// labd by sha256, the way the Omarchy installer does (pacman, whose hooks
+// labd by sha256, the way the SigmaOS installer does (pacman, whose hooks
 // write the Release's boot files and its installer entry). A Volunteer's Mac
 // takes it at Qualification, inside its Availability window, and its Audit
 // log records it with the Maintainer and the Release before it runs.

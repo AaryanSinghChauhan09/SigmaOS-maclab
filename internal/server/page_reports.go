@@ -278,7 +278,7 @@ func (s *Server) buildLong(p *reports.Published, run *reports.Run) *buildView {
 		v.Extras = append(v.Extras, "linux-aurora "+build.Kernel)
 	}
 	if build.Boot != "" {
-		v.Extras = append(v.Extras, "omarchy-mac-boot "+build.Boot)
+		v.Extras = append(v.Extras, "sigmaos-mac-boot "+build.Boot)
 	}
 	if built := build.Built(); built != "" {
 		v.Extras = append(v.Extras, "built "+built)

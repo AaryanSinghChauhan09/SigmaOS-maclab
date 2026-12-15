@@ -7,14 +7,14 @@ import json
 import os
 import unittest
 
-from omarchy_m_test import bundled, catalogue, compute
-from omarchy_m_test.checks import ORDER
-from omarchy_m_test.host import COMPUTE_SNAPSHOT, CommandResult, RealHost
-from omarchy_m_test.machine import Machine
-from omarchy_m_test.privacy import Scrubber
-from omarchy_m_test.recording import RecordedHost, RecordingHost
-from omarchy_m_test.sections import APPLE
-from omarchy_m_test.session import Changes, Context
+from sigmaos_m_test import bundled, catalogue, compute
+from sigmaos_m_test.checks import ORDER
+from sigmaos_m_test.host import COMPUTE_SNAPSHOT, CommandResult, RealHost
+from sigmaos_m_test.machine import Machine
+from sigmaos_m_test.privacy import Scrubber
+from sigmaos_m_test.recording import RecordedHost, RecordingHost
+from sigmaos_m_test.sections import APPLE
+from sigmaos_m_test.session import Changes, Context
 
 FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
 ANE_NODE = compute.DT_BASE + "/soc/ane@284000000"
@@ -44,7 +44,7 @@ MLX_RAN = {"installed": True, "version": "0.32.4", "device": "Device(gpu, 0)", "
 GOLDEN = "94041b7cc10a66dfd76ecfd469728ad9d66f68b508f4a9744ce41208d6a4de0b"
 SMOKE_PASS = {"name": "add-fixture", "chip": "t6021", "die": 0, "available": True, "sha256": [GOLDEN] * 20, "golden_sha256": GOLDEN,
               "errors": 0, "min_ms": 2.5, "median_ms": 2.75}
-SMOKE_OK = CommandResult(0, json.dumps(SMOKE_PASS) + "\n", "omarchy-ane-smoke: add-fixture on t6021: 20/20 calls bit-exact\n")
+SMOKE_OK = CommandResult(0, json.dumps(SMOKE_PASS) + "\n", "sigmaos-ane-smoke: add-fixture on t6021: 20/20 calls bit-exact\n")
 
 
 def fixture(name: str) -> dict:
@@ -119,7 +119,7 @@ class FakeMac(RealHost):
             if self.mlx is None:
                 return CommandResult(127, "", "not found")
             return CommandResult(0, "noise\n" + json.dumps(self.mlx) + "\n", "")
-        if command[0] == "omarchy-ane-smoke":
+        if command[0] == "sigmaos-ane-smoke":
             return self.smoke if self.smoke is not None else CommandResult(127, "", "not found")
         if command[0] == "journalctl":
             return CommandResult(0, self.log, "")
@@ -495,7 +495,7 @@ if __name__ == "__main__":
 
 
 class AneWorksTest(unittest.TestCase):
-    """ane.works: the ANE computes a known program correctly (omarchy-ane-smoke), and what it says when it cannot."""
+    """ane.works: the ANE computes a known program correctly (sigmaos-ane-smoke), and what it says when it cannot."""
 
     def smoke_result(self, **kwargs):
         mac = FakeMac(**kwargs)
@@ -510,13 +510,13 @@ class AneWorksTest(unittest.TestCase):
         self.assertIn("the ANE ran the add program 20 times on t6021 and every output equals the exact fp16 sum, bit for bit, min 2.500 ms, median 2.750 ms", result["evidence"])
         self.assertIn("golden sha256 " + GOLDEN, result["evidence"])
         self.assertEqual(found["ane_works"]["calls"], 20)
-        smoke = [c for c in mac.commands if c[4] == "omarchy-ane-smoke"]
-        self.assertEqual(smoke, [["timeout", "-k", "2", "60", "omarchy-ane-smoke", "--timeout", "50"]])
+        smoke = [c for c in mac.commands if c[4] == "sigmaos-ane-smoke"]
+        self.assertEqual(smoke, [["timeout", "-k", "2", "60", "sigmaos-ane-smoke", "--timeout", "50"]])
 
     def test_a_wrong_output_fails_with_how_many_calls_differed(self):
         wrong = {**SMOKE_PASS, "errors": 3, "reason": "call 4: output surface or runner status differs (0)"}
         del wrong["sha256"][0:0]
-        result, _, _ = self.smoke_result(smoke=CommandResult(1, json.dumps(wrong) + "\n", "omarchy-ane-smoke: ...\n"))
+        result, _, _ = self.smoke_result(smoke=CommandResult(1, json.dumps(wrong) + "\n", "sigmaos-ane-smoke: ...\n"))
 
         self.assertEqual(result["status"], "fail")
         self.assertIn("the ANE gave a wrong result: 3 of 20 calls differ from the exact sum (call 4: output surface or runner status differs (0))", result["evidence"])
@@ -539,18 +539,18 @@ class AneWorksTest(unittest.TestCase):
 
         self.assertEqual(found["ane_works"], {"state": "missing"})
         self.assertEqual(result["status"], "skip")
-        self.assertIn("omarchy-ane-smoke is not installed", result["evidence"][0])
-        self.assertIn("install the omarchy-ane package", result["evidence"][0])
+        self.assertIn("sigmaos-ane-smoke is not installed", result["evidence"][0])
+        self.assertIn("install the sigmaos-ane package", result["evidence"][0])
 
     def test_a_chip_without_a_program_or_a_missing_driver_file_skips_with_the_reason(self):
         gone = {"name": "add-fixture", "chip": "t6030", "die": 0, "available": False, "reason": "no add fixture for t6030"}
-        result, _, _ = self.smoke_result(smoke=CommandResult(2, json.dumps(gone) + "\n", "omarchy-ane-smoke: unavailable: no add fixture for t6030\n"))
+        result, _, _ = self.smoke_result(smoke=CommandResult(2, json.dumps(gone) + "\n", "sigmaos-ane-smoke: unavailable: no add fixture for t6030\n"))
 
         self.assertEqual(result["status"], "skip")
-        self.assertEqual(result["evidence"][0], "omarchy-ane-smoke could not run: no add fixture for t6030")
+        self.assertEqual(result["evidence"][0], "sigmaos-ane-smoke could not run: no add fixture for t6030")
 
     def test_an_older_tool_that_does_not_know_the_timeout_option_skips_it_does_not_blame_the_ane(self):
-        result, _, _ = self.smoke_result(smoke=CommandResult(2, "", "omarchy-ane-smoke: error: unrecognized arguments: --timeout 50\n"))
+        result, _, _ = self.smoke_result(smoke=CommandResult(2, "", "sigmaos-ane-smoke: error: unrecognized arguments: --timeout 50\n"))
 
         self.assertEqual(result["status"], "skip")
         self.assertIn("gave no result line", result["evidence"][0])
@@ -566,7 +566,7 @@ class AneWorksTest(unittest.TestCase):
             result, found, mac = self.smoke_result(**kwargs)
             self.assertEqual(result["status"], "skip")
             self.assertEqual(result["evidence"], [wording])
-            self.assertFalse([c for c in mac.commands if c[4] == "omarchy-ane-smoke"])
+            self.assertFalse([c for c in mac.commands if c[4] == "sigmaos-ane-smoke"])
 
         class NoNode(FakeMac):
             def run(self, argv):
@@ -578,7 +578,7 @@ class AneWorksTest(unittest.TestCase):
         result = compute.ane_works_result(mac.compute_snapshot())
         self.assertEqual(result["status"], "skip")
         self.assertIn("no ANE node", result["evidence"][0])
-        self.assertFalse([c for c in mac.commands if c[4] == "omarchy-ane-smoke"])
+        self.assertFalse([c for c in mac.commands if c[4] == "sigmaos-ane-smoke"])
 
     def test_a_snapshot_from_before_the_check_existed_is_skipped(self):
         found = FakeMac().compute_snapshot()

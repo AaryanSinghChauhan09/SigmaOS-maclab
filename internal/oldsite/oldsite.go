@@ -1,4 +1,4 @@
-// Package oldsite is the three tables of the old site, omarchy-m-testing.org
+// Package oldsite is the three tables of the old site, sigmaos-m-testing.org
 // (site/db/schema.rb): reports, tester_bindings and testers, as the import
 // carries them. They are read once from the old site's Postgres into a dump
 // file, and the import reads that file and nothing else.

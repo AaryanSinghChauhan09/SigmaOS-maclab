@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-Parent spec: maralcbr/omarchy-m-testing#1
+Parent spec: maralcbr/sigmaos-m-testing#1
 
 - [x] OpenGL and Vulkan short benchmarks and decode throughput, with temporary packages removed afterwards
 - [x] Scores in the report; per-model/version comparison on the site

@@ -231,7 +231,7 @@ func TestFD04StoppedWhileLabIsStoppedEnds(t *testing.T) {
 // measuring and the decision, which is shown and written nowhere.
 func TestTheTransferTestsRunAgainstALocalLabd(t *testing.T) {
 	added := recordsAdded(t, "*front-door*")
-	plist := read(t, filepath.Join(repo(t), "deploy", "org.omarchy-mac.lab.labd.plist"))
+	plist := read(t, filepath.Join(repo(t), "deploy", "org.sigmaos-mac.lab.labd.plist"))
 	routes := read(t, filepath.Join(repo(t), "deploy", "cloudflared.yml"))
 	for name, wants := range map[string][]string{
 		"fd15-transport":   {"quic, up: 50331648 bytes in ", "quic, down: 50331648 bytes in ", "http2, up: ", "http2, down: ", "of a core", "Mbit/s over both directions", ": pass"},
@@ -247,7 +247,7 @@ func TestTheTransferTestsRunAgainstALocalLabd(t *testing.T) {
 			}
 		}
 	}
-	if read(t, filepath.Join(repo(t), "deploy", "org.omarchy-mac.lab.labd.plist")) != plist || read(t, filepath.Join(repo(t), "deploy", "cloudflared.yml")) != routes {
+	if read(t, filepath.Join(repo(t), "deploy", "org.sigmaos-mac.lab.labd.plist")) != plist || read(t, filepath.Join(repo(t), "deploy", "cloudflared.yml")) != routes {
 		t.Error("a local run wrote in deploy/")
 	}
 	if entries := added(); len(entries) != 0 {
@@ -486,7 +486,7 @@ func TestFD15SwitchesTheTunnelMeasuresBothAndPutsItBack(t *testing.T) {
 	// is measured and the mini is asked nothing.
 	env, state = l.mini(l.url)
 	env = append(env, "LAB_ADDRESS=http://127.0.0.1:9")
-	if out, code := run(t, env, "", frontDoor(t, "fd15-transport"), "--lab", "--mini", "owner@mini", "--job", job, "--records", t.TempDir()); code == 0 || calls(t, state)[0] != "" || !strings.Contains(out, "not logged in to Omarchy Mac Lab at http://127.0.0.1:9") {
+	if out, code := run(t, env, "", frontDoor(t, "fd15-transport"), "--lab", "--mini", "owner@mini", "--job", job, "--records", t.TempDir()); code == 0 || calls(t, state)[0] != "" || !strings.Contains(out, "not logged in to SigmaOS Mac Lab at http://127.0.0.1:9") {
 		t.Errorf("a login for another address: exit %d, calls %v\n%s", code, calls(t, state), out)
 	}
 

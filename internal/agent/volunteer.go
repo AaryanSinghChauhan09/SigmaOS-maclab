@@ -66,7 +66,7 @@ func showStatus(ctx context.Context, cfg *Config, sys System, args []string, out
 	}
 	fmt.Fprintf(out, "%s, enrolled as %s%s\n", cfg.Name, kindName(e.Enrollment), from)
 	if e.TermsWaiting != "" {
-		fmt.Fprintf(out, "  Terms:          the lab's terms changed (%s): this Mac takes nothing from Omarchy Mac Lab until you accept them on My Macs, %s\n", e.TermsWaiting, e.MyMacs)
+		fmt.Fprintf(out, "  Terms:          the lab's terms changed (%s): this Mac takes nothing from SigmaOS Mac Lab until you accept them on My Macs, %s\n", e.TermsWaiting, e.MyMacs)
 	}
 	if e.IsVolunteer() {
 		fmt.Fprintf(out, "  ntfy topic:     %s\n", e.NtfyTopic)

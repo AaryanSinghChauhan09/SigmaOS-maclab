@@ -1,6 +1,6 @@
 # Evidence rules the schema can't express: evidence is text only and at most
 # 64 KiB per report. The CLI applies the same rules before it writes a report
-# (cli/omarchy_m_test/privacy.py); the site refuses reports that break them.
+# (cli/sigmaos_m_test/privacy.py); the site refuses reports that break them.
 module ReportEvidence
   MAX_BYTES = 64.kilobytes
   NON_TEXT = /[\x00-\x08\x0a-\x1f\u{fffd}]/

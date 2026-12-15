@@ -256,7 +256,7 @@ units() {
   local lib="${LIB#"$GUEST_ROOT"}" etc="${ETC#"$GUEST_ROOT"}" srv="${SRV#"$GUEST_ROOT"}"
   unit lab-backup-rest.service <<EOF
 [Unit]
-Description=Omarchy Mac Lab: rest-server, where the mini adds to its backups and deletes nothing
+Description=SigmaOS Mac Lab: rest-server, where the mini adds to its backups and deletes nothing
 After=network-online.target
 Wants=network-online.target
 
@@ -278,7 +278,7 @@ WantedBy=multi-user.target
 EOF
   unit lab-backup-prune.service <<EOF
 [Unit]
-Description=Omarchy Mac Lab: keep the house copy to 7 daily, 4 weekly, 6 monthly and to six months
+Description=SigmaOS Mac Lab: keep the house copy to 7 daily, 4 weekly, 6 monthly and to six months
 
 [Service]
 Type=oneshot
@@ -287,7 +287,7 @@ ExecStart=$lib/prune
 EOF
   unit lab-backup-prune.timer <<EOF
 [Unit]
-Description=Omarchy Mac Lab: prune the house copy each night, after the mini's run of 02:30
+Description=SigmaOS Mac Lab: prune the house copy each night, after the mini's run of 02:30
 
 [Timer]
 OnCalendar=*-*-* 04:30:00 Australia/Brisbane
@@ -300,7 +300,7 @@ EOF
   # account's job, apart from the pruning.
   unit lab-backup-trim.service <<EOF
 [Unit]
-Description=Omarchy Mac Lab: keep Litestream's files to six months
+Description=SigmaOS Mac Lab: keep Litestream's files to six months
 
 [Service]
 Type=oneshot
@@ -309,7 +309,7 @@ ExecStart=$lib/trim
 EOF
   unit lab-backup-trim.timer <<EOF
 [Unit]
-Description=Omarchy Mac Lab: clean Litestream's files up each night
+Description=SigmaOS Mac Lab: clean Litestream's files up each night
 
 [Timer]
 OnCalendar=*-*-* 05:00:00 Australia/Brisbane
@@ -320,7 +320,7 @@ WantedBy=timers.target
 EOF
   unit lab-backup-mirror.service <<EOF
 [Unit]
-Description=Omarchy Mac Lab: the owner's copy, a mirror of the repository and of every Lab release's files
+Description=SigmaOS Mac Lab: the owner's copy, a mirror of the repository and of every Lab release's files
 After=network-online.target
 Wants=network-online.target
 
@@ -331,7 +331,7 @@ ExecStart=$lib/mirror
 EOF
   unit lab-backup-mirror.timer <<EOF
 [Unit]
-Description=Omarchy Mac Lab: the owner's copy each night
+Description=SigmaOS Mac Lab: the owner's copy each night
 
 [Timer]
 OnCalendar=*-*-* 03:30:00 Australia/Brisbane

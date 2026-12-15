@@ -9,7 +9,7 @@ where a Mac model's column differs from its generation, per board.
   asahi_tables.py check  [--source DIR | --live]   exit 1 and list the drift if the
                                                    catalogue's Asahi layer differs
   asahi_tables.py update [--source DIR | --live]   rewrite the catalogue's Asahi layer
-                                                   (Aurora and Omarchy fields are kept)
+                                                   (Aurora and SigmaOS fields are kept)
 
 By default it reads the tables at the commit pinned in the catalogue's
 sources.asahi.commit. --live reads Asahi's main branch; --source reads a local copy.
@@ -401,10 +401,10 @@ def update(catalogue: dict, layer: dict[str, dict], devices: dict[str, dict]) ->
             if feature["layer"] == "asahi":
                 entry.setdefault("asahi", dict(NOT_IN_TABLES))
             entry.setdefault("aurora", {"status": "unsupported"})
-            if feature["layer"] == "omarchy":
-                entry.setdefault("omarchy", {"status": "unsupported"})
+            if feature["layer"] == "sigmaos":
+                entry.setdefault("sigmaos", {"status": "unsupported"})
         feature["chips"] = {c: feature["chips"][c] for c in order if c in feature["chips"]}
-    layers = {"asahi": 0, "aurora": 1, "omarchy": 2}
+    layers = {"asahi": 0, "aurora": 1, "sigmaos": 2}
     catalogue["features"] = sorted(features, key=lambda f: layers[f["layer"]])
     kept = catalogue.get("boards", {})
     # Name, chip and SoC come from Asahi; the lineup and hardware facts are kept by hand.

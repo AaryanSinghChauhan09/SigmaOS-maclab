@@ -26,7 +26,7 @@ from .session import PROGRESS, Changes, Checkpoint, Context, Section, State, run
 from .ui import Ui, progress_of
 
 DEFAULT_SITE = LAB_ADDRESS
-DEFAULT_OUTPUT = "omarchy-m-test-report.json"
+DEFAULT_OUTPUT = "sigmaos-m-test-report.json"
 UPLOAD_PATH = "/api/v1/reports"
 
 EXIT_OK = 0
@@ -60,7 +60,7 @@ class _Parser(argparse.ArgumentParser):
 
 
 def _parse(argv: Sequence[str], host: Host) -> argparse.Namespace:
-    parser = _Parser(host, prog=TOOL_NAME, description=f"{LAB_NAME}'s hardware test: test this Mac's hardware under Omarchy.")
+    parser = _Parser(host, prog=TOOL_NAME, description=f"{LAB_NAME}'s hardware test: test this Mac's hardware under SigmaOS.")
     parser.add_argument("--dry-run", action="store_true", help="run and write the report, but never upload it")
     parser.add_argument("--output", default=DEFAULT_OUTPUT, help=f"where to write the report (default: {DEFAULT_OUTPUT})")
     parser.add_argument("--site", default=DEFAULT_SITE, help=f"the {LAB_NAME} address to upload and sign in to (default: {DEFAULT_SITE})")
@@ -70,7 +70,7 @@ def _parse(argv: Sequence[str], host: Host) -> argparse.Namespace:
     parser.add_argument("--unattended", action="store_true", help="nobody is at the Mac: run the automatic checks only, ask nothing about the hardware and skip the disruptive sections; the on-screen video check still takes an active, unlocked screen for a few seconds (--skip video leaves it out); the report says so")
     parser.add_argument("--skip", metavar="SECTION", action="append", default=[], help="skip a section (repeat, or separate with commas); the run lists them")
     parser.add_argument("--upload", metavar="REPORT", help="upload a report an earlier run saved, as it is; Verified or Community is decided by this Mac's sign-in now. Runs no checks")
-    parser.add_argument("--sign-in", action="store_true", help="sign this Mac in with GitHub, once; runs from Omarchy M team members' Macs are published as Verified runs. Runs no checks")
+    parser.add_argument("--sign-in", action="store_true", help="sign this Mac in with GitHub, once; runs from SigmaOS M team members' Macs are published as Verified runs. Runs no checks")
     parser.add_argument("--sign-out", action="store_true", help="end this Mac's sign-in; its later runs are published as Community runs. Runs no checks")
     parser.add_argument("--status", action="store_true", help="show whether this Mac is signed in, as whom, and how its runs are published. Runs no checks")
     parser.add_argument("--version", action="version", version=f"{TOOL_NAME} {TOOL_VERSION}")

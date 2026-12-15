@@ -1,6 +1,6 @@
 Make the token at https://dash.cloudflare.com/profile/api-tokens:
 Create Token > Custom token. Labels may differ a little from these.
-  Zone, for omarchy-mac.org only, Edit on each of:
+  Zone, for sigmaos-mac.org only, Edit on each of:
     Zone Settings, Bot Management, Zone WAF, Cache Rules,
     Dynamic Redirect, DNS, Email Routing Rules; and Zone: Read
     SSL and Certificates, only for the Alias and its rehearsal (alias.sh)

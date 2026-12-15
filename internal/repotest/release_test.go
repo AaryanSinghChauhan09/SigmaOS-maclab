@@ -115,17 +115,17 @@ func TestReleaseWorkflow(t *testing.T) {
 func TestReleaseKeyPins(t *testing.T) {
 	top := root(t)
 	signers := strings.TrimSpace(read(t, top, "release/allowed_signers"))
-	if strings.Count(signers, "\n") != 0 || !strings.HasPrefix(signers, `release@omarchy-m-testing.org namespaces="omarchy-m-test-release" ssh-ed25519 `) {
+	if strings.Count(signers, "\n") != 0 || !strings.HasPrefix(signers, `release@sigmaos-m-testing.org namespaces="sigmaos-m-test-release" ssh-ed25519 `) {
 		t.Fatalf("release/allowed_signers is not one ed25519 release key: %q", signers)
 	}
-	for _, rel := range []string{"installer/install.sh", "installer/install-lab.sh", "docs/omarchy-m-test.md"} {
+	for _, rel := range []string{"installer/install.sh", "installer/install-lab.sh", "docs/sigmaos-m-test.md"} {
 		if !strings.Contains(read(t, top, rel), signers) {
 			t.Errorf("%s doesn't pin the key of release/allowed_signers", rel)
 		}
 	}
 	lib := read(t, top, "release/lib.sh")
 	agent := read(t, top, "internal/agent/release.go")
-	for _, name := range []string{"release@omarchy-m-testing.org", "omarchy-m-test-release"} {
+	for _, name := range []string{"release@sigmaos-m-testing.org", "sigmaos-m-test-release"} {
 		if !strings.Contains(lib, `"`+name+`"`) || !strings.Contains(agent, `"`+name+`"`) {
 			t.Errorf("release/lib.sh and internal/agent/release.go don't both sign as %s", name)
 		}

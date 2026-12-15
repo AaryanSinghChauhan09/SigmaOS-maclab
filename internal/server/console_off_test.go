@@ -9,7 +9,7 @@ import (
 	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
-const noConsoleLine = "The serial console is not part of Omarchy Mac Lab.\n"
+const noConsoleLine = "The serial console is not part of SigmaOS Mac Lab.\n"
 
 // The serial console is out: the three console routes, the serial log,
 // exec's serial path and the serial-assisted mode are each refused with

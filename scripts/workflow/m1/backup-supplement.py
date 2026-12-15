@@ -49,7 +49,7 @@ def main():
  dest.mkdir(mode=0o700);b.syncdir(P)
  copy=dest/'boot.bin.old.original';b.command(['/usr/bin/cp','--preserve=all','--reflink=never','--',str(original),str(copy)])
  assert b.row(original)==before and b.fsync_file(copy)=={'sha256':OLD_SHA,'bytes':OLD_BYTES}
- mappings={'boot.bin.original':'/boot/efi/m1n1/boot.bin','kernel6.uki.original':'/boot/efi/EFI/Linux/omarchy_linux-aurora.efi','limine.conf.original':'/boot/efi/limine.conf'};rows={}
+ mappings={'boot.bin.original':'/boot/efi/m1n1/boot.bin','kernel6.uki.original':'/boot/efi/EFI/Linux/sigmaos_linux-aurora.efi','limine.conf.original':'/boot/efi/limine.conf'};rows={}
  for name,path in mappings.items():
   current=b.row(Path(path));saved=b.row(P/'original-backup'/name)
   assert current['sha256']==saved['sha256']==r['objects'][name]['sha256']==r['original_file_pins'][path]['sha256']

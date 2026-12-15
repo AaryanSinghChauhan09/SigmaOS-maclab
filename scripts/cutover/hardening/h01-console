@@ -18,7 +18,7 @@ usage() { sed -n '2,14p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2; exit 2;
 
 hd_options "$@"
 no_rest
-LINE="The serial console is not part of Omarchy Mac Lab."
+LINE="The serial console is not part of SigmaOS Mac Lab."
 
 if [[ $MODE == dry ]]; then
   cat <<PLAN

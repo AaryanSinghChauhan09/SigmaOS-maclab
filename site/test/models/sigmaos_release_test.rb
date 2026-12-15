@@ -1,6 +1,6 @@
 require "test_helper"
 
-class OmarchyReleaseTest < ActiveSupport::TestCase
+class SigmaOSReleaseTest < ActiveSupport::TestCase
   test "a package version names its release and whether it is the release itself" do
     {
       "4.0.2-2" => "4.0.2",
@@ -12,7 +12,7 @@ class OmarchyReleaseTest < ActiveSupport::TestCase
       "4.5.0rc2-1" => "4.5.0-rc2",
       "4.0.4-mac.1-2" => "4.0.4-mac.1",
       "not-a-version" => "not-a-version"
-    }.each { |package, release| assert_equal release, OmarchyRelease.of(package), package }
+    }.each { |package, release| assert_equal release, SigmaOSRelease.of(package), package }
   end
 
   test "pre-releases sort below their release" do

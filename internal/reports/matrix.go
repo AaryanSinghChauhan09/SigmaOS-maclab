@@ -2,7 +2,7 @@ package reports
 
 import "sort"
 
-// Matrix is the compatibility matrix: one row per Mac model, Omarchy
+// Matrix is the compatibility matrix: one row per Mac model, SigmaOS
 // stack/version and build, one cell per catalogue feature some check tests,
 // from the published runs. ByRelease merges a release's builds into one row
 // ("converged 4.0.0"); ByModel merges releases too, with each machine's

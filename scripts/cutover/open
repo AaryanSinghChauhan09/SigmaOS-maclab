@@ -7,7 +7,7 @@
 #
 # It is the point of no return. In one step labd accepts reports and Mac
 # sign-in, takes Preview's banner and noindex off, says on the home page for
-# 30 days that omarchy-m-testing.org is now here, and serves the latest Lab
+# 30 days that sigmaos-m-testing.org is now here, and serves the latest Lab
 # release from its install lines. labd is not restarted and nothing is
 # Deployed: the lab opens on the Release candidate it runs. Nothing puts an
 # open lab back into Preview.
@@ -71,7 +71,7 @@ if (( DRY )); then
   say "would check: a Lab release is Deployed, labd runs with its ops socket at $OPS_SOCKET, the lab is in Preview"
   say "would check: $mark says the day's import and its three checks passed on $want_day"
   say "would ask labd on its ops socket to open the lab: POST /open?m-team=$m_team. labd refuses unless exactly $m_team people are marked M team, it has its machine-id key and an OAuth app"
-  say "would then be Live, with no way back: reports and Mac sign-in accepted, Preview's banner and noindex off, \"omarchy-m-testing.org is now here\" on the home page for 30 days, the install lines serving the latest Lab release"
+  say "would then be Live, with no way back: reports and Mac sign-in accepted, Preview's banner and noindex off, \"sigmaos-m-testing.org is now here\" on the home page for 30 days, the install lines serving the latest Lab release"
   say "nothing was changed"
   exit 0
 fi
@@ -113,4 +113,4 @@ esac
 [[ $answer == "live "* ]] || fail "labd answered the opening with something else than the time it opened. Ask where the lab is: sudo $0 stage"
 [[ "$(lab_stage)" == "$answer" ]] || fail "labd says the lab opened ($answer) and its data directory does not hold it. Ask again: sudo $0 stage"
 say "the lab is open: $answer. This is the point of no return"
-say "reports and Mac sign-in are accepted; Preview's banner and noindex are off; the home page names omarchy-m-testing.org for 30 days; the install lines serve the latest Lab release"
+say "reports and Mac sign-in are accepted; Preview's banner and noindex are off; the home page names sigmaos-m-testing.org for 30 days; the install lines serve the latest Lab release"

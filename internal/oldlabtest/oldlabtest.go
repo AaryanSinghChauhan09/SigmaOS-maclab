@@ -5,7 +5,7 @@
 // The format is maclab's at the fork (the hub's main, a5d8134): the tables
 // are internal/server/store.go's openStore there, statement for statement,
 // and each row's data is the JSON its api types wrote. The labd that ran
-// on omarchy-gpu was older than that: it had no named Maintainers, builders
+// on sigmaos-gpu was older than that: it had no named Maintainers, builders
 // or ended enrollments, and its tokens table had only its first columns.
 package oldlabtest
 
@@ -101,7 +101,7 @@ type Lab struct {
 	// first Maintainer's token.
 	AdminToken string
 	// First is the Maintainer the admin token became at the fork, Other one
-	// they added, with a token of their own. Both are "" on omarchy-gpu.
+	// they added, with a token of their own. Both are "" on sigmaos-gpu.
 	First, Other string
 	OtherToken   string
 	// BuilderToken is a named builder's token (at the fork), SharedBuilder

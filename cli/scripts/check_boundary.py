@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail if CLI code talks to the machine, the human or the network outside the host boundary.
 
-Only omarchy_m_test/host.py (the real host), recording.py (the recorded host),
+Only sigmaos_m_test/host.py (the real host), recording.py (the recorded host),
 __main__.py (the process entry point) and bundled.py (the tool's own data
 files, never the machine's) may do I/O. Everything else must go
 through a Host. Also fails on any import outside the standard library.
@@ -11,7 +11,7 @@ import ast
 import pathlib
 import sys
 
-PACKAGE = pathlib.Path(__file__).resolve().parent.parent / "omarchy_m_test"
+PACKAGE = pathlib.Path(__file__).resolve().parent.parent / "sigmaos_m_test"
 # The isolated bundled GPU supervisor is an executable host operation, reached
 # through Host.run_bundled only, never imported by the CLI's pure modules.
 ALLOWED_IO = {"host.py", "recording.py", "__main__.py", "bundled.py", "gpu_native/launcher.py", "gl_spec/glprobe.py"}

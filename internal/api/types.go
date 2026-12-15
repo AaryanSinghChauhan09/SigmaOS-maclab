@@ -189,7 +189,7 @@ type Device struct {
 	// the Mac does not hold yet; nil when nothing waits for the Mac.
 	WindowWanted *WindowWanted `json:"window_wanted,omitempty"`
 	// AccessLevel is what Maintainers may do on a Volunteer's Mac, and
-	// Publish whether its omarchy-m-test reports may be published, as its
+	// Publish whether its sigmaos-m-test reports may be published, as its
 	// latest check-in carried them. Only the Volunteer changes them, on the Mac.
 	AccessLevel string `json:"access_level,omitempty"`
 	Publish     bool   `json:"publish,omitempty"`
@@ -315,7 +315,7 @@ type Facts struct {
 	Problems      []string `json:"problems,omitempty"` // each one holds jobs back
 	Warnings      []string `json:"warnings,omitempty"` // costs evidence, not the Mac: jobs still run
 	// Stack is the installed version (pkgver-pkgrel) of each package of the
-	// Omarchy Mac stack (StackPackage), as pacman -Q lists it: what lab set
+	// SigmaOS Mac stack (StackPackage), as pacman -Q lists it: what lab set
 	// capture records.
 	Stack map[string]string `json:"stack,omitempty"`
 }
@@ -455,7 +455,7 @@ func (e AuditEntry) Line(loc *time.Location) string {
 	return fmt.Sprintf("%s  %s%s %s", e.Time.In(loc).Format("2006-01-02 15:04:05"), who, job, what)
 }
 
-// Published is an omarchy-m-test report of a Volunteer's Mac that the lab
+// Published is an sigmaos-m-test report of a Volunteer's Mac that the lab
 // published, with the link that takes it down again.
 type Published struct {
 	Job         string `json:"job"`
@@ -752,8 +752,8 @@ type TestSpec struct {
 	RequireWatchdog bool   `json:"require_watchdog,omitempty"`
 	GUI             bool   `json:"gui,omitempty"` // run as the GUI user inside their Wayland session
 	// SkipOnScreen leaves out the checks that need the screen visible: a
-	// Volunteer's Mac is locked while a test runs. omarchy-m-test 0.1.15 skips
-	// them when unattended anyway; once maralcbr/omarchy-m-testing#61 ships it
+	// Volunteer's Mac is locked while a test runs. sigmaos-m-test 0.1.15 skips
+	// them when unattended anyway; once maralcbr/sigmaos-m-testing#61 ships it
 	// runs them on an unlocked session, so a Volunteer's Mac still needs this.
 	SkipOnScreen bool `json:"skip_on_screen,omitempty"`
 	// Identity makes the test the lab's own identity check of an Installed
@@ -895,19 +895,19 @@ type JobSpec struct {
 	Crash               string     `json:"crash,omitempty"` // crash test mode, see CrashArgs
 	Baseline            bool       `json:"baseline,omitempty"`
 	Holder              string     `json:"holder,omitempty"`
-	// Publish has the lab publish the job's omarchy-m-test report, asked for
+	// Publish has the lab publish the job's sigmaos-m-test report, asked for
 	// by whoever submitted the job. Only a Known-good run on a packaged
 	// kernel is ever published: a report's build is named from pacman, which
 	// doesn't know lab kernels.
 	Publish bool `json:"publish,omitempty"`
-	// OMTAllow names omarchy-m-test checks this kernel is expected to fail
+	// OMTAllow names sigmaos-m-test checks this kernel is expected to fail
 	// (it lacks a feature on purpose): they're listed, not counted as regressions.
 	// "hardware.drivers:<compatible>" allows just that device-tree node to go unbound.
 	OMTAllow []string `json:"omt_allow,omitempty"`
 	// InstalledManifest is the sha256 of a frozen expected manifest
 	// (frozen/<release>/expected/manifest.json): the job boots the release as
 	// the installer installed it, checks its identity against the frozen
-	// expectation before, on and after the boot, compares omarchy-m-test and
+	// expectation before, on and after the boot, compares sigmaos-m-test and
 	// kernel errors with the frozen pre-install baseline, and never promotes.
 	InstalledManifest string `json:"installed_manifest,omitempty"`
 	// Mesa makes the job a first-class Mesa test of pinned split packages.
@@ -991,7 +991,7 @@ type JobResult struct {
 	KernelEvents  []KernelEvent    `json:"kernel_events,omitempty"`
 	NewErrorLines []string         `json:"new_error_lines,omitempty"` // dmesg errors not in the baseline
 	Logs          []string         `json:"logs,omitempty"`
-	OMT           *OMTResult       `json:"omt,omitempty"` // omarchy-m-test, when it ran
+	OMT           *OMTResult       `json:"omt,omitempty"` // sigmaos-m-test, when it ran
 	Installed     *InstalledResult `json:"installed,omitempty"`
 	Mesa          *MesaResult      `json:"mesa,omitempty"`
 	Compare       *CompareResult   `json:"compare,omitempty"`
@@ -1112,7 +1112,7 @@ type ReleaseAnswer struct {
 	Release  *Release `json:"release,omitempty"`
 }
 
-// OMTResult summarizes an omarchy-m-test report (github.com/maralcbr/omarchy-m-testing)
+// OMTResult summarizes an sigmaos-m-test report (github.com/maralcbr/sigmaos-m-testing)
 // and compares it with the same Mac's report on its known-good kernel.
 type OMTResult struct {
 	// NotCompared names required/reference coverage absent from this run.
@@ -1148,7 +1148,7 @@ type OMTResult struct {
 	ReportSHA256 string `json:"report_sha256,omitempty"`
 }
 
-// What became of a job's omarchy-m-test report.
+// What became of a job's sigmaos-m-test report.
 const (
 	ReportNotPublished = "not published"
 	ReportPublished    = "published"
@@ -1226,7 +1226,7 @@ type ExcludeRequest struct {
 type DeviceSnapshot struct {
 	Family    string `json:"family,omitempty"`    // chip family (m1, m1-pro, ...); "" for one lab gate doesn't cover
 	Volunteer bool   `json:"volunteer,omitempty"` // a volunteer's Mac (Device.Volunteer)
-	OMT       bool   `json:"omt,omitempty"`       // labd ran omarchy-m-test in every job on it
+	OMT       bool   `json:"omt,omitempty"`       // labd ran sigmaos-m-test in every job on it
 }
 
 type EnrollRequest struct {
@@ -1647,7 +1647,7 @@ type GateFamily struct {
 	Runs   []GateRun `json:"runs,omitempty"` // the deciding run first
 	// NotCounted holds the runs that decide nothing: volunteers' Macs, Macs
 	// labd no longer has, runs that weren't plain, passes with no
-	// omarchy-m-test reference, tests that couldn't run, excluded jobs.
+	// sigmaos-m-test reference, tests that couldn't run, excluded jobs.
 	NotCounted []GateRun `json:"not_counted,omitempty"`
 }
 

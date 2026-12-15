@@ -288,18 +288,18 @@ func TestPublicURLAndAliasRefuseWhatTheyCantMean(t *testing.T) {
 	if err != nil || u.String() != "https://chonkbase.net/maclab" {
 		t.Errorf("a public URL: %v %v", u, err)
 	}
-	for _, bad := range []string{"https://maclab.omarchy.org", "maclab.omarchy.org/x", "a b", "maclab.omarchy.org:8443", ""} {
+	for _, bad := range []string{"https://maclab.sigmaos.org", "maclab.sigmaos.org/x", "a b", "maclab.sigmaos.org:8443", ""} {
 		if a, err := ParseAlias(bad); err == nil {
 			t.Errorf("--alias %q was taken as %q", bad, a)
 		}
 	}
-	if a, err := ParseAlias("MacLab.Omarchy.ORG."); err != nil || a != "maclab.omarchy.org" {
+	if a, err := ParseAlias("MacLab.SigmaOS.ORG."); err != nil || a != "maclab.sigmaos.org" {
 		t.Errorf("an Alias: %q %v", a, err)
 	}
-	pub, _ := ParsePublicURL("https://lab.omarchy-mac.org")
+	pub, _ := ParsePublicURL("https://lab.sigmaos-mac.org")
 	for name, cfg := range map[string]Config{
-		"an Alias without a Lab address":   {Alias: "maclab.omarchy.org"},
-		"an Alias that is the Lab address": {Alias: "lab.omarchy-mac.org", PublicURL: pub},
+		"an Alias without a Lab address":   {Alias: "maclab.sigmaos.org"},
+		"an Alias that is the Lab address": {Alias: "lab.sigmaos-mac.org", PublicURL: pub},
 	} {
 		cfg.DataDir = t.TempDir()
 		if _, err := New(context.Background(), cfg, log.New(io.Discard, "", 0)); err == nil {
@@ -333,9 +333,9 @@ func TestRedirectsStayUnderThePrefix(t *testing.T) {
 }
 
 const (
-	labAddress = "https://lab.omarchy-mac.org"
-	labHost    = "lab.omarchy-mac.org"
-	aliasHost  = "maclab.omarchy.org"
+	labAddress = "https://lab.sigmaos-mac.org"
+	labHost    = "lab.sigmaos-mac.org"
+	aliasHost  = "maclab.sigmaos.org"
 )
 
 // aliasServer is a labd at the Lab address with its Alias.

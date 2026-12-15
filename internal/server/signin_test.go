@@ -532,7 +532,7 @@ func TestAfterSignInAPersonReturnsOnlyToAPathOnTheLabAddress(t *testing.T) {
 		"javascript:alert(1)":         home,
 		"people":                      home,
 		"/people\r\nSet-Cookie: x=1":  home,
-		"http://lab.omarchy-mac.org@evil.example/": home,
+		"http://lab.sigmaos-mac.org@evil.example/": home,
 		" /people":      home,
 		"/a/../../evil": home,
 	} {
@@ -823,7 +823,7 @@ func TestSignInFilesAreReadAsTheSpecSaysSecretsAre(t *testing.T) {
 	if err != nil || app.WebURL != "http://127.0.0.1:7791" || app.APIURL != "http://127.0.0.1:7791" {
 		t.Errorf("a GitHub stand-in on loopback: %+v %v", app, err)
 	}
-	for _, bad := range []string{"https://github.example", "http://192.168.1.20:7791", "http://lab.omarchy-mac.org", "127.0.0.1:7791", "http://127.0.0.1:7791/x?y"} {
+	for _, bad := range []string{"https://github.example", "http://192.168.1.20:7791", "http://lab.sigmaos-mac.org", "127.0.0.1:7791", "http://127.0.0.1:7791/x?y"} {
 		if _, _, err := ReadSignIn(dir, bad); err == nil {
 			t.Errorf("--github-url %s was taken", bad)
 		}

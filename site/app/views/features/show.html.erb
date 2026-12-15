@@ -7,7 +7,7 @@
 
 <%= card "results" do %>
   <% if @rows.empty? %>
-    <p class="dim">No report<%= " matching these filters" if @filter.any? %> has tested this yet<%= Catalogue.checks_for(@feature["id"]).empty? ? ": no check covers it in this version of omarchy-m-test" : "" %>.</p>
+    <p class="dim">No report<%= " matching these filters" if @filter.any? %> has tested this yet<%= Catalogue.checks_for(@feature["id"]).empty? ? ": no check covers it in this version of sigmaos-m-test" : "" %>.</p>
   <% else %>
     <table class="list feature-result-table">
       <thead><tr><th>Mac · stack</th><th></th><th>Machines</th><th>Last tested</th></tr></thead>
@@ -52,7 +52,7 @@
 
 <%= card "expected per chip" do %>
   <table class="list">
-    <thead><tr><th>Chip</th><th>Asahi</th><th>Aurora</th><th>Omarchy</th></tr></thead>
+    <thead><tr><th>Chip</th><th>Asahi</th><th>Aurora</th><th>SigmaOS</th></tr></thead>
     <tbody>
       <% Catalogue.chips.each do |key, chip| %>
         <% expected = Catalogue.expected(@feature, key) %>

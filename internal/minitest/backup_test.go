@@ -14,8 +14,8 @@ import (
 )
 
 const (
-	litestreamLabel = "org.omarchy-mac.lab.litestream"
-	backupLabel     = "org.omarchy-mac.lab.backup"
+	litestreamLabel = "org.sigmaos-mac.lab.litestream"
+	backupLabel     = "org.sigmaos-mac.lab.backup"
 	backupKeys      = "var/lab/secrets/backup"
 	resticCopy      = "usr/local/lab/tools/current/restic/bin/restic"
 )

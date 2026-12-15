@@ -190,7 +190,7 @@ def protected_state(p):
     need({'major':os.major(node.st_rdev),'minor':os.minor(node.st_rdev),'mode':stat.S_IMODE(node.st_mode),'uid':node.st_uid,'gid':node.st_gid}==p['render_node_pin'],'drm-node-drift')
     account=pwd.getpwuid(p['gui_uid']);need(account.pw_gid==p['gui_gid'],'gui-account-drift')
     home=Path(account.pw_dir);need(home.is_dir() and str(home).startswith('/home/'),'gui-home')
-    need(str(home/'.local/state/omarchy-m-test') in p['normal_state_paths'],'normal-state-missing')
+    need(str(home/'.local/state/sigmaos-m-test') in p['normal_state_paths'],'normal-state-missing')
     need(all(Path(n).is_relative_to(home) and '..' not in Path(n).parts for n in p['normal_state_paths']),'normal-state-outside-home')
     need(Path(p['installed_tester_root']).is_relative_to(home) and Path(p['installed_tester_entrypoint']).is_relative_to(home),'installed-tester-path')
     current={name:file_pin(name) for name in p['files']};need(current==p['files'],'protected-file-drift')
@@ -208,11 +208,11 @@ def inspect_archive(archive):
     with tarfile.open(fileobj=io.BytesIO(data),mode='r:gz') as t:
         members=t.getmembers();regular=[m for m in members if m.isfile()];need(len(regular)==67,'archive-file-count')
         for m in members:
-            need((m.name.startswith('omarchy-m-test/') or (m.isdir() and m.name=='omarchy-m-test')) and '..' not in Path(m.name).parts and not Path(m.name).is_absolute(),'archive-path')
+            need((m.name.startswith('sigmaos-m-test/') or (m.isdir() and m.name=='sigmaos-m-test')) and '..' not in Path(m.name).parts and not Path(m.name).is_absolute(),'archive-path')
             need(m.isdir() or m.isfile(),'archive-link-or-special')
             need(m.mode in (0o644,0o755),'archive-permissions')
         need(len({m.name for m in members})==len(members),'archive-duplicate')
-        helper=t.extractfile('omarchy-m-test/omarchy_m_test/gpu_native/bin/gpu-benchmark-vulkan').read()
+        helper=t.extractfile('sigmaos-m-test/sigmaos_m_test/gpu_native/bin/gpu-benchmark-vulkan').read()
         need(hashlib.sha256(helper).hexdigest()==HELPER_SHA,'archive-helper-pin')
     return data
 
@@ -237,7 +237,7 @@ def stage(p,archive,smoke,smoke_sha):
     run=prefix/'run';run.mkdir(mode=0o700);os.chmod(run,0o700);os.chown(run,p['gui_uid'],p['gui_gid'])
     for name in ('home','tmp','state','cache','config','data','reports'):
         path=run/name;path.mkdir(mode=0o700);os.chmod(path,0o700);os.chown(path,p['gui_uid'],p['gui_gid'])
-    return prefix,payload/'omarchy-m-test'
+    return prefix,payload/'sigmaos-m-test'
 
 def verify_staged(archive_bytes,payload):
     expected={}
@@ -282,7 +282,7 @@ class Journal:
 def health_snapshot(payload):
     # Import only pure stdlib host-operation definitions; no Vulkan library/API.
     import importlib.util
-    path=payload/'omarchy_m_test/gpu_native/launcher.py';spec=importlib.util.spec_from_file_location('frozen_gpu_health',path)
+    path=payload/'sigmaos_m_test/gpu_native/launcher.py';spec=importlib.util.spec_from_file_location('frozen_gpu_health',path)
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     value=module.snapshot();need(module.guard(value) is None,'health-guard');return value
 
@@ -290,7 +290,7 @@ def start_gate(payload):
     h=health_snapshot(payload);need(h.get('temperatures_mc') and max(h['temperatures_mc'])<=60000,'start-temperature');return h
 
 def inspect_helpers(p,payload,members,seen):
-    expected=(payload/'omarchy_m_test/gpu_native/bin/gpu-benchmark-vulkan').resolve()
+    expected=(payload/'sigmaos_m_test/gpu_native/bin/gpu-benchmark-vulkan').resolve()
     provider_paths={'implementation':Path('/usr/lib/libvulkan_asahi.so').resolve(),'loader':Path('/usr/lib/libvulkan.so.1').resolve()}
     for pid,birth in members:
         proc=Path('/proc')/str(pid)
@@ -368,7 +368,7 @@ def smoke_result(path,p,payload):
     value=json.loads(path.read_text());need(value.get('status')=='pass' and value.get('source_commit')==COMMIT,'smoke-result-status')
     controls=value.get('controls');need(isinstance(controls,list) and len(controls)==2,'smoke-control-count')
     sys.path.insert(0,str(payload))
-    from omarchy_m_test import gpu_benchmark as gpu
+    from sigmaos_m_test import gpu_benchmark as gpu
     clean=[]
     for run,workload,negative,operations,queries in zip(controls,('submit-single','bo-lifetime'),(True,False),(1,32),(1,32)):
         need(run.get('status')=='pass' and run.get('workload')==workload and run.get('negative') is negative,'smoke-control-kind')

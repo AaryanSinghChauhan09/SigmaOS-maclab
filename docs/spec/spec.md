@@ -1,6 +1,6 @@
-# Omarchy Mac Lab: locked architecture and migration spec
+# SigmaOS Mac Lab: locked architecture and migration spec
 
-Locked 2026-11-14 (Brisbane). Written from the 32 resolved tickets of the map beside this file (`map.md`, `issues/`). Every statement is a ticket's Answer or a dated note on it, given in its final state, except the decisions S1 to S15 (end of section 19), which the owner made on 2026-11-14 to settle what the tickets left open. The ticket named in brackets after a decision holds the reasoning. Terms are those of `GLOSSARY.md` at the repository root; "M team member" means a member of the Omarchy M team.
+Locked 2026-11-14 (Brisbane). Written from the 32 resolved tickets of the map beside this file (`map.md`, `issues/`). Every statement is a ticket's Answer or a dated note on it, given in its final state, except the decisions S1 to S15 (end of section 19), which the owner made on 2026-11-14 to settle what the tickets left open. The ticket named in brackets after a decision holds the reasoning. Terms are those of `GLOSSARY.md` at the repository root; "M team member" means a member of the SigmaOS M team.
 
 Building the merged codebase and running the Cutover are a separate effort.
 
@@ -34,14 +34,14 @@ None. Eight points were found while this spec was written and reviewed; the owne
 
 ## 2. Purpose and scope
 
-- Omarchy Mac Lab tests Omarchy on real Apple Silicon Macs and publishes what it finds. It is one platform that replaces maclab and omarchy-m-testing: one repository, one server binary, one origin. (map, "Settled while charting")
+- SigmaOS Mac Lab tests SigmaOS on real Apple Silicon Macs and publishes what it finds. It is one platform that replaces maclab and sigmaos-m-testing: one repository, one server binary, one origin. (map, "Settled while charting")
 - **Stack.** A Go monolith; SQLite in WAL mode; server-rendered templates with small vanilla JS and SSE; a native binary under launchd on macOS with `cloudflared` beside it. No Docker, Kubernetes or Node build chain. (map)
 - **What is rewritten.** Only the site (Rails to Go), with unified data, sign-in and interface. maclab's agent, recovery ladder and ESP code carry over. (map)
 - **Hard fork.** MIT, history kept, depending on nothing from Chris Kearney, who is unreachable. No remote, schedule or review follows his repository; a single commit from it, or from the forks of Naeem Malik, Scott Jones or Joshua Warren, can be copied in by hand. ("Fork mechanics and upstream policy")
-- **Chris's deployment** at `maclab.chonkbase.net` keeps running and is outside this effort. Nothing is read from or written to it on anyone's behalf. The lab starts from the `omarchy-gpu` labd's data and the old site's reports. (map; "Moving the fleet")
+- **Chris's deployment** at `maclab.chonkbase.net` keeps running and is outside this effort. Nothing is read from or written to it on anyone's behalf. The lab starts from the `sigmaos-gpu` labd's data and the old site's reports. (map; "Moving the fleet")
 - **Where it runs.** The Mac mini at home (`Mac17,16`, M5 Pro 18 cores, 64 GB, 1 TB, macOS 27.2.1): dedicated, headless, always on, on macOS. It takes over `oobd` and `lab-builder` from the M4 Pro, which keeps no role and is never a test target. (map; "Mac mini bring-up"; "Out-of-band wiring")
-- **Where it answers.** `lab.omarchy-mac.org`, the Lab address, for public results and lab control. No inbound port at home; the home address is never published. (map; "The front door")
-- **Names.** The product is Omarchy Mac Lab. `omarchy-maclab` is only the repository. "maclab" alone means Chris's project. Every message a command or a Notice shows says "Omarchy Mac Lab". ("Fork mechanics and upstream policy"; "Operations leftovers")
+- **Where it answers.** `lab.sigmaos-mac.org`, the Lab address, for public results and lab control. No inbound port at home; the home address is never published. (map; "The front door")
+- **Names.** The product is SigmaOS Mac Lab. `sigmaos-maclab` is only the repository. "maclab" alone means Chris's project. Every message a command or a Notice shows says "SigmaOS Mac Lab". ("Fork mechanics and upstream policy"; "Operations leftovers")
 - **Reliability.** Best effort, no uptime promise: a status page served by the lab, the house battery in place of a UPS, backups in the house with the databases also off-site, auto-restart, and alerts to the owner's Signal group "Agents". ("Operations bar")
 - **Automation.** Everything is code and scripts in the repository. The owner does every step that needs a password, an account, a purchase, a cable or a message; any purchase is confirmed with item and total first. (map; "Cutover and shutting the old site down")
 - **Size of the port.** About 3,500 lines of Ruby and 1,063 of ERB over 3 tables: 19 public routes, 9 API and export endpoints, 11 admin routes. Its acceptance corpus, reused unchanged: the report schema, catalogue v18, the macOS reference, `candidate_sets.yml`, 5 golden, 1 benchmark and 2 signed reports, 3 signed sign-in documents, 11 production reports with expected builds, the installer tests and `release/smoke.sh`; 224 Rails test cases are translated. ("Site parity inventory")
@@ -65,7 +65,7 @@ A Person is one GitHub account, kept by its numeric account id; the handle is a 
 ("People and access", as changed by "Leases for the M team"; "Volunteering a Mac")
 
 - **Admin.** A Maintainer who may also add and remove Maintainers. Admins are named in the server's configuration by account id, on no screen. The owner is the only one at the start. ("People and access"; "Data and identity")
-- **Maintainer.** Every Maintainer belongs to the Omarchy M team. A Maintainer's own Mac is a Volunteer's Mac like anyone's. The old site's admin powers (hide, show, delete reports; sign a Mac out; open-issue links) are Maintainer actions; there is no separate site admin. ("People and access")
+- **Maintainer.** Every Maintainer belongs to the SigmaOS M team. A Maintainer's own Mac is a Volunteer's Mac like anyone's. The old site's admin powers (hide, show, delete reports; sign a Mac out; open-issue links) are Maintainer actions; there is no separate site admin. ("People and access")
 - **M team member.** Rights attach to the mark, not to lending: a member with no Mac enrolled sees and leases the same. ("People and access")
 - **External volunteer.** Sees only their own Macs, with their jobs, logs and screens. ("People and access")
 - **The team record.** A Maintainer marks each person as M team on People. The mark is tied to the account id; marking a handle looks it up on GitHub at once and pins the id, so nothing waits for a first sign-in. The Signal group stays the definition; nothing syncs with it and the lab stores no phone number or Signal id. ("People and access"; "Data and identity")
@@ -83,10 +83,10 @@ One exception to rule 1: nobody, a Maintainer included, runs `lab exec` without 
 
 ### Blocked, cuts and Forgotten
 
-- **Blocked.** A Maintainer shuts an account out, with an optional reason; only an Admin blocks a Maintainer; an Admin cannot be Blocked, nobody blocks themselves, and only a person the lab knows can be Blocked. It ends sign-in, browser sessions, Lab tokens, Leases, Mac sign-ins, enrollments, the M team mark, the Maintainer role and leave to lend. Reports stay unless Hidden. The person meets one sentence, on the site, in `lab` and in `omarchy-m-test --sign-in`: "This GitHub account is blocked from Omarchy Mac Lab." Their Macs' reports still upload, as Community runs. ("Data and identity"; "The remaining screens")
+- **Blocked.** A Maintainer shuts an account out, with an optional reason; only an Admin blocks a Maintainer; an Admin cannot be Blocked, nobody blocks themselves, and only a person the lab knows can be Blocked. It ends sign-in, browser sessions, Lab tokens, Leases, Mac sign-ins, enrollments, the M team mark, the Maintainer role and leave to lend. Reports stay unless Hidden. The person meets one sentence, on the site, in `lab` and in `sigmaos-m-test --sign-in`: "This GitHub account is blocked from SigmaOS Mac Lab." Their Macs' reports still upload, as Community runs. ("Data and identity"; "The remaining screens")
 - **Unblock.** One click by any Maintainer. It gives back sign-in and nothing else. While Blocked, the M team mark, Maintainer and Invite are refused for the person. ("The remaining screens")
 - **Three cuts for a Lab token suspected stolen**, smallest first: revoke one token (its person or any Maintainer; it stops on the next request and its open streams end); "End all access" (every browser session, Lab token and Lease of the person ends, the Leases as when a Maintainer ends them; the person stays and signs in again; Mac sign-ins untouched; used by the person, or by a Maintainer for them, an Admin for a Maintainer); Blocked. "Sign out everywhere" is browsers only. For the whole lab the owner stops the tunnel. Afterwards every Mac the Exec record shows the thief touched is treated as read: a Lab-owned Mac is reinstalled and Joins again; a Volunteer is told. ("Hardening inside the lab")
-- **Forgotten.** A person asks on their own page, or by mail to `privacy@omarchy-mac.org`; a Maintainer (an Admin for a Maintainer) carries it out with one button within 30 days; it cannot be undone. What happens to each thing is in section 14. ("Terms and privacy")
+- **Forgotten.** A person asks on their own page, or by mail to `privacy@sigmaos-mac.org`; a Maintainer (an Admin for a Maintainer) carries it out with one button within 30 days; it cannot be undone. What happens to each thing is in section 14. ("Terms and privacy")
 
 ### What the owner is told
 
@@ -97,12 +97,12 @@ One exception to rule 1: nobody, a Maintainer included, runs `lab exec` without 
 ### Kinds of Mac
 
 - A **Lab-owned Mac** has no Volunteer; Maintainers keep it. At the start: the M1 Pro (`m1-pro`, unencrypted) and the M2 Max (`m2-max`, LUKS with `lab-only-autounlock`). ("Moving the fleet"; "Out-of-band wiring")
-- A **Volunteer's Mac** belongs to exactly one person, by account id, and is a Test machine: a Mac with nothing on it, in Omarchy or in macOS, that its Volunteer cannot afford to lose or to have read. Software cannot check that; the typed `yes` covers it. A Mac its owner uses daily is not welcome. ("Data and identity"; "Terms and privacy")
+- A **Volunteer's Mac** belongs to exactly one person, by account id, and is a Test machine: a Mac with nothing on it, in SigmaOS or in macOS, that its Volunteer cannot afford to lose or to have read. Software cannot check that; the typed `yes` covers it. A Mac its owner uses daily is not welcome. ("Data and identity"; "Terms and privacy")
 - A Mac is in one lab at a time. ("Moving the fleet")
 
 ### Volunteering: the flow
 
-It starts on the site. `./volunteer` is retired; nothing looks for the lab, and every line a person is told to run names the Lab address and nothing else. ("Volunteering a Mac"; "Serving maclab.omarchy.org")
+It starts on the site. `./volunteer` is retired; nothing looks for the lab, and every line a person is told to run names the Lab address and nothing else. ("Volunteering a Mac"; "Serving maclab.sigmaos.org")
 
 1. **Sign in** with GitHub. "Lend a Mac" opens with the Test machine rule, then a table of what the lab may and may not do, and the terms text.
 2. **Leave to lend**, needed once per person: an M team member or a Maintainer has it; a person with an Invite has it; anyone else sends a Request to lend and waits for a Maintainer.
@@ -117,7 +117,7 @@ It starts on the site. `./volunteer` is retired; nothing looks for the lab, and 
 
 **The Join command and its token.**
 
-- One short line, `curl -fsSL https://lab.omarchy-mac.org/join | LAB_JOIN=enr_… bash`: the enrollment token travels in the environment of the person's own shell, readable only by them and root, never in an argument or a URL; then only in a header and on stdin; the agent downloaded with the token; then `lab-agent setup`, which asks its questions on the terminal. The agent the Mac installs carries its own signature by the release key, checked against the key pinned in the script labd serves at `/join` for the current release; that script holds no secret, is served to anyone and is never cached, and a download of it cut short runs nothing. ("Volunteering a Mac"; "Hardening inside the lab")
+- One short line, `curl -fsSL https://lab.sigmaos-mac.org/join | LAB_JOIN=enr_… bash`: the enrollment token travels in the environment of the person's own shell, readable only by them and root, never in an argument or a URL; then only in a header and on stdin; the agent downloaded with the token; then `lab-agent setup`, which asks its questions on the terminal. The agent the Mac installs carries its own signature by the release key, checked against the key pinned in the script labd serves at `/join` for the current release; that script holds no secret, is served to anyone and is never cached, and a download of it cut short runs nothing. ("Volunteering a Mac"; "Hardening inside the lab")
 - The token is made by the signed-in person on the page; no Lab token and no device flow in the terminal. It lasts 1 hour; one unused per person; a new one cancels the old.
 - One Mac, once: the first Mac to use it binds it and may run the command again if setup was interrupted; any other Mac is refused.
 - The command tests the token before anything changes, fails once without retrying and names the case: expired or used; too many refused attempts from this network (wait 15 minutes); challenged at the edge. Blocked, cap reached and name taken are refused at enrollment with the reason.
@@ -132,7 +132,7 @@ It starts on the site. `./volunteer` is retired; nothing looks for the lab, and 
 
 | Check | On failure |
 |---|---|
-| An Apple Silicon Mac on Linux, and the system is Omarchy | Stop |
+| An Apple Silicon Mac on Linux, and the system is SigmaOS | Stop |
 | Run as yourself, with sudo | Stop |
 | Already in this lab | Stop: names the Mac, points to My Macs |
 | In another lab | Names it and asks once; on yes the Mac leaves it properly after the terms are accepted, before enrolling. Lab-owned there: stop, ask that lab's Maintainer |
@@ -168,7 +168,7 @@ Installing a Release and rolling back is not offered on a Volunteer's Mac until 
 
 - `lab-agent` always comes from the lab server and is never pushed to a Volunteer's Mac: the Volunteer runs `sudo lab-agent update` at the Mac, shown on My Macs only. Until then labd's "needs agent X or later" refusals apply. No fleet-wide minimum agent. ("Repository layout and release pipeline"; "CLI changes"; "Terms and privacy")
 - A Volunteer's Mac never gets a Hard reset: it recovers by network means and its own watchdog, then its Volunteer is asked. ("Out-of-band wiring")
-- Before each job the lab installs the latest `omarchy-m-test` on the Mac from the lab's install line, checking its signature (in Preview that line serves the Release candidate: decision S4). ("Cutover and shutting the old site down"; "Terms and privacy")
+- Before each job the lab installs the latest `sigmaos-m-test` on the Mac from the lab's install line, checking its signature (in Preview that line serves the Release candidate: decision S4). ("Cutover and shutting the old site down"; "Terms and privacy")
 
 ### The Lease
 
@@ -201,7 +201,7 @@ A job that ran under a Lease is never retried by labd itself. Jobs others queued
 
 **Records.** labd keeps, for every Mac, each Lease taken, renewed, extended, released, expired and ended, with who and why, shown beside the Audit log and on the person's record. The Volunteer sees on My Macs who holds the Lease (handle, kind) and until when. ("Leases for the M team")
 
-**The Lab group** (Signal group "Omarchy Mac Lab"): one line for each Lease taken (handle, Mac, until when), released or expired, or ended by a Maintainer or by the holder leaving the team or being Blocked (who and why). Renewals and extensions are not posted. A Volunteer's Mac is named by its Mac name only. Once a day at 08:00 Brisbane: one summary of each Mac with its Configuration and state (free, leased by whom until when, running a job, outside its window, Paused, not seen), the count of Requests to lend waiting, and a link to Macs. Members: M team members who want it, added by the owner by hand, plus the lab's sender (the owner's own number when the sender is linked to it); no External volunteers. The lab only sends, reads nothing from the group and stores no phone number. A failed send never blocks a Lease. ("Leases for the M team"; "Volunteering a Mac")
+**The Lab group** (Signal group "SigmaOS Mac Lab"): one line for each Lease taken (handle, Mac, until when), released or expired, or ended by a Maintainer or by the holder leaving the team or being Blocked (who and why). Renewals and extensions are not posted. A Volunteer's Mac is named by its Mac name only. Once a day at 08:00 Brisbane: one summary of each Mac with its Configuration and state (free, leased by whom until when, running a job, outside its window, Paused, not seen), the count of Requests to lend waiting, and a link to Macs. Members: M team members who want it, added by the owner by hand, plus the lab's sender (the owner's own number when the sender is linked to it); no External volunteers. The lab only sends, reads nothing from the group and stores no phone number. A failed send never blocks a Lease. ("Leases for the M team"; "Volunteering a Mac")
 
 ### Qualification of a Release
 
@@ -255,7 +255,7 @@ None can be turned into another. ("Data and identity")
 |---|---|---|---|---|
 | Browser session | a person's browser | GitHub web sign-in | acts as the person on the site | 30 days unused, sign-out, "Sign out everywhere", "End all access", Blocked, Forgotten |
 | Lab token | `lab`, `lab mcp`, a person's agents | the person, on their own page | acts as the person, with their roles at that moment | left unused past its period, revoked by the person or a Maintainer, "End all access", Blocked, Forgotten |
-| Mac sign-in | a Mac's Machine key | `omarchy-m-test --sign-in` (GitHub device flow) | uploads that Mac's reports as the person; decides Verified | sign-out on the Mac, the person on their own page, a Maintainer, Blocked, Forgotten |
+| Mac sign-in | a Mac's Machine key | `sigmaos-m-test --sign-in` (GitHub device flow) | uploads that Mac's reports as the person; decides Verified | sign-out on the Mac, the person on their own page, a Maintainer, Blocked, Forgotten |
 | Enrollment | a Mac's `lab-agent` (device secret) | a one-time enrollment token | the Mac's own routes | Leaving |
 | A named builder's token | the mini's Builder, in a file only root reads | a Maintainer | the Builder's routes, for its running build only | removal of the builder |
 | The Out-of-band controller's token | the controller, in a root-only file; labd, in a file only the `lab` account reads (decision S1) | a Maintainer | Hard resets | as in maclab |
@@ -291,7 +291,7 @@ None can be turned into another. ("Data and identity")
 - **From Railway, all three tables whole.** `reports` (hidden ones included) with numeric `id`, `public_id`, `deletion_token_digest`, `schema_version`, `body` as text, timestamps, `hidden_at`, `machine_id`, `tester_login`. `tester_bindings` become Mac sign-ins with timestamps to the microsecond. `testers` (32 handles) become people with no mark; handles that never signed in are looked up on GitHub at import.
 - **Imported reports keep the verification the old site shows on the day**, stamped once.
 - **The machine-id key is reproduced**: PBKDF2-HMAC-SHA256 over the old site's `SECRET_KEY_BASE`, salt `report machine id from key`, 1,000 iterations, 64 bytes. The server keeps those 64 bytes as a permanent secret and never sees `SECRET_KEY_BASE`.
-- **From `omarchy-gpu`, the whole data directory** with ids unchanged (2 Lab-owned records, 253 jobs, 90 builds, 3.9 GB), upgraded in place; everything done under its admin token is attributed to the owner. Its two Mac records are Retired at import.
+- **From `sigmaos-gpu`, the whole data directory** with ids unchanged (2 Lab-owned records, 253 jobs, 90 builds, 3.9 GB), upgraded in place; everything done under its admin token is attributed to the owner. Its two Mac records are Retired at import.
 - **Old links.** `/reports/<public_id>` and `/reports/<public_id>/deletion?token=<token>` work with only the host changed.
 - **The import** is a re-runnable script that fills an empty `reports.db`. It is accepted only when: one known machine id is recomputed from one of the owner's Macs' public key; row counts of the three tables match the dump, hidden reports included; a deletion link issued by the old site deletes its report on the lab.
 - **The dump** is taken by the import command itself, which ships in the server bundle: it reads Railway's Postgres, its address typed by the owner at a prompt, and writes the three tables to a file on the mini; the import then reads that file. No `psql`, `pg_dump` or `python3` on the mini (decision S9). Railway's certificate is checked (`verify-ca`) against a CA file the owner gives at a second prompt; beyond loopback nothing is read without it. The rehearsal import first shows the certificate chain Railway's Postgres presents, with each SHA-256 fingerprint, and keeps its last certificate as that file, so the owner looks at it before the day.
@@ -335,7 +335,7 @@ None can be turned into another. ("Data and identity")
 
 **Other pages.** "Boot a kernel" is a page reached from Jobs and from a Mac's page. A job shows its report's state (not published, published, hidden, deleted) and, for an Installed run, its Release. Builds shows who asked. Reports carries Hide, Show and Delete for Maintainers, hidden reports, who uploaded each and how each arrived. `/status` shows the server, the tunnel, the Builder, the Out-of-band controller, backup age, the last Restore drill and the last restart. ("The remaining screens"; "Publishing, Releases and verdicts"; "Interface shell and People screen"; "Operations bar")
 
-**Signed-out pages** carry nothing per visitor: no cookie, no token, no flash line. Sign in is a plain link to a `no-store` address that sets a short-lived state cookie; the single-use OAuth state is its protection; afterwards the person returns only to a path on the Lab address. Who is signed in is rendered by the server, with no script: a browser that sends the session cookie never gets the cached copy. There is no browser upload form; reports come only from `omarchy-m-test`. The old site's browser gate (406 to older browsers) is not carried over. ("The remaining screens"; "Hardening inside the lab")
+**Signed-out pages** carry nothing per visitor: no cookie, no token, no flash line. Sign in is a plain link to a `no-store` address that sets a short-lived state cookie; the single-use OAuth state is its protection; afterwards the person returns only to a path on the Lab address. Who is signed in is rendered by the server, with no script: a browser that sends the session cookie never gets the cached copy. There is no browser upload form; reports come only from `sigmaos-m-test`. The old site's browser gate (406 to older browsers) is not carried over. ("The remaining screens"; "Hardening inside the lab")
 
 **The port's fixed points.** Upload is an 11-step pipeline with fixed order and status codes; signatures are SSHSIG ed25519 over canonical JSON; the client address is `CF-Connecting-IP`; the content security policy is host- or hash-based. ("Site parity inventory"; "The front door")
 
@@ -343,7 +343,7 @@ None can be turned into another. ("Data and identity")
 
 ### One path
 
-- The public site, browsers, `lab`, agents, uploads and downloads all cross `lab.omarchy-mac.org` through one Cloudflare tunnel on the Free plan. No second path for Macs or large files, no Pro, no Argo, no Cloudflare Access. The lab's own sign-in is the only gate. ("The front door"; "Tunnel spike"; "Paths around the proxy")
+- The public site, browsers, `lab`, agents, uploads and downloads all cross `lab.sigmaos-mac.org` through one Cloudflare tunnel on the Free plan. No second path for Macs or large files, no Pro, no Argo, no Cloudflare Access. The lab's own sign-in is the only gate. ("The front door"; "Tunnel spike"; "Paths around the proxy")
 - The limits it works inside: the edge cuts a response after 125 s without a body byte (headers do not count) and refuses a request body over 100 MB. ("Cloudflare Tunnel limits"; "Tunnel spike")
 - Direction: agents, `lab`, browsers and the Builder dial labd; labd dials the Out-of-band controller, which never crosses the tunnel. ("Lab traffic inventory")
 
@@ -407,7 +407,7 @@ All set, and checked on every run, by the zone script, which fails if one drifts
 - `cloudflared` speaks HTTP/1.1 to the Unix socket. labd's idle timeout (2 min) stays above `cloudflared`'s pool timeout (90 s).
 - The tunnel's transport is chosen by measurement: 1 GB up and down under QUIC and under HTTP/2, with `cloudflared`'s CPU; the faster is set, and within 10% QUIC stays. If QUIC wins, the mini's UDP buffer limit is raised in its set-up script.
 
-("The front door"; "Serving maclab.omarchy.org")
+("The front door"; "Serving maclab.sigmaos.org")
 
 ### Performance targets
 
@@ -421,8 +421,8 @@ Recorded in the acceptance run, measured without a script in the page. ("The fro
 ### The accounts
 
 - Whoever holds the Cloudflare account can point the hostname elsewhere. The Cloudflare and Porkbun accounts use a security key or an authenticator; DNSSEC is on; a "tunnel created or deleted" alert goes to the owner beside the tunnel-health alert. ("The front door")
-- `omarchy-mac.org` is registered at Porkbun (order 12534484, expires 2027-11-13, auto-renew on; the account needs credit or a card before then) and is an active Cloudflare zone on Free (`68381e2decfb093d789b6547503729cc`, nameservers `garret.ns.cloudflare.com` and `holly.ns.cloudflare.com`). ("Register the domain and stand up the zone")
-- At step 31 of the Cutover the Porkbun `full` key is swapped for one without `purchase`, limited to this domain, and the dead `CLOUDFLARE_KEY` line is dropped (decision S6). The scripts and `lab.env` move into the repository. The scripts read Porkbun's two keys from a file only the owner reads (`--porkbun-keys FILE`, by default `~/.config/omarchy-mac-lab/porkbun.keys`), as they read the Cloudflare token, and refuse one others can read; never from the environment or the Keychain. ("Register the domain and stand up the zone")
+- `sigmaos-mac.org` is registered at Porkbun (order 12534484, expires 2027-11-13, auto-renew on; the account needs credit or a card before then) and is an active Cloudflare zone on Free (`68381e2decfb093d789b6547503729cc`, nameservers `garret.ns.cloudflare.com` and `holly.ns.cloudflare.com`). ("Register the domain and stand up the zone")
+- At step 31 of the Cutover the Porkbun `full` key is swapped for one without `purchase`, limited to this domain, and the dead `CLOUDFLARE_KEY` line is dropped (decision S6). The scripts and `lab.env` move into the repository. The scripts read Porkbun's two keys from a file only the owner reads (`--porkbun-keys FILE`, by default `~/.config/sigmaos-mac-lab/porkbun.keys`), as they read the Cloudflare token, and refuse one others can read; never from the environment or the Keychain. ("Register the domain and stand up the zone")
 - The standing Cloudflare API token leaves the M4 Pro's Keychain at step 31 and stays in Bitwarden for emergencies; routine changes use a short-lived token (decision S2). The token that stays has no expiry: an accepted exception to "Register the domain and stand up the zone", which asked for one (decision S8). ("Operations bar"; "The front door")
 
 ### While Dark
@@ -433,15 +433,15 @@ Recorded in the acceptance run, measured without a script in the page. ("The fro
 
 ### The Alias
 
-- The lab has one Lab address for good. `maclab.omarchy.org` is an Alias: a person who opens it lands on the same page at the Lab address. The lab neither moves nor answers on both names, and never prints the Alias.
-- **Route.** A Cloudflare for SaaS custom hostname on `omarchy-mac.org` with the tunnel as fallback origin; the other side adds one DNS-only CNAME. US$0; enabling it needs payment details on the Cloudflare account, which the owner enters.
+- The lab has one Lab address for good. `maclab.sigmaos.org` is an Alias: a person who opens it lands on the same page at the Lab address. The lab neither moves nor answers on both names, and never prints the Alias.
+- **Route.** A Cloudflare for SaaS custom hostname on `sigmaos-mac.org` with the tunnel as fallback origin; the other side adds one DNS-only CNAME. US$0; enabling it needs payment details on the Cloudflare account, which the owner enters.
 - **labd, on the Alias.** A page request, `/install` included, gets a 308 to the same path and query at the Lab address. Anything under `/api/*` is refused with a plain line naming the Lab address. No cookie is set, no credential read, no sign-in started. The host check accepts exactly two names. Every link labd builds names the Lab address.
 - **The edge.** The flood cap covers both names. The skip rule and the cache rules stay written for the Lab address. Forwards are never cached. No redirect rule at the edge.
 - **The zone script** creates the fallback origin and the custom hostname and fails if either drifts. The lab alerts "Agents" once when the Alias stops being active.
-- **The ask.** The owner asks Emir, who configures DNS on `omarchy.org`, after Confirmed, with the rehearsal green; the draft is in the ticket. On yes the custom hostname is created that day. Silent: one reminder after 14 days, then dropped. Declined: dropped; a redirect in their own zone is accepted. A record removed later is not chased.
-- Serving the lab in place under that name is closed, reopened only at the request of `omarchy.org`'s side.
+- **The ask.** The owner asks Emir, who configures DNS on `sigmaos.org`, after Confirmed, with the rehearsal green; the draft is in the ticket. On yes the custom hostname is created that day. Silent: one reminder after 14 days, then dropped. Declined: dropped; a redirect in their own zone is accepted. A record removed later is not chased.
+- Serving the lab in place under that name is closed, reopened only at the request of `sigmaos.org`'s side.
 
-("Serving maclab.omarchy.org"; "Mapping to maclab.omarchy.org")
+("Serving maclab.sigmaos.org"; "Mapping to maclab.sigmaos.org")
 
 ## 7. Out-of-band control
 
@@ -453,7 +453,7 @@ Recorded in the acceptance run, measured without a script in the page. ("The fro
 - **Proving reset.** A Mac that shows no name is placed by a Maintainer naming the port; it counts only if that Mac returns and every other Mac keeps its boot id.
 - **Who.** A Hard reset: a Maintainer, a Lease holder on the Mac they hold, and the recovery ladder. A Proving reset: Maintainers only.
 - **With no Sighting** the ladder skips the Hard-reset rung: the Mac's own watchdog, then Needs hands, with the reason shown.
-- **Encrypted Macs: no remote unlock.** A Lab-owned Mac must start unattended: unencrypted, or LUKS with `lab-only-autounlock`. The owner enables it on the M2 Max, typing the passphrase, before it Joins. Accepted: whoever holds the M2 Max can read its Omarchy disk.
+- **Encrypted Macs: no remote unlock.** A Lab-owned Mac must start unattended: unencrypted, or LUKS with `lab-only-autounlock`. The owner enables it on the M2 Max, typing the passphrase, before it Joins. Accepted: whoever holds the M2 Max can read its SigmaOS disk.
 - **A Mac no controller can reach** (no cable to the mini or to a Mac lab controller) gets no Hard reset: its watchdog, then Needs hands, which means the owner at the machine.
 - **While Dark** nothing can Hard reset a Mac. After the Unlock the lab runs recovery on whatever did not return and posts the result to "Agents" with the back-after-restart message. With the controller unhealthy: a reset is refused with the reason, the Mac is shown as having no Hard reset, jobs still run, and "Agents" is told.
 - **Serial console: out.** Hard reset is the only out-of-band function. `lab shell` over serial, the serial boot-stall check and serial-assisted exec are off. The server refuses the three console routes, the browser terminal and exec's serial path with one plain line. If a console returns, it returns with the Lease check and one record per session: who, which Mac, opened, closed, and what the Mac printed; raw keystrokes are never kept.
@@ -527,7 +527,7 @@ Recorded in the acceptance run, measured without a script in the page. ("The fro
 ### What a visitor sees
 
 - No public Releases page; Promotion is never public.
-- A Release and a Candidate set stay two records, linked when the Release's packages match the set's: every package a Verified run of the set names, at its version, and no other. One package alone, the `omarchy` package the lab knows a set by included, links nothing.
+- A Release and a Candidate set stay two records, linked when the Release's packages match the set's: every package a Verified run of the set names, at its version, and no other. One package alone, the `sigmaos` package the lab knows a set by included, links nothing.
 - The verdict shows on Candidates, beside the Candidate set the Release matches: "Qualified by the lab, date", "Not qualified, date" or "Qualification revoked, date". No handle, note or Mac. A Release matching no set shows nowhere public.
 - The Candidates page's own line is "Passing: Verified runs on N models, nothing failing", "Failing: N failures, M regressions" or "Waiting".
 
@@ -549,14 +549,14 @@ One table each; the full rows with their wording are in "CLI changes".
 
 ### Two labs
 
-- Our `lab` serves Omarchy Mac Lab only. A person in both labs keeps maclab's own build for Chris's, under a name they choose. Our installer never replaces a `lab` that is not ours.
-- A `lab` that does not name itself is refused on every call: "This `lab` was not built for Omarchy Mac Lab", with the install line.
+- Our `lab` serves SigmaOS Mac Lab only. A person in both labs keeps maclab's own build for Chris's, under a name they choose. Our installer never replaces a `lab` that is not ours.
+- A `lab` that does not name itself is refused on every call: "This `lab` was not built for SigmaOS Mac Lab", with the install line.
 - The lab keeps one minimum `lab` release, raised only when a Lab release's notes say so; an older `lab` is refused in one line with the install line. A `lab` newer than the lab is never refused.
-- No minimum `omarchy-m-test` version: a report is refused only for an old report schema or checks the lab does not know. No fleet-wide minimum `lab-agent`.
+- No minimum `sigmaos-m-test` version: a report is refused only for an old report schema or checks the lab does not know. No fleet-wide minimum `lab-agent`.
 
 ("CLI changes")
 
-### `omarchy-m-test`
+### `sigmaos-m-test`
 
 It keeps its name, Python, inside the repository. ("CLI changes"; map)
 
@@ -565,7 +565,7 @@ It keeps its name, Python, inside the repository. ("CLI changes"; map)
 | added | `--upload REPORT`: sends a report a run saved earlier, as it is; Verified or Community is decided by the Mac's sign-in at upload |
 | changed | default host, the releases it reads and the install line name the Lab address (release 0.2.0); `--site` stays |
 | changed | `--sign-in`, `--status`, `--sign-out` and the once-per-Mac offer speak of Verified runs and Community runs; "Tester" leaves every line a person reads; a Blocked person gets the Blocked sentence |
-| changed | upload: while Dark, "Omarchy Mac Lab cannot be reached right now. Your report is saved at `<path>`." and "Upload it later: omarchy-m-test --upload `<path>`"; never prints an error page; "Already uploaded"; names itself in `User-Agent`; refused in Preview with a line pointing at the old site; refused at the Alias naming the Lab address |
+| changed | upload: while Dark, "SigmaOS Mac Lab cannot be reached right now. Your report is saved at `<path>`." and "Upload it later: sigmaos-m-test --upload `<path>`"; never prints an error page; "Already uploaded"; names itself in `User-Agent`; refused in Preview with a line pointing at the old site; refused at the Alias naming the Lab address |
 | changed | update notice reads this repository's latest Lab release, never a Release candidate |
 | kept | the name, `--site`, the wire names, `tester.json`, the state folder |
 
@@ -573,7 +573,7 @@ A first sign-in makes the lab know the person; it gives no browser session, no L
 
 ### `lab`
 
-- **Login.** One login, in its own file `maclab/omarchy-mac-lab.json` under the person's config directory; it never reads or writes `maclab/client.json`. `lab login <url>` prompts for the Lab token, which is never an argument. Every Maintainer token stops at Cutover, so everyone logs in once.
+- **Login.** One login, in its own file `maclab/sigmaos-mac-lab.json` under the person's config directory; it never reads or writes `maclab/client.json`. `lab login <url>` prompts for the Lab token, which is never an argument. Every Maintainer token stops at Cutover, so everyone logs in once.
 - **Which lab.** Always the saved login. `MACLAB_URL` and `MACLAB_TOKEN` together override it for one call; `MACLAB_URL` alone, naming another address, is refused.
 
 | Command | | What |
@@ -592,7 +592,7 @@ A first sign-in makes the lab know the person; it gives no browser session, no L
 | `compare <mac> --before <set\|current> --after <set> [--macos] [--tier default\|extended] [--hands] [--no-wait]` | added | a Compare of two sides on one Mac, Maintainers only ("Package sets and Compare") |
 | `compare done <job>`, `compare publish <job>`, `compare show <job>` | added | a person at the Mac is done; publish the report; print it |
 | `bench mirror` | added | downloads every pinned benchmark file, checks its sha256 and stores it in the artifact store; Maintainers only (Benchmarks) |
-| every command | changed | names itself in `User-Agent`; meets the minimum release; says "Omarchy Mac Lab"; while Dark says it cannot be reached and that no reset is possible until it returns; never prints an error page |
+| every command | changed | names itself in `User-Agent`; meets the minimum release; says "SigmaOS Mac Lab"; while Dark says it cannot be reached and that no reset is possible until it returns; never prints an error page |
 | `login` | changed | as above; the Blocked sentence; an expired token gets a line naming the person's own page; at the Alias it fails plainly and stores nothing |
 | `exec` | changed | answered as a stream; never sent again after a cut; no serial path; needs the caller's own Lease; kept in the Exec record, its text for 12 months, and the help says never to put a secret in one |
 | `installed freeze-entry` | changed | not an exec; needs the caller's own Lease; refused outside the Availability window and on a Volunteer's Mac while Installed runs are |
@@ -609,7 +609,7 @@ A first sign-in makes the lab know the person; it gives no browser session, no L
 | `device` | changed | `--label` and `--model` only |
 | `reset` | changed | refused for a Mac the lab cannot place |
 | `mcp` | changed | tools follow the commands one for one |
-| `shell`, `console`, `serial`, `recovery-mode` | retired | "The serial console is not part of Omarchy Mac Lab." |
+| `shell`, `console`, `serial`, `recovery-mode` | retired | "The serial console is not part of SigmaOS Mac Lab." |
 | `forget` | retired | |
 | `maintainer add\|remove\|list` | retired | Maintainer is a mark on People |
 
@@ -636,7 +636,7 @@ Unchanged: the running agent, and `window`, `pause`, `open`, `notify`, `access`,
 
 ### The repository
 
-- `AaryanSinghChauhan09/SigmaOS-maclab`: a fresh public repository with maclab's history (`chriskearney/maclab` `main` as it stands on the day of import) and omarchy-m-testing's 255 commits, authors kept; not a GitHub fork. Order: maclab's history, the module path rename (`github.com/iconidentify/maclab` to `github.com/AaryanSinghChauhan09/SigmaOS-maclab`, one commit), then omarchy-m-testing's history. Created as the first step of the build. ("Fork mechanics and upstream policy")
+- `AaryanSinghChauhan09/SigmaOS-maclab`: a fresh public repository with maclab's history (`chriskearney/maclab` `main` as it stands on the day of import) and sigmaos-m-testing's 255 commits, authors kept; not a GitHub fork. Order: maclab's history, the module path rename (`github.com/iconidentify/maclab` to `github.com/AaryanSinghChauhan09/SigmaOS-maclab`, one commit), then sigmaos-m-testing's history. Created as the first step of the build. ("Fork mechanics and upstream policy")
 - Accepted: the owner is a member of `omacom`, not one of its owners; they can administer, transfer or delete the repository. ("Fork mechanics and upstream policy")
 - **Licence.** MIT. One `LICENSE` keeping `Copyright (c) 2026 Chris Kearney` and adding `Copyright (c) 2026 Marcelo Alcantara and contributors`; `THIRD_PARTY_NOTICES.md` extended; one README line saying the code began as maclab. ("Fork mechanics and upstream policy")
 - **Who develops.** The owner is admin. Write access only for Maintainers; everyone else by pull request from a fork. `main` is protected: a pull request, green CI and the Codex review. The repository's Issues is the only tracker. ("Fork mechanics and upstream policy")
@@ -645,7 +645,7 @@ Unchanged: the running agent, and `window`, `pause`, `open`, `notify`, `access`,
 | Path | Holds |
 |---|---|
 | `cmd/`, `internal/`, `builder/`, `specs/`, `tools/` | as maclab has them |
-| `cli/`, `schema/`, `catalogue/`, `installer/`, `release/` | as omarchy-m-testing has them |
+| `cli/`, `schema/`, `catalogue/`, `installer/`, `release/` | as sigmaos-m-testing has them |
 | `internal/web/` (`templates/`, `static/`) | the whole interface, compiled into labd |
 | `internal/reports/` | the ported site's rules: upload, signatures, aggregation, `reports.db` |
 | `deploy/` | what is installed on the mini: LaunchDaemon files, the tunnel's route file, the pin for `container` (the Homebrew tools carry none: decision S10) |
@@ -661,8 +661,8 @@ Unchanged: the running agent, and `window`, `pause`, `open`, `notify`, `access`,
 
 ### A Lab release
 
-- **One tag, one GitHub Release**, every file with a `.sig`: `omarchy-m-test.tar.gz` and `VERSION`; `lab` for macOS arm64, Linux arm64 and Linux x86-64; one server bundle for the mini (`labd` with its import command, `oobd`, `lab-builder`, the `--rid` reset tool, the `lab-agent` handed to Macs, and the `builder/`, `deploy/` and `scripts/mini/` files). `lab-agent` is also signed by itself and carries the pinned release key. The two texts of section 14 ship with it.
-- **One number**: the tag, stamped into `omarchy-m-test`, `lab` and `labd`. `lab-agent` keeps its own number and also reports the Lab release it came from.
+- **One tag, one GitHub Release**, every file with a `.sig`: `sigmaos-m-test.tar.gz` and `VERSION`; `lab` for macOS arm64, Linux arm64 and Linux x86-64; one server bundle for the mini (`labd` with its import command, `oobd`, `lab-builder`, the `--rid` reset tool, the `lab-agent` handed to Macs, and the `builder/`, `deploy/` and `scripts/mini/` files). `lab-agent` is also signed by itself and carries the pinned release key. The two texts of section 14 ship with it.
+- **One number**: the tag, stamped into `sigmaos-m-test`, `lab` and `labd`. `lab-agent` keeps its own number and also reports the Lab release it came from.
 - **The trigger** is a tag the owner pushes on `main`; only the owner creates `v*` tags. `vX.Y.Z-rc.N` is a Release candidate, never "latest". `vX.Y.Z` builds, then waits for the owner's approval, which signs and publishes it as latest.
 - **Release notes**: the generated list plus fixed lines when they apply: "No way back.", "Needs lab-agent X or later.", "Needs lab X or later.", "Pins changed: needs a Maintenance run."
 - **Runners.** All GitHub-hosted: one arm64 Linux runner builds the CLI tarball and cross-compiles every Go binary; one macOS runner builds only the `--rid` reset tool. Tests add the Go tests on macOS. No self-hosted runner, ever.
@@ -673,7 +673,7 @@ Unchanged: the running agent, and `window`, `pause`, `open`, `notify`, `access`,
 
 ### Reaching people, Macs and the mini
 
-- `lab`: `curl -fsSL https://lab.omarchy-mac.org/install/lab | bash`: the latest Lab release for the machine, checked against the pinned release key, into `~/.local/bin/lab`, no root; running it again updates.
+- `lab`: `curl -fsSL https://lab.sigmaos-mac.org/install/lab | bash`: the latest Lab release for the machine, checked against the pinned release key, into `~/.local/bin/lab`, no root; running it again updates.
 - While the lab is in Preview both install lines serve the Release candidate the mini runs; from the lab's opening, the latest Lab release (decision S4).
 - `/install` (the test tool's install line) is served by the lab.
 - `lab-agent`: from the lab server only. A Lab-owned Mac's is updated by a Maintainer through the lab while idle. Every install of an agent checks its signature and refuses an older one.
@@ -719,7 +719,7 @@ From "Hardening inside the lab":
 16. Whoever holds the owner's GitHub account or an `omacom` owner's can sign a Lab release, `lab-agent` included.
 17. Nothing on a Mac refuses an Installed run; only the server does.
 
-From other tickets: the Free plan's large-file clause has no stated threshold; signed-out visitors can see a page up to a minute old; when Cloudflare is Dark, so is the lab ("The front door"). A standing Cloudflare API token with no expiry sits in Bitwarden (decision S8). The Homebrew tools' versions follow Homebrew, so the gate tests do not bind tool versions and a rebuilt mini gets newer ones (decision S14). Root on one Lab-owned Mac renaming it to another's hostname can draw the other's resets while the other is not sighted ("Out-of-band wiring"). One person can fill the Lab group with request lines until Blocked ("Volunteering a Mac"). The Alias exists at the will of `omarchy.org`'s side and is Dark whenever the lab is ("Serving maclab.omarchy.org"). The accepted costs of "Terms and privacy" are in section 14.
+From other tickets: the Free plan's large-file clause has no stated threshold; signed-out visitors can see a page up to a minute old; when Cloudflare is Dark, so is the lab ("The front door"). A standing Cloudflare API token with no expiry sits in Bitwarden (decision S8). The Homebrew tools' versions follow Homebrew, so the gate tests do not bind tool versions and a rebuilt mini gets newer ones (decision S14). Root on one Lab-owned Mac renaming it to another's hostname can draw the other's resets while the other is not sighted ("Out-of-band wiring"). One person can fill the Lab group with request lines until Blocked ("Volunteering a Mac"). The Alias exists at the will of `sigmaos.org`'s side and is Dark whenever the lab is ("Serving maclab.sigmaos.org"). The accepted costs of "Terms and privacy" are in section 14.
 
 ## 13. Operations
 
@@ -727,7 +727,7 @@ The bar: the lab comes back from anything planned by itself, and from anything u
 
 ### Unlock and restarts
 
-- **Unlock: the owner only, by hand.** At the keyboard, or by SSH from the home LAN with the account password. From outside the house: over the tailnet to `omarchy-gpu`, then from it to the mini; `omarchy-gpu` stays on and on the tailnet for that until another home host takes it over. The password is stored on no machine. If the owner cannot be reached, the lab stays Dark.
+- **Unlock: the owner only, by hand.** At the keyboard, or by SSH from the home LAN with the account password. From outside the house: over the tailnet to `sigmaos-gpu`, then from it to the mini; `sigmaos-gpu` stays on and on the tailnet for that until another home host takes it over. The password is stored on no machine. If the owner cannot be reached, the lab stays Dark.
 - The host key before Unlock is the usual one. Only an Unlock over SSH leaves the mini with no login session.
 - **Power.** No UPS: the house battery (Sigenergy) stands in, and the lab does not read it. A hard power loss restarts the mini (`autorestart`), which waits for Unlock. `sleep 0`.
 - **Updates.** Nothing that restarts installs by itself: automatic macOS and Security Response installs are off; only XProtect and configuration data stay automatic.
@@ -754,12 +754,12 @@ The bar: the lab comes back from anything planned by itself, and from anything u
 - **Alerts to "Agents"**, operations events only, from the lab's Signal sender (`signal-cli` on the mini): a linked device of the owner's own number, or a number of its own that is a member of the group. Linked, lines come from the owner's own number, so his own phone takes them as sent by him, with no notification, unless they are sent with notify_self (signal-cli's `notifySelf`). Sent on change and on recovery, never repeated: back after a restart (with how long it was Dark); a service restarting repeatedly; the tunnel disconnected for over 5 minutes; Litestream failing; a backup older than 36 hours; a failed Restore drill; disk under 15 %; the Builder or the Out-of-band controller unhealthy; `container`'s server found stopped and started again (decision S11); the refused-credential limiter; the Alias no longer active; a Lab-owned Mac starting to Need hands, and its end (a Volunteer's Mac is its Volunteer's Notice); the people lines of section 3; each Deploy and Maintenance run. A weekly digest (pending updates, backup and drill dates) also proves the Signal path works.
 - **Status page** at `/status`, served by the lab.
 
-("Operations bar"; "The front door"; "Serving maclab.omarchy.org"; "Hardening inside the lab"; "Repository layout and release pipeline")
+("Operations bar"; "The front door"; "Serving maclab.sigmaos.org"; "Hardening inside the lab"; "Repository layout and release pipeline")
 
 ### Notices
 
 - The notice server is ntfy.sh, on its free tier. The lab stores no phone number or email.
-- A Notice carries the Mac's name, fixed wording and a link to My Macs; its title is "Omarchy Mac Lab". Never a person's handle, the Mac's label, a log line, a kernel or a source. It never asks for a password or for a command to be run.
+- A Notice carries the Mac's name, fixed wording and a link to My Macs; its title is "SigmaOS Mac Lab". Never a person's handle, the Mac's label, a log line, a kernel or a source. It never asks for a password or for a command to be run.
 - Five fixed wordings: a restart is needed, with the physical steps; the Mac's enrollment was ended; a job is starting or is done, with its id and longest duration; "The lab's terms changed. This Mac is waiting for you: open My Macs."; "An update is waiting for this Mac. Open My Macs."
 - The Mac's own ntfy topic is shown as a QR code at Join; a Volunteer may set a topic of their own (`lab-agent notify --topic`), which must be a public `https` address. No Notice about Leases.
 - What ntfy.sh holds about a Mac: for 12 hours, under the Mac's topic, its name and that one of the fixed things happened. Its logs hold topic names and the addresses of sender and subscribers. The text is readable by ntfy.sh and passes through Google's and Apple's push services. A topic's name is its only secret: whoever has it can read those 12 hours and can publish to it.
@@ -780,7 +780,7 @@ The bar: the lab comes back from anything planned by itself, and from anything u
 
 To sign up for or buy, by the owner: a number for the lab's Signal sender, unless it is linked to the owner's own number; a healthchecks.io account; one R2 bucket with a bucket-scoped token; a Bitwarden account; `tag:lab` and an auth key on Tailscale; payment details on Cloudflare for the Alias. No UPS.
 
-("Operations bar"; "Repository layout and release pipeline"; "Serving maclab.omarchy.org")
+("Operations bar"; "Repository layout and release pipeline"; "Serving maclab.sigmaos.org")
 
 ## 14. Terms and privacy
 
@@ -790,7 +790,7 @@ All from "Terms and privacy" unless another ticket is named.
 
 1. **Test machines only.** A Volunteer lends only a Test machine. It is what the terms' one line says and the first thing on "Lend a Mac".
 2. **Posture.** Plain promises: what is kept, for how long, who to write to, and being Forgotten within 30 days. No law is named, no legal basis claimed, no EU or UK representative appointed.
-3. **Who is named.** The lab as a volunteer project run by its Maintainers, its server in Brisbane, Australia, kept by `@maralcbr`. No street address. One contact address, `privacy@omarchy-mac.org`, forwarded to the owner's mailbox by Cloudflare's mail forwarding.
+3. **Who is named.** The lab as a volunteer project run by its Maintainers, its server in Brisbane, Australia, kept by `@maralcbr`. No street address. One contact address, `privacy@sigmaos-mac.org`, forwarded to the owner's mailbox by Cloudflare's mail forwarding.
 4. **Where the texts live.** Two public pages, `/terms` and `/privacy`, linked from the footer of every page, each showing its date. The terms are also shown on "Lend a Mac" and in the terminal at Join. Both are text files in the repository and ship with a Lab release; the server serves them and hands the terms to the Join command. The terms are one line (owner, 2026-11-17). Their version is the sha256 of the shipped text plus its date; earlier versions are the repository's history. A change of terms reaches the lab by a Deploy. ("Repository layout and release pipeline")
 5. **No cookie or consent notice.** A signed-out page sets no cookie and runs no analytics.
 6. **Acceptance.** The typed `yes` at Join is the one acceptance, recorded with the person, the Mac, the time and the sha256 of the text, kept as long as the Mac's record. ("Volunteering a Mac")
@@ -855,9 +855,9 @@ Accepted by the owner word for word.
 PRIVACY
 Statement of 2026-11-14
 
-Omarchy Mac Lab is a volunteer project run by its Maintainers. Its server
+SigmaOS Mac Lab is a volunteer project run by its Maintainers. Its server
 is in Brisbane, Australia, kept by @maralcbr. Write to
-privacy@omarchy-mac.org.
+privacy@sigmaos-mac.org.
 
 Visiting. No cookie, no analytics, no tracking. The lab logs the internet
 address of each request for 30 days, to keep the lab safe. Pages reach you
@@ -869,7 +869,7 @@ Signing in. Sign-in is by GitHub. From GitHub the lab keeps your account
 number and handle and nothing else: no email, no name, no picture. A cookie
 keeps your browser signed in until you sign out or 30 days pass unused. For
 a Lab token you make, the lab keeps when and from which address it was last
-used. Maintainers see your handle; so does the Omarchy M team if you lend
+used. Maintainers see your handle; so does the SigmaOS M team if you lend
 or lease a Mac. The public never does.
 
 Reports. A report holds hardware facts and test results. The test tool
@@ -941,12 +941,12 @@ All from "Moving the fleet" unless another ticket is named.
 | 5 Macs of `scottjones`, `RyanTheTide` and `malik-na` | Chris's lab | Each member is asked directly and chooses. A Mac that is the one they use daily is not asked for ("Terms and privacy") |
 | 3 Macs of 3 people outside the M team | Chris's lab (1 enrolled, 2 already left) | Asked personally by the owner or by the member who first invited them; they Join as External volunteers after a Maintainer's approval |
 | Any other Mac | no lab | section 4 |
-| The records `m1pro` and `m1pro2` on `omarchy-gpu` | match no living Mac | Carried as history and Retired at import: out of the fleet list, the Lease on `m1pro` ended, out-of-band entries cleared |
+| The records `m1pro` and `m1pro2` on `sigmaos-gpu` | match no living Mac | Carried as history and Retired at import: out of the fleet list, the Lease on `m1pro` ended, out-of-band entries cleared |
 
 - **Joining from another lab.** The Join command finds the other enrollment, names that lab, asks once, and on yes leaves it properly, then enrolls. A Mac that is Lab-owned in the other lab cannot leave by itself. New device id and secret; no history follows the Mac.
 - **Accepted**, for a Lab-owned Mac in Preview: checked in, baseline passed, one job run, sighted on its port or placed by a Proving reset, then one Hard reset. Its Machine key sign-in is made at the old site before the Freeze, carried by the import, and proved after Live by one Verified run (the Confirmed checklist). ("Cutover and shutting the old site down"; "Out-of-band wiring")
 - **Order of telling people**: one heads-up line in the M team's Signal group the day `m1pro` leaves Chris's lab; nothing more until the M1 Pro is accepted; after Confirmed, the three members asked directly, then the M team post, then the public notice on "Lend a Mac" and the people outside the team. Draft wording is in the ticket; each ask and post also says that only a Test machine is lent, and the M team post promises no builds until M team builds open. ("Terms and privacy"; "Hardening inside the lab")
-- **The way back.** A Mac: ended here (`lab remove`, or `sudo lab-agent leave`), then enrolled again where it was. The data: the `omarchy-gpu` data directory stays untouched for 30 days after Confirmed, then is deleted. The old host stays on and on the tailnet for Unlock, with no labd.
+- **The way back.** A Mac: ended here (`lab remove`, or `sudo lab-agent leave`), then enrolled again where it was. The data: the `sigmaos-gpu` data directory stays untouched for 30 days after Confirmed, then is deleted. The old host stays on and on the tailnet for Unlock, with no labd.
 
 ## 16. Cutover
 
@@ -963,32 +963,32 @@ In one line: the lab runs closed at its own name until every test is green; then
 
 **Who.** The owner does every step that needs a password, an account, a purchase, a cable or a message. Everything else is a script the owner starts; the day itself is one script that stops at each owner step and checks what must be true first.
 
-**What Preview serves.** The real lab with the rehearsal copy of the old site's reports; public pages carry a banner naming `omarchy-m-testing.org` as the live site, and `noindex`; uploads and Mac sign-in are refused with a line pointing at the old site; the lab publishes no report; browser sign-in uses the development OAuth app; nobody is invited. (Decision S15 made one exception, the M team member who was to run the Front door's outside transfer test; it went with that test, dropped by the owner on 2026-11-19 (Brisbane).)
+**What Preview serves.** The real lab with the rehearsal copy of the old site's reports; public pages carry a banner naming `sigmaos-m-testing.org` as the live site, and `noindex`; uploads and Mac sign-in are refused with a line pointing at the old site; the lab publishes no report; browser sign-in uses the development OAuth app; nobody is invited. (Decision S15 made one exception, the M team member who was to run the Front door's outside transfer test; it went with that test, dropped by the owner on 2026-11-19 (Brisbane).)
 
 ### Before Preview (in the build)
 
 | # | Step | Who |
 |---|---|---|
-| 1 | The old repository's open work is settled: [maralcbr/omarchy-m-testing#61](https://github.com/maralcbr/omarchy-m-testing/pull/61) rebased and merged; [maralcbr/omarchy-m-testing#51](https://github.com/maralcbr/omarchy-m-testing/pull/51) merged if it passes review, else closed with a request to re-open on the new repository; [maralcbr/omarchy-m-testing#1](https://github.com/maralcbr/omarchy-m-testing/issues/1) closed; [maralcbr/omarchy-m-testing#63](https://github.com/maralcbr/omarchy-m-testing/issues/63) filed again by hand, then closed with a link | owner |
+| 1 | The old repository's open work is settled: [maralcbr/sigmaos-m-testing#61](https://github.com/maralcbr/sigmaos-m-testing/pull/61) rebased and merged; [maralcbr/sigmaos-m-testing#51](https://github.com/maralcbr/sigmaos-m-testing/pull/51) merged if it passes review, else closed with a request to re-open on the new repository; [maralcbr/sigmaos-m-testing#1](https://github.com/maralcbr/sigmaos-m-testing/issues/1) closed; [maralcbr/sigmaos-m-testing#63](https://github.com/maralcbr/sigmaos-m-testing/issues/63) filed again by hand, then closed with a link | owner |
 | 2 | The old repository's history is pushed into `AaryanSinghChauhan09/SigmaOS-maclab`. Nothing merges in the old repository afterwards | owner |
-| 3 | The name Macs and CLIs are given: the Lab address. Nothing to apply ("Serving maclab.omarchy.org") | - |
+| 3 | The name Macs and CLIs are given: the Lab address. Nothing to apply ("Serving maclab.sigmaos.org") | - |
 | 4 | The Release candidate of 0.2.0 is built | scripts |
 | 5 | The existing signing key is put in the new repository's `release` environment and in Bitwarden | owner |
 | 6 | The owner's sign-ups and purchases of section 13, the development OAuth app, and the owner's GitHub account id in the lab's configuration | owner |
 
-The Release candidate carries: streamed `lab exec`, numbered-part upload, its own `User-Agent`, no re-send after a cut ("The front door"); the 4-hour Lease default, the new refusals, the table of single-Configuration boards ("Leases for the M team"); `lab login`'s prompt, the Lease rule on a Maintainer's `lab exec`, a `lab-agent` signed by itself ("Hardening inside the lab"); `--upload REPORT`, the new sign-in wording and "Omarchy Mac Lab" in every message ("CLI changes"); lab-agent's built-in test and labd's default publishing address naming the lab, not the old site.
+The Release candidate carries: streamed `lab exec`, numbered-part upload, its own `User-Agent`, no re-send after a cut ("The front door"); the 4-hour Lease default, the new refusals, the table of single-Configuration boards ("Leases for the M team"); `lab login`'s prompt, the Lease rule on a Maintainer's `lab exec`, a `lab-agent` signed by itself ("Hardening inside the lab"); `--upload REPORT`, the new sign-in wording and "SigmaOS Mac Lab" in every message ("CLI changes"); lab-agent's built-in test and labd's default publishing address naming the lab, not the old site.
 
 ### Preview
 
 | # | Step | Who |
 |---|---|---|
 | 7 | The mini's changes of section 13, the LaunchDaemon that starts `container` among them ("`container` without a login session") | owner starts the scripts, types the passwords |
-| 8 | DNSSEC on for `omarchy-mac.org`; the Cloudflare and Porkbun accounts on a security key or an authenticator; the tunnel-health and "tunnel created or deleted" alerts set | owner |
+| 8 | DNSSEC on for `sigmaos-mac.org`; the Cloudflare and Porkbun accounts on a security key or an authenticator; the tunnel-health and "tunnel created or deleted" alerts set | owner |
 | 8a | The first Deploy: the owner runs it on the mini over SSH, naming the Release candidate; the signature is checked; it is verified on labd locally, not through the Front door, which does not answer yet. This is the check that a binary cross-compiled on Linux runs under launchd there (decision S3; "Repository layout and release pipeline") | owner |
 | 9 | The tunnel and the hostname come up with the final edge settings. The name first answers here, serving Preview | scripts |
-| 10 | The `omarchy-gpu` labd is stopped and disabled; its data directory is copied to the mini and upgraded in place; `m1pro` and `m1pro2` are Retired; `admin.token` is retired. The host stays on for Unlock | owner, then scripts |
+| 10 | The `sigmaos-gpu` labd is stopped and disabled; its data directory is copied to the mini and upgraded in place; `m1pro` and `m1pro2` are Retired; `admin.token` is retired. The host stays on for Unlock | owner, then scripts |
 | 11 | Rehearsal import: the owner uploads one throwaway report to the old site, looks at the certificate chain Railway's Postgres presents, has the import command read Railway's Postgres, its address and the CA file typed at prompts, and write the three tables to a file on the mini (decision S9), derives the machine-id key inside Railway into the mini's secrets and the off-machine copy, and gives one Mac's Machine public key. The import runs; its three acceptance checks pass | owner, then scripts |
-| 12 | The Signal group "Omarchy Mac Lab" is created with the lab's sender in it (the owner himself when the sender is linked to his number); labd is given its group id. Until then events are recorded and not posted | owner |
+| 12 | The Signal group "SigmaOS Mac Lab" is created with the lab's sender in it (the owner himself when the sender is linked to his number); labd is given its group id. Until then events are recorded and not posted | owner |
 | 13 | The pinned `--rid` tool and the one Out-of-band controller are installed. A Thunderbolt-capable cable on each rear port in use; the M2 Max's cable swapped once with the M1 Pro's to tell cable from kernel | scripts; owner for cables |
 | 13a | If the owner's router allows it, the Lab-owned Macs go on a network of their own before they Join ("Hardening inside the lab") | owner |
 | 14 | The heads-up line goes to the M team's Signal group; the owner ends `m1pro` in Chris's lab with `lab remove`; the M1 Pro Joins as `m1-pro` by the Maintainer's enroll path and is accepted | owner |
@@ -997,10 +997,10 @@ The Release candidate carries: streamed `lab exec`, numbered-part upload, its ow
 | 15 | The M2 Max, its auto-unlock enabled in step 14a, Joins as `m2-max` by the Maintainer's enroll path and is accepted | owner |
 | 16 | Each Lab-owned Mac shows a Configuration after its baseline, from the table or its kernel log | owner |
 | 17 | Each Lab-owned Mac's Machine key is signed in at the old site, if it is not already | owner |
-| 17a | The owner enters payment details on Cloudflare; the Alias rehearsal runs on a throwaway subdomain of `omarchy-m-testing.org`, while that name is still on Porkbun's nameservers. Not a gate for Ready or the day; it gates the ask ("Serving maclab.omarchy.org") | owner, then scripts |
+| 17a | The owner enters payment details on Cloudflare; the Alias rehearsal runs on a throwaway subdomain of `sigmaos-m-testing.org`, while that name is still on Porkbun's nameservers. Not a gate for Ready or the day; it gates the ask ("Serving maclab.sigmaos.org") | owner, then scripts |
 | 17b | Recorded, not gates: what a signed-out visitor gets for a cached public page with `cloudflared` stopped, then labd alone stopped ("Operations leftovers"); that a signed-out page load sets no cookie, Cloudflare's included ("Terms and privacy") | scripts |
 
-The Alias rehearsal: the certificate is issued with nothing but the CNAME in place; a page request gets the forward, path and query kept; an API request is refused with the plain line and `lab` pointed at the name stores nothing; no answer carries a cookie; a third name still gets 404 at the tunnel; the Front door's cache test is still green on the Lab address; the record is removed, the hostname is seen to lapse and the alert reaches "Agents"; the throwaway hostname and record are deleted. ("Serving maclab.omarchy.org")
+The Alias rehearsal: the certificate is issued with nothing but the CNAME in place; a page request gets the forward, path and query kept; an API request is refused with the plain line and `lab` pointed at the name stores nothing; no answer carries a cookie; a third name still gets 404 at the tunnel; the Front door's cache test is still green on the Lab address; the record is removed, the hostname is seen to lapse and the alert reaches "Agents"; the throwaway hostname and record are deleted. ("Serving maclab.sigmaos.org")
 
 ### Ready
 
@@ -1058,16 +1058,16 @@ Ready waits for both Macs. **Accepted** in Preview means: checked in, baseline p
 | # | Step | Who | Must be true first |
 |---|---|---|---|
 | 18 | The Front door's thirteen tests are run again | scripts | Ready |
-| 19 | `omarchy-m-testing.org`'s DNS moves to Cloudflare: the zone is added to the same account with the same records, still pointing at Railway, and the nameservers are changed at Porkbun. DNSSEC is turned on once it is active | owner | step 18 green. The Alias rehearsal needs this name still on Porkbun's nameservers, so it has run before this step |
+| 19 | `sigmaos-m-testing.org`'s DNS moves to Cloudflare: the zone is added to the same account with the same records, still pointing at Railway, and the nameservers are changed at Porkbun. DNSSEC is turned on once it is active | owner | step 18 green. The Alias rehearsal needs this name still on Porkbun's nameservers, so it has run before this step |
 | 20 | **Freeze.** Railway is disconnected from the old repository and the `site` service is stopped. `Postgres` stays up | owner | Cloudflare shows the old zone active and its certificate issued |
 | 21 | Final dump: the import command reads Railway's Postgres, its address and the rehearsal's CA file typed at prompts, and writes the three tables to a file on the mini (decision S9) | owner | step 20 |
 | 22 | The import fills an emptied `reports.db`. Its three acceptance checks pass and the row counts match the dump. Reports are spot-checked signed in | scripts, owner looks | step 21 |
 | 23 | The OAuth app is renamed and its callback moved to the Lab address; its client secret goes into the mini's secrets; the lab switches from the development app to it | owner | step 22 |
 | 24 | The owner signs in and marks the 14 M team members on People | owner | step 23 |
-| 24a | `/terms` and `/privacy` are live with the texts of section 14 and the footer links to them; `privacy@omarchy-mac.org` exists and one test message has arrived ("Terms and privacy") | owner, scripts | before step 25 |
-| 25 | **The lab opens. Point of no return.** In one step: uploads and Mac sign-in accepted; the Preview banner and `noindex` off; the edge cache purged once; a "omarchy-m-testing.org is now here" banner on the home page; the old name's 308 rule on, apex and `www`; 0.2.0 published in the new repository (the owner's approval of the tag); from this step the install lines serve the latest Lab release (decision S4). The lab is Live | scripts, owner starts | step 24; the owner says go |
+| 24a | `/terms` and `/privacy` are live with the texts of section 14 and the footer links to them; `privacy@sigmaos-mac.org` exists and one test message has arrived ("Terms and privacy") | owner, scripts | before step 25 |
+| 25 | **The lab opens. Point of no return.** In one step: uploads and Mac sign-in accepted; the Preview banner and `noindex` off; the edge cache purged once; a "sigmaos-m-testing.org is now here" banner on the home page; the old name's 308 rule on, apex and `www`; 0.2.0 published in the new repository (the owner's approval of the tag); from this step the install lines serve the latest Lab release (decision S4). The lab is Live | scripts, owner starts | step 24; the owner says go |
 | 26 | The owner attaches 0.2.0's three files as the old repository's last release | owner | step 25 |
-| 27 | One line in the M team's Signal group: "omarchy-m-testing.org moved to lab.omarchy-mac.org today. Old links still work. Update omarchy-m-test when it asks." | owner | step 25 |
+| 27 | One line in the M team's Signal group: "sigmaos-m-testing.org moved to lab.sigmaos-mac.org today. Old links still work. Update sigmaos-m-test when it asks." | owner | step 25 |
 | 28 | The Confirmed checklist. The owner writes the dated line | owner | step 25; no copy of the lab's data kept longer than 6 months ("Terms and privacy") |
 | 29 | The Railway project is deleted. The dump on the mini is deleted | owner | Confirmed |
 | 30 | The old repository gets the MIT `LICENSE` and a README line and description pointing at the new repository and site; its `RELEASE_SIGNING_KEY` secret is deleted; it is archived | owner | Confirmed, step 26 |
@@ -1088,10 +1088,10 @@ The lab opens on the Release candidate that passed Ready. 0.2.0 is built from th
 
 | # | Step | Who | When |
 |---|---|---|---|
-| 33 | The `omarchy-gpu` data directory is deleted. The host stays on for Unlock | owner | 30 days after Confirmed |
+| 33 | The `sigmaos-gpu` data directory is deleted. The host stays on for Unlock | owner | 30 days after Confirmed |
 | 34 | The home-page banner comes off | scripts | 30 days after Live |
-| 35 | The `omarchy-m-testing.org` registration renews by itself and the redirect stays | nobody | every year |
-| 35a | The ask to Emir for the Alias, from the draft ("Serving maclab.omarchy.org") | owner | after Confirmed, rehearsal green |
+| 35 | The `sigmaos-m-testing.org` registration renews by itself and the redirect stays | nobody | every year |
+| 35a | The ask to Emir for the Alias, from the draft ("Serving maclab.sigmaos.org") | owner | after Confirmed, rehearsal green |
 | 35b | The two tests that open M team builds ("Hardening inside the lab") | scripts | when wanted |
 | 35c | The mini takes 0.2.0 by a Deploy ("Repository layout and release pipeline") | owner | its next Deploy |
 
@@ -1107,7 +1107,7 @@ The lab opens on the Release candidate that passed Ready. 0.2.0 is built from th
 
 | Where | The way back |
 |---|---|
-| Preview and Ready | Nothing public has changed. Stop the tunnel. A Mac that Joined is ended with `lab remove` and enrolled again where it was. The `omarchy-gpu` data directory is untouched |
+| Preview and Ready | Nothing public has changed. Stop the tunnel. A Mac that Joined is ended with `lab remove` and enrolled again where it was. The `sigmaos-gpu` data directory is untouched |
 | The day, steps 19 to 24 | Start the Railway `site` service again and move the callback back. About 10 minutes |
 | **Step 25** | The point of no return. From here problems are fixed forward |
 | Live, before Confirmed | Railway's data is still there as a last resort. No way back is planned |
@@ -1175,10 +1175,10 @@ Everything a ticket marked "Not verified", "not tested" or left as a test, with 
 | That every installed Python raises on a 308 answer to a POST | Cutover and shutting the old site down | not checked; either result is harmless |
 | How long Cloudflare takes to activate the old zone | Cutover and shutting the old site down | the day, step 20 waits for it |
 | Whether the old site's Railway project has backups | Cutover and shutting the old site down | does not change the order |
-| A name in another Cloudflare account | Serving maclab.omarchy.org | first seen with the real record, step 35a |
-| Whether anything is charged when payment details are entered on Cloudflare | Serving maclab.omarchy.org | Preview, step 17a |
+| A name in another Cloudflare account | Serving maclab.sigmaos.org | first seen with the real record, step 35a |
+| Whether anything is charged when payment details are entered on Cloudflare | Serving maclab.sigmaos.org | Preview, step 17a |
 | That `sudo lab-agent uninstall` runs cleanly after `leave` | Volunteering a Mac | the build |
-| How the Join command tells that a system is Omarchy | Volunteering a Mac | the build |
+| How the Join command tells that a system is SigmaOS | Volunteering a Mac | the build |
 | That a check-in's copy of the window carries Pause and Open now | Volunteering a Mac | the build |
 | Whether a maclab-built `lab` sends only Go's default `User-Agent` | CLI changes | the build |
 | What Chris's server answers to our `lab` | CLI changes | never contacted |
@@ -1199,7 +1199,7 @@ From the map.
 - Chris's deployment and its data: he is unreachable, so nothing can be exported or moved.
 - A promised uptime, a second site or cloud failover.
 - Rewriting the lab core (agent, recovery ladder, ESP handling).
-- Porting `omarchy-m-test` to Go.
+- Porting `sigmaos-m-test` to Go.
 - Reading the house battery (Sigenergy), for an "on battery" line or a shutdown before it runs flat: the owner ruled it out in "Operations leftovers".
 - Building the merged codebase and running the cutover: the map ends at the spec.
 
@@ -1216,7 +1216,7 @@ The later ticket won in every row. The earlier Answers are unedited: the change 
 | No upstream is followed (was: fixes merged while cheap) | map, settled while charting | Fork mechanics and upstream policy |
 | No UPS; off-site backups for the databases only; backups to the guest on `pve2` and R2, not B2 | map; SQLite consolidation and replication | Operations bar |
 | Keepalive every 30 s (was at least every 60 s); numbered 32 MiB parts (was 30 MB) | Tunnel spike | The front door |
-| The tunnel's route file lists two names (was one) | The front door | Serving maclab.omarchy.org |
+| The tunnel's route file lists two names (was one) | The front door | Serving maclab.sigmaos.org |
 | Thirteen Front door tests gate (was sixteen, then fourteen; test 5 dropped by the owner on 2026-11-19 (Brisbane)) | The front door; Cutover and shutting the old site down | CLI changes |
 | The caller log is kept 30 days | The front door | Terms and privacy |
 | The old host's API need not keep answering: a plain 308, an old CLI's upload fails | Site parity inventory | Cutover and shutting the old site down |
@@ -1261,7 +1261,7 @@ In each, two Answers disagreed with nothing to settle it, or a decision the spec
 | S1 | "Hardening inside the lab" (point 17) keeps the Out-of-band controller's token in "a root-only file on both sides"; "Operations bar" (decision 3) runs labd under the unprivileged `lab` account, which cannot read one | Root-only on the controller's side; on labd's side a file only the `lab` account reads | Hardening inside the lab |
 | S2 | "Operations bar" (decision 8) moves the standing Cloudflare API token into Bitwarden; "The front door" and "Cutover and shutting the old site down" (step 31) delete it | It is deleted from the M4 Pro's Keychain only, at step 31; a standing token stays in Bitwarden for emergencies. This changes "The front door", which deleted it outright; routine changes still use a short-lived token | Operations bar; The front door; Cutover and shutting the old site down |
 | S3 | A Deploy verifies through the Front door ("Repository layout and release pipeline"), which first answers at step 9 ("Cutover and shutting the old site down"); no step put labd on the mini | A step before step 9 (8a): the owner runs the first Deploy over SSH with the Release candidate, its signature checked, verified on labd locally. It is the check that a binary cross-compiled on Linux runs under launchd. Every later Deploy verifies through the Front door | Cutover and shutting the old site down; Repository layout and release pipeline |
-| S4 | Jobs install the latest `omarchy-m-test` before each run, but a Release candidate is never "latest" and 0.2.0 is published only at step 25; nothing said what the install lines serve in Preview | While the lab is in Preview, `/install` and `/install/lab` serve the Release candidate the mini runs; from step 25 the latest Lab release | Cutover and shutting the old site down; Repository layout and release pipeline |
+| S4 | Jobs install the latest `sigmaos-m-test` before each run, but a Release candidate is never "latest" and 0.2.0 is published only at step 25; nothing said what the install lines serve in Preview | While the lab is in Preview, `/install` and `/install/lab` serve the Release candidate the mini runs; from step 25 the latest Lab release | Cutover and shutting the old site down; Repository layout and release pipeline |
 | S5 | Ready item 5 wanted a Lease extension "seen in the Lab group"; "Leases for the M team" does not post extensions | Taken and ended are seen in the Lab group; the extension is seen in the Lease record. Extensions stay unposted | Cutover and shutting the old site down; Leases for the M team |
 | S6 | "Register the domain and stand up the zone" owes a narrower Porkbun key and the dead `CLOUDFLARE_KEY` line dropped, "once setup is over", with no step | Done at step 31, in the same sitting as S2. The old name's nameserver change at step 19 is the last use of the wide key | Register the domain and stand up the zone; Cutover and shutting the old site down |
 | S7 | "Data and identity" has one rule for a Verified run (the Mac's Machine key signed in as an M team member at upload, whoever its Volunteer is); "Publishing, Releases and verdicts" says without condition that a lab run on an External volunteer's Mac is a Community run | The one rule governs: such a run is a Verified run when an M team member signed that Mac in, a Community run otherwise | Publishing, Releases and verdicts; Data and identity |
@@ -1284,7 +1284,7 @@ In each, two Answers disagreed with nothing to settle it, or a decision the spec
 | SQLite consolidation and replication | 5, 13, 17 |
 | The Mac mini as a headless server | 5, 13 (its findings as decided by "Operations bar") |
 | Domain and Cloudflare automation | 2, 6 (as carried out by "Register the domain and stand up the zone") |
-| Mapping to maclab.omarchy.org | 6 |
+| Mapping to maclab.sigmaos.org | 6 |
 | Paths around the proxy | 6 |
 | People and access | 3, 4 |
 | Fork mechanics and upstream policy | 2, 5, 11 |
@@ -1297,7 +1297,7 @@ In each, two Answers disagreed with nothing to settle it, or a decision the spec
 | Operations bar | 5, 13, 16, 17 |
 | Moving the fleet | 4, 15, 16 |
 | Cutover and shutting the old site down | 16, 17 |
-| Serving maclab.omarchy.org | 6, 16 |
+| Serving maclab.sigmaos.org | 6, 16 |
 | Leases for the M team | 3, 4, 8, 9 |
 | Volunteering a Mac | 4, 13 |
 | macvdmtool port selection on the mini | 7, 17 |
@@ -1329,8 +1329,8 @@ Agreed with the owner on 2026-11-17 (night 3 plan). Compare boots a Mac on a kno
 A Compare can add the same benchmarks run in macOS on the same Mac (`--macos`). Calls made on 2026-11-17 without the owner are marked (call).
 
 - **Queue.** labd keeps one macOS run per Mac: queued, started, running, done or needs_hands. `queueMacOSRun(mac, tier)` in labd, and `POST /api/devices/{name}/macos-runs` `{tier}` for Maintainers, queue one; a second is refused while one is open; `GET` on the same path reads it. The queue and the runners' secrets live in `macos-runs.json` in labd's data directory (call: a file, not a database migration). The tier's pinned artifacts are listed in `macos-bench.json` beside it (`artifacts`, and `extended` added for Extended), each a sha256 already in the artifact store; a Maintainer places that list (call: nothing builds the macOS bundle, `web-benchmarks` and `video-sample`, yet), and a Compare queues its run with whatever the list holds.
-- **Booting macOS once.** `sudo lab-agent boot-macos-once [--volume NAME]` reads `asahi-bless --list-volumes`, refuses unless the persistent default (the starred volume) is this Linux and exactly one other non-Linux volume is there (or the named one), tells labd the run started (`POST /api/agent/macos-started`; refused, nothing changed, when none is queued), then runs `asahi-bless --next --set-boot <that volume> --yes` and reboots. The boot after returns to Omarchy by itself.
-- **The runner.** `lab-macos-runner`, built for macOS arm64 and shipped as `lab-macos-runner-darwin-arm64.tar.gz` in every Lab release (the program, `install.sh`, and the LaunchDaemon `org.omarchy.maclab.macos-runner`, run at every boot). It is enrolled once per Mac: `lab macos enroll <mac>` prints a one-time line, good for 1 hour, to run in macOS (`… | sudo lab-macos-runner enroll --server <Lab address> --token-stdin`), which trades the token for the runner's own secret, kept root-only in `/Library/Application Support/Omarchy Mac Lab/`. At boot it asks labd for a run; with none it does nothing, so a person booting macOS is left alone. With one it fetches the run's artifacts by sha256 (each checked), runs the tier's list, uploads the results, and reboots with `shutdown -r now`, whatever happened.
+- **Booting macOS once.** `sudo lab-agent boot-macos-once [--volume NAME]` reads `asahi-bless --list-volumes`, refuses unless the persistent default (the starred volume) is this Linux and exactly one other non-Linux volume is there (or the named one), tells labd the run started (`POST /api/agent/macos-started`; refused, nothing changed, when none is queued), then runs `asahi-bless --next --set-boot <that volume> --yes` and reboots. The boot after returns to SigmaOS by itself.
+- **The runner.** `lab-macos-runner`, built for macOS arm64 and shipped as `lab-macos-runner-darwin-arm64.tar.gz` in every Lab release (the program, `install.sh`, and the LaunchDaemon `org.sigmaos.maclab.macos-runner`, run at every boot). It is enrolled once per Mac: `lab macos enroll <mac>` prints a one-time line, good for 1 hour, to run in macOS (`… | sudo lab-macos-runner enroll --server <Lab address> --token-stdin`), which trades the token for the runner's own secret, kept root-only in `/Library/Application Support/SigmaOS Mac Lab/`. At boot it asks labd for a run; with none it does nothing, so a person booting macOS is left alone. With one it fetches the run's artifacts by sha256 (each checked), runs the tier's list, uploads the results, and reboots with `shutdown -r now`, whatever happened.
 - **The list.** Default: Speedometer 3.1 and MotionMark 1.3 in Chrome, 7-Zip (`7zz b`, MIPS). Extended adds both in Chromium, JetStream 2.2 in Chrome and Chromium, Geekbench 6 CPU (single and multi) and GPU (Metal), and video decode through FFmpeg with VideoToolbox (fps). The web benchmarks are the pinned copies the Linux runner uses, served on loopback; each has a driver page (`driver/<name>.html`) in the bundle that posts its result to the runner; the browsers run in the enrolled GUI user's session, headless on the GPU with the Linux runner's flags (1920 by 1080 at a device pixel ratio of 2), so their rows compare like for like with Linux (owner, 2026-11-19). glmark2, vkmark, boot time, CoreMark, kernel compile, vkpeak (MoltenVK is not on macOS; call), clpeak and suspend/resume answer "no macOS equivalent" with no value. A tool not installed or failing says so in its note and the run goes on.
 - **Results.** The Linux runner's shape, `[{name, version, value, unit, higher_is_better, spread, seconds}]`, plus `api` where macOS uses another API than Linux (Metal, VideoToolbox: shown labelled, never compared as like for like) and `note` where there is no value. Names: `speedometer/chrome`, `motionmark/chromium`, `jetstream/chrome`, `7zip`, `geekbench6-cpu-single`, `geekbench6-cpu-multi`, `geekbench6-gpu`, `video-decode`, and the Linux names for those with no equivalent.
 - **Deadline and FileVault.** A started run must report within 30 minutes (Default) or 60 (Extended), else labd marks the run needs_hands and the Mac Needs hands. macOS with FileVault waits for its password at the screen before any LaunchDaemon runs, and labd cannot make an authenticated restart from Linux, so a macOS run on a FileVault Mac needs a person to type it; the Needs hands reason says so. Results that arrive late are still taken.
@@ -1340,7 +1340,7 @@ A Compare can add the same benchmarks run in macOS on the same Mac (`--macos`). 
 - **What runs.** The builtin tests `bench` (the default tier, about 10 minutes) and `bench-extended` (about 30). Default: Speedometer 3.1 and MotionMark 1.3 in Chrome, 7-Zip `7z b`, glmark2 (Wayland, eight scenes of 5 s), vkmark (six scenes of 5 s), and boot time from `systemd-analyze`. Extended adds Speedometer 3.1 in Chromium, JetStream 2.2 in Chrome, Geekbench 6 CPU, CoreMark 1.01 (EEMBC, open source: built on the Mac with `gcc -O2` and run once on one core and once with a thread per core, iterations per second; the open CPU score, owner 2026-11-19), one kernel compile (arm64 `defconfig`, `make -j$(nproc) Image`, timed), vkpeak, clpeak, FFmpeg VA-API decode of a pinned clip (`v4l2_request` driver, frames per second) and one suspend and resume (`rtcwake -m mem -s 15` on an RTC with an alarm that may wake the Mac, device times from the kernel log; skipped, with that reason, when none can: Apple Silicon's macsmc RTC has no alarm).
 - **Pinned.** `internal/agent/tests/bench/benchmarks.json` names each file by version, download address and sha256. `lab bench mirror` (Maintainers) downloads them, checks each sha256 and stores them in the artifact store, which never collects them. lab-agent fetches what a tier needs from labd by sha256 into `/var/cache/lab-bench`; a Mac never reaches the internet for a benchmark. Packages are only unpacked, never installed: an entry is the program itself, not a wrapper script that names a path under `/usr`, and a library the Mac lacks is pinned beside the program that needs it (assimp for vkmark) and put on its `LD_LIBRARY_PATH`. The browser benchmarks are served from the Mac itself on `127.0.0.1`.
 - **Chrome.** Chrome for Testing has a Stable linux-arm64 build; it is the pinned Chrome. Chromium is SigmaOS ARM's package of the same version. Both run from the pinned files as the GUI user, headless on the Mac's GPU (`--headless --enable-gpu`, the same screen on every Mac: 1920 by 1080 at a device pixel ratio of 2), driven over the DevTools protocol; each benchmark's own result is read from the page. Headless because a headed window draws only while the compositor shows it, and a Lab boot locks the session at once and idle locks it later (call, 2026-11-18). A browser that draws in software (SwiftShader, llvmpipe) is an error, not a value.
-- **Not pinned.** vkpeak has no aarch64 build, so only its source is pinned and the runner uses a `vkpeak` installed on the Mac, else records it skipped. FFmpeg, the compiler and `rtcwake` are the Mac's own; `bc`, which the kernel build needs and Omarchy does not install, is pinned and put on `make`'s PATH. Geekbench never uploads: without a licence that allows `--no-upload` it is recorded skipped.
+- **Not pinned.** vkpeak has no aarch64 build, so only its source is pinned and the runner uses a `vkpeak` installed on the Mac, else records it skipped. FFmpeg, the compiler and `rtcwake` are the Mac's own; `bc`, which the kernel build needs and SigmaOS does not install, is pinned and put on `make`'s PATH. Geekbench never uploads: without a licence that allows `--no-upload` it is recorded skipped.
 - **Conditions.** Before the run: AC power (a Mac with no battery counts), no other benchmark run, and the Mac idle (under 25% CPU over 3 s), else the run is refused (exit 3, nothing measured). The power profile is set to `balanced` and the backlight to half, and put back after. Before each benchmark, a cool-down until the hottest sensor is under 50 °C, at most 60 s (30 s when the Mac has no sensor).
 - **Output.** `bench.json`, one entry per measurement: `name`, `version`, `value`, `unit`, `higher_is_better`, `spread` (the benchmark's own 95% interval or bound where it gives one, else null), `seconds`, the `cool_down` before it, and `skipped` or `error` with a null value when it did not run. `bench-conditions.json` beside it records the conditions or why the run was refused. A skipped benchmark does not fail the test; an error does.
 
@@ -1361,7 +1361,7 @@ A set carrying m1n1 or U-Boot at another version than the Mac has installed chan
 Any macOS Mac on arm64 can be an Out-of-band controller for the Lab-owned Macs cabled to its ports: a Mac lab controller.
 
 - **What ships.** Every Lab release carries `lab-controller-darwin-arm64.tar.gz`, signed like its other files: `bin/oobd` (the mini's own controller program), `bin/macvdmtool` (the reset tool) and `install`. It unpacks to `lab-controller/`.
-- **Install.** `sudo ./install --listen ADDRESS[:PORT] [--rids 0,1]` copies both programs to `/usr/local/lab-controller`, makes the controller's token (64 hex characters, root's alone) and its own self-signed TLS certificate, and installs and starts the LaunchDaemon `org.omarchy-mac.lab.controller`. With no `--listen` it takes the tailnet's address. It prints the `lab controller add` line with the address and the certificate's SHA-256; never the token. Run again, it keeps the token and the certificate. `--dry-run` changes nothing; `--root DIR` installs under DIR and starts nothing.
+- **Install.** `sudo ./install --listen ADDRESS[:PORT] [--rids 0,1]` copies both programs to `/usr/local/lab-controller`, makes the controller's token (64 hex characters, root's alone) and its own self-signed TLS certificate, and installs and starts the LaunchDaemon `org.sigmaos-mac.lab.controller`. With no `--listen` it takes the tailnet's address. It prints the `lab controller add` line with the address and the certificate's SHA-256; never the token. Run again, it keeps the token and the certificate. `--dry-run` changes nothing; `--root DIR` installs under DIR and starts nothing.
 - **How labd reaches it.** HTTPS on one named tailnet or LAN address, port 7780 by default, the certificate pinned by its SHA-256 and the token as a bearer token, as labd presents the mini's on loopback. The controller refuses an unspecified address (`0.0.0.0`, `::`), and any address but loopback without TLS. Call made: the token over pinned HTTPS rather than mTLS, the lab's existing pattern.
 - **Adding one.** A Maintainer runs `lab controller add NAME --url https://ADDRESS:PORT --fingerprint SHA256 --token-file FILE`, the token copied from `/usr/local/lab-controller/secrets/oobd.token`. labd asks the controller for its ports with that token and pin before it keeps anything; refused, nothing is kept. labd keeps the list in `controllers.json` in its data and each token in `controllers/NAME.token`, its own alone. `lab controller list` shows each controller with its ports; `lab controller remove NAME` drops it and every Sighting on its ports. `mini` is the mini's own, made by labd's `--oobd-token-file`, and is neither added nor removed. No MCP tool: the command carries a token.
 - **Ports.** On the mini: left, middle and right, as always. On a Mac lab controller: `NAME:RID`, such as `studio:1`; `lab reset MAC --prove studio:1` is a Proving reset there.
@@ -1376,13 +1376,13 @@ Any macOS Mac on arm64 can be an Out-of-band controller for the Lab-owned Macs c
 - **Side A.** `current` runs on the Mac's known-good system as it is, with no boot. A set is a Candidate boot, as B's.
 - **Side B.** A Candidate boot of the set: labd resolves the set to files (below), then `candidate_stage`, `boot_once`, `candidate_check` every 5 s until `candidate confirmed` or the boot timeout and 2 minutes more (call: the desktop session starts after the Mac reaches labd), the side's tests on the confirmed boot, then back to known-good (a reboot), `candidate_result` when it was not confirmed (its journal is kept in the report) and `candidate_cleanup` always. A set that is not confirmed is `boot failed` (`not booted` when the candidate never ran): the job's outcome is `boot_failed`, and the report has A alone. A set with a boot loader that does not come back leaves the Mac Needs hands with the restore steps.
 - **Resolving a set.** A `file` or `build` item is its file in the artifact store, by its sha256, which the job's `candidate_stage` lets the Mac fetch. A `repo` item is found by lab-agent on the known-good system (`candidate_resolve`): pacman's cache file `NAME-VERSION-*.pkg.tar.*` at exactly that version, else `pacman -Sw` of the package and the cache again; a repository that holds another version now leaves it unresolved, and the job fails staging saying so (call: the Mac's own cache and repositories, not labd, since only the Mac knows its repositories). The answer is each file's local path and sha256, which `candidate_stage` checks again and the report lists.
-- **Each side runs**, on its boot and in this order: `compare-facts` (the GPU firmware version the device tree names, as the kernel logs none, and the GPU's failure line if it failed; whether SIO came up, by its protocol line, or the line it failed with, never the memory reserved for its firmware; the Thunderbolt devices, failed units, boot time, in `facts.json`), the tier's benchmark builtin (`bench` or `bench-extended`) and `omarchy-m-test` unattended, named `a-…` and `b-…`. The pinned benchmark versions are the agent's own manifest, the same on both sides; labd lets a benchmark test fetch every pinned file of the bundle. A benchmark whose version differs between the sides is not compared.
+- **Each side runs**, on its boot and in this order: `compare-facts` (the GPU firmware version the device tree names, as the kernel logs none, and the GPU's failure line if it failed; whether SIO came up, by its protocol line, or the line it failed with, never the memory reserved for its firmware; the Thunderbolt devices, failed units, boot time, in `facts.json`), the tier's benchmark builtin (`bench` or `bench-extended`) and `sigmaos-m-test` unattended, named `a-…` and `b-…`. The pinned benchmark versions are the agent's own manifest, the same on both sides; labd lets a benchmark test fetch every pinned file of the bundle. A benchmark whose version differs between the sides is not compared.
 - **macOS.** With `--macos`, after B: labd queues the tier's macOS run, sends `boot_macos_once` (lab-agent's `boot-macos-once`: labd is told the run started, macOS is set as the next boot only, and the Mac reboots once the command's result is in), and waits for the runner's results or for the run's deadline, which leaves the Mac Needs hands. A macOS result is matched to the Linux benchmark of the same name (`speedometer/chrome` is `speedometer-chrome`, `geekbench6-cpu-single` is `geekbench-single`, `video-decode` is `ffmpeg-vaapi`); one on another API (Metal, VideoToolbox) is shown, not compared.
 - **`--hands`.** On B's confirmed candidate boot, after its tests, the job waits up to 1 hour for a person (attended checks, the lid, Touch ID): Done on the Mac's page (a Maintainer, or the Mac's Volunteer), on the job's page, or `lab compare done <job>` (`POST /api/compares/{id}/done`) lets it go on; with no one, it goes on after the hour and says so. A candidate boot keeps its speakers muted, so what is checked by ear is not checked there (call).
 - **Verdicts.** Per benchmark: A's and B's values, the change of B against A in percent, and `better`, `worse` or `no change`, which is a change within the Mac's noise; lower is better for boot time, kernel compile and suspend/resume. The noise is twice the spread, (max − min) / mean, of the Mac's last 3 A-side values of that benchmark, this Compare's included, kept in `compare-noise.json` in labd's data directory (the last 10 per Mac and benchmark); until 3 exist, Speedometer, MotionMark and JetStream 3%, 7-Zip 2%, glmark2, vkmark and any other 5%. A benchmark that did not run on a side, was skipped or failed, is `not compared`, with the reason. macOS is compared against A the same way.
-- **omarchy-m-test.** Each check's status on A and B: `regressed` (pass on A, fail on B), `fixed` (fail on A, pass on B), else `fail` or `pass`. A check a Candidate boot itself fails, whatever its set, is `not compared` with the reason when either side is one and the two differ: `system.snapshots`, as the candidate's root, a snapshot of `@`, holds `/.snapshots` (a subvolume inside `@`) as an empty directory, and `boot.chain`, as the candidate boots its kernel as a one-shot UKI from the ESP, not the `/boot/vmlinuz-*` the installed boot chain names. omarchy-m-test is not taught the lab's candidate root: the check is right about the root it sees.
-- **The report**, in the job (`result.compare`): each side's set, boot, kernel, boot time, the files it installed with their sha256, GPU firmware, SIO, Thunderbolt, failed units, omarchy-m-test counts and any error; the rows; the checks; the pause for a person. `lab compare` waits for the job and prints it (`--no-wait` prints the job and returns); `lab compare show <job>` prints it again.
+- **sigmaos-m-test.** Each check's status on A and B: `regressed` (pass on A, fail on B), `fixed` (fail on A, pass on B), else `fail` or `pass`. A check a Candidate boot itself fails, whatever its set, is `not compared` with the reason when either side is one and the two differ: `system.snapshots`, as the candidate's root, a snapshot of `@`, holds `/.snapshots` (a subvolume inside `@`) as an empty directory, and `boot.chain`, as the candidate boots its kernel as a one-shot UKI from the ESP, not the `/boot/vmlinuz-*` the installed boot chain names. sigmaos-m-test is not taught the lab's candidate root: the check is right about the root it sees.
+- **The report**, in the job (`result.compare`): each side's set, boot, kernel, boot time, the files it installed with their sha256, GPU firmware, SIO, Thunderbolt, failed units, sigmaos-m-test counts and any error; the rows; the checks; the pause for a person. `lab compare` waits for the job and prints it (`--no-wait` prints the job and returns); `lab compare show <job>` prints it again.
 - **Private until published.** An unpublished Compare is seen by Maintainers alone: the M team and a Volunteer see neither the job nor its page, on the API or the site. `lab compare publish <job>` (`POST /api/compares/{id}/publish`), or Publish on the job's page, publishes a finished one: the job is then seen as any other, and its report has its own public page, `/compares/<job>`, a side-by-side table (not kept by the edge, like `/status`).
-- **On the site.** Compares (`/compares`, Maintainers, in the lab row after Jobs) lists every Compare, private and published, newest first: the job, the Mac, before → after, the tier with macOS and a person at the Mac, its state and the report in a line (benchmarks better, worse, no change and not compared; omarchy-m-test regressed and fixed), published with a link to its public page or private, and when it was asked. No public list of published Compares (call: the spec names only each one's page). A Compare's job page says what it was asked (before (A), after (B), tier, macOS, a person at the Mac) in place of a kernel and tests, and how long it took to its end, not to a later publish.
+- **On the site.** Compares (`/compares`, Maintainers, in the lab row after Jobs) lists every Compare, private and published, newest first: the job, the Mac, before → after, the tier with macOS and a person at the Mac, its state and the report in a line (benchmarks better, worse, no change and not compared; sigmaos-m-test regressed and fixed), published with a link to its public page or private, and when it was asked. No public list of published Compares (call: the spec names only each one's page). A Compare's job page says what it was asked (before (A), after (B), tier, macOS, a person at the Mac) in place of a kernel and tests, and how long it took to its end, not to a later publish.
 - **Retry.** `lab retry <job>` or Retry on the job's page queues the same Compare again: the same Mac, the sets as the first job kept them, tier, `--macos` and `--hands`, as whoever asks, under their Lease (taken for the job when they hold none), with the first job's refusals. Only a Maintainer retries a Compare.
 

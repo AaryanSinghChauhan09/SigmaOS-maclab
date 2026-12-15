@@ -23,7 +23,7 @@ import (
 // driver job and an awake job. The gate reads the job directories and the
 // frozen store exactly as it would on the lab host.
 //
-// What the Mac's own tests would write (hardware snapshots, the omarchy-m-test
+// What the Mac's own tests would write (hardware snapshots, the sigmaos-m-test
 // report, kernel error lines) comes from the gate's fixtures, relabelled with
 // the simulated kernel. It proves the wiring, not 12.0.
 //
@@ -47,7 +47,7 @@ func TestInstalledGateEndToEnd(t *testing.T) {
 		krel    = "7.1.12-2-12.0-sim-ARCH"
 		fixKrel = "7.1.12-2-11.35-sep-ARCH" // the kernel the fixture OMT report names
 		device  = "mbp13"
-		stage2  = "v1.6.1-omarchy.sim12"
+		stage2  = "v1.6.1-sigmaos.sim12"
 	)
 	h := func(label string) string { return installed.SHA256([]byte("sim " + label)) }
 
@@ -138,18 +138,18 @@ func TestInstalledGateEndToEnd(t *testing.T) {
 
 	// what the collector sees on the Mac once the simulated 12.0 is installed
 	tokens := []string{"root=UUID=00000000-0000-4000-8000-000000000000", "rw", "rootflags=subvol=@", "quiet", "splash"}
-	path := "boot():/EFI/Linux/omarchy_linux-aurora.efi#" + strings.Repeat("ab", 64)
+	path := "boot():/EFI/Linux/sigmaos_linux-aurora.efi#" + strings.Repeat("ab", 64)
 	lines := []string{"  //linux-aurora", "    protocol: efi", "    path: " + path, "    cmdline: " + strings.Join(tokens, " ")}
-	entry := installed.Entry{Found: true, Name: "Omarchy / linux-aurora", Protocol: "efi", Path: path,
+	entry := installed.Entry{Found: true, Name: "SigmaOS / linux-aurora", Protocol: "efi", Path: path,
 		Cmdline: strings.Join(tokens, " "), CmdlineTokens: tokens, EntryLines: lines, EntrySHA256: installed.EntryDigest(lines),
-		UKIFile: "/boot/efi/EFI/Linux/omarchy_linux-aurora.efi", UKISHA256: h("uki"), UKIBlake2b: strings.Repeat("ab", 64),
+		UKIFile: "/boot/efi/EFI/Linux/sigmaos_linux-aurora.efi", UKISHA256: h("uki"), UKIBlake2b: strings.Repeat("ab", 64),
 		UKISections: map[string]installed.Section{".linux": {SHA256: payload["vmlinuz"]}, ".initrd": {SHA256: h("initramfs")},
 			".cmdline": {SHA256: h("cmdline"), Text: strings.Join(tokens, " ")}, ".uname": {SHA256: h("uname"), Text: krel}}}
 	l.sim.PackagedKernels = []string{krel}
 	l.sim.InstalledObs = func(phase, job, bootID, kernel, cmdline string) []byte {
 		s2 := stage2
 		if phase == installed.PhaseBefore {
-			s2 = "v1.6.1-omarchy.old"
+			s2 = "v1.6.1-sigmaos.old"
 		}
 		pkgs := map[string]any{}
 		for _, a := range m.Artifacts {

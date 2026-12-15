@@ -14,7 +14,7 @@ class ModelResultsTest < ActionDispatch::IntegrationTest
     report = golden_with("m2-max-image2", "display.backlight" => outcome)
     report["machine"]["kernel"] = kernel
     report["system"]["stack"] = stack
-    report["system"]["packages"].find { |package| package["name"] == "omarchy" }["version"] = release
+    report["system"]["packages"].find { |package| package["name"] == "sigmaos" }["version"] = release
     report["system"]["packages"].find { |package| package["name"] == "linux-aurora" }["version"] = kernel
     response = upload_report(report, machine:)
     assert_response :created

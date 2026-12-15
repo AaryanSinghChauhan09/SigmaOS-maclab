@@ -9,7 +9,7 @@ Refused, after unwrapping sudo, env, timeout and similar launchers (and in
 `sh -c` scripts, by command name):
 
   - rebooting or powering off: reboot, poweroff, shutdown, halt, kexec,
-    anything named like them (omarchy-system-reboot), systemctl's
+    anything named like them (sigmaos-system-reboot), systemctl's
     reboot/poweroff/halt/kexec/isolate/hibernate verbs and targets, logind's
     Reboot, PowerOff, Halt and KExec methods over D-Bus, rtcwake -m off/disk;
   - putting the Mac to sleep: only the human does that, by closing the lid
@@ -57,7 +57,7 @@ WRITABLE_DEVICES = ("/dev/stdout", "/dev/stderr", "/dev/null", "/dev/tty")
 # Package names whose install or removal rewrites the kernel, initramfs or boot loader.
 BOOT_PACKAGE_PATTERNS = (
     "linux", "linux-*", "*-dkms", "*firmware*", "mkinitcpio*", "dracut*", "booster", "systemd-ukify",
-    "m1n1*", "aura*", "uboot*", "u-boot*", "limine*", "grub*", "efibootmgr", "asahi-*boot*", "omarchy-mac-boot",
+    "m1n1*", "aura*", "uboot*", "u-boot*", "limine*", "grub*", "efibootmgr", "asahi-*boot*", "sigmaos-mac-boot",
     "cryptsetup", "systemd", "systemd-libs", "lvm2", "btrfs-progs", "snapper", "snap-pac",
 )
 
@@ -257,13 +257,13 @@ class Guarded:
     def write_file(self, path: str, text: str, private: bool = False) -> None:
         reason = write_refusal(path)
         if reason:
-            raise PermissionError(f"omarchy-m-test won't write {path}: {reason}")
+            raise PermissionError(f"sigmaos-m-test won't write {path}: {reason}")
         self.inner.write_file(path, text, private)
 
     def remove_file(self, path: str) -> None:
         reason = write_refusal(path)
         if reason:
-            raise PermissionError(f"omarchy-m-test won't remove {path}: {reason}")
+            raise PermissionError(f"sigmaos-m-test won't remove {path}: {reason}")
         self.inner.remove_file(path)
 
     def __getattr__(self, name: str):
@@ -271,4 +271,4 @@ class Guarded:
 
 
 def _refused(argv: Sequence[str], reason: str) -> CommandResult:
-    return CommandResult(REFUSED_STATUS, "", f"omarchy-m-test refused to run {' '.join(argv)}: {reason}\n")
+    return CommandResult(REFUSED_STATUS, "", f"sigmaos-m-test refused to run {' '.join(argv)}: {reason}\n")

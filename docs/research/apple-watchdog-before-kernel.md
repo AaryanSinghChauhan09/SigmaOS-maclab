@@ -165,7 +165,7 @@ a module that never loads) would be reset about 60 s after ExitBootServices
 even if it is healthy, because nobody takes over U-Boot's watchdog. This
 follows from the source; not observed.
 
-## 3. What closing the gap takes on an Omarchy Mac
+## 3. What closing the gap takes on an SigmaOS Mac
 
 **A kernel command-line change in the one-shot Limine entry. No rebuild.**
 
@@ -178,7 +178,7 @@ follows from the source; not observed.
     initramfs runs its own systemd without `RuntimeWatchdogSec`, the device
     stays unopened until after switch-root, so N must cover the whole initrd
     phase (and any fsck or LUKS prompt). A value like 120 to 180 s is a
-    reasonable start. Unconfirmed: whether Omarchy's initramfs systemd opens
+    reasonable start. Unconfirmed: whether SigmaOS's initramfs systemd opens
     it; check with `journalctl -b -o short-monotonic | grep -i watchdog`.
   - `open_timeout` is mode 0644, so it can also be set later via
     `/sys/module/watchdog/parameters/open_timeout`, but that is too late for

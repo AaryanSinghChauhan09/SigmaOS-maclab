@@ -1,6 +1,6 @@
 package server
 
-// Reports from omarchy-m-test: the upload, and the two links every upload is
+// Reports from sigmaos-m-test: the upload, and the two links every upload is
 // answered with, which work as the old site's did with only the host
 // changed. /reports/<public_id> is the report's page;
 // /reports/<public_id>/deletion?token=<secret> opens a confirmation, and the
@@ -19,7 +19,7 @@ import (
 )
 
 // oldSite is the live site until the lab opens.
-const oldSite = "omarchy-m-testing.org"
+const oldSite = "sigmaos-m-testing.org"
 
 func refuseJSON(w http.ResponseWriter, status int, message string) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
@@ -32,7 +32,7 @@ func refuseJSON(w http.ResponseWriter, status int, message string) {
 func (s *Server) hUploadReport(w http.ResponseWriter, r *http.Request) {
 	switch {
 	case s.Preview():
-		refuseJSON(w, http.StatusForbidden, "Omarchy Mac Lab is not open yet and takes no reports. Until it opens, "+oldSite+" is the live site: upload there.")
+		refuseJSON(w, http.StatusForbidden, "SigmaOS Mac Lab is not open yet and takes no reports. Until it opens, "+oldSite+" is the live site: upload there.")
 	case s.uploads == nil:
 		refuseJSON(w, http.StatusServiceUnavailable, "This lab takes no reports yet: it was given no machine-id key. The report is saved on your Mac.")
 	default:

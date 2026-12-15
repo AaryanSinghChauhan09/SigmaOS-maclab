@@ -5,7 +5,7 @@ The whole CLI runs against the recorded M2 Max, only the Network section
 and what the join watch sees after a reload, so the tests can check the
 driver and the connection were put back). The recorded first-join failure is
 the M2's own (6 GHz, connected, no lease); the good first join is what
-omarchy-mac's check saw with its fix (5 GHz, an address in 2.6 s).
+sigmaos-mac's check saw with its fix (5 GHz, an address in 2.6 s).
 """
 
 from __future__ import annotations
@@ -14,11 +14,11 @@ import copy
 import json
 import unittest
 
-from omarchy_m_test import changes, network
-from omarchy_m_test.app import main
-from omarchy_m_test.host import bundled_argv
-from omarchy_m_test.recording import ENDED, EOF
-from omarchy_m_test.safety import refusal
+from sigmaos_m_test import changes, network
+from sigmaos_m_test.app import main
+from sigmaos_m_test.host import bundled_argv
+from sigmaos_m_test.recording import ENDED, EOF
+from sigmaos_m_test.safety import refusal
 from tests.live_mac import (
     CONNECTION, FAILED_JOIN, LOAD, RECONNECT, UEVENT, UNLOAD, WATCH, WLAN, LiveMac, MacState, live_recording,
 )
@@ -55,7 +55,7 @@ class FirstJoinTest(unittest.TestCase):
 
         self.assertEqual((result["kind"], result["status"]), ("automatic", "pass"))
         self.assertEqual(result["classification"]["outcome"], "works")
-        self.assertEqual((result["classification"]["feature"], result["classification"]["layer"]), ("wifi-5ghz-first-join", "omarchy"))
+        self.assertEqual((result["classification"]["feature"], result["classification"]["layer"]), ("wifi-5ghz-first-join", "sigmaos"))
         self.assertEqual(result["evidence"], [
             "before: associated on 5 GHz (5240 MHz) with an address, on a NetworkManager connection that connects automatically",
             "reloaded the Wi-Fi driver (brcmfmac); watched the rejoin for 45 s",

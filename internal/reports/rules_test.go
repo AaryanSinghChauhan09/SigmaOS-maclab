@@ -322,7 +322,7 @@ func TestASignatureByAnotherKeyThanTheReportsPublicKeyIsRefused(t *testing.T) {
 func TestSignaturesThatArentSSHReportSignaturesAreRefused(t *testing.T) {
 	armored := at(sign(t, golden(t, "m2-max-image2"), "a"), "signature", "signature").(string)
 	blob := unarmor(t, armored)
-	otherNamespace := bytes.Replace(blob, []byte("omarchy-m-test-report"), []byte("omarchy-m-test-xxxxxx"), 1)
+	otherNamespace := bytes.Replace(blob, []byte("sigmaos-m-test-report"), []byte("sigmaos-m-test-xxxxxx"), 1)
 	cases := []struct{ armored, detail string }{
 		{armor(otherNamespace), "signature: it isn't a report signature (namespace)"},
 		{armor(blob[:40]), "signature: it is cut short"},
@@ -347,8 +347,8 @@ func TestAnUnsignedReportIsRefusedWithUpgradeInstructions(t *testing.T) {
 	judged, refusal := upload(t, encode(t, golden(t, "m2-max-image2")))
 
 	refused(t, refusal, judged, 422,
-		"This report isn't signed with its Mac's key, which the site requires. omarchy-m-test signs every report by itself "+
-			"(it needs ssh-keygen, from openssh). Update omarchy-m-test (curl -fsSL http://www.example.com/install | bash) and run it again.",
+		"This report isn't signed with its Mac's key, which the site requires. sigmaos-m-test signs every report by itself "+
+			"(it needs ssh-keygen, from openssh). Update sigmaos-m-test (curl -fsSL http://www.example.com/install | bash) and run it again.",
 		"signature is missing")
 }
 

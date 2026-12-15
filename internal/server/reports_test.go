@@ -506,7 +506,7 @@ func TestTheDeletionLinkAsksBeforeDeleting(t *testing.T) {
 func TestTheOldSitesLinksWorkWithOnlyTheHostChanged(t *testing.T) {
 	l := newReportsLab(t, func(c *Config) { c.MachineIDKey = nil })
 	const (
-		oldReport   = "https://omarchy-m-testing.org/reports/h7Qm2ZpX4cVb9NkT3sWd8RfY"
+		oldReport   = "https://sigmaos-m-testing.org/reports/h7Qm2ZpX4cVb9NkT3sWd8RfY"
 		oldToken    = "Zm9yIHRoZSBvbGQgc2l0ZSdzIGRlbGV0aW9uIGxpbms_-x"
 		oldDeletion = oldReport + "/deletion?token=" + oldToken
 	)
@@ -524,7 +524,7 @@ func TestTheOldSitesLinksWorkWithOnlyTheHostChanged(t *testing.T) {
 		fmt.Sprintf("%x", sha256.Sum256([]byte(oldToken))), string(body), at, at); err != nil {
 		t.Fatal(err)
 	}
-	here := func(old string) string { return strings.TrimPrefix(old, "https://omarchy-m-testing.org") }
+	here := func(old string) string { return strings.TrimPrefix(old, "https://sigmaos-m-testing.org") }
 	if w := l.do("GET", here(oldReport), ""); w.Code != http.StatusOK || !strings.Contains(w.Body.String(), "<dd>2026-09-26 03:04 UTC</dd>") {
 		t.Errorf("the old report link: %d", w.Code)
 	}
@@ -641,7 +641,7 @@ func TestInPreviewAnUploadIsRefusedPointingAtTheOldSite(t *testing.T) {
 		if err := json.Unmarshal(w.Body.Bytes(), &answer); err != nil || w.Code != http.StatusForbidden {
 			t.Fatalf("upload %d in Preview: %d %s", n+1, w.Code, w.Body)
 		}
-		if want := "Omarchy Mac Lab is not open yet and takes no reports. Until it opens, omarchy-m-testing.org is the live site: upload there."; answer.Error != want {
+		if want := "SigmaOS Mac Lab is not open yet and takes no reports. Until it opens, sigmaos-m-testing.org is the live site: upload there."; answer.Error != want {
 			t.Fatalf("upload %d in Preview: %q, want %q", n+1, answer.Error, want)
 		}
 		if ct := w.Header().Get("Content-Type"); ct != "application/json; charset=utf-8" {

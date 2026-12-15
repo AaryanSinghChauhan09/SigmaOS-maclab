@@ -70,7 +70,7 @@ type builder struct {
 	image, volume       string
 	pkgImage, pkgVolume string // package builds (makepkg on Arch Linux ARM); empty image: kernel builds only
 	cpus, mem           string
-	pkgJobs             string // OMARCHY_BUILD_JOBS for package builds
+	pkgJobs             string // SIGMAOS_BUILD_JOBS for package builds
 	io                  string // the scratch folder
 	ownIO               bool   // it is the default in lab-builder's own home, which lab-builder makes
 	runtime             string // "container" (Apple container) or "docker"
@@ -101,7 +101,7 @@ func configure(args []string, out io.Writer) (*builder, error) {
 	fl.StringVar(&b.pkgImage, "pkg-image", "maclab-pkgbuild:1", "package builder image (builder/pkg); empty to take kernel builds only")
 	fl.StringVar(&b.pkgVolume, "pkg-volume", "maclab-pkgcache", "package build volume, "+packageVolumeSize+": room for a whole kernel tree (container volume create -s "+packageVolumeSize+" maclab-pkgcache)")
 	fl.StringVar(&b.cpus, "cpus", buildCores[0], "cores a build gets: "+strings.Join(buildCores, ", then ")+" if the Builder's gate test fails; every build gets "+buildMemory)
-	pkgJobs := fl.String("pkg-jobs", "", "parallel jobs for package builds, given to the recipe as OMARCHY_BUILD_JOBS (default: --cpus)")
+	pkgJobs := fl.String("pkg-jobs", "", "parallel jobs for package builds, given to the recipe as SIGMAOS_BUILD_JOBS (default: --cpus)")
 	fl.StringVar(&b.io, "io", "", "scratch folder for a build's input and outputs, emptied after each build: a folder only the account lab-builder runs as can write, and no link (default ~/maclab/io; with --as-user "+miniScratch+", which the mini's set-up makes)")
 	as := fl.String("as-user", "", "run container as this user, in their session. Lets lab-builder run as a root daemon, which macOS Local Network privacy does not block")
 	fl.StringVar(&b.runtime, "runtime", "container", "what runs the builds: container (Apple container) or docker (Colima, Docker Desktop)")
@@ -269,10 +269,10 @@ func packageJobs(flagJobs, cpus string) (string, error) {
 
 // buildEnv is the environment a build VM gets: kbuild's for a kernel build,
 // pkgbuild's for a package build, which includes the job count its recipe
-// reads (make -j"${OMARCHY_BUILD_JOBS:-N}").
+// reads (make -j"${SIGMAOS_BUILD_JOBS:-N}").
 func (b *builder) buildEnv(bd api.Build, labVer string) []string {
 	if bd.Kind == api.BuildPackage {
-		return []string{"SRC_REPO=" + bd.Source.Repo, "SRC_SHA=" + bd.Source.SHA, "PKGREL=" + bd.Pkgrel, "OMARCHY_BUILD_JOBS=" + b.pkgJobs}
+		return []string{"SRC_REPO=" + bd.Source.Repo, "SRC_SHA=" + bd.Source.SHA, "PKGREL=" + bd.Pkgrel, "SIGMAOS_BUILD_JOBS=" + b.pkgJobs}
 	}
 	return []string{"URL=" + bd.Source.Repo, "SHA=" + bd.Source.SHA, "LABVER=" + labVer}
 }

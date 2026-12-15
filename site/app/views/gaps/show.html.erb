@@ -14,8 +14,8 @@
           <tr class="regression-row" data-feature="<%= regression.feature_id %>" data-board="<%= regression.board %>" data-stack="<%= regression.stack %>">
             <td><a href="<%= feature_path(regression.feature_id) %>"><%= Catalogue.feature_name(regression.feature_id) %></a> <span class="layer layer-<%= regression.layer %>"><%= regression.layer %></span></td>
             <td><a href="<%= model_path(regression.board) %>"><%= regression.latest.short_model_name %></a></td>
-            <td><%= regression.latest.stack_words %> <%= regression.latest.omarchy_version %></td>
-            <td class="pass"><%= link_to "#{regression.pass.stack_words} #{regression.pass.omarchy_version}", report_path(regression.pass) %></td>
+            <td><%= regression.latest.stack_words %> <%= regression.latest.sigmaos_version %></td>
+            <td class="pass"><%= link_to "#{regression.pass.stack_words} #{regression.pass.sigmaos_version}", report_path(regression.pass) %></td>
             <td><%= safe_join(regression.reports.first(5).map { |report| link_to(report.public_id.first(8), report_path(report)) }, " ") %><%= " +#{regression.reports.size - 5}" if regression.reports.size > 5 %></td>
             <% if admin? %><td><%= issue_link(IssueDraft.for_regression(regression, url_for: report_link_for)) %></td><% end %>
           </tr>

@@ -24,13 +24,13 @@ class Report < ApplicationRecord
   scope :visible, -> { where(hidden_at: nil) }
   scope :newest_first, -> { order(created_at: :desc, id: :desc) }
 
-  # The packages whose version is "the Omarchy version" of a run, by preference.
-  OMARCHY_PACKAGES = %w[omarchy omarchy-dev omarchy-mac].freeze
+  # The packages whose version is "the SigmaOS version" of a run, by preference.
+  SIGMAOS_PACKAGES = %w[sigmaos sigmaos-dev sigmaos-mac].freeze
 
   STACK_WORDS = {
     "converged" => "converged",
     "mx-mac" => "mx-mac",
-    "legacy-omarchy-mac" => "legacy omarchy-mac",
+    "legacy-sigmaos-mac" => "legacy sigmaos-mac",
     "reference" => "reference"
   }.freeze
 
@@ -45,7 +45,7 @@ class Report < ApplicationRecord
   def machine = body.fetch("machine")
   def system = body.fetch("system")
   def checks = body.fetch("checks")
-  # Nobody was at the Mac (omarchy-m-test --unattended): only the automatic checks ran.
+  # Nobody was at the Mac (sigmaos-m-test --unattended): only the automatic checks ran.
   def unattended? = body["unattended"] == true
 
   def model_name = machine.fetch("model")
@@ -67,7 +67,7 @@ class Report < ApplicationRecord
   def build_words = build&.words
 
   # Failures the catalogue expects on this Mac: support not there yet, or no such hardware.
-  EXPECTED_GAP_OUTCOMES = %w[not-in-aurora not-in-asahi not-in-omarchy not-applicable].freeze
+  EXPECTED_GAP_OUTCOMES = %w[not-in-aurora not-in-asahi not-in-sigmaos not-applicable].freeze
   def self.expected_gap?(check) = check["status"] == "fail" && EXPECTED_GAP_OUTCOMES.include?(check.dig("classification", "outcome"))
 
   # pass, fail (not expected), gap (expected failures) and skip counts; confirmed: of the counted checks only.
@@ -82,13 +82,13 @@ class Report < ApplicationRecord
     system.fetch("packages").find { |package| package["name"] == name }&.fetch("version")
   end
 
-  # The release a run is on (OmarchyRelease), or the distro for a reference run.
-  def omarchy_version
+  # The release a run is on (SigmaOSRelease), or the distro for a reference run.
+  def sigmaos_version
     return system.fetch("distro") if stack == "reference"
 
-    OMARCHY_PACKAGES.each do |name|
+    SIGMAOS_PACKAGES.each do |name|
       version = package_version(name) or next
-      return OmarchyRelease.of(version)
+      return SigmaOSRelease.of(version)
     end
     "unknown"
   end
@@ -97,7 +97,7 @@ class Report < ApplicationRecord
   # by_build: false merges the builds of one release; by_model: true also merges releases, keeping stacks separate.
   def configuration(by_build: true, by_model: false)
     by_build = false if by_model
-    Configuration.new(board:, stack:, version: (omarchy_version unless by_model), build: (build&.words if by_build), build_id: (build&.id if by_build))
+    Configuration.new(board:, stack:, version: (sigmaos_version unless by_model), build: (build&.words if by_build), build_id: (build&.id if by_build))
   end
 
   # The machine key this report was signed with.

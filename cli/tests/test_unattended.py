@@ -12,11 +12,11 @@ from __future__ import annotations
 
 import unittest
 
-from omarchy_m_test import audio, display, presence
-from omarchy_m_test.app import main
-from omarchy_m_test.consent import ACCEPT_PROMPT
-from omarchy_m_test.recording import ENDED
-from omarchy_m_test.sections import APPLE
+from sigmaos_m_test import audio, display, presence
+from sigmaos_m_test.app import main
+from sigmaos_m_test.consent import ACCEPT_PROMPT
+from sigmaos_m_test.recording import ENDED
+from sigmaos_m_test.sections import APPLE
 from tests.desktop import TERMINAL, bare_desktop
 from tests.live_mac import LiveMac, MacState, live_recording
 from tests.schema_validator import errors

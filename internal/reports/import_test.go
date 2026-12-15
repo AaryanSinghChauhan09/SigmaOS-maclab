@@ -524,11 +524,11 @@ func TestAnOldDeletionLinkDeletesItsReportAndKeepsItsDigest(t *testing.T) {
 	d, _, _ := imported(t)
 	before := d.count(t)
 	for _, link := range []string{
-		"https://omarchy-m-testing.org/reports/" + oldsitetest.Outsider + "/deletion?token=" + oldsitetest.VerifiedToken,
-		"https://omarchy-m-testing.org/reports/" + oldsitetest.Verified + "/deletion?token=wrong",
-		"https://omarchy-m-testing.org/reports/" + oldsitetest.Verified + "/deletion",
-		"https://omarchy-m-testing.org/reports/" + oldsitetest.Verified,
-		"https://omarchy-m-testing.org/reports/nosuchreport000000000000/deletion?token=" + oldsitetest.VerifiedToken,
+		"https://sigmaos-m-testing.org/reports/" + oldsitetest.Outsider + "/deletion?token=" + oldsitetest.VerifiedToken,
+		"https://sigmaos-m-testing.org/reports/" + oldsitetest.Verified + "/deletion?token=wrong",
+		"https://sigmaos-m-testing.org/reports/" + oldsitetest.Verified + "/deletion",
+		"https://sigmaos-m-testing.org/reports/" + oldsitetest.Verified,
+		"https://sigmaos-m-testing.org/reports/nosuchreport000000000000/deletion?token=" + oldsitetest.VerifiedToken,
 		"not a link",
 	} {
 		if err := d.store.DeleteByOldLink(link); err == nil || d.count(t) != before {
@@ -537,7 +537,7 @@ func TestAnOldDeletionLinkDeletesItsReportAndKeepsItsDigest(t *testing.T) {
 			t.Errorf("the refusal repeats the link's secret: %v", err)
 		}
 	}
-	for _, host := range []string{"https://omarchy-m-testing.org", "https://lab.omarchy-mac.org"} {
+	for _, host := range []string{"https://sigmaos-m-testing.org", "https://lab.sigmaos-mac.org"} {
 		d, _, _ := imported(t)
 		if err := d.store.DeleteByOldLink(" " + host + "/reports/" + oldsitetest.Verified + "/deletion?token=" + oldsitetest.VerifiedToken + "\n"); err != nil {
 			t.Fatal(err)

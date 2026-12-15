@@ -21,7 +21,7 @@ If a swapped m1n1 stage-2 (`m1n1/boot.bin` on the ESP) or U-Boot fails, can the 
   - m1n1 has no writable store for a boot counter (FAT read-only path, no NVRAM write).
 - `omacom/m1n1` `integration/aurora` (431 commits ahead): chainload changes are bounds/staging fixes for M3/T8140; nothing on fallback, watchdog or boot count.
 - M2 Max (read-only):
-  - `asahi-bless --list-volumes`: `1) Macintosh HD`, `*2) Omarchy`. `--get-boot`: `Omarchy`. So the persistent default is Linux; a power cycle or hard reset boots Linux again, never macOS. No next-boot set.
+  - `asahi-bless --list-volumes`: `1) Macintosh HD`, `*2) SigmaOS`. `--get-boot`: `SigmaOS`. So the persistent default is Linux; a power cycle or hard reset boots Linux again, never macOS. No next-boot set.
   - `asahi-bless 0.4.4.aurora2-1` supports `--next`, `--set-boot-macos`, `--clear-next`.
   - ESP: `m1n1/boot.bin` (Nov 17 18:42, 10.2 MB) and `m1n1/boot.bin.old` (Nov 17 18:07, 13.7 MB) both present, so a one-step restore source already exists. `asahi/stub_info.json`: stub macOS 13.5 (22G74), j416cap, chip 0x6021.
   - `/etc/default/update-m1n1` sets `LC_ALL=C` so `boot.bin` rebuilds byte-for-byte (the boot check can reproduce it).
@@ -31,9 +31,9 @@ If a swapped m1n1 stage-2 (`m1n1/boot.bin` on the ESP) or U-Boot fails, can the 
 ## How (b) would work
 
 1. Persistent default = macOS (`asahi-bless --set-boot-macos`).
-2. Linux boots only as next-boot: every lab-initiated reboot from Linux first runs `asahi-bless --next --set-boot Omarchy -y` (a systemd shutdown unit), and macOS's LaunchDaemon does the same when it hands back.
+2. Linux boots only as next-boot: every lab-initiated reboot from Linux first runs `asahi-bless --next --set-boot SigmaOS -y` (a systemd shutdown unit), and macOS's LaunchDaemon does the same when it hands back.
 3. Any reset after a failed boot (hard reset VDM from the mini, a panic that resets, power loss) lands in macOS.
-4. A root LaunchDaemon on macOS: mounts the ESP (`diskutil mount`), if a marker says a swap is pending and Linux did not confirm, copies `boot.bin.old` over `boot.bin`, posts to the lab, blesses next-boot Omarchy, reboots.
+4. A root LaunchDaemon on macOS: mounts the ESP (`diskutil mount`), if a marker says a swap is pending and Linux did not confirm, copies `boot.bin.old` over `boot.bin`, posts to the lab, blesses next-boot SigmaOS, reboots.
 5. Linux, once up and healthy, writes the "confirmed" marker on the ESP.
 
 What it does not cover: a hang (proxy loop, U-Boot hang, kernel hang before apple_wdt) with no cable. iBoot's watchdog is disabled by stage-1, so nothing resets the Mac.
@@ -55,5 +55,5 @@ What it does not cover: a hang (proxy loop, U-Boot hang, kernel hang before appl
 
 Owner present for the first bless change (it is a boot-policy change), M1 Pro untouched.
 
-- Day 1: on macOS, check FileVault off and install the LaunchDaemon. Set default macOS; from Linux `asahi-bless --next` Omarchy and reboot; confirm Linux comes up, then a plain reboot without `--next` lands in macOS and the daemon sends it back. Time both.
+- Day 1: on macOS, check FileVault off and install the LaunchDaemon. Set default macOS; from Linux `asahi-bless --next` SigmaOS and reboot; confirm Linux comes up, then a plain reboot without `--next` lands in macOS and the daemon sends it back. Time both.
 - Day 2: put a deliberately broken `boot.bin` (truncated copy) with the marker, reboot once-next. Expect proxy hang; send the mini's Hard reset; expect macOS, restore from `boot.bin.old`, back in Linux with the confirm marker. Repeat with a `boot.bin` whose kernel panics. Record times; put the default back as the owner wants it.

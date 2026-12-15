@@ -8,7 +8,7 @@ package server
 // deadline. In macOS, lab-macos-runner, a LaunchDaemon enrolled once per Mac
 // with a one-time token, asks labd at boot for its run (GET
 // /api/macos/runner/poll), fetches the run's pinned artifacts by sha256, runs
-// the tier's list and uploads the results, then reboots back to Omarchy. A
+// the tier's list and uploads the results, then reboots back to SigmaOS. A
 // run not reported by its deadline (a FileVault Mac waits for its password
 // at the screen) leaves the Mac Needs hands.
 //
@@ -296,7 +296,7 @@ func (s *Server) macOSDeadlinePassed(mac, id string) {
 	}
 	s.log.Printf("macOS run %s on %s: no report by its deadline: Needs hands", r.ID, mac)
 	if v := s.dev(mac); v != nil {
-		v.setState(api.StateNeedsHands, "macOS run "+r.ID+" did not report in time: a FileVault Mac waits for its password at the screen; type it, or hold the power button and boot Omarchy")
+		v.setState(api.StateNeedsHands, "macOS run "+r.ID+" did not report in time: a FileVault Mac waits for its password at the screen; type it, or hold the power button and boot SigmaOS")
 	}
 }
 

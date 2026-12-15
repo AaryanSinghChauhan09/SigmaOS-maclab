@@ -283,7 +283,7 @@ func TestTheNamesAreTheMinis(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, name := range []string{labHost, "maclab.omarchy.org"} {
+	for _, name := range []string{labHost, "maclab.sigmaos.org"} {
 		if !strings.Contains(string(route), "hostname: "+name+"\n") {
 			t.Errorf("the tunnel's route file does not route %s", name)
 		}

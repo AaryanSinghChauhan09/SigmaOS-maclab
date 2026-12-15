@@ -266,7 +266,7 @@ func TestAVerifiedRunOnAuroraFillsItsChipGenerationNextToTheExpectedStates(t *te
 	if gpu.sole(t, "td.sources a").attr("href") != "/reports/"+id || !strings.Contains(gpu.sole(t, "td.sources").words(), "7.1.12.aurora2-2") {
 		t.Error("the gpu row's sources")
 	}
-	// Kernel features only: Omarchy integration isn't Aurora's.
+	// Kernel features only: SigmaOS integration isn't Aurora's.
 	if page.count(t, `tr.aurora-row[data-feature="first-boot-hardware-setup"]`) != 0 || page.count(t, `tr.aurora-row[data-feature="aop"]`) != 1 {
 		t.Error("the rows are not the kernel's features")
 	}
@@ -333,8 +333,8 @@ func TestAuroraJSONHasTheTablePerChipEachCellsSourcesAndTheCataloguesSources(t *
 		t.Error("the catalogue's sources")
 	}
 	for _, feature := range rowsOf(body, "features") {
-		if feature["layer"] == "omarchy" {
-			t.Errorf("an Omarchy feature in the table: %v", feature["id"])
+		if feature["layer"] == "sigmaos" {
+			t.Errorf("an SigmaOS feature in the table: %v", feature["id"])
 		}
 	}
 }
@@ -498,7 +498,7 @@ func TestEachBenchmarkComparesMacsBestFirstEachMachineCountedOnceWithItsLatestSc
 	if m2.sole(t, ".score-bar rect").attr("width") != "100.0" || m1.sole(t, ".score-bar rect").attr("width") != "57.1" || m1.sole(t, ".score-value").words() != "1,792" {
 		t.Errorf("the bars: %q, %q", m2.sole(t, ".score-bar rect").attr("width"), m1.sole(t, ".score-bar rect").attr("width"))
 	}
-	if !m1.hasText(t, "td", "converged 4.0.0-alpha · build 99ace40.361571887310001 (linux-aurora 7.1.12.aurora2-10, omarchy-mac-boot 20260926-1.45)") ||
+	if !m1.hasText(t, "td", "converged 4.0.0-alpha · build 99ace40.361571887310001 (linux-aurora 7.1.12.aurora2-10, sigmaos-mac-boot 20260926-1.45)") ||
 		m1.attr("data-build") != "99ace40.361571887310001" {
 		t.Errorf("the M1's row: %q", m1.words())
 	}
@@ -575,8 +575,8 @@ func TestTheComparisonAndEveryScoreDownloadUnderCC0(t *testing.T) {
 		}
 		want := doc{"model": "MacBook Pro (16-inch, M2 Max, 2023)", "board": "j416c", "soc": "t6021", "chip": "M2 Max",
 			"stack": "converged", "version": "4.0.0-alpha", "build": doc{
-				"id": "1937418.362376005140001", "label": "1937418.362376005140001", "words": "1937418.362376005140001 (linux-aurora 7.1.12.aurora2-10, omarchy-mac-boot 20260926-1)",
-				"commit": "1937418", "stamp": "362376005140001", "linux_aurora": "7.1.12.aurora2-10", "omarchy_mac_boot": "20260926-1",
+				"id": "1937418.362376005140001", "label": "1937418.362376005140001", "words": "1937418.362376005140001 (linux-aurora 7.1.12.aurora2-10, sigmaos-mac-boot 20260926-1)",
+				"commit": "1937418", "stamp": "362376005140001", "linux_aurora": "7.1.12.aurora2-10", "sigmaos_mac_boot": "20260926-1",
 				"candidate_set": "apple-test-1937418f520b-20260926", "candidate_set_source": "packages",
 				"image": doc{"format": "1", "platform": "apple-silicon"}, "tool_version": tool,
 			}, "capacity": nil, "score": 2987.0, "low": 2987.0, "high": 2987.0, "machines": 1.0,

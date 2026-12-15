@@ -24,7 +24,7 @@ SSH or without a local seat (presence.py).
 
 Checkpoint: after each section, the run's state (the sections chosen, the
 results of the finished ones, pending restorers) is written to
-$XDG_STATE_HOME/omarchy-m-test/checkpoint.json (~/.local/state/...). A run that
+$XDG_STATE_HOME/sigmaos-m-test/checkpoint.json (~/.local/state/...). A run that
 finds one for the same tool, catalogue, Mac and kernel offers to resume: the
 finished sections aren't run again, the interrupted one starts over (from the
 step it checkpointed, if it keeps its progress: Context.progress). It also
@@ -48,7 +48,7 @@ if TYPE_CHECKING:
     from .ui import Ui
 
 CHECKPOINT_VERSION = 1
-CHECKPOINT_NAME = "omarchy-m-test/checkpoint.json"
+CHECKPOINT_NAME = "sigmaos-m-test/checkpoint.json"
 PROGRESS = "progress"  # in the shared state: each section's own progress (Context.progress)
 SKIPPED_EVIDENCE = "skipped: this section wasn't run"
 

@@ -4,7 +4,7 @@ Checked 2026-11-18 (Brisbane). Reading plus read-only checks on the M2 Max; noth
 
 ## Question
 
-Can an Apple Silicon Mac running Omarchy (linux-aurora kernel) send the Apple VDMs that `macvdmtool` sends from macOS (reboot, DFU, serial) to a neighbour Mac on a USB-C cable? What kernel change would it need, and what is the prior art?
+Can an Apple Silicon Mac running SigmaOS (linux-aurora kernel) send the Apple VDMs that `macvdmtool` sends from macOS (reboot, DFU, serial) to a neighbour Mac on a USB-C cable? What kernel change would it need, and what is the prior art?
 
 ## Verdict: GO (small), as a second controller path. Not a replacement for the mini's `oobd`.
 

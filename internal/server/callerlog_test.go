@@ -154,7 +154,7 @@ func TestADeletionLinksSecretNeverReachesTheCallerLog(t *testing.T) {
 			"/reports/8c1f02ab?token=" + secret + "&x=1",
 			"/api/reports/8c1f02ab?deletion_token=" + secret,
 		} {
-			edgeAt(h, "GET", host, target, viaProxy, with(fromIngress, "Referer", "https://lab.omarchy-mac.org/reports/8c1f02ab/deletion?token="+secret))
+			edgeAt(h, "GET", host, target, viaProxy, with(fromIngress, "Referer", "https://lab.sigmaos-mac.org/reports/8c1f02ab/deletion?token="+secret))
 			edgeAt(h, "DELETE", host, target, viaProxy, fromIngress)
 		}
 	}

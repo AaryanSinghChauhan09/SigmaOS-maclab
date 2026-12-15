@@ -28,7 +28,7 @@ const (
 	workDir     = "/var/lib/maclab"
 	gettyDropIn = "/etc/systemd/system/serial-getty@ttySAC0.service.d/maclab.conf"
 	sddmConf    = "/etc/sddm.conf.d/zz-maclab-autologin.conf"
-	stayAwake   = ".local/state/omarchy/indicators/stay-awake" // in the GUI user's home
+	stayAwake   = ".local/state/sigmaos/indicators/stay-awake" // in the GUI user's home
 	// What setup found already on, in workDir, so uninstall leaves it on.
 	gettyWasEnabled = "serial-getty.pre-maclab"
 	stayAwakeWasOn  = "stay-awake.pre-maclab"
@@ -38,7 +38,7 @@ const (
 )
 
 const unit = `[Unit]
-Description=Omarchy Mac Lab: the agent
+Description=SigmaOS Mac Lab: the agent
 Wants=network-online.target
 After=network-online.target
 
@@ -344,7 +344,7 @@ func (l *Linux) SetUp(ctx context.Context, o SetupOptions, cfg *Config) error {
 		if err := keepAwake(o.GUIUser); err != nil {
 			return fmt.Errorf("stay-awake: %w", err)
 		}
-		say("idle lock and screensaver off for %s (Omarchy stay-awake)", o.GUIUser)
+		say("idle lock and screensaver off for %s (SigmaOS stay-awake)", o.GUIUser)
 	}
 	if o.Autologin {
 		if err := autologin(o.GUIUser); err != nil {
@@ -753,7 +753,7 @@ func autologin(user string) error {
 	return os.WriteFile(sddmConf, []byte(conf), 0o644)
 }
 
-// keepAwake turns Omarchy's idle lock and screensaver off for user, so GUI
+// keepAwake turns SigmaOS's idle lock and screensaver off for user, so GUI
 // tests find the session unlocked. Uninstall turns it off again, unless the
 // user had it on before the lab first turned it on.
 func keepAwake(user string) error {
@@ -770,7 +770,7 @@ func keepAwake(user string) error {
 	if err := os.WriteFile(filepath.Join(workDir, stayAwakeUser), []byte(user+"\n"), 0o644); err != nil {
 		return err
 	}
-	// Omarchy's stay-awake state file: the same thing `omarchy toggle idle stay-awake` sets.
+	// SigmaOS's stay-awake state file: the same thing `sigmaos toggle idle stay-awake` sets.
 	dir := filepath.Join(u.HomeDir, filepath.Dir(stayAwake))
 	return exec.Command("runuser", "-u", user, "--", "sh", "-c", "mkdir -p '"+dir+"' && touch '"+dir+"/stay-awake'").Run()
 }

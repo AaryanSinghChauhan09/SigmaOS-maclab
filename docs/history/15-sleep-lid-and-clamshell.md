@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-Parent spec: maralcbr/omarchy-m-testing#1
+Parent spec: maralcbr/sigmaos-m-testing#1
 
 - [x] Lid-close/open prompts; suspend and resume detected from the system log
 - [x] Clamshell with external display: no suspend, built-in off, external on

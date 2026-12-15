@@ -102,7 +102,7 @@ def report_status(report):
     tool.version and machine.kernel. Returns (status, tool, kernel)."""
     r = json.loads(report)
     if not isinstance(r, dict):
-        raise InstalledError('omarchy-m-test report is not a JSON object')
+        raise InstalledError('sigmaos-m-test report is not a JSON object')
     status = {}
     for c in r.get('checks') or []:
         if isinstance(c, dict):
@@ -166,7 +166,7 @@ def freeze_entry(api, release, device):
 def job_spec(device, holder, manifest_sha256, mode, transaction, native_script_sha=None, extra_tests=()):
     tests = [{'name': 'boot-health', 'builtin': 'boot-health'},
              {'name': 'gui-smoke', 'builtin': 'gui-smoke', 'gui': True},
-             {'name': 'omarchy-m-test', 'builtin': 'omarchy-m-test', 'timeout_sec': 900, 'gui': True}]
+             {'name': 'sigmaos-m-test', 'builtin': 'sigmaos-m-test', 'timeout_sec': 900, 'gui': True}]
     if native_script_sha:
         tests.append({'name': 'native-gl-vk', 'script': native_script_sha, 'timeout_sec': 180})
     tests.extend(extra_tests)    # campaign-local script tests run last, after every bt2 test

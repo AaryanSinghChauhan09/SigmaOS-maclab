@@ -37,7 +37,7 @@ class AuroraSupportTest < ActionDispatch::IntegrationTest
     assert_equal path_of(uploaded["report_url"]), gpu.at_css("td.sources a")["href"]
     assert_match "7.1.12.aurora2-2", gpu.at_css("td.sources").text
 
-    # Kernel features only: Omarchy integration isn't Aurora's.
+    # Kernel features only: SigmaOS integration isn't Aurora's.
     assert_select %(tr.aurora-row[data-feature="first-boot-hardware-setup"]), 0
     assert_select "tr.aurora-row[data-feature=aop]", 1
     # Chip generations nobody has verified yet are named, not guessed.
@@ -96,7 +96,7 @@ class AuroraSupportTest < ActionDispatch::IntegrationTest
     assert_equal [ uploaded["report_url"] ], gpu["reports"]
     assert_nil body.dig("sources", "asahi", "license")
     assert_equal "https://github.com/omacom/linux", body.dig("sources", "aurora", "url")
-    assert_not body["features"].any? { |feature| feature["layer"] == "omarchy" }
+    assert_not body["features"].any? { |feature| feature["layer"] == "sigmaos" }
 
     get "/data"
     assert_select "a[href='/api/v1/aurora.json']", "aurora.json"

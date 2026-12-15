@@ -157,11 +157,11 @@ class FakeLabd:
                 raise self.fail['base-entry']
             krel = self.frozen[rel]['manifest']['kernel']['release']
             entry = {'schema': 'maclab.installer-entry/1', 'device': dev, 'release': rel, 'found': True,
-                     'name': 'Omarchy / linux-aurora', 'protocol': 'efi',
-                     'path': 'boot():/EFI/Linux/omarchy_linux-aurora.efi#' + 'c' * 128,
+                     'name': 'SigmaOS / linux-aurora', 'protocol': 'efi',
+                     'path': 'boot():/EFI/Linux/sigmaos_linux-aurora.efi#' + 'c' * 128,
                      'cmdline': 'root=UUID=x rw quiet', 'cmdline_tokens': ['root=UUID=x', 'rw', 'quiet'],
                      'entry_lines': ['  //linux-aurora'], 'entry_sha256': 'd' * 64,
-                     'uki_file': '/boot/efi/EFI/Linux/omarchy_linux-aurora.efi', 'uki_sha256': 'e' * 64,
+                     'uki_file': '/boot/efi/EFI/Linux/sigmaos_linux-aurora.efi', 'uki_sha256': 'e' * 64,
                      'uki_blake2b': 'c' * 128, 'uki_sections': {'.uname': {'text': krel}}}
             return {'device': dev, 'release': rel, 'entry': entry, 'entry_sha256': 'f' * 64,
                     'pins': 'PINS.installer-entry.' + dev}
@@ -176,7 +176,7 @@ class FakeLabd:
         assert d['recovery_transaction'] == spec['recovery_transaction']
         assert d['effective_recovery_mode'] == spec['recovery_mode']
         assert any(f['manifest_sha256'] == spec['installed_manifest'] for f in self.frozen.values())
-        assert [t['name'] for t in spec['tests']].count('omarchy-m-test') == 1
+        assert [t['name'] for t in spec['tests']].count('sigmaos-m-test') == 1
         for t in spec['tests']:
             if 'script' in t:
                 assert t['script'] in self.artifacts
@@ -217,8 +217,8 @@ class FakeLabd:
                    'installed': {'release': rel, 'verdicts': {'before': 'MATCH', 'booted': 'MATCH', 'after': 'MATCH'},
                                  'omt': omt, 'dmesg': 'NONE_NEW'},
                    'tests': [{'name': 'boot-health', 'passed': True},
-                             {'name': 'omarchy-m-test', 'passed': omt == 'NO_REGRESSION',
-                              'files': ['test-omarchy-m-test/omt-report.json']}]}
+                             {'name': 'sigmaos-m-test', 'passed': omt == 'NO_REGRESSION',
+                              'files': ['test-sigmaos-m-test/omt-report.json']}]}
             extra = {}
             if any(t['name'] == 'eryk-bench' for t in j['spec']['tests']) and self.extra_behavior:
                 ok, extra = self.extra_behavior(jid, is_base, krel)
@@ -233,7 +233,7 @@ class FakeLabd:
                     outcome = 'tests_failed'
             j.update(state='done', outcome=outcome, summary='fake job ' + outcome, result=res)
             sealed = (json.dumps(j, indent=2) + '\n').encode()
-            self.job_files[jid] = {'test-omarchy-m-test/omt-report.json': report,
+            self.job_files[jid] = {'test-sigmaos-m-test/omt-report.json': report,
                                    'installed/dmesg-errors.txt': ('dmesg of %s\n' % jid).encode(),
                                    'installed/job.json': sealed, **extra}
             for name in self.fail.get('drop-files', []):
@@ -449,8 +449,8 @@ class FakeOps:
         for p in cfg['candidates']:
             self.mac.packages[p['name']] = p['version']
         self.mac.installed = self.mac.esp_dirty = self.mac.etc_dirty = True
-        res = {'changed': True, 'candidate': {'krel': cfg['expected_kernel'], 'uki_path': 'EFI/Linux/omarchy_linux-aurora.efi',
-                                              'uki_sha256': 'e' * 64, 'entry_name': 'Omarchy/linux-aurora'},
+        res = {'changed': True, 'candidate': {'krel': cfg['expected_kernel'], 'uki_path': 'EFI/Linux/sigmaos_linux-aurora.efi',
+                                              'uki_sha256': 'e' * 64, 'entry_name': 'SigmaOS/linux-aurora'},
                'bootbin_unchanged': True}
         if cfg.get('allow_bootbin_change'):
             m = self.mac

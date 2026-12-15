@@ -18,11 +18,11 @@ import (
 )
 
 const (
-	labName   = "lab.omarchy-mac.org"
+	labName   = "lab.sigmaos-mac.org"
 	labURL    = "https://" + labName
-	rehearsal = "alias-rehearsal.omarchy-m-testing.org"
-	third     = "alias-rehearsal-third.omarchy-m-testing.org"
-	plainLine = "Omarchy Mac Lab is at " + labURL + ": use that address"
+	rehearsal = "alias-rehearsal.sigmaos-m-testing.org"
+	third     = "alias-rehearsal-third.sigmaos-m-testing.org"
+	plainLine = "SigmaOS Mac Lab is at " + labURL + ": use that address"
 )
 
 func cutover(t *testing.T, name string) string {
@@ -370,7 +370,7 @@ func TestTheRehearsalRunsFromMakingToDeleting(t *testing.T) {
 	}
 	for _, want := range []string{
 		"# The Alias rehearsal", "--lab", "through " + labURL,
-		"- before: omarchy-m-testing.org is on Porkbun's nameservers (4 of them)",
+		"- before: sigmaos-m-testing.org is on Porkbun's nameservers (4 of them)",
 		"Charged, as he saw it: nothing",
 		"- made: custom hostnames " + rehearsal + " and " + third,
 		"- the certificate: pass. issued ", "with nothing but the CNAME in place (hostname=active certificate=active method=http)",
@@ -398,7 +398,7 @@ func TestTheRehearsalRunsFromMakingToDeleting(t *testing.T) {
 		t.Errorf("the record's script was not given the Porkbun keys file:\n%s", calls)
 	}
 	order := []string{
-		"dig +short NS omarchy-m-testing.org",
+		"dig +short NS sigmaos-m-testing.org",
 		"alias.sh --apply --name " + rehearsal, "rehearsal-record.sh --apply --name " + rehearsal,
 		"alias.sh --apply --name " + third, "rehearsal-record.sh --apply --name " + third,
 		"alias.sh --check --name " + rehearsal,
@@ -584,7 +584,7 @@ func TestTheDraftOfTheAskForTheAlias(t *testing.T) {
 	text := read(t, cutover(t, "alias-ask.md"))
 	for _, want := range []string{
 		"Hi Emir,", "Nobody sends it for him", "the lab is Confirmed", "Result: pass",
-		"maclab   CNAME   lab.omarchy-mac.org   proxy status: DNS only (grey cloud)",
+		"maclab   CNAME   lab.sigmaos-mac.org   proxy status: DNS only (grey cloud)",
 		"no access to your account and no tokens are involved", "If you'd rather not, no problem: the lab works without it.",
 		"scripts/cloud/alias.sh --apply", "One reminder after 14 days, then dropped", "a redirect in their own zone", "nobody is chased",
 	} {

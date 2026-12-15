@@ -121,7 +121,7 @@ class Menu:
         return hits[0] if len(hits) == 1 else None
 
     def default(self):
-        """Resolve default_entry (name path like 'Omarchy/linux-aurora' or 1-based index)."""
+        """Resolve default_entry (name path like 'SigmaOS/linux-aurora' or 1-based index)."""
         v = self.globals.get('default_entry')
         if v is None:
             bootable = [e for e in self.walk() if e.path()]

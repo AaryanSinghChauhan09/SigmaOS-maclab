@@ -1,4 +1,4 @@
-"""Test helpers: a recorded Mac with (or without) an Omarchy desktop around it, and test sections.
+"""Test helpers: a recorded Mac with (or without) an SigmaOS desktop around it, and test sections.
 
 The recordings in tests/recordings/ were made off a terminal, so they hold no
 theme, logo or checkpoint. These helpers add what a run at a terminal reads,
@@ -12,29 +12,29 @@ import json
 import os
 from typing import Any
 
-from omarchy_m_test.host import CommandResult, Terminal
-from omarchy_m_test.recording import EOF, RecordedHost
-from omarchy_m_test.sections import APPLE
-from omarchy_m_test.session import Context, Section
+from sigmaos_m_test.host import CommandResult, Terminal
+from sigmaos_m_test.recording import EOF, RecordedHost
+from sigmaos_m_test.sections import APPLE
+from sigmaos_m_test.session import Context, Section
 
 RECORDINGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "recordings")
 HOME = "/home/tester"
-CHECKPOINT = f"{HOME}/.local/state/omarchy-m-test/checkpoint.json"
-TESTER_LINK = f"{HOME}/.local/state/omarchy-m-test/tester.json"
+CHECKPOINT = f"{HOME}/.local/state/sigmaos-m-test/checkpoint.json"
+TESTER_LINK = f"{HOME}/.local/state/sigmaos-m-test/tester.json"
 # This Mac already answered the start-of-run sign-in offer (no): runs aren't offered it again (tests/test_tester.py covers it).
 DECLINED = {"text": '{"declined": true, "link_version": 1}\n'}
-THEME = f"{HOME}/.local/state/omarchy/current/theme"
-OLD_THEME = f"{HOME}/.config/omarchy/current/theme"
+THEME = f"{HOME}/.local/state/sigmaos/current/theme"
+OLD_THEME = f"{HOME}/.config/sigmaos/current/theme"
 TITLES = "\n".join(section.title for section in APPLE) + "\n"
 # The recorded runs are over SSH: the picker doesn't offer the disruptive sections (Sleep).
 OFFERED_OVER_SSH = [section.title for section in APPLE if not section.disruptive]
-LOGO_PATHS = ("/usr/share/omarchy/logo.txt", f"{HOME}/.local/share/omarchy/logo.txt")
+LOGO_PATHS = ("/usr/share/sigmaos/logo.txt", f"{HOME}/.local/share/sigmaos/logo.txt")
 TERMINAL = Terminal(120, 40)
 
 # The recorded M2's human checks (notch bar, brightness steps, cursor, speaker
 # tone, headphone jack, Bluetooth pairing, keyboard light, function keys,
 # the trackpad's click, two-finger click and two-finger scroll (the three-finger
-# swipe is off in Omarchy's config, so not asked; taps never are), USB-C devices,
+# swipe is off in SigmaOS's config, so not asked; taps never are), USB-C devices,
 # USB-C display): 13 questions, left unanswered as in its golden
 # report, then the Power section's sudo password prompt for the charge limit (the recorded
 # runs have no cached sudo; only at a terminal), unanswered and so skipped. Temporary test
@@ -106,21 +106,21 @@ def with_home(rec: dict[str, Any], env: dict[str, str] | None = None, checkpoint
 
 
 def omarchy_desktop(rec: dict[str, Any], env: dict[str, str] | None = None) -> dict[str, Any]:
-    """An Omarchy install: logo, current theme, omarchy-theme-color and gum."""
+    """An SigmaOS install: logo, current theme, sigmaos-theme-color and gum."""
     rec = with_home(rec, env)
     rec["files"].update({
         LOGO_PATHS[0]: {"text": LOGO + "\n"},
         f"{THEME}/colors.toml": {"text": COLORS_TOML},
     })
     rec["commands"] += [
-        command(["omarchy-theme-color", "--file", f"{THEME}/colors.toml", "--all"], RESOLVED),
+        command(["sigmaos-theme-color", "--file", f"{THEME}/colors.toml", "--all"], RESOLVED),
         command(["gum", "--version"], "gum version 0.16.0\n"),
     ]
     return rec
 
 
 def bare_desktop(rec: dict[str, Any], gum: bool = False, old_theme: str | None = None) -> dict[str, Any]:
-    """No Omarchy files: another Asahi distro (or, with old_theme, an older Omarchy's theme dir)."""
+    """No SigmaOS files: another Asahi distro (or, with old_theme, an older SigmaOS's theme dir)."""
     rec = with_home(rec)
     for path in LOGO_PATHS:
         rec["files"][path] = None
@@ -129,7 +129,7 @@ def bare_desktop(rec: dict[str, Any], gum: bool = False, old_theme: str | None =
         rec["files"][f"{directory}/alacritty.toml"] = None
     if old_theme is not None:
         rec["files"][f"{OLD_THEME}/colors.toml"] = {"text": old_theme}
-        rec["commands"].append(command(["omarchy-theme-color", "--file", f"{OLD_THEME}/colors.toml", "--all"], "", 127, "not found\n"))
+        rec["commands"].append(command(["sigmaos-theme-color", "--file", f"{OLD_THEME}/colors.toml", "--all"], "", 127, "not found\n"))
     rec["commands"] += [
         command(["gum", "--version"], "gum version 0.16.0\n" if gum else "", 0 if gum else 127),
     ]
@@ -162,7 +162,7 @@ def _kernel(ctx: Context) -> list[dict]:
     return []
 
 
-FIRST_BOOT = ["journalctl", "--unit=omarchy-provision-hardware.service", "--output=short-iso", "--no-pager"]
+FIRST_BOOT = ["journalctl", "--unit=sigmaos-provision-hardware.service", "--output=short-iso", "--no-pager"]
 TONE = Section("tone", "Tone", "Plays a quiet tone.", (), _tone)
 KERNEL = Section("kernel", "Kernel", "Reads the kernel release.", (), _kernel)
 SECTIONS = (*APPLE, TONE)

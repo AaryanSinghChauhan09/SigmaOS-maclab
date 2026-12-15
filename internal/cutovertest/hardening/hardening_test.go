@@ -219,7 +219,7 @@ func TestTheFourteenRunLocally(t *testing.T) {
 	// Records of real runs are committed there; a local run adds none.
 	kept, _ := filepath.Glob(filepath.Join(repo(t), "docs", "acceptance", "*hardening*"))
 	for name, wants := range map[string][]string{
-		"h01-console": {"GET /api/devices/m1-pro/console: 410, The serial console is not part of Omarchy Mac Lab.", "POST /api/devices/m1-pro/console/arm: 410",
+		"h01-console": {"GET /api/devices/m1-pro/console: 410, The serial console is not part of SigmaOS Mac Lab.", "POST /api/devices/m1-pro/console/arm: 410",
 			"GET /api/devices/m1-pro/serial: 410", "serial-assisted: 410", "lab shell m1-pro: exit 1", "off the network, under the caller's Lease: 409",
 			"the Exec record holds it: owner|echo through-the-console|refused|"},
 		"h02-exec-lease": {"a Maintainer's lab exec on m1-pro with no Lease: 409, lab exec needs your own Lease on m1-pro, a Maintainer's too",
@@ -320,7 +320,7 @@ func TestH06FindsASecretShown(t *testing.T) {
 			if code != 1 || !strings.Contains(record, want) || !strings.HasPrefix(results, "06 fail ") {
 				t.Fatalf("exit %d, results %q\n%s\n%s", code, results, out, record)
 			}
-			if fault == "secret-in-definition" && !strings.Contains(record, "shape=flag:org.omarchy-mac.lab.fault.plist") {
+			if fault == "secret-in-definition" && !strings.Contains(record, "shape=flag:org.sigmaos-mac.lab.fault.plist") {
 				t.Errorf("the shape of a --token on the definition's command line was not named:\n%s", record)
 			}
 		})
@@ -987,7 +987,7 @@ func TestSecretsSeenFailsWhereItWouldReadNothing(t *testing.T) {
 				}
 			}
 			os.WriteFile(filepath.Join(root, "usr/local/lab/secrets/oobd.token"), []byte("0123456789abcdef0123456789abcdef\n"), 0o600)
-			os.WriteFile(filepath.Join(root, "Library/LaunchDaemons/org.omarchy-mac.lab.labd.plist"), []byte("<plist></plist>\n"), 0o644)
+			os.WriteFile(filepath.Join(root, "Library/LaunchDaemons/org.sigmaos-mac.lab.labd.plist"), []byte("<plist></plist>\n"), 0o644)
 			c.fault(root, stubs)
 			cmd := exec.Command(filepath.Join(repo(t), "scripts", "mini", "secrets-seen"))
 			cmd.Env = []string{"PATH=" + stubs + ":" + os.Getenv("PATH"), "HOME=" + t.TempDir(), "LAB_SYSROOT=" + root, "LAB_PROCESSES=^nothing-of-the-lab/"}

@@ -115,7 +115,7 @@ func TestEveryPageHasTheOneHeaderForWhoeverLooks(t *testing.T) {
 			row = signIn.ReplaceAllString(row, "")
 			if row1 == "" {
 				row1 = row
-				if got, want := linkLabels(row), "omarchy  mac lab, Matrix, Models, Features, Kernel gaps, Aurora, Benchmarks, Candidates, Reports, Data, Install"; got != want {
+				if got, want := linkLabels(row), "sigmaos  mac lab, Matrix, Models, Features, Kernel gaps, Aurora, Benchmarks, Candidates, Reports, Data, Install"; got != want {
 					t.Errorf("row 1 is %q, want %q", got, want)
 				}
 			}
@@ -202,7 +202,7 @@ func TestTermsAndPrivacyServeTheShippedTexts(t *testing.T) {
 		want := sha256.Sum256(shipped)
 		w := l.browser().do("GET", target, "")
 		body := w.Body.String()
-		if w.Code != 200 || !strings.Contains(body, "<title>"+c.title+" · Omarchy Mac Lab</title>") {
+		if w.Code != 200 || !strings.Contains(body, "<title>"+c.title+" · SigmaOS Mac Lab</title>") {
 			t.Fatalf("GET %s: %d", target, w.Code)
 		}
 		served := sha256.Sum256([]byte(html.UnescapeString(part(t, body, `<pre class="legal">`, `</pre>`)[len(`<pre class="legal">`):])))
@@ -312,7 +312,7 @@ func TestAnActionThatTakesSomethingAwayAsksTwiceAndIsRecorded(t *testing.T) {
 }
 
 func TestPreviewPutsTheBannerOnPublicPages(t *testing.T) {
-	banner := `The live site is <a href="https://omarchy-m-testing.org">omarchy-m-testing.org</a>.`
+	banner := `The live site is <a href="https://sigmaos-m-testing.org">sigmaos-m-testing.org</a>.`
 	for _, preview := range []bool{true, false} {
 		l := pagesLab(t, func(c *Config) { c.Preview = preview })
 		admin := l.signedIn(ownerID)

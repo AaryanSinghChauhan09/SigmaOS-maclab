@@ -285,7 +285,7 @@ func (s *Server) validateInstalled(by Person, v *dev, spec api.JobSpec, d api.De
 		}
 	}
 	if omt != 1 {
-		return 409, fmt.Errorf("an installed job is judged by omarchy-m-test against the frozen baseline, and %s can't run it (no GUI user, OMT off or an old agent)", d.Name)
+		return 409, fmt.Errorf("an installed job is judged by sigmaos-m-test against the frozen baseline, and %s can't run it (no GUI user, OMT off or an old agent)", d.Name)
 	}
 	c, err := s.loadInstalled(spec.InstalledManifest, d.Name)
 	if err != nil {
@@ -461,11 +461,11 @@ func firstOf(l []string) string {
 	return fmt.Sprintf(": %s (and %d more)", l[0], len(l)-1)
 }
 
-// omt compares the run's omarchy-m-test report with the frozen one.
+// omt compares the run's sigmaos-m-test report with the frozen one.
 func (ir *installedRun) omt(tr *api.TestResult, res *api.OMTResult, report []byte) {
 	cur, tool, kernel, err := installed.ReportStatus(report)
 	if err != nil {
-		tr.Passed, tr.Error = false, "omarchy-m-test report: "+err.Error()
+		tr.Passed, tr.Error = false, "sigmaos-m-test report: "+err.Error()
 		return
 	}
 	c := installed.CompareOMT(ir.r.j.ID, ir.r.j.Spec.Device,
@@ -1103,7 +1103,7 @@ func (s *Server) promotion(ctx context.Context, by Person, release string, req p
 		ir.Verdicts[installed.PhaseBooted] != "MATCH" || ir.Verdicts[installed.PhaseAfter] != "MATCH":
 		return nil, refuse(409, "job %s did not pass with matching identity (outcome %s, verdicts %v)", j.ID, j.Outcome, ir.Verdicts)
 	case ir.OMT != "NO_REGRESSION":
-		return nil, refuse(409, "job %s's omarchy-m-test comparison is %q, not NO_REGRESSION", j.ID, ir.OMT)
+		return nil, refuse(409, "job %s's sigmaos-m-test comparison is %q, not NO_REGRESSION", j.ID, ir.OMT)
 	case ir.Dmesg != "NONE_NEW" && ir.Dmesg != "REVIEW_REQUIRED":
 		return nil, refuse(409, "job %s's kernel errors were not compared cleanly (%q)", j.ID, ir.Dmesg)
 	case ir.Frozen == "":
@@ -1119,11 +1119,11 @@ func (s *Server) promotion(ctx context.Context, by Person, release string, req p
 	}
 	report, err := os.ReadFile(filepath.Join(s.jobDir(j.ID), file))
 	if err != nil {
-		return nil, refuse(409, "job %s has no omarchy-m-test report: %v", j.ID, err)
+		return nil, refuse(409, "job %s has no sigmaos-m-test report: %v", j.ID, err)
 	}
 	status, tool, kernel, err := installed.ReportStatus(report)
 	if err != nil {
-		return nil, refuse(409, "job %s's omarchy-m-test report: %v", j.ID, err)
+		return nil, refuse(409, "job %s's sigmaos-m-test report: %v", j.ID, err)
 	}
 	dm, err := os.ReadFile(filepath.Join(ir.Frozen, "dmesg-errors.txt"))
 	if err != nil {
@@ -1211,7 +1211,7 @@ func (s *Server) promotionInputs(j *api.Job, report []byte, status map[string]st
 		return fmt.Errorf("frozen omt-compare.json: %v", err)
 	}
 	if got := installed.SHA256(report); got != oc.Current.ReportSHA256 {
-		return fmt.Errorf("its omarchy-m-test report is now %s, not the %s its frozen comparison judged", got, oc.Current.ReportSHA256)
+		return fmt.Errorf("its sigmaos-m-test report is now %s, not the %s its frozen comparison judged", got, oc.Current.ReportSHA256)
 	}
 	c, err := s.loadInstalled(j.Spec.InstalledManifest, j.Spec.Device)
 	if err == nil {
@@ -1227,10 +1227,10 @@ func (s *Server) promotionInputs(j *api.Job, report []byte, status map[string]st
 		installed.OMTSide{Job: c.frozenJob, Report: c.omtReport, ReportSHA256: c.omtSHA, Tool: c.omtTool, Kernel: c.omtKernel}, c.omtStatus,
 		installed.OMTSide{Job: j.ID, Report: oc.Current.Report, ReportSHA256: oc.Current.ReportSHA256, Tool: tool, Kernel: kernel}, status)
 	if re.Verdict != "NO_REGRESSION" {
-		return fmt.Errorf("its omarchy-m-test report regresses against the frozen pre-install report: %v", re.Regressions)
+		return fmt.Errorf("its sigmaos-m-test report regresses against the frozen pre-install report: %v", re.Regressions)
 	}
 	if a, _ := json.Marshal(re.Transitions); string(a) != func() string { b, _ := json.Marshal(oc.Transitions); return string(b) }() {
-		return errors.New("recomparing its omarchy-m-test report does not give the frozen transitions")
+		return errors.New("recomparing its sigmaos-m-test report does not give the frozen transitions")
 	}
 	var dc installed.DmesgCompare
 	b, err = os.ReadFile(filepath.Join(ir.Frozen, "dmesg-compare.json"))

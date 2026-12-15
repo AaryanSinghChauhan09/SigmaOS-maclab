@@ -2,7 +2,7 @@ require "test_helper"
 
 # Seam B: the admin opens a prefilled GitHub issue from any failure or gap,
 # on omacom/linux (Asahi hardware, Aurora additions) or omacom/omarchy-mac
-# (Omarchy integration). The site only builds the link; it never calls GitHub.
+# (SigmaOS integration). The site only builds the link; it never calls GitHub.
 class IssuePrefillTest < ActionDispatch::IntegrationTest
   TOKEN = "test-admin-token-#{SecureRandom.hex(8)}".freeze
 
@@ -43,8 +43,8 @@ class IssuePrefillTest < ActionDispatch::IntegrationTest
     assert_includes body, "Report: #{uploaded["report_url"]}"
     assert_includes body, "Apple MacBook Pro (16-inch, M2 Max, 2023), M2 Max (t6021, board j416c)"
     assert_includes body, "- Kernel: 7.1.12-2-2-ARCH, linux-aurora 7.1.12.aurora2-2"
-    assert_includes body, "- Expected: aurora supported, omarchy supported"
-    assert_includes body, "```text\n2026-09-26T08:37:37+10:00 <hostname> omarchy-provision-hardware"
+    assert_includes body, "- Expected: aurora supported, sigmaos supported"
+    assert_includes body, "```text\n2026-09-26T08:37:37+10:00 <hostname> sigmaos-provision-hardware"
     assert_equal "_blank", css_select("li#check-setup\\.first-boot-hardware a.issue-link").sole["target"]
 
     repo, title, = issue_in("li#check-gpu\\.driver")

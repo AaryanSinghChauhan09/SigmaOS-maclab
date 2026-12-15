@@ -53,7 +53,7 @@ skip() { printf 'skip  %-9s %-56s %s\n' "$STEP" "$1" "$2"; }
 in_dir() { ( cd "$1" && shift && "$@" ); }
 # away COMMAND...: the command with an empty folder for a home and no login
 # for a lab in its environment, so that nothing it starts (lab, labd,
-# omarchy-m-test) reads or writes the files of whoever runs this. Go's own
+# sigmaos-m-test) reads or writes the files of whoever runs this. Go's own
 # folders stay where they are.
 AWAY="$LOGS/home"
 mkdir -p "$AWAY"
@@ -75,7 +75,7 @@ step_go() {
   # shellcheck disable=SC2086,SC2046
   run "go test${RACE:+ -race}" away go test $RACE -timeout 30m $(.github/scripts/go-packages unit)
   run "make all" make all
-  run "omarchy-m-test against labd" in_dir cli away env OMARCHY_M_TEST_LABD="$PWD/bin/labd" OMARCHY_M_TEST_FAKE_GITHUB="$PWD/bin/fake-github" python3 -m unittest tests.test_lab_wire
+  run "sigmaos-m-test against labd" in_dir cli away env SIGMAOS_M_TEST_LABD="$PWD/bin/labd" SIGMAOS_M_TEST_FAKE_GITHUB="$PWD/bin/fake-github" python3 -m unittest tests.test_lab_wire
   run "labd smoke on its own host" away bash .github/scripts/labd-smoke.sh bin
   run "labd smoke under a prefix" away bash .github/scripts/labd-smoke.sh bin https://example.org/lab
 }

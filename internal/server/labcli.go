@@ -49,11 +49,11 @@ func (s *Server) labCall(rt route, h http.HandlerFunc) http.HandlerFunc {
 		}
 		agent := r.UserAgent()
 		if strings.HasPrefix(agent, goDefaultAgent) {
-			httpErr(w, http.StatusBadRequest, "This `lab` was not built for Omarchy Mac Lab. Install the one that was: %s", s.labInstallLine(r))
+			httpErr(w, http.StatusBadRequest, "This `lab` was not built for SigmaOS Mac Lab. Install the one that was: %s", s.labInstallLine(r))
 			return
 		}
 		if m := reLabAgent.FindStringSubmatch(agent); m != nil && api.ReleaseOlder(m[1], s.minLab()) {
-			httpErr(w, http.StatusBadRequest, "lab %s is too old for Omarchy Mac Lab, which needs %s or later. Update it: %s", m[1], s.minLab(), s.labInstallLine(r))
+			httpErr(w, http.StatusBadRequest, "lab %s is too old for SigmaOS Mac Lab, which needs %s or later. Update it: %s", m[1], s.minLab(), s.labInstallLine(r))
 			return
 		}
 		h(w, r)

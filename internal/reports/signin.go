@@ -13,13 +13,13 @@ import (
 	"time"
 )
 
-// Mac sign-in: `omarchy-m-test --sign-in` ties a Mac's Machine key to a
+// Mac sign-in: `sigmaos-m-test --sign-in` ties a Mac's Machine key to a
 // person. The tool runs GitHub's device flow and hands the lab the token
 // once, in a document the Machine key signed. GitHub confirms that the lab's
 // OAuth app issued the token and names its account; the Mac is signed in as
 // that person and the token is revoked, never kept. From then on the Mac's
 // reports are stamped with the person, and are Verified runs while that
-// person is on the Omarchy M team.
+// person is on the SigmaOS M team.
 //
 // The wire is the old site's, names and all: POST /api/v1/tester_bindings
 // signs in, POST /api/v1/tester_requests asks the status or signs out, and
@@ -41,7 +41,7 @@ const (
 
 // BlockedSentence is all a Blocked person is told, wherever they meet the
 // lab: no reason and no name.
-const BlockedSentence = "This GitHub account is blocked from Omarchy Mac Lab."
+const BlockedSentence = "This GitHub account is blocked from SigmaOS Mac Lab."
 
 // GitHub is the lab's OAuth app asking GitHub about a token the device flow
 // gave a Mac.
@@ -61,7 +61,7 @@ type People interface {
 	// keeps nothing, for a Blocked person.
 	Know(accountID int64, handle string) (blocked bool, err error)
 	Blocked(accountID int64) bool
-	// OnMTeam reports whether the person is on the Omarchy M team now.
+	// OnMTeam reports whether the person is on the SigmaOS M team now.
 	OnMTeam(accountID int64) bool
 }
 
@@ -264,7 +264,7 @@ func SignInLine(handle string, verified bool) string {
 	if verified {
 		return "Signed in as @" + handle + ". This Mac's runs are published as Verified runs."
 	}
-	return "Signed in as @" + handle + ". This Mac's runs are published as Community runs; Verified runs come from Macs of the Omarchy M team."
+	return "Signed in as @" + handle + ". This Mac's runs are published as Community runs; Verified runs come from Macs of the SigmaOS M team."
 }
 
 // HandleSignIn answers POST /api/v1/tester_bindings:
@@ -294,7 +294,7 @@ func (m *MacSignIns) HandleSignIn(w http.ResponseWriter, r *http.Request, addr s
 		token, _ = document.members["github_token"].(string)
 	}
 	if !reGitHubToken.MatchString(token) {
-		return turnedAway(w, http.StatusUnprocessableEntity, "The sign-in isn't what omarchy-m-test sends. Update omarchy-m-test and sign in again.")
+		return turnedAway(w, http.StatusUnprocessableEntity, "The sign-in isn't what sigmaos-m-test sends. Update sigmaos-m-test and sign in again.")
 	}
 	key, err := VerifySignature(document, NamespaceSignIn)
 	if err != nil {
@@ -304,7 +304,7 @@ func (m *MacSignIns) HandleSignIn(w http.ResponseWriter, r *http.Request, addr s
 	defer cancel()
 	accountID, handle, err := m.github.TokenUser(ctx, token)
 	if err != nil {
-		return turnedAway(w, http.StatusUnauthorized, "GitHub didn't confirm the sign-in (%s). Run omarchy-m-test --sign-in again.", err)
+		return turnedAway(w, http.StatusUnauthorized, "GitHub didn't confirm the sign-in (%s). Run sigmaos-m-test --sign-in again.", err)
 	}
 	m.github.Revoke(ctx, token)
 
@@ -376,7 +376,7 @@ func (m *MacSignIns) HandleRequest(w http.ResponseWriter, r *http.Request, addr 
 		}
 	}
 	if request == "" || requestedAt == nil {
-		return turnedAway(w, http.StatusUnprocessableEntity, "The request isn't what omarchy-m-test sends. Update omarchy-m-test and try again.")
+		return turnedAway(w, http.StatusUnprocessableEntity, "The request isn't what sigmaos-m-test sends. Update sigmaos-m-test and try again.")
 	}
 	key, err := VerifySignature(document, NamespaceSignIn)
 	if err != nil {
@@ -406,7 +406,7 @@ func (m *MacSignIns) HandleRequest(w http.ResponseWriter, r *http.Request, addr 
 			}
 		}
 		if !ended {
-			return turnedAway(w, http.StatusConflict, "This Mac signed in again after this sign-out was made, so it was refused. Run omarchy-m-test --sign-out again.")
+			return turnedAway(w, http.StatusConflict, "This Mac signed in again after this sign-out was made, so it was refused. Run sigmaos-m-test --sign-out again.")
 		}
 		answerJSON(w, http.StatusOK, map[string]any{"signed_in": false, "signed_out": signIn.Handle})
 	case signIn != nil:

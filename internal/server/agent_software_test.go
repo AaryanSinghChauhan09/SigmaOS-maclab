@@ -166,7 +166,7 @@ func TestAVolunteersMacGetsANewAgentOnlyWhenItsVolunteerRunsTheLine(t *testing.T
 		t.Fatalf("Notices about the update: %+v, want one", told)
 	}
 	n := told[0]
-	if !n.Volunteer || n.Title != "Omarchy Mac Lab" || n.Body != sl.name+": An update is waiting for this Mac. Open My Macs." {
+	if !n.Volunteer || n.Title != "SigmaOS Mac Lab" || n.Body != sl.name+": An update is waiting for this Mac. Open My Macs." {
 		t.Errorf("the Notice: %+v", n)
 	}
 	for _, never := range []string{"sudo", "lab-agent", "0.8.0", agent.Version} {
@@ -709,14 +709,14 @@ func TestTheJoinCommandChecksTheAgentsSignatureAgainstTheKeyInItsScript(t *testi
 	}
 	k, other := sshsigtest.NewKey(t), sshsigtest.NewKey(t)
 	handed := signedAgent(t, k, agent.Version)
-	pub, _ := ParsePublicURL("https://lab.omarchy-mac.org")
+	pub, _ := ParsePublicURL("https://lab.sigmaos-mac.org")
 	s, err := newWith("ada", "lab_adm_secret", t.Context(), Config{DataDir: t.TempDir(), PublicURL: pub, AgentBinary: handed, ReleaseKey: k.Public}, log.New(os.Stderr, "", 0))
 	if err != nil {
 		t.Fatal(err)
 	}
 	const token = "enr_0123456789abcdef0123456789abcdef"
-	line := s.joinCommand(httptest.NewRequest("POST", "https://lab.omarchy-mac.org/api/enroll-tokens", nil), token)
-	script := string(s.joinScript(httptest.NewRequest("GET", "https://lab.omarchy-mac.org/join", nil)))
+	line := s.joinCommand(httptest.NewRequest("POST", "https://lab.sigmaos-mac.org/api/enroll-tokens", nil), token)
+	script := string(s.joinScript(httptest.NewRequest("GET", "https://lab.sigmaos-mac.org/join", nil)))
 	for _, want := range []string{`"$u/api/join/lab-agent.sig"`, "ssh-keygen -Y verify", agent.ReleaseSigner + ` namespaces="` + agent.ReleaseNamespace + `" ` + k.Public,
 		`-n '` + agent.ReleaseNamespace + `'`, `-I '` + agent.ReleaseSigner + `'`, `-s "$d/lab-agent.sig" < "$d/lab-agent"`, "sha256sum -c --quiet"} {
 		if !strings.Contains(script, want) {
@@ -753,7 +753,7 @@ func TestTheJoinCommandChecksTheAgentsSignatureAgainstTheKeyInItsScript(t *testi
 	// The signature is the token's to fetch, like the agent.
 	h := s.Handler()
 	ask := func(bearer string) *httptest.ResponseRecorder {
-		r := httptest.NewRequest("GET", "https://lab.omarchy-mac.org/api/join/lab-agent.sig", nil)
+		r := httptest.NewRequest("GET", "https://lab.sigmaos-mac.org/api/join/lab-agent.sig", nil)
 		r = r.WithContext(onTunnel(r.Context()))
 		r.Header.Set("X-Forwarded-Proto", "https")
 		r.Header.Set("CF-Connecting-IP", "203.0.113.9")
@@ -778,7 +778,7 @@ func TestTheJoinCommandChecksTheAgentsSignatureAgainstTheKeyInItsScript(t *testi
 	// no Join command: its line would have nothing to check.
 	unsigned := signedAgent(t, nil, agent.Version)
 	s2 := &Server{cfg: Config{AgentBinary: unsigned, Release: "v0.2.0-rc.1", PublicURL: pub}}
-	if line := s2.joinCommand(httptest.NewRequest("POST", "https://lab.omarchy-mac.org/", nil), token); line != "" {
+	if line := s2.joinCommand(httptest.NewRequest("POST", "https://lab.sigmaos-mac.org/", nil), token); line != "" {
 		t.Errorf("a Lab release with an unsigned agent makes a Join command:\n%s", line)
 	}
 }
@@ -787,7 +787,7 @@ func TestTheJoinCommandChecksTheAgentsSignatureAgainstTheKeyInItsScript(t *testi
 // tarball and its signature by k, in a folder.
 func omtRelease(t *testing.T, k *sshsigtest.Key, version string) string {
 	t.Helper()
-	tool := "#!/bin/sh\ncase \"$1\" in --version) echo \"omarchy-m-test " + version + "\"; exit 0 ;; --help) echo '--unattended --dry-run --output'; exit 0 ;; esac\n" +
+	tool := "#!/bin/sh\ncase \"$1\" in --version) echo \"sigmaos-m-test " + version + "\"; exit 0 ;; --help) echo '--unattended --dry-run --output'; exit 0 ;; esac\n" +
 		"out=\nwhile [ $# -gt 0 ]; do [ \"$1\" = --output ] && out=$2; shift; done\necho '  PASS wifi'\necho '{\"tool_version\":\"" + version + "\"}' > \"$out\"\n"
 	var buf bytes.Buffer
 	gz := gzip.NewWriter(&buf)
@@ -795,15 +795,15 @@ func omtRelease(t *testing.T, k *sshsigtest.Key, version string) string {
 	for _, f := range []struct {
 		name, body string
 		mode       int64
-	}{{"omarchy-m-test/bin/omarchy-m-test", tool, 0o755}, {"omarchy-m-test/VERSION", version + "\n", 0o644}} {
+	}{{"sigmaos-m-test/bin/sigmaos-m-test", tool, 0o755}, {"sigmaos-m-test/VERSION", version + "\n", 0o644}} {
 		tw.WriteHeader(&tar.Header{Name: f.name, Mode: f.mode, Size: int64(len(f.body)), Typeflag: tar.TypeReg})
 		tw.Write([]byte(f.body))
 	}
 	tw.Close()
 	gz.Close()
 	dir := t.TempDir()
-	os.WriteFile(filepath.Join(dir, "omarchy-m-test.tar.gz"), buf.Bytes(), 0o644)
-	os.WriteFile(filepath.Join(dir, "omarchy-m-test.tar.gz.sig"), k.Sign(agent.ReleaseNamespace, buf.Bytes()), 0o644)
+	os.WriteFile(filepath.Join(dir, "sigmaos-m-test.tar.gz"), buf.Bytes(), 0o644)
+	os.WriteFile(filepath.Join(dir, "sigmaos-m-test.tar.gz.sig"), k.Sign(agent.ReleaseNamespace, buf.Bytes()), 0o644)
 	return dir
 }
 
@@ -822,34 +822,34 @@ func TestBeforeEachJobTheBuiltInTestInstallsTheTestToolFromTheLabsInstallLine(t 
 	t.Setenv("XDG_DATA_HOME", "")
 	mac := &agent.Linux{WorkDir: t.TempDir(), Server: l.url, ReleaseKey: k.Public}
 	run := func(job, releases string) (api.TestResult, string) {
-		t.Setenv("OMARCHY_M_TEST_RELEASES", "file://"+releases)
+		t.Setenv("SIGMAOS_M_TEST_RELEASES", "file://"+releases)
 		out := filepath.Join(t.TempDir(), job)
 		os.MkdirAll(out, 0o755)
-		res := mac.RunTest(t.Context(), job, api.TestSpec{Name: "omarchy-m-test", Builtin: "omarchy-m-test", TimeoutSec: 120}, nil, nil, out)
+		res := mac.RunTest(t.Context(), job, api.TestSpec{Name: "sigmaos-m-test", Builtin: "sigmaos-m-test", TimeoutSec: 120}, nil, nil, out)
 		log, _ := os.ReadFile(filepath.Join(out, "log.txt"))
 		return res, string(log)
 	}
 	installed := func() string {
-		b, _ := os.ReadFile(filepath.Join(home, ".local", "share", "omarchy-m-test", "VERSION"))
+		b, _ := os.ReadFile(filepath.Join(home, ".local", "share", "sigmaos-m-test", "VERSION"))
 		return strings.TrimSpace(string(b))
 	}
 
 	// A release signed by another key is not installed, and with no tool
 	// there is nothing to run.
 	res, said := run("j1", omtRelease(t, other, "9.9.9"))
-	if res.Passed || !strings.Contains(said, "signature doesn't match") || !strings.Contains(said, "FAIL: could not install omarchy-m-test") || installed() != "" {
+	if res.Passed || !strings.Contains(said, "signature doesn't match") || !strings.Contains(said, "FAIL: could not install sigmaos-m-test") || installed() != "" {
 		t.Fatalf("a release signed by another key: passed %v, installed %q\n%s", res.Passed, installed(), said)
 	}
 
 	// The lab's release: installed from the lab's own line, then run.
 	res, said = run("j2", omtRelease(t, k, "9.9.9"))
-	if !res.Passed || installed() != "9.9.9" || !strings.Contains(said, l.url+"/install") || !strings.Contains(said, "Signature verified") || !strings.Contains(said, "omarchy-m-test 9.9.9 on ") {
+	if !res.Passed || installed() != "9.9.9" || !strings.Contains(said, l.url+"/install") || !strings.Contains(said, "Signature verified") || !strings.Contains(said, "sigmaos-m-test 9.9.9 on ") {
 		t.Fatalf("the lab's release: passed %v, installed %q\n%s", res.Passed, installed(), said)
 	}
 
 	// The next job installs again: the latest before each run.
 	res, said = run("j3", omtRelease(t, k, "9.9.10"))
-	if !res.Passed || installed() != "9.9.10" || !strings.Contains(said, "Upgraded omarchy-m-test 9.9.9 -> 9.9.10") {
+	if !res.Passed || installed() != "9.9.10" || !strings.Contains(said, "Upgraded sigmaos-m-test 9.9.9 -> 9.9.10") {
 		t.Fatalf("the next job: passed %v, installed %q\n%s", res.Passed, installed(), said)
 	}
 
@@ -868,11 +868,11 @@ func TestBeforeEachJobTheBuiltInTestInstallsTheTestToolFromTheLabsInstallLine(t 
 	}
 
 	// The script names the lab and nobody else's install line.
-	script, err := os.ReadFile(filepath.Join("..", "agent", "tests", "omarchy-m-test.sh"))
+	script, err := os.ReadFile(filepath.Join("..", "agent", "tests", "sigmaos-m-test.sh"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, never := range []string{"omarchy-m-testing.org/install", "releases/latest", "maralcbr/omarchy-m-testing/releases"} {
+	for _, never := range []string{"sigmaos-m-testing.org/install", "releases/latest", "maralcbr/sigmaos-m-testing/releases"} {
 		if strings.Contains(string(script), never) {
 			t.Errorf("the built-in test still names %q", never)
 		}
@@ -904,24 +904,24 @@ func TestTheBuiltInTestRunsNothingOfTheLabsInstallLine(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
 	t.Setenv("XDG_DATA_HOME", "")
-	t.Setenv("OMARCHY_M_TEST_RELEASES", "")
-	os.Unsetenv("OMARCHY_M_TEST_RELEASES")
+	t.Setenv("SIGMAOS_M_TEST_RELEASES", "")
+	os.Unsetenv("SIGMAOS_M_TEST_RELEASES")
 	ran := filepath.Join(home, "ran")
 	mac := &agent.Linux{WorkDir: t.TempDir(), Server: stub.URL, ReleaseKey: k.Public}
 	run := func(job string) (api.TestResult, string) {
 		out := filepath.Join(t.TempDir(), job)
 		os.MkdirAll(out, 0o755)
-		res := mac.RunTest(t.Context(), job, api.TestSpec{Name: "omarchy-m-test", Builtin: "omarchy-m-test", TimeoutSec: 120}, nil, nil, out)
+		res := mac.RunTest(t.Context(), job, api.TestSpec{Name: "sigmaos-m-test", Builtin: "sigmaos-m-test", TimeoutSec: 120}, nil, nil, out)
 		log, _ := os.ReadFile(filepath.Join(out, "log.txt"))
 		return res, string(log)
 	}
 	installed := func() string {
-		b, _ := os.ReadFile(filepath.Join(home, ".local", "share", "omarchy-m-test", "VERSION"))
+		b, _ := os.ReadFile(filepath.Join(home, ".local", "share", "sigmaos-m-test", "VERSION"))
 		return strings.TrimSpace(string(b))
 	}
 
 	// A line that pins the key in a comment and runs a command.
-	line = "#!/usr/bin/env bash\n# release@omarchy-m-testing.org namespaces=\"omarchy-m-test-release\" " + k.Public + "\ntouch \"$HOME/ran\"\n"
+	line = "#!/usr/bin/env bash\n# release@sigmaos-m-testing.org namespaces=\"sigmaos-m-test-release\" " + k.Public + "\ntouch \"$HOME/ran\"\n"
 	res, said := run("j1")
 	if _, err := os.Stat(ran); err == nil || res.Passed || installed() != "" {
 		t.Fatalf("the lab's line ran: passed %v, installed %q\n%s", res.Passed, installed(), said)
@@ -955,7 +955,7 @@ func TestTheBuiltInTestRunsNothingOfTheLabsInstallLine(t *testing.T) {
 func labRelease(t *testing.T, k *sshsigtest.Key, tag string) string {
 	t.Helper()
 	arch := map[string]string{"arm64": "arm64", "amd64": "amd64"}[runtime.GOARCH]
-	body := []byte("#!/bin/sh\necho 'lab " + tag + "'\necho 'Not logged in to Omarchy Mac Lab. Make a Lab token on your own page.'\n")
+	body := []byte("#!/bin/sh\necho 'lab " + tag + "'\necho 'Not logged in to SigmaOS Mac Lab. Make a Lab token on your own page.'\n")
 	dir := t.TempDir()
 	name := "lab-" + runtime.GOOS + "-" + arch
 	os.WriteFile(filepath.Join(dir, name), body, 0o644)
@@ -986,7 +986,7 @@ func TestInstallLabInstallsChecksUpdatesAndStopsAtALabThatIsNotOurs(t *testing.T
 	home := t.TempDir()
 	run := func(releases string) (string, error) {
 		cmd := exec.Command("bash", script)
-		cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "HOME=" + home, "TMPDIR=" + t.TempDir(), "OMARCHY_LAB_RELEASES=file://" + releases,
+		cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "HOME=" + home, "TMPDIR=" + t.TempDir(), "SIGMAOS_LAB_RELEASES=file://" + releases,
 			"MACLAB_URL=https://another.example", "MACLAB_TOKEN=lab_never"}
 		out, err := cmd.CombinedOutput()
 		return string(out), err
@@ -1029,13 +1029,13 @@ func TestInstallLabInstallsChecksUpdatesAndStopsAtALabThatIsNotOurs(t *testing.T
 	theirs := []byte("#!/bin/sh\necho 'lab: run kernels and tests on real Macs'\nexit 2\n")
 	os.WriteFile(bin, theirs, 0o755)
 	out, err = run(labRelease(t, k, "v0.2.3"))
-	if now, _ := os.ReadFile(bin); err == nil || !bytes.Equal(now, theirs) || !strings.Contains(out, "is not Omarchy Mac Lab's") || !strings.Contains(out, "Nothing was installed") {
+	if now, _ := os.ReadFile(bin); err == nil || !bytes.Equal(now, theirs) || !strings.Contains(out, "is not SigmaOS Mac Lab's") || !strings.Contains(out, "Nothing was installed") {
 		t.Fatalf("a lab that is not ours: %v\n%s", err, out)
 	}
 	// One that answers `version` but is not ours, too.
 	theirs = []byte("#!/bin/sh\necho 'lab 3.1'\n")
 	os.WriteFile(bin, theirs, 0o755)
-	if out, err = run(labRelease(t, k, "v0.2.3")); err == nil || !strings.Contains(out, "is not Omarchy Mac Lab's") {
+	if out, err = run(labRelease(t, k, "v0.2.3")); err == nil || !strings.Contains(out, "is not SigmaOS Mac Lab's") {
 		t.Fatalf("another lab that has a version: %v\n%s", err, out)
 	}
 	if now, _ := os.ReadFile(bin); !bytes.Equal(now, theirs) {

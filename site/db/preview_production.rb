@@ -1,9 +1,9 @@
 # Load public production exports into a separate local development database:
-# DATABASE_URL=postgresql:///omarchy_m_testing_production_preview bin/rails runner \
+# DATABASE_URL=postgresql:///sigmaos_m_testing_production_preview bin/rails runner \
 #   db/preview_production.rb reports.json tester-reports.json
 abort "Production previews can only be loaded in development." unless Rails.env.development?
 configuration = ActiveRecord::Base.connection_db_config
-abort "Use the separate omarchy_m_testing_production_preview database." unless configuration.database == "omarchy_m_testing_production_preview"
+abort "Use the separate sigmaos_m_testing_production_preview database." unless configuration.database == "sigmaos_m_testing_production_preview"
 host = configuration.configuration_hash[:host] || ENV["PGHOST"]
 abort "Use a local database for the production preview." if host.present? && !host.start_with?("/") && !%w[localhost 127.0.0.1 ::1].include?(host)
 abort "Usage: bin/rails runner db/preview_production.rb reports.json tester-reports.json" unless ARGV.size == 2
@@ -38,7 +38,7 @@ Report.transaction do
 end
 
 snapshot = {
-  source: "https://omarchy-m-testing.org/api/v1/reports.json",
+  source: "https://sigmaos-m-testing.org/api/v1/reports.json",
   exported_at: export.fetch("generated_at"), imported_at: Time.current.utc.iso8601,
   reports: records.size, models: records.map { |record| record.dig(:body, "machine", "board") }.uniq.size,
   tester_reports: tester_ids.size, machine_grouping: "unknown",

@@ -3,9 +3,9 @@
 # of the repo). The site knows a check id only if the catalogue does, and
 # words each classification outcome the way the CLI does.
 module Catalogue
-  LAYERS = %w[asahi aurora omarchy].freeze
+  LAYERS = %w[asahi aurora sigmaos].freeze
   ASAHI_SUPPORTED = %w[upstream linux-asahi yes].freeze
-  LAYER_WORDS = { "asahi" => "Asahi hardware", "aurora" => "Aurora addition", "omarchy" => "Omarchy integration" }.freeze
+  LAYER_WORDS = { "asahi" => "Asahi hardware", "aurora" => "Aurora addition", "sigmaos" => "SigmaOS integration" }.freeze
 
   def self.path
     Pathname(ENV.fetch("CATALOGUE_PATH") { Rails.root.join("..", "catalogue", "catalogue.json").to_s })
@@ -36,7 +36,7 @@ module Catalogue
     @checks_by_feature.fetch(feature_id, [])
   end
 
-  # The features some check tests, Asahi layer first, then Aurora, then Omarchy.
+  # The features some check tests, Asahi layer first, then Aurora, then SigmaOS.
   def self.tested_features
     @tested_features ||= features.select { |f| checks_for(f.fetch("id")).any? }.sort_by.with_index { |f, i| [ LAYERS.index(f.fetch("layer")), i ] }
   end

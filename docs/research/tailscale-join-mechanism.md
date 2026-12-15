@@ -53,7 +53,7 @@ Housekeeping: `docs/agents/issue-tracker.md` does not exist in this worktree, so
 - Risks: the Mac holds a node key into the Maintainers' tailnet on a machine they do not control, and a stolen reusable key lets anyone join as that tag (the docs call reusable keys dangerous if stolen). Use one-off keys, one per enrolled Mac. That pairs naturally with the existing per-Mac `enr_...` token, but minting both together is new Maintainer-side work.
 - Initiating back: governed by ACLs alone, no quarantine.
 
-## 3. Packaging and running on Asahi / Omarchy
+## 3. Packaging and running on Asahi / SigmaOS
 
 - SigmaOS ARM carries `tailscale` for aarch64: 1.104.2-1, repo `extra`, depends on glibc. <https://archlinuxarm.org/packages/aarch64/tailscale>. The package file-list page returned HTTP 500, so the shipped `tailscaled.service` was not confirmed.
 - Tailscale's Linux install page lists Arch under "Other distributions" and links to the Arch wiki; static binaries exist per CPU architecture and the tarball includes systemd units in `systemd/`. <https://tailscale.com/kb/1031/install-linux> The Arch wiki fetch was blocked by an anti-bot page, so wiki details were not read.

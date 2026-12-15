@@ -6,7 +6,7 @@ import (
 	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/api"
 )
 
-// The serial console is out of Omarchy Mac Lab: a Hard reset is the only
+// The serial console is out of SigmaOS Mac Lab: a Hard reset is the only
 // out-of-band function. Every way the old lab had into the console answers
 // with the same plain line and asks no controller: the three console
 // routes, which the browser's terminal used too, the serial log, lab exec's

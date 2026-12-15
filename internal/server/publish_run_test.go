@@ -12,10 +12,10 @@ import (
 )
 
 // The lab publishing by itself and at a job's own asking, with the runner
-// and a simulated Mac whose omarchy-m-test signs real reports.
+// and a simulated Mac whose sigmaos-m-test signs real reports.
 
 // publishingLab is a lab that takes reports and publishes by itself, whose
-// Mac runs omarchy-m-test.
+// Mac runs sigmaos-m-test.
 func publishingLab(t *testing.T, c labConfig) *lab {
 	t.Helper()
 	c.reports = true
@@ -80,7 +80,7 @@ func TestByItselfTheLabPublishesOnlyARunThatBecameTheReference(t *testing.T) {
 	base := jobs[0]
 	first := l.byLab(base.ID)
 	if o := base.Result.OMT; o == nil || o.Reference != "became the reference" || first == nil || o.ReportID != first.PublicID || !strings.HasSuffix(o.Published, "/reports/"+first.PublicID) ||
-		l.s.reportState(base) != api.ReportPublished || !said(base, "omarchy-m-test report published: ") {
+		l.s.reportState(base) != api.ReportPublished || !said(base, "sigmaos-m-test report published: ") {
 		t.Fatalf("the baseline was not published by itself: %+v, report %+v", base.Result.OMT, first)
 	}
 	if first.AskedHandle != "" || first.AskedAccountID != 0 || first.MachineID != machineIDOf(t, l.name) {
@@ -113,7 +113,7 @@ func TestByItselfTheLabPublishesOnlyARunThatBecameTheReference(t *testing.T) {
 	soon := l.run(omtRefresh(l.name))
 	l.expect(soon, api.OutcomePass)
 	if o := soon.Result.OMT; o.Reference != "became the reference" || o.ReportID != "" || l.byLab(soon.ID) != nil ||
-		!strings.Contains(o.PublishNote, "by itself the lab publishes one refresh a week") || !said(soon, "omarchy-m-test report not published: ") {
+		!strings.Contains(o.PublishNote, "by itself the lab publishes one refresh a week") || !said(soon, "sigmaos-m-test report not published: ") {
 		t.Fatalf("a second refresh in a week: %+v", soon.Result.OMT)
 	}
 	l.refreshedAgo(6*24*time.Hour + 23*time.Hour)

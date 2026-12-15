@@ -43,7 +43,7 @@ class MachineSignatureTest < ActionDispatch::IntegrationTest
   test "signatures that aren't SSH report signatures are refused" do
     signature = TestMachines.sign(golden("m2-max-image2"))["signature"]["signature"]
     blob = Base64.decode64(signature.lines[1..-2].join)
-    other_namespace = blob.sub("omarchy-m-test-report", "omarchy-m-test-xxxxxx")
+    other_namespace = blob.sub("sigmaos-m-test-report", "sigmaos-m-test-xxxxxx")
     rearmor = ->(bytes) { "-----BEGIN SSH SIGNATURE-----\n#{Base64.strict_encode64(bytes).scan(/.{1,70}/).join("\n")}\n-----END SSH SIGNATURE-----" }
     {
       rearmor.call(other_namespace) => "signature: it isn't a report signature (namespace)",
@@ -66,8 +66,8 @@ class MachineSignatureTest < ActionDispatch::IntegrationTest
     body = upload_report golden("m2-max-image2").to_json
 
     assert_response :unprocessable_content
-    assert_equal "This report isn't signed with its Mac's key, which the site requires. omarchy-m-test signs every report by itself " \
-                 "(it needs ssh-keygen, from openssh). Update omarchy-m-test (curl -fsSL http://www.example.com/install | bash) and run it again.",
+    assert_equal "This report isn't signed with its Mac's key, which the site requires. sigmaos-m-test signs every report by itself " \
+                 "(it needs ssh-keygen, from openssh). Update sigmaos-m-test (curl -fsSL http://www.example.com/install | bash) and run it again.",
                  body["error"]
     assert_equal [ "signature is missing" ], body["details"]
     assert_equal 0, Report.count

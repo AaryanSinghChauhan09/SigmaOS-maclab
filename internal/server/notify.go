@@ -5,7 +5,7 @@ package server
 // and --notify-cmd on the mini: it never leaves the mini. A Notice goes to
 // a Volunteer's phone through the notice server, on the Mac's own topic: the
 // Mac's name, one of five fixed wordings and a link to the Mac on My Macs,
-// with the title "Omarchy Mac Lab". Nothing else is ever sent to the notice
+// with the title "SigmaOS Mac Lab". Nothing else is ever sent to the notice
 // server: no handle, no label, no log line, no kernel, no source, and never a
 // request for a password or a command.
 
@@ -50,7 +50,7 @@ type Notification struct {
 }
 
 // noticeTitle is the title of every Notice.
-const noticeTitle = "Omarchy Mac Lab"
+const noticeTitle = "SigmaOS Mac Lab"
 
 // noticeKind is one of the five fixed wordings.
 type noticeKind int
@@ -70,7 +70,7 @@ var noticeKinds = []noticeKind{noticeRestart, noticeEnded, noticeJob, noticeTerm
 const (
 	updateNotice = "An update is waiting for this Mac. Open My Macs."
 	termsNotice  = "The lab's terms changed. This Mac is waiting for you: open My Macs."
-	endedNotice  = "This Mac's enrollment in Omarchy Mac Lab was ended. Open My Macs."
+	endedNotice  = "This Mac's enrollment in SigmaOS Mac Lab was ended. Open My Macs."
 )
 
 // restartSteps are the physical steps of the restart Notice, by the Mac's

@@ -1,4 +1,4 @@
-// Package labhttp is how Omarchy Mac Lab's programs talk to labd: the lab CLI and its
+// Package labhttp is how SigmaOS Mac Lab's programs talk to labd: the lab CLI and its
 // MCP server, lab-agent and lab-builder all use one policy, so a labd URL
 // means the same thing to each of them.
 //
@@ -38,7 +38,7 @@ type Policy struct {
 	AllowPlainHTTP bool
 	// UserAgent names the program on every request that names none itself,
 	// such as "lab/0.2.0". Without it Go's own name goes out, which labd
-	// reads as a lab that was not built for Omarchy Mac Lab.
+	// reads as a lab that was not built for SigmaOS Mac Lab.
 	UserAgent string
 }
 
@@ -83,7 +83,7 @@ func (p Policy) Client(timeout time.Duration) (*http.Client, error) {
 }
 
 func refuseRedirect(req *http.Request, via []*http.Request) error {
-	return fmt.Errorf("%w to %s: Omarchy Mac Lab's programs never follow one, so check the labd URL", ErrRedirect, req.URL.Redacted())
+	return fmt.Errorf("%w to %s: SigmaOS Mac Lab's programs never follow one, so check the labd URL", ErrRedirect, req.URL.Redacted())
 }
 
 // guard checks each request's URL before its base transport sends it.

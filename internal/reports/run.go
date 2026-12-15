@@ -209,7 +209,7 @@ func (c *Check) ExpectedGap() bool {
 		return false
 	}
 	switch c.Outcome {
-	case "not-in-aurora", "not-in-asahi", "not-in-omarchy", "not-applicable":
+	case "not-in-aurora", "not-in-asahi", "not-in-sigmaos", "not-applicable":
 		return true
 	}
 	return false
@@ -245,19 +245,19 @@ func (r *Run) Storage() string { return r.text("machine", "storage") }
 // Unattended reports whether nobody was at the Mac: only the automatic checks ran.
 func (r *Run) Unattended() bool { return member(r.doc, "unattended") == true }
 
-// ToolVersion is the omarchy-m-test version that ran it.
+// ToolVersion is the sigmaos-m-test version that ran it.
 func (r *Run) ToolVersion() string { return r.text("tool", "version") }
 
 // CandidateSet is the candidate set the run's image names, or "".
 func (r *Run) CandidateSet() string { return r.text("system", "candidate_set") }
 
 // Stacks are the stacks the lab knows, in the order they are shown.
-var Stacks = []string{"converged", "mx-mac", "legacy-omarchy-mac", "reference"}
+var Stacks = []string{"converged", "mx-mac", "legacy-sigmaos-mac", "reference"}
 
 // StackWords is a stack as a page says it.
 func StackWords(stack string) string {
-	if stack == "legacy-omarchy-mac" {
-		return "legacy omarchy-mac"
+	if stack == "legacy-sigmaos-mac" {
+		return "legacy sigmaos-mac"
 	}
 	return stack
 }
@@ -277,8 +277,8 @@ func (r *Run) PackageVersion(name string) string {
 	return ""
 }
 
-// The packages whose version is "the Omarchy version" of a run, by preference.
-var omarchyPackages = []string{"omarchy", "omarchy-dev", "omarchy-mac"}
+// The packages whose version is "the SigmaOS version" of a run, by preference.
+var sigmaosPackages = []string{"sigmaos", "sigmaos-dev", "sigmaos-mac"}
 
 // OmarchyVersion is the release a run is on (ReleaseOf), or the distro for a
 // reference run.
@@ -286,7 +286,7 @@ func (r *Run) OmarchyVersion() string {
 	if r.Stack() == "reference" {
 		return r.text("system", "distro")
 	}
-	for _, name := range omarchyPackages {
+	for _, name := range sigmaosPackages {
 		if version := r.PackageVersion(name); version != "" {
 			return ReleaseOf(version)
 		}
@@ -302,7 +302,7 @@ func (r *Run) Build() *Build {
 	return r.build
 }
 
-// Configuration is a Mac model (board) on an Omarchy stack, release and
+// Configuration is a Mac model (board) on an SigmaOS stack, release and
 // build: one row of the matrix. Build is the build's words and BuildID its
 // runtime build id, both "" for a reference run or when the builds of a
 // release are merged; Version is "" when releases are merged too.
@@ -543,7 +543,7 @@ func newestFirst(runs []*Run) []*Run {
 // passBefore is the latest Verified pass of the feature on the run's model
 // and stack uploaded before the run, or nil. Without one a failure stays
 // "fails", so a setup error, or a feature that never worked on that Mac,
-// isn't taken for a regression. The Omarchy version may differ: that's what
+// isn't taken for a regression. The SigmaOS version may differ: that's what
 // a regression is.
 func (p *Published) passBefore(run *Run, feature string) *Run {
 	on := [2]string{run.Board(), run.Stack()}

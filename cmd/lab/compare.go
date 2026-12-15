@@ -114,7 +114,7 @@ func printCompare(out io.Writer, j *api.Job) error {
 		fmt.Fprintln(w, line)
 	}
 	w.Flush()
-	fmt.Fprintf(out, "omarchy-m-test: %d regressed, %d fixed\n", res.Regressed, res.Fixed)
+	fmt.Fprintf(out, "sigmaos-m-test: %d regressed, %d fixed\n", res.Regressed, res.Fixed)
 	for _, c := range res.Checks {
 		if c.Change != api.CheckPass {
 			if c.Note != "" {

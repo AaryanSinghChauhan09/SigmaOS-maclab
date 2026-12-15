@@ -7,12 +7,12 @@ import unittest
 import tempfile
 import subprocess
 import importlib.util
-from omarchy_m_test import signing
-from omarchy_m_test.host import RealHost
+from sigmaos_m_test import signing
+from sigmaos_m_test.host import RealHost
 
-from omarchy_m_test import gpu_benchmark as gpu, gpu_schema, bundled
-from omarchy_m_test.app import main
-from omarchy_m_test.host import CommandResult, SigningError
+from sigmaos_m_test import gpu_benchmark as gpu, gpu_schema, bundled
+from sigmaos_m_test.app import main
+from sigmaos_m_test.host import CommandResult, SigningError
 
 SCHEMA=json.loads(bundled.gpu_document_schema())
 HASH='1'*64
@@ -112,7 +112,7 @@ class ProtocolTests(unittest.TestCase):
 class CliTests(unittest.TestCase):
     def test_whole_offline_run_matches_new_schema_and_uses_no_normal_checks(self):
         mac=Mac();self.assertEqual(main(['--gpu-benchmark','--accept-gpu-risk'],mac),0)
-        doc=json.loads(mac.written['omarchy-m-test-gpu-benchmark.json'])
+        doc=json.loads(mac.written['sigmaos-m-test-gpu-benchmark.json'])
         self.assertEqual(gpu_schema.errors(SCHEMA,doc),[])
         self.assertEqual(len(doc['schedule']),7*9);self.assertTrue(all(x['status']=='pass' for x in doc['cases']))
         self.assertEqual(mac.posts,[]);self.assertTrue(all(mac.private));self.assertEqual(mac.signs[0][0],gpu.NAMESPACE)
@@ -195,7 +195,7 @@ class CliTests(unittest.TestCase):
 class LauncherGuards(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        path = Path(__file__).parents[1] / 'omarchy_m_test/gpu_native/launcher.py'
+        path = Path(__file__).parents[1] / 'sigmaos_m_test/gpu_native/launcher.py'
         spec = importlib.util.spec_from_file_location('gpu_host_operation_fixture', path)
         cls.operation = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(cls.operation)

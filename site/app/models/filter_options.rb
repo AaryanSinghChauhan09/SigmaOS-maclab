@@ -17,7 +17,7 @@ class FilterOptions
     end.uniq(&:first)
   end
   def set = values { |report| report.build&.set }.sort.reverse.map { |name| [ name, name ] }
-  def release = versions(values(&:omarchy_version))
+  def release = versions(values(&:sigmaos_version))
   # Kernel releases contain distro suffixes; compare numeric parts as numbers.
   def kernel
     values(&:kernel).sort_by do |version|

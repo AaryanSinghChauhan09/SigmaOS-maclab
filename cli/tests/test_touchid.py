@@ -6,14 +6,14 @@ import copy
 import json
 import unittest
 
-from omarchy_m_test import bundled, catalogue, presence, touchid
-from omarchy_m_test.app import main
-from omarchy_m_test.host import TOUCHID_SNAPSHOT, CommandResult, RealHost, Terminal
-from omarchy_m_test.machine import Machine
-from omarchy_m_test.privacy import Scrubber
-from omarchy_m_test.recording import ENDED, RecordedHost, RecordingHost
-from omarchy_m_test.sections import APPLE
-from omarchy_m_test.session import Changes, Context
+from sigmaos_m_test import bundled, catalogue, presence, touchid
+from sigmaos_m_test.app import main
+from sigmaos_m_test.host import TOUCHID_SNAPSHOT, CommandResult, RealHost, Terminal
+from sigmaos_m_test.machine import Machine
+from sigmaos_m_test.privacy import Scrubber
+from sigmaos_m_test.recording import ENDED, RecordedHost, RecordingHost
+from sigmaos_m_test.sections import APPLE
+from sigmaos_m_test.session import Changes, Context
 from tests.desktop import recording
 
 NODE = touchid.PLATFORM + "/396400000.sep"
@@ -374,7 +374,7 @@ class TouchIdRunTest(unittest.TestCase):
         mac = RecordedHost(rec, answers=["", ENDED])
         section = next(s for s in APPLE if s.id == "touch-id")
         self.assertEqual(main(["--dry-run"], mac, sections=(section,)), 0)
-        checks = json.loads(mac.written["omarchy-m-test-report.json"])["checks"]
+        checks = json.loads(mac.written["sigmaos-m-test-report.json"])["checks"]
         self.assertEqual([check["id"] for check in checks], list(touchid.CHECK_IDS))
         self.assertEqual([check["status"] for check in checks], ["pass", "pass", "skip"])
 

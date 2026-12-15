@@ -19,7 +19,7 @@ import (
 	"github.com/AaryanSinghChauhan09/SigmaOS-maclab/internal/oldlabtest"
 )
 
-var oldLabShapes = map[string]oldlabtest.Shape{"at the fork": oldlabtest.AtFork, "on omarchy-gpu": oldlabtest.OnOmarchyGPU}
+var oldLabShapes = map[string]oldlabtest.Shape{"at the fork": oldlabtest.AtFork, "on sigmaos-gpu": oldlabtest.OnOmarchyGPU}
 
 var theOwner = Person{AccountID: ownerID, Handle: "owner"}
 
