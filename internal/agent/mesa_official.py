@@ -28,8 +28,8 @@ import hashlib, importlib.util, json, os, re, stat, time
 Q = Path('/home/chrisk/.cache/sf-coordination-20261025/official-gpu-admission')
 SUPERVISOR_PATH = Q / 'full-guard-r2' / 'full-supervisor.py'
 GUARD_PATH = Q / 'rerun-guard' / 'admission-supervisor.py'
-SUPERVISOR_SHA = '10e5805c5f8c6eaf3149f0d846813191a536c02b69d3cd6a609065f38339db0a'
-GUARD_SHA = 'f65d169c599f08213632849090c75a8e6f4499ed85691baff2e21890821c0efe'
+SUPERVISOR_SHA = '6662eec0e4809dfbeddf5380056ca22ee34a734d10d139ef383e1183006ce442'
+GUARD_SHA = '40362eb2b8cc500623498d6e20fd62640bbb9b4887e9c164e5377911ce5e7b81'
 COMMIT = 'e81d80938876c906b64c4e3f31f76c6c33ba95b1'
 ARCHIVE_SHA = 'f209493b34e13e2985b1752c147a33a9a45e3e2eac99eb9606ae5a664c252f99'
 ARCHIVE_BYTES = 372821

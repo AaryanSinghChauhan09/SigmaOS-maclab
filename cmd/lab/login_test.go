@@ -139,7 +139,7 @@ func TestVersionPrintsItsReleaseAndTheLabs(t *testing.T) {
 	if err := showVersion(context.Background(), &out); err != nil {
 		t.Fatal(err)
 	}
-	if out.String() != "lab v0.2.0\nOmarchy Mac Lab v0.3.0-rc.1\n" {
+	if out.String() != "lab v0.2.0\nSigmaOS Mac Lab v0.3.0-rc.1\n" {
 		t.Fatalf("lab version says %q", out.String())
 	}
 }

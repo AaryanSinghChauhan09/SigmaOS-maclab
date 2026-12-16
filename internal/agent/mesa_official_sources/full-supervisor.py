@@ -7,7 +7,7 @@ archive primitives. One transient systemd control group owns ALL CLI descendants
 import argparse,copy,hashlib,importlib.util,io,json,os,random,re,selectors,shutil,signal,stat,subprocess,sys,tarfile,time
 from pathlib import Path
 sys.dont_write_bytecode=True
-GUARD_SHA='f65d169c599f08213632849090c75a8e6f4499ed85691baff2e21890821c0efe'
+GUARD_SHA='40362eb2b8cc500623498d6e20fd62640bbb9b4887e9c164e5377911ce5e7b81'
 COMMIT='e81d80938876c906b64c4e3f31f76c6c33ba95b1'
 WALL=1800
 NAMESPACE='sigmaos-m-test-gpu-benchmark'
