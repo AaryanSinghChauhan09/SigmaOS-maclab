@@ -8,7 +8,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>Label</key><string>org.omarchy-mac.lab.litestream</string>
+  <key>Label</key><string>org.sigmaos-mac.lab.litestream</string>
   <key>UserName</key><string>lab</string>
   <key>GroupName</key><string>lab</string>
   <key>ProgramArguments</key>

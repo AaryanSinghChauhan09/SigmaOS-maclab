@@ -11,7 +11,7 @@ import (
 // which a Maintainer opens and files by hand: the lab never writes to
 // GitHub. The target is the project that owns the finding's layer: Asahi
 // hardware and Aurora additions go to the Aurora kernel (omacom/linux),
-// SigmaOS integration to omacom/omarchy-mac. The body links the reports
+// SigmaOS integration to AaryanSinghChauhan09/SigmaOS-mac. The body links the reports
 // behind the finding and, for a single check, its evidence, cut short so the
 // link stays within what GitHub takes.
 type IssueDraft struct {

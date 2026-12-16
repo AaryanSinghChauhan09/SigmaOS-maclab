@@ -24,7 +24,7 @@ install_from() { HOME="$t/home" XDG_DATA_HOME= PATH="$t/home/.local/bin:$PATH" S
 
 # The install line is the lab's, and the release is this repository's latest Lab release.
 grep -qF 'curl -fsSL https://lab.sigmaos-mac.org/install | bash' "$repo/installer/install.sh" || fail "the installer doesn't name the Lab address"
-grep -qF 'https://github.com/AaryanSinghChauhan09/sigmaos-maclab/releases/latest/download' "$repo/installer/install.sh" || fail "the installer doesn't take the release from this repository"
+grep -qF 'https://github.com/AaryanSinghChauhan09/SigmaOS-maclab/releases/latest/download' "$repo/installer/install.sh" || fail "the installer doesn't take the release from this repository"
 if grep -qE 'sigmaos-m-testing\.org/install|maralcbr/sigmaos-m-testing' "$repo/installer/install.sh"; then fail "the installer still names the old site"; fi
 
 release "$t/r1"

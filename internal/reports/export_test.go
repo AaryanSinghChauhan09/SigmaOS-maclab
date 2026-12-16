@@ -236,7 +236,7 @@ func TestAnIssuesBodyIsCutToFitALinkWithItsCodeFenceClosed(t *testing.T) {
 				strings.Contains(draft.Body, "line 20:") || strings.Contains(draft.Body, "` ``` [") {
 				t.Errorf("the long check's body:\n%s", draft.Body[:min(len(draft.Body), 500)])
 			}
-			if draft.Repo != "omacom/omarchy-mac" {
+			if draft.Repo != "AaryanSinghChauhan09/SigmaOS-mac" {
 				t.Errorf("the repository: %s", draft.Repo)
 			}
 		} else if strings.Contains(draft.Body, "cut short") || !strings.HasSuffix(draft.Body, fmt.Sprintf("From lab.example, feature catalogue v%d.", p.Catalogue().Version())) {

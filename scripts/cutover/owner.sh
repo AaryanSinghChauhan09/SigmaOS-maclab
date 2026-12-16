@@ -14,7 +14,7 @@ ADDRESS="https://$LAB_HOST"
 OLD_NAME="sigmaos-m-testing.org"
 OLD="https://$OLD_NAME"
 RELEASES="https://github.com/AaryanSinghChauhan09/sigmaos-maclab/releases"
-NEW_REPO="AaryanSinghChauhan09/sigmaos-maclab"
+NEW_REPO="AaryanSinghChauhan09/SigmaOS-maclab"
 OLD_REPO="maralcbr/sigmaos-m-testing"
 # The existing OAuth app, which the lab takes over on the day. A client id
 # is public: it is in every sign-in link, and in sigmaos-m-test.

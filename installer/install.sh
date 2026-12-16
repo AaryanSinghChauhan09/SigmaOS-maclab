@@ -16,7 +16,7 @@
 main() {
   set -euo pipefail
 
-  local releases="${SIGMAOS_M_TEST_RELEASES:-https://github.com/AaryanSinghChauhan09/sigmaos-maclab/releases/latest/download}"
+  local releases="${SIGMAOS_M_TEST_RELEASES:-https://github.com/AaryanSinghChauhan09/SigmaOS-maclab/releases/latest/download}"
   local signer="release@sigmaos-m-testing.org"
   local namespace="sigmaos-m-test-release"
   # The release signing public key. Also published in the README; they must match.

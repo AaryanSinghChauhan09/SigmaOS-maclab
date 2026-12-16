@@ -7,7 +7,7 @@ RELEASE_SIGNER="release@sigmaos-m-testing.org"
 RELEASE_NAMESPACE="sigmaos-m-test-release"
 RELEASE_BUNDLE="lab-server-darwin-arm64.tar.gz"
 RELEASE_TAG='^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$'
-RELEASE_URL="https://github.com/AaryanSinghChauhan09/sigmaos-maclab/releases/download"
+RELEASE_URL="https://github.com/AaryanSinghChauhan09/SigmaOS-maclab/releases/download"
 
 LAB_HOST="lab.sigmaos-mac.org"
 LABD_LABEL="org.sigmaos-mac.lab.labd"

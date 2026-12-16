@@ -8,8 +8,8 @@
       "commit": "0d1f8917fa88745d62a4c05d802c4a7298c8616b"
     },
     "aurora": {
-      "title": "Aurora kernel (AaryanSinghChauhan09/linux) and sigmaos-mx-mac's hardware support page",
-      "url": "https://github.com/AaryanSinghChauhan09/linux",
+      "title": "Aurora kernel (omacom/linux) and sigmaos-mx-mac's hardware support page",
+      "url": "https://github.com/omacom/linux",
       "note": "Aurora additions as of kernel 7.1.12, qualified on the MacBook Pro 14\" M1 Pro (j314s) and 16\" M2 Max (j416c). Aurora status \"asahi\" means Aurora is expected to match linux-asahi for that feature, not independently verified."
     },
     "sigmaos": {"title": "sigmaos-mac hardware integration", "url": "https://github.com/AaryanSinghChauhan09/sigmaos-mac"}
@@ -293,7 +293,7 @@
         "m5-ultra": {"asahi": {"status": "no", "cell": "not in Asahi's tables"}, "aurora": {"status": "unsupported"}},
         "m6": {"asahi": {"status": "no", "cell": "not in Asahi's tables"}, "aurora": {"status": "unsupported"}}
       },
-      "note": "Partial in Aurora. thunderbolt-apple-acio and thunderbolt-apple-nhi bring the USB4/Thunderbolt host up once the Type-C PHY is in USB4/Thunderbolt mode, so a domain only exists while a USB4 or Thunderbolt partner is attached (ports.thunderbolt skips an idle Mac). On M2 that host works: domains, links to devices and to other computers over thunderbolt-net, which is what ports.thunderbolt checks. PCIe tunnels (docks' PCIe devices, eGPUs) aren't there on M1 or M2: every cold boot logs 'thunderbolt-apple-acio 701ac0000.cio: PCIe-C tunnel disabled: m1n1 handoff is not initialized' (drivers/thunderbolt/apple.c in AaryanSinghChauhan09/linux), a known limit until m1n1 hands the tunnels over. On M1 the host hasn't been seen working yet (see the aurora evidence), so a failure there is an expected gap. The MacBook Neo (J700) has no Thunderbolt: one USB 3 (10 Gb/s) and one USB 2 USB-C port.",
+      "note": "Partial in Aurora. thunderbolt-apple-acio and thunderbolt-apple-nhi bring the USB4/Thunderbolt host up once the Type-C PHY is in USB4/Thunderbolt mode, so a domain only exists while a USB4 or Thunderbolt partner is attached (ports.thunderbolt skips an idle Mac). On M2 that host works: domains, links to devices and to other computers over thunderbolt-net, which is what ports.thunderbolt checks. PCIe tunnels (docks' PCIe devices, eGPUs) aren't there on M1 or M2: every cold boot logs 'thunderbolt-apple-acio 701ac0000.cio: PCIe-C tunnel disabled: m1n1 handoff is not initialized' (drivers/thunderbolt/apple.c in omacom/linux), a known limit until m1n1 hands the tunnels over. On M1 the host hasn't been seen working yet (see the aurora evidence), so a failure there is an expected gap. The MacBook Neo (J700) has no Thunderbolt: one USB 3 (10 Gb/s) and one USB 2 USB-C port.",
       "models": {"j700": {"aurora": {"status": "absent"}}}
     },
     {

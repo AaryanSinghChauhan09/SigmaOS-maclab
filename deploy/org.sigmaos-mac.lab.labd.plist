@@ -12,7 +12,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>Label</key><string>org.omarchy-mac.lab.labd</string>
+  <key>Label</key><string>org.sigmaos-mac.lab.labd</string>
   <key>UserName</key><string>lab</string>
   <key>GroupName</key><string>lab</string>
   <key>ProgramArguments</key>
@@ -20,8 +20,8 @@
     <string>/usr/local/lab/current/bin/labd</string>
     <string>--listen</string><string>127.0.0.1:7770</string>
     <string>--socket</string><string>/var/lab/run/labd.sock</string>
-    <string>--public-url</string><string>https://lab.omarchy-mac.org</string>
-    <string>--alias</string><string>maclab.omarchy.org</string>
+    <string>--public-url</string><string>https://lab.sigmaos-mac.org</string>
+    <string>--alias</string><string>maclab.sigmaos.org</string>
     <string>--preview</string>
     <string>--data</string><string>/var/lab/data</string>
     <string>--parts-at-once</string><string>4</string>
