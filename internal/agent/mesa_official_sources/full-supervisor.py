@@ -7,10 +7,10 @@ archive primitives. One transient systemd control group owns ALL CLI descendants
 import argparse,copy,hashlib,importlib.util,io,json,os,random,re,selectors,shutil,signal,stat,subprocess,sys,tarfile,time
 from pathlib import Path
 sys.dont_write_bytecode=True
-GUARD_SHA='40362eb2b8cc500623498d6e20fd62640bbb9b4887e9c164e5377911ce5e7b81'
+GUARD_SHA='f65d169c599f08213632849090c75a8e6f4499ed85691baff2e21890821c0efe'
 COMMIT='e81d80938876c906b64c4e3f31f76c6c33ba95b1'
 WALL=1800
-NAMESPACE='sigmaos-m-test-gpu-benchmark'
+NAMESPACE='omarchy-m-test-gpu-benchmark'
 s=None
 
 def load_guard(path):
@@ -24,7 +24,7 @@ def validate(p):
  s.need(re.fullmatch('/var/tmp/sf-official-gpu-full-[0-9a-f]{16}',p.get('prefix','')),'full-prefix')
  # Apply unchanged structural/protection validator; only authorize the two explicit scope differences above.
  shape=copy.deepcopy(p);shape['allocation']['scope']='tiny-smoke-only';shape['prefix']=p['prefix'].replace('gpu-full-','gpu-smoke-');s.validate_plan(shape)
- s.need(p['gui_uid']==p['gui_gid']==1000 and p['normal_state_paths']==['/home/chrisk/.local/state/sigmaos-m-test'],'actual-signing-state')
+ s.need(p['gui_uid']==p['gui_gid']==1000 and p['normal_state_paths']==['/home/chrisk/.local/state/omarchy-m-test'],'actual-signing-state')
  return p
 
 def unit_name(p):return 'sf-official-gpu-full-'+p['prefix'].rsplit('-',1)[1]+'.service'
@@ -57,14 +57,14 @@ def stage(p,archive):
  run=prefix/'run';run.mkdir(mode=0o700);os.chown(run,p['gui_uid'],p['gui_gid']);os.chmod(run,0o700)
  for name in ('home','tmp','state','cache','config','data','reports'):
   path=run/name;path.mkdir(mode=0o700);os.chown(path,p['gui_uid'],p['gui_gid']);os.chmod(path,0o700)
- s.verify_staged(data,payload/'sigmaos-m-test')
- return prefix,payload/'sigmaos-m-test',data
+ s.verify_staged(data,payload/'omarchy-m-test')
+ return prefix,payload/'omarchy-m-test',data
 
 def command(p,payload):
  run=Path(p['prefix'])/'run'
  env={'PATH':'/usr/bin:/bin','LC_ALL':'C','PYTHONDONTWRITEBYTECODE':'1','HOME':str(run/'home'),'TMPDIR':str(run/'tmp'),
       'XDG_STATE_HOME':'/home/chrisk/.local/state','XDG_CACHE_HOME':str(run/'cache'),'XDG_CONFIG_HOME':str(run/'config'),'XDG_DATA_HOME':str(run/'data')}
- cli=['/usr/bin/python3','-B',str(payload/'bin/sigmaos-m-test'),'--gpu-benchmark','--accept-gpu-risk','--benchmark-seed','42','--benchmark-block','1','--benchmark-repetitions','7','--output',str(run/'reports/gpu-block1.json')]
+ cli=['/usr/bin/python3','-B',str(payload/'bin/omarchy-m-test'),'--gpu-benchmark','--accept-gpu-risk','--benchmark-seed','42','--benchmark-block','1','--benchmark-repetitions','7','--output',str(run/'reports/gpu-block1.json')]
  unit=unit_name(p)
  return ['systemd-run','--quiet','--unit='+unit,'--property=Type=exec','--property=Description='+owner_description(p),'--property=RemainAfterExit=yes','--property=User='+str(p['gui_uid']),
          '--property=Group='+str(p['gui_gid']),'--property=KillMode=control-group','--property=SendSIGKILL=yes','--property=TimeoutStopSec=5s',
@@ -127,7 +127,7 @@ def owned_members(p,v,invocation):
  return []
 
 def observe(p,payload,items,seen):
- expected=(payload/'sigmaos_m_test/gpu_native/bin/gpu-benchmark-vulkan').resolve();providers={'implementation':Path('/usr/lib/libvulkan_asahi.so').resolve(),'loader':Path('/usr/lib/libvulkan.so.1').resolve()}
+ expected=(payload/'omarchy_m_test/gpu_native/bin/gpu-benchmark-vulkan').resolve();providers={'implementation':Path('/usr/lib/libvulkan_asahi.so').resolve(),'loader':Path('/usr/lib/libvulkan.so.1').resolve()}
  for pid,birth in items:
   proc=Path('/proc')/str(pid)
   try:
@@ -212,7 +212,7 @@ def supervise(p,payload,logs,c):
     if name=='journal.jsonl':new.consume(data)
     else:raise s.Stop('journal-monitor-stderr')
   s.private_write(logs/'unit-terminal.json',v)
-  sys.path.insert(0,str(payload));from sigmaos_m_test import gpu_benchmark as gpu
+  sys.path.insert(0,str(payload));from omarchy_m_test import gpu_benchmark as gpu
   ordered=list(seen.values());s.need([(x['workload'],x['negative']) for x in ordered]==expected_schedule(gpu.WORKLOADS),'full-native-count-or-order')
   s.need(all(x['roles']=={'implementation','loader'} and x['render_node_observed'] for x in ordered),'full-provider-observation-incomplete')
   return {'elapsed_ms':int((time.monotonic()-started)*1000),'native_invocations':len(ordered),'helpers':[{**x,'roles':sorted(x['roles'])} for x in ordered],'health_samples':samples,'unit':unit,'invocation_id':invocation}
@@ -245,7 +245,7 @@ def verify_signature(doc,public,logs):
 
 def validate_report(path,p,payload,public,logs):
  s.need(path.is_file() and not path.is_symlink() and path.stat().st_size<=s.REPORT_CAP,'full-report-file');doc=json.loads(path.read_text())
- sys.path.insert(0,str(payload));from sigmaos_m_test import gpu_benchmark as gpu,gpu_schema,bundled
+ sys.path.insert(0,str(payload));from omarchy_m_test import gpu_benchmark as gpu,gpu_schema,bundled
  s.need(not gpu_schema.errors(json.loads(bundled.gpu_document_schema()),doc),'full-schema')
  s.need(doc.get('status')=='pass' and doc['machine']['kernel']==s.KERNEL and doc['machine']['board']=='j293' and doc['machine']['soc']=='t8103' and doc['machine']['arch']=='aarch64','full-status')
  protocol=doc['protocol'];s.need(all(protocol.get(k)==v for k,v in {'warmups':2,'repetitions':7,'order_seed':42,'declared_boot_block':1,'api_scope':'native-vulkan-1.2-offscreen','upload':'never'}.items()),'full-protocol')

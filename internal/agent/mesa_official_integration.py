@@ -5,9 +5,9 @@ root qualification. Only authenticated job-owned inputs can reach this module.
 """
 from pathlib import Path
 import hashlib, json, os, pwd, re, stat, subprocess, time, types
-ADAPTER_SHA='4db465b65d2690676e7b66e2d6d1b12125b4b64784dca2a8ebf4272e2c87e93f'
-SUPERVISOR_SHA='6662eec0e4809dfbeddf5380056ca22ee34a734d10d139ef383e1183006ce442'
-GUARD_SHA='40362eb2b8cc500623498d6e20fd62640bbb9b4887e9c164e5377911ce5e7b81'
+ADAPTER_SHA='ecadaa3a772c7ea2c5fce91e4563914fe33187e660e5b059cea60f761217f2cb'
+SUPERVISOR_SHA='10e5805c5f8c6eaf3149f0d846813191a536c02b69d3cd6a609065f38339db0a'
+GUARD_SHA='f65d169c599f08213632849090c75a8e6f4499ed85691baff2e21890821c0efe'
 ARCHIVE_SHA='f209493b34e13e2985b1752c147a33a9a45e3e2eac99eb9606ae5a664c252f99'
 COMMIT='e81d80938876c906b64c4e3f31f76c6c33ba95b1'
 MAX_FILE=4*1024**2
@@ -123,7 +123,7 @@ def validate_and_export(adapter,plan,manifest,out,result,context):
     supervisor=context['supervisor'];p=adapter.unit_plan(bound);terminal=context['terminal'];supervisor.owner_check(p,terminal,context['invocation']);need(supervisor.terminal_success(terminal),'official terminal failure')
     before=json.loads(read_owned(logs/'unit-before-stop.json'));supervisor.owner_check(p,before,context['invocation']);need(supervisor.terminal_success(before),'official before-stop not successful')
     blob=read_owned(logs/'gpu-block1.json');need(digest(blob)==result['report_sha256'],'official report bytes mismatch');doc=json.loads(blob)
-    archive=read_owned(Path(manifest['prefix'])/'official/archive.tar.gz');supervisor.s.verify_staged(archive,paths['payload_root']/'sigmaos-m-test');gpu,schema,bundled=adapter.load_report_modules(paths['payload_root']/'sigmaos-m-test')
+    archive=read_owned(Path(manifest['prefix'])/'official/archive.tar.gz');supervisor.s.verify_staged(archive,paths['payload_root']/'omarchy-m-test');gpu,schema,bundled=adapter.load_report_modules(paths['payload_root']/'omarchy-m-test')
     need(not schema.errors(json.loads(bundled.gpu_document_schema()),doc),'export report schema')
     loaderpins=[x for path,x in bound['graphics_before'].items() if Path(path).name.startswith('libvulkan.so')];loaders={x['sha256'] for x in loaderpins};runs=adapter.oracle_body(doc,plan,bound['staged_identity']['vulkan']['sha256'],loaders,gpu);adapter.require_order(supervisor,gpu,runs);adapter.require_order(supervisor,gpu,adapter.official_order_from_seen(context['items']))
     node=plan['official_identity']['device']['render_node'];adapter.check_completions(context['items'],context.get('completions',[]),True,{(node['major'],node['minor'])},bound['staged_identity']['vulkan'],loaderpins,node)
