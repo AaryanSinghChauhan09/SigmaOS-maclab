@@ -3,7 +3,7 @@ from pathlib import Path
 import inspect, json, os, shutil, stat, sys, tarfile, tempfile, unittest
 import mesa_official as m
 
-ARCHIVE = m.Q / 'release-native-arm' / 'sigmaos-m-test.tar.gz'
+ARCHIVE = m.Q / 'release-native-arm' / 'omarchy-m-test.tar.gz'
 GL = '/var/lib/sf-mesa-trueup-20261024/probes/gl-render-check-aarch64'
 VK = '/var/lib/sf-mesa-trueup-20261024/probes/vk-render-check-aarch64'
 
@@ -13,8 +13,8 @@ def load_gpu(tmp):
         for member in tar.getmembers():
             if member.isfile() and member.name.endswith('.py'):
                 tar.extract(member, dest, filter='data')
-    sys.path.insert(0, str(dest / 'sigmaos-m-test'))
-    from sigmaos_m_test import gpu_benchmark
+    sys.path.insert(0, str(dest / 'omarchy-m-test'))
+    from omarchy_m_test import gpu_benchmark
     return gpu_benchmark
 
 def identity_of(path):
@@ -46,7 +46,7 @@ def fixture(tmp, official=True):
     gui = Path(tmp) / 'gui'
     nested = gui / '.local'
     state = nested / 'state'
-    keydir = state / 'sigmaos-m-test'
+    keydir = state / 'omarchy-m-test'
     keydir.mkdir(parents=True)
     for directory in (gui, nested, state, keydir):
         os.chmod(directory, 0o700)
@@ -244,7 +244,7 @@ class Adapter(unittest.TestCase):
                 bound = m.prove_bindings(m.bind(plan, manifest, out, env, pins))
             finally:
                 os.open = real_open
-            private = str(Path(plan['signing_state_home']) / 'sigmaos-m-test' / 'machine-key')
+            private = str(Path(plan['signing_state_home']) / 'omarchy-m-test' / 'machine-key')
             self.assertTrue(seen)
             self.assertFalse(any(path == private or path == '/dev/null' or flags & (os.O_CREAT | os.O_TRUNC | os.O_WRONLY) for path, flags in seen))
             self.assertEqual(bound['staged_identity']['vulkan']['magic'], b'\x7fELF')
@@ -405,7 +405,7 @@ class Adapter(unittest.TestCase):
             self.assertTrue(str(paths['report']).endswith('/run/reports/gpu-block1.json'))
             self.assertFalse(str(paths['payload_root']).startswith(str(agent_out)))
             self.assertFalse(str(paths['logs']).startswith(str(run)))
-            argv = m.launch_argv(m.load_pinned(), bound, Path(tmp) / 'payload' / 'sigmaos-m-test', paths['report'], paths['stdout'], paths['stderr'])
+            argv = m.launch_argv(m.load_pinned(), bound, Path(tmp) / 'payload' / 'omarchy-m-test', paths['report'], paths['stdout'], paths['stderr'])
             self.assertIn('User=' + str(plan['gui_uid']), '\n'.join(argv))
             self.assertNotIn('User=0', '\n'.join(argv))
             seen = {}
@@ -617,7 +617,7 @@ class Adapter(unittest.TestCase):
             plan, manifest, out, env, pins, vulkan, loader = fixture(tmp)
             bound = m.bind(plan, manifest, out, env, pins)
             supervisor = m.load_pinned()
-            argv = m.launch_argv(supervisor, bound, Path(tmp) / 'payload' / 'sigmaos-m-test', Path(out) / 'gpu-block1.json', Path(out) / 'out', Path(out) / 'err')
+            argv = m.launch_argv(supervisor, bound, Path(tmp) / 'payload' / 'omarchy-m-test', Path(out) / 'gpu-block1.json', Path(out) / 'out', Path(out) / 'err')
             text = '\n'.join(argv)
             for required in ('KillMode=control-group', 'SendSIGKILL=yes', 'RuntimeMaxSec=1800s', 'PrivateMounts=yes',
                              'RemainAfterExit=yes', 'Type=exec', '--benchmark-seed', '42', '--benchmark-repetitions', '7',
@@ -1093,7 +1093,7 @@ class Adapter(unittest.TestCase):
             os.close(held)
 
     def test_observer_samples_inside_the_helper_grace(self):
-        bench = m.Q / 'worktree' / 'cli' / 'sigmaos_m_test' / 'gpu_native' / 'benchmark.c'
+        bench = m.Q / 'worktree' / 'cli' / 'omarchy_m_test' / 'gpu_native' / 'benchmark.c'
         text = bench.read_text()
         self.assertIn('struct timespec grace = {.tv_nsec = 400000000};', text)
         self.assertEqual(m.SAMPLE_S, 0.02)

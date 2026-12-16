@@ -226,7 +226,7 @@ sys.exit(int(os.environ['TEST_EXIT']))
 
 class OfficialIdentityControls(unittest.TestCase):
  def fixture(self,d):
-  home=Path(d);state=home/'.local/state';keydir=state/'sigmaos-m-test';keydir.mkdir(parents=True,mode=0o700);os.chmod(keydir,0o700);private=keydir/'machine-key';public=keydir/'machine-key.pub';private.write_bytes(b'never read private fixture');private.chmod(0o600);public.write_bytes(b'ssh-ed25519 TEST-FIXTURE-PUBLIC\n');public.chmod(0o644);return {'gui_home':str(home),'gui_uid':os.getuid(),'gui_gid':os.getgid(),'signing_state_home':str(state),'signing_public_sha256':m.sha(public),'manifest_path':str(home/'private/job/manifest.json')},private,public
+  home=Path(d);state=home/'.local/state';keydir=state/'omarchy-m-test';keydir.mkdir(parents=True,mode=0o700);os.chmod(keydir,0o700);private=keydir/'machine-key';public=keydir/'machine-key.pub';private.write_bytes(b'never read private fixture');private.chmod(0o600);public.write_bytes(b'ssh-ed25519 TEST-FIXTURE-PUBLIC\n');public.chmod(0o644);return {'gui_home':str(home),'gui_uid':os.getuid(),'gui_gid':os.getgid(),'signing_state_home':str(state),'signing_public_sha256':m.sha(public),'manifest_path':str(home/'private/job/manifest.json')},private,public
  def capture(self,p):
   read=Path.read_bytes
   def bytes_(path):return b'apple,j313\0apple,t8103\0apple,arm-platform\0' if str(path)=='/proc/device-tree/compatible' else read(path)
