@@ -413,9 +413,9 @@ Where a case reads "tester", "admin" or "allowlist", the lab says Verified run o
 | a skip on hardware the Mac doesn't have counts as not on this Mac | `internal/reports` `TestWhichSkippedChecksStillCountInAModelSummary` |
 | any other skip leaves the cell untested | `internal/reports` `TestWhichSkippedChecksStillCountInAModelSummary` |
 
-## omarchy_release_test.rb
+## sigmaos_release_test.rb
 
-`site/test/models/omarchy_release_test.rb`, 2 cases.
+`site/test/models/sigmaos_release_test.rb`, 2 cases.
 
 | Case | Held by |
 |---|---|

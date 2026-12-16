@@ -1,8 +1,8 @@
 require "test_helper"
 
 # Seam B: the admin opens a prefilled GitHub issue from any failure or gap,
-# on omacom/linux (Asahi hardware, Aurora additions) or omacom/omarchy-mac
-# (SigmaOS integration). The site only builds the link; it never calls GitHub.
+# on omacom/linux (Asahi hardware, Aurora additions) or
+# AaryanSinghChauhan09/SigmaOS-mac (SigmaOS integration). The site only builds the link; it never calls GitHub.
 class IssuePrefillTest < ActionDispatch::IntegrationTest
   TOKEN = "test-admin-token-#{SecureRandom.hex(8)}".freeze
 
@@ -38,7 +38,7 @@ class IssuePrefillTest < ActionDispatch::IntegrationTest
     get path_of(uploaded["report_url"])
 
     repo, title, body = issue_in("li#check-setup\\.first-boot-hardware")
-    assert_equal "omacom/omarchy-mac", repo
+    assert_equal "AaryanSinghChauhan09/SigmaOS-mac", repo
     assert_equal "First-boot hardware setup: doesn't work, but should on this Mac · MacBook Pro (16-inch, M2 Max, 2023), converged 4.0.0-alpha", title
     assert_includes body, "Report: #{uploaded["report_url"]}"
     assert_includes body, "Apple MacBook Pro (16-inch, M2 Max, 2023), M2 Max (t6021, board j416c)"

@@ -14,8 +14,8 @@ import (
 
 // The prefilled GitHub issue a Maintainer opens from a failure or a gap,
 // translated from the old site's issue_prefill_test.rb: on omacom/linux
-// (Asahi hardware, Aurora additions) or omacom/omarchy-mac (SigmaOS
-// integration). The lab only builds the link; it never calls GitHub.
+// (Asahi hardware, Aurora additions) or AaryanSinghChauhan09/SigmaOS-mac
+// (SigmaOS integration). The lab only builds the link; it never calls GitHub.
 
 // issuesLab is a lab with a Maintainer signed in and reports the test stores.
 type issuesLab struct {
@@ -88,7 +88,7 @@ func TestAFailingChecksIssueGoesToItsLayersProjectWithTheReportTheMacAndTheEvide
 	id := l.add(goldenWith(t, "m2-max-image2", "gpu.driver", "fails"), "a")
 	page := l.seen("/reports/" + id)
 	repo, title, body := issue(t, page.sole(t, `li[id="check-setup.first-boot-hardware"] a.issue-link`))
-	if repo != "omacom/omarchy-mac" || title != "First-boot hardware setup: doesn't work, but should on this Mac · MacBook Pro (16-inch, M2 Max, 2023), converged 4.0.0-alpha" {
+	if repo != "AaryanSinghChauhan09/SigmaOS-mac" || title != "First-boot hardware setup: doesn't work, but should on this Mac · MacBook Pro (16-inch, M2 Max, 2023), converged 4.0.0-alpha" {
 		t.Errorf("the issue: %s %q", repo, title)
 	}
 	for _, want := range []string{"Report: " + labAddress + "/reports/" + id, "Apple MacBook Pro (16-inch, M2 Max, 2023), M2 Max (t6021, board j416c)",

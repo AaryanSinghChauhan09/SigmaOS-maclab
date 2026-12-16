@@ -20,6 +20,7 @@ var messageFolders = []string{"cmd/lab/", "cmd/lab-agent/", "internal/client/", 
 // the lab's blocks in the bootloader's files, the backups setup leaves, the
 // folder of staged kernels and the title of a staged boot entry.
 var keptInMessages = []string{
+	"SigmaOS-maclab",
 	"sigmaos-maclab",
 	"maclab/sigmaos-mac-lab.json",
 	"maclab/client.json",

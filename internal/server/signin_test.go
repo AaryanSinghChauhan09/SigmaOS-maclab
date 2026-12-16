@@ -667,6 +667,7 @@ func TestAnAdminIsWhoeverTheConfigurationNamesNow(t *testing.T) {
 	}
 	again := labServer(t, labAddress, func(c *Config) {
 		c.DataDir = l.dir
+		c.Clock = l.clock
 		c.GitHub = l.s.cfg.GitHub
 		c.Admins = []int64{4711}
 	})
