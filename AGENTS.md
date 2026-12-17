@@ -35,3 +35,7 @@ Default five-role vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `
 ### Domain docs
 
 Single-context: `GLOSSARY.md` at the repo root and `docs/adr/`. See `docs/agents/domain.md`.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-maclab-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
