@@ -1,6 +1,6 @@
 ---
 name: sigmaos-maclab-maintenance
-description: Maintain SigmaOS-maclab (sigmaos): Maintain SigmaOS-maclab implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-maclab (sigmaos): Maintain SigmaOS-maclab implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-maclab Maintenance & Parity Skill
