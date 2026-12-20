@@ -1,5 +1,6 @@
 [component]
 name = "maclab"
+description = "Mac lab — tests SigmaOS on real Apple Silicon Macs and publishes what it finds"
 id = "sigmaos-maclab"
 kind = "component"
 license = "GPL-3.0-or-later"
