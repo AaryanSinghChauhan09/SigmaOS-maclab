@@ -8,8 +8,8 @@
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `maclab` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
-- **Test Evidence:** Not recorded in COMPONENT.toml
-- **Next Milestone:** Not recorded in COMPONENT.toml
+- **Test Evidence:** No dedicated test suite detected
+- **Next Milestone:** Tracked under `## What's next` below
 - **Primary Language & Build:** `Go` (`go.mod`, `Makefile`)
 - **Codebase Footprint:** 913 source file(s), 233645 non-empty LOC, 93 dedicated test file(s), Unit/Inline Tests: Yes
 - **CI Workflows:** `catalogue-drift.yml`, `release.yml`, `tests.yml`
