@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-maclab
 - **Description:** Mac lab — tests SigmaOS on real Apple Silicon Macs and publishes what it finds
-- **Implementation:** No source files detected (meta/docs only)
+- **Implementation:** 52 shell script(s), ~6596 LOC
 - **Language:** shell · **Maturity:** unknown
 - **Tests:** no `tests/` dir · **CI workflows:** 3
 - **Last commit:** docs: fix broken relative links in imported and component docs (2026-12-21)
