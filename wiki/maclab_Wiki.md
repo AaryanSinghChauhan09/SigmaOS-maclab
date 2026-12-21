@@ -1,6 +1,6 @@
 # SigmaOS-maclab Component Wiki
 
-SigmaOS SigmaOS-maclab component
+Mac lab — tests SigmaOS on real Apple Silicon Macs and publishes what it finds
 
 ## Overview
 
