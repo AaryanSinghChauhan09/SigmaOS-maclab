@@ -6,7 +6,7 @@ Mac lab — tests SigmaOS on real Apple Silicon Macs and publishes what it finds
 
 SigmaOS-maclab is a SigmaOS component. **Kind:** component · **Category:** sigmaos
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-maclab`
 
 **Depends on:** (none)
 
