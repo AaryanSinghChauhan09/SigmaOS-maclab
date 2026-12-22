@@ -1,6 +1,6 @@
 # SigmaOS-maclab — Status, Connections & AI Agent Development Rules
 
-> **Last Inspected:** 2026-12-08 | **Component ID:** `sigmaos-maclab` | **License:** `GPL-3.0-or-later`
+> **Last Inspected:** 2026-12-08 | **Component ID:** `sigmaos-maclab` | **License:** `MIT`
 
 ## 1. Current Working Status
 
@@ -34,7 +34,7 @@
 - **Verification Gate:** Before marking any change done:
   - Run the repository's linter, formatter, build, and test suite (including `./tools-sigmaos.sh check` if present).
 - **Testing Standard (AAA + FIRST):** Write Fast, Isolated, Repeatable, Self-Validating, Timely tests using Arrange-Act-Assert, including deterministic failure-path tests.
-- **Security & Git Hygiene:** Single `main` branch (feature branches only for tested work, merged after tests pass). Never commit secrets/keys/tokens; use env vars or SigmaOS secret manager. Maintain `GPL-3.0-or-later` licensing and SOLID/DRY/KISS/YAGNI principles.
+- **Security & Git Hygiene:** Single `main` branch (feature branches only for tested work, merged after tests pass). Never commit secrets/keys/tokens; use env vars or SigmaOS secret manager. Maintain `MIT` licensing and SOLID/DRY/KISS/YAGNI principles.
 - **Registry Sync:** Keep `COMPONENT.toml` truthful and run `make verify` in `SigmaOS` when changing `[contract]` `provides` or `depends_on`.
 
 ### 3.2 Domain-Specific Rules (Developer Tools, CLI, VCS, Testing & Documentation)
